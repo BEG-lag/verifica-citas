@@ -34,10 +34,12 @@ cita que requiere atención**. No se sube nada: la página corre completa en tu 
 descarga el índice público de las leyes que citas y su política de seguridad (CSP) bloquea
 cualquier envío a otro sitio.
 
+<!-- demo:start -->
 <p align="center">
-  <img src="assets/captura.jpg" alt="El sitio compara el artículo 123, apartado A, fracción IV, de la Constitución al 01-06-2025 (un día de descanso por cada seis de trabajo) con el texto vigente desde la reforma del 03-03-2026 (jornada de cuarenta horas), lado a lado y con la fracción citada resaltada." width="100%">
+  <img src="assets/demo.gif" alt="Animación del sitio: se abre en el navegador una demanda laboral en .docx y se verifica al 01-06-2020; cada cita recibe un estado, el artículo 123, apartado A, fracción IV, de la Constitución muestra el texto de 2020 junto al vigente desde la reforma de la jornada de cuarenta horas del 03-03-2026, se descarga el .docx con comentarios y Word muestra cada comentario sobre su cita." width="100%">
 </p>
-<p align="center"><sub>Salida real: una cita verificada al 01-06-2025 se reformó después, así que el sitio muestra ambos textos con la fracción citada resaltada.</sub></p>
+<p align="center"><sub>Corrida real, sin maquetas: el sitio con un .docx verificado al 01-06-2020 y después el archivo descargado, abierto en Word. <a href="assets/demo.mp4">Versión MP4</a>.</sub></p>
+<!-- demo:fin -->
 
 > [!IMPORTANT]
 > No oficial. No constituye opinión legal ni asesoría fiscal. Sólo el *Diario Oficial de la

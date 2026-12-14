@@ -134,3 +134,6 @@ footer p { margin: 4px 0; }
 .descarga { margin-top: 16px; background: var(--ink-2); border: 1px solid rgba(207,255,69,.3); border-radius: 12px; padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
 .descarga .nota { width: 100%; margin: 0; }
 .cita .enlace, .cita a { color: var(--paper); }
+.hallazgo { max-width: 760px; margin: 0 0 12px; font-size: 14px; color: var(--paper); background: rgba(255,182,72,.07); border: 1px solid rgba(255,182,72,.35); border-radius: 8px; padding: 9px 12px; }
+.hallazgo b { color: var(--amber); }
+.hallazgo a { color: var(--amber); white-space: nowrap; }

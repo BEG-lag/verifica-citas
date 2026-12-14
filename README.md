@@ -35,10 +35,12 @@ that needs attention**. Nothing is uploaded: the page runs entirely in your brow
 only the public index of the laws you cite, and its Content Security Policy blocks requests to
 any other site.
 
+<!-- demo:start -->
 <p align="center">
-  <img src="assets/captura.jpg" alt="The web app comparing article 123, section A, fraction IV of the Constitution on 01-06-2025 (one day of rest for every six days of work) with the text in force since the reform of 03-03-2026 (forty-hour work week), side by side, with the cited fraction highlighted." width="100%">
+  <img src="assets/demo.gif" alt="Animation of the web app: a labor complaint in .docx is opened in the browser and checked as of 01-06-2020; each citation gets a status, article 123, section A, fraction IV of the Constitution shows the 2020 text next to the text in force since the 40-hour work week reform of 03-03-2026, the .docx is downloaded with comments, and Word shows each comment anchored on its citation." width="100%">
 </p>
-<p align="center"><sub>Real output: a citation checked on 01-06-2025 was amended afterwards, so the app shows both texts with the cited fraction highlighted.</sub></p>
+<p align="center"><sub>Real run, no mockups: the web app on a .docx checked as of 01-06-2020, then the downloaded file opened in Word. <a href="assets/demo.mp4">MP4 version</a>.</sub></p>
+<!-- demo:fin -->
 
 > [!IMPORTANT]
 > Unofficial. Not legal advice. Only the *Diario Oficial de la Federación* is authoritative;

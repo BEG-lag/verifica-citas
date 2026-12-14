@@ -60,6 +60,7 @@ async function iniciar() {
   }
   const lm = catalogo.leyes_mx;
   $("datos-info").textContent = `Índice de ${catalogo.leyes.length} leyes construido el ${dof(catalogo.generado)} desde leyes-mx (commit ${lm.commit.slice(0, 7)}, ${dof(lm.fecha)}).`;
+  mostrarHallazgo();
   $("verificar").addEventListener("click", correr);
   // El ejemplo se verifica al 01-06-2025 para que aparezcan citas reformadas después de esa fecha.
   $("ejemplo").addEventListener("click", () => { $("texto").value = EJEMPLO; $("fecha").value = "2025-06-01"; correr(); });
@@ -67,6 +68,21 @@ async function iniciar() {
   $("archivo").addEventListener("change", abrirArchivo);
   $("descargar").addEventListener("click", descargarDocx);
   $("texto").addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") correr(); });
+}
+
+// Hallazgo del propio linter, calculado de data/remisiones.json (se rehace cada semana).
+async function mostrarHallazgo() {
+  try {
+    const d = await json("data/remisiones.json");
+    const cffLisr = new Set(d.remisiones.filter((r) => r.ley === "cff" && r.destino_ley === "lisr").map((r) => r.cita.split(",")[0])).size;
+    const leyes = new Set(d.remisiones.map((r) => r.ley)).size;
+    const ejemplo = cffLisr ? ` Por ejemplo, el CFF vigente cita ${cffLisr} artículos derogados de la LISR.` : "";
+    const p = $("hallazgo");
+    p.innerHTML = `<b>Hallazgo:</b> ${d.total} remisiones rotas en el texto vigente de ${leyes} leyes federales.${esc(ejemplo)} <a href="remisiones.html">Ver el reporte →</a>`;
+    p.hidden = false;
+  } catch {
+    // Sin reporte no se muestra nada.
+  }
 }
 
 async function abrirArchivo(e) {
