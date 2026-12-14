@@ -1,0 +1,105 @@
+from verifica_citas.extraer import extraer
+
+
+def _resumen(texto, **kw):
+    return [(c.ley.slug or c.ley.tipo, c.articulo, c.fraccion) for c in extraer(texto, **kw)]
+
+
+def test_formas_basicas():
+    assert _resumen("art. 17-A del CFF") == [("cff", "17-a", None)]
+    assert _resumen("los artículos 14 y 16 constitucionales") == [
+        ("cpeum", "14", None),
+        ("cpeum", "16", None),
+    ]
+    assert _resumen("el 27 constitucional") == [("cpeum", "27", None)]
+    assert _resumen("la fracción VIII del art. 14 de la LFDA") == [("lfda", "14", "VIII")]
+
+
+def test_apartado_y_fraccion_despues():
+    [c] = extraer("artículo 123, apartado A, fracción IV, de la Constitución")
+    assert (c.ley.slug, c.articulo, c.apartado, c.fraccion) == ("cpeum", "123", "A", "IV")
+
+
+def test_sufijos_y_ordinales():
+    assert _resumen("artículo 3o. Bis de la LFT") == [("lft", "3-bis", None)]
+    assert _resumen("artículo 1390 bis 49 del Código de Comercio") == [
+        ("ccom", "1390-bis-49", None)
+    ]
+    assert _resumen("artículos 139 Quáter y 148 Bis del Código Penal Federal") == [
+        ("cpf", "139-quater", None),
+        ("cpf", "148-bis", None),
+    ]
+
+
+def test_rangos_de_articulos_y_fracciones():
+    assert [a for _, a, _ in _resumen("artículos 1o. a 5o. de la LGSM")] == [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+    ]
+    frs = [f for _, _, f in _resumen("las fracciones I a X del artículo 3 de la LFPA")]
+    assert frs == ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
+    assert [f for _, _, f in _resumen("fracción segunda del artículo 116 de la Constitución")] == [
+        "II"
+    ]
+
+
+def test_continuacion_y_listas_con_punto_y_coma():
+    assert _resumen("los artículos 5 de la LFT y 14 del CFF") == [
+        ("lft", "5", None),
+        ("cff", "14", None),
+    ]
+    texto = "reglamentaria de los artículos 25, párrafo tercero; 27, párrafos sexto y séptimo; 28, párrafo cuarto, de la Constitución"
+    assert [a for _, a, _ in _resumen(texto)] == ["25", "27", "28"]
+
+
+def test_ley_hereda_del_grupo_siguiente():
+    texto = (
+        "se reforman el párrafo quinto del artículo 25, los párrafos sexto y séptimo del artículo 27 "
+        "y el párrafo cuarto del artículo 28 de la Constitución Política de los Estados Unidos Mexicanos"
+    )
+    assert {s for s, _, _ in _resumen(texto)} == {"cpeum"}
+
+
+def test_referencias_hacia_atras():
+    texto = "La Constitución, la LFT y el Código Penal Federal. Véanse los artículos 176 a 177 del citado Código y el 5 de la misma Ley."
+    assert _resumen(texto) == [("cpf", "176", None), ("cpf", "177", None), ("lft", "5", None)]
+    assert _resumen("artículo 48 de la LFT y el artículo 50 del mismo ordenamiento") == [
+        ("lft", "48", None),
+        ("lft", "50", None),
+    ]
+
+
+def test_leyes_fuera_y_desconocidas():
+    [c] = extraer("artículo 10 de la LIVA")
+    assert c.ley.tipo == "fuera"
+    [c] = extraer("artículo 7 del Reglamento de la Ley Federal del Trabajo")
+    assert (
+        c.ley.tipo == "desconocida" and c.ley.escrito == "Reglamento de la Ley Federal del Trabajo"
+    )
+    [c] = extraer("artículo 1916 del Código Civil para el Distrito Federal")
+    assert c.ley.tipo == "fuera"
+
+
+def test_esta_ley_y_ley_por_omision():
+    [c] = extraer("el artículo 5 de esta Ley")
+    assert c.ley.tipo == "sin_ley"
+    [c] = extraer("el artículo 5 de esta Ley", ley_por_omision="LFT")
+    assert c.ley.slug == "lft"
+
+
+def test_no_son_citas():
+    assert extraer("El artículo publicado el 5 de mayo de 2024 menciona 3 casos.") == []
+    assert (
+        extraer("conforme al numeral 3 del presente contrato y al artículo 5 de los estatutos")
+        == []
+    )
+    assert extraer("el artículo segundo transitorio y el artículo 3 transitorio del decreto") == []
+
+
+def test_posiciones_en_el_texto_original():
+    texto = "Según el artículo 17-A del Código Fiscal de la Federación, se actualiza."
+    [c] = extraer(texto)
+    assert texto[c.inicio : c.fin] == "artículo 17-A del Código Fiscal de la Federación"

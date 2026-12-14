@@ -1,0 +1,60 @@
+[project]
+name = "verifica-citas"
+version = "0.1.0"
+description = "Linter de citas legales mexicanas: detecta citas a artículos de leyes federales y las verifica contra el historial de leyes-mx en cualquier fecha."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Benjamín Esponda García" }]
+requires-python = ">=3.12"
+keywords = ["mexico", "law", "legal", "citations", "linter", "leyes", "legaltech", "dof"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Legal Industry",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: Spanish",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+    "pyyaml>=6.0",
+    "tzdata>=2024.1; sys_platform == 'win32'",
+]
+
+[project.urls]
+Homepage = "https://beg-lag.github.io/verifica-citas/"
+Repository = "https://github.com/BEG-lag/verifica-citas"
+Issues = "https://github.com/BEG-lag/verifica-citas/issues"
+Data = "https://github.com/BEG-lag/leyes-mx"
+Author = "https://pivotek.mx"
+
+[project.scripts]
+verifica-citas = "verifica_citas.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/verifica_citas"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "E501", "SIM102"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

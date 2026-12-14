@@ -1,0 +1,402 @@
+"""Verificación de cada cita contra el índice de leyes-mx en una fecha.
+
+Estados posibles:
+
+* ``vigente``: el artículo (o la fracción, inciso o apartado citado) existe en la
+  fecha y su texto no ha cambiado desde entonces.
+* ``reformado``: existía en la fecha, pero una versión posterior cambió su texto
+  o lo derogó.
+* ``derogado``: en la fecha dice «Se deroga» o ya no aparece en la ley.
+* ``no_existe``: la ley no tiene ese artículo (o esa fracción) en la fecha.
+* ``no_cubierta``: la ley no está en el corpus, o no hay versión para esa fecha.
+* ``sin_ley``: no se pudo saber de qué ley es la cita.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass, field
+from datetime import date, datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from .articulos import apartado, esta_derogado, fracciones, incisos, quitar_notas
+from .extraer import Cita
+from .texto import romano_a_entero
+
+ESTADOS = {
+    "vigente": "Existe y vigente",
+    "reformado": "Reformado después de la fecha",
+    "derogado": "Derogado",
+    "no_existe": "No existe",
+    "no_cubierta": "Ley no cubierta",
+    "sin_ley": "Ley no identificada",
+}
+
+REPO_LEYES = "https://github.com/BEG-lag/leyes-mx"
+
+
+def hoy_mx() -> date:
+    return datetime.now(ZoneInfo("America/Mexico_City")).date()
+
+
+def dof(fecha: str) -> str:
+    """``2026-04-09`` -> ``09-04-2026``, como cita el DOF."""
+    a, m, d = fecha.split("-")
+    return f"{d}-{m}-{a}"
+
+
+class Datos:
+    """Índice construido por ``indice.construir`` (directorio con catalogo.json y leyes/)."""
+
+    def __init__(self, directorio: Path | str) -> None:
+        self.directorio = Path(directorio)
+        ruta = self.directorio / "catalogo.json"
+        if not ruta.exists():
+            raise FileNotFoundError(
+                f"No hay índice en {self.directorio}. Ejecuta `verifica-citas datos descargar` "
+                "o `verifica-citas datos construir --leyes-mx RUTA`."
+            )
+        self.catalogo = json.loads(ruta.read_text("utf-8"))
+        self._leyes: dict[str, dict] = {}
+
+    def tiene(self, slug: str) -> bool:
+        return any(ley["slug"] == slug for ley in self.catalogo["leyes"])
+
+    def ley(self, slug: str) -> dict:
+        if slug not in self._leyes:
+            ruta = self.directorio / "leyes" / f"{slug}.json"
+            self._leyes[slug] = json.loads(ruta.read_text("utf-8"))
+        return self._leyes[slug]
+
+
+@dataclass
+class Resultado:
+    cita: Cita
+    estado: str
+    motivo: str
+    avisos: list[str] = field(default_factory=list)
+    fecha: str = ""  # fecha de la verificación (AAAA-MM-DD)
+    version_fecha: str | None = None  # DOF de la versión aplicable en la fecha
+    version_vigente: str | None = None
+    texto_fecha: str | None = None  # texto del artículo en la fecha
+    texto_vigente: str | None = None  # texto del artículo en la versión más reciente
+    etiqueta_ley: str | None = None  # "Artículo 17-A."
+    enlace: str | None = None
+    sugerencias: list[str] = field(default_factory=list)
+
+    @property
+    def etiqueta_estado(self) -> str:
+        return ESTADOS[self.estado]
+
+    def como_dict(self) -> dict:
+        c = self.cita
+        return {
+            "cita": c.texto,
+            "inicio": c.inicio,
+            "fin": c.fin,
+            "ley": c.ley.slug,
+            "ley_nombre": c.ley.ley.nombre if c.ley.ley else c.ley.escrito,
+            "ley_escrita": c.ley.escrito,
+            "articulo": c.articulo,
+            "etiqueta": c.etiqueta,
+            "fraccion": c.fraccion,
+            "inciso": c.inciso,
+            "apartado": c.apartado,
+            "parrafo": c.parrafo,
+            "en_rango": c.en_rango,
+            "estado": self.estado,
+            "estado_texto": self.etiqueta_estado,
+            "motivo": self.motivo,
+            "avisos": self.avisos,
+            "fecha": self.fecha,
+            "version_fecha": self.version_fecha,
+            "version_vigente": self.version_vigente,
+            "texto_fecha": self.texto_fecha,
+            "texto_vigente": self.texto_vigente,
+            "enlace": self.enlace,
+            "sugerencias": self.sugerencias,
+        }
+
+
+def _texto_en(art: dict, vi: int) -> int | None:
+    for desde, hasta, ti in art["t"]:
+        if desde <= vi <= hasta:
+            return ti
+    return None
+
+
+def _recortar(texto: str, cita: Cita, apartado_primero: bool) -> tuple[str | None, str | None]:
+    unidad = texto
+    pasos = ["apartado", "fraccion"] if apartado_primero else ["fraccion", "apartado"]
+    for paso in pasos:
+        if paso == "apartado" and cita.apartado:
+            seg = apartado(unidad, cita.apartado)
+            if seg is None:
+                return None, f"apartado {cita.apartado}"
+            unidad = seg
+        if paso == "fraccion" and cita.fraccion:
+            clave = cita.fraccion.lower().replace(" bis", "-bis")
+            fr = fracciones(unidad)
+            if clave not in fr:
+                return None, f"fracción {cita.fraccion}"
+            unidad = fr[clave]
+    if cita.inciso:
+        inc = incisos(unidad)
+        if cita.inciso not in inc:
+            return None, f"inciso {cita.inciso})"
+        unidad = inc[cita.inciso]
+    return unidad, None
+
+
+def _unidad(texto: str, cita: Cita) -> tuple[str | None, str | None]:
+    """Recorta el texto a lo citado. Devuelve (texto, qué faltó).
+
+    Con apartado y fracción se prueba primero el apartado como división del
+    artículo (art. 123, apartado A, fracción IV) y luego como división de la
+    fracción (CFF art. 28, fracción I, apartado B).
+    """
+    unidad, falta = _recortar(texto, cita, True)
+    if unidad is None and cita.apartado and cita.fraccion:
+        otra, _ = _recortar(texto, cita, False)
+        if otra is not None:
+            return otra, None
+    return unidad, falta
+
+
+def _que(cita: Cita) -> str:
+    if cita.inciso:
+        return f"el inciso {cita.inciso})"
+    if cita.fraccion:
+        return f"la fracción {cita.fraccion}"
+    if cita.apartado:
+        return f"el apartado {cita.apartado}"
+    return "el artículo"
+
+
+def _ancla(etiqueta: str) -> str:
+    """Ancla de GitHub para un encabezado: ``Artículo 17-A.`` -> ``artículo-17-a``."""
+    t = etiqueta.strip().lower()
+    t = re.sub(r"[^\w\- ]", "", t)
+    return t.replace(" ", "-")
+
+
+def _rango_fracciones(texto: str) -> str:
+    claves = [k for k in fracciones(texto) if "-" not in k]
+    if not claves:
+        return "no está dividido en fracciones"
+    if len(claves) == 1:
+        return f"sólo tiene la fracción {claves[0].upper()}"
+    return f"tiene fracciones {claves[0].upper()} a {claves[-1].upper()}"
+
+
+def verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Resultado:
+    r = _verificar(cita, datos, fecha)
+    # El aviso de reformas sin versión propia sobra si versiones posteriores ya
+    # confirman el resultado: el artículo no existe en ninguna, o sigue derogado.
+    confirmado = (r.estado == "no_existe" and "ninguna versión" in r.motivo) or (
+        r.estado == "derogado"
+        and r.version_fecha != r.version_vigente
+        and r.texto_vigente is not None
+        and esta_derogado(r.texto_vigente)
+    )
+    if confirmado:
+        r.avisos = [a for a in r.avisos if not a.startswith("Entre la versión DOF")]
+    return r
+
+
+def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Resultado:
+    hoy = hoy_mx()
+    if fecha is None or fecha == "":
+        fecha_d = hoy
+    elif isinstance(fecha, str):
+        fecha_d = date.fromisoformat(fecha)
+    else:
+        fecha_d = fecha
+    f = fecha_d.isoformat()
+    r = Resultado(cita=cita, estado="no_cubierta", motivo="", fecha=f)
+    tipo = cita.ley.tipo
+    if tipo == "sin_ley":
+        r.estado, r.motivo = "sin_ley", cita.ley.motivo
+        return r
+    if tipo == "fuera":
+        r.motivo = f"{cita.ley.ley.nombre}: no está en el corpus de leyes-mx."
+        if cita.ley.ley.nota:
+            r.motivo += " " + cita.ley.ley.nota
+        return r
+    if tipo == "desconocida":
+        r.motivo = f"«{cita.ley.escrito}»: {cita.ley.motivo}"
+        return r
+    slug = cita.ley.slug
+    if not datos.tiene(slug):
+        r.motivo = f"{cita.ley.ley.nombre}: falta en el índice."
+        return r
+    if cita.ley.aviso:
+        r.avisos.append(cita.ley.aviso)
+    ley = datos.ley(slug)
+    versiones = [v["dof"] for v in ley["versiones"]]
+    ultima = len(versiones) - 1
+    r.version_vigente = versiones[ultima]
+    abrev = ley["abreviatura"]
+    masculino = ley["titulo"].startswith("Código")
+    de_ley = ("del " if masculino else "de la ") + abrev
+    la_ley = ("el " if masculino else "la ") + abrev
+    if f < versiones[0]:
+        r.motivo = (
+            f"El archivo de leyes-mx tiene {la_ley} desde la versión DOF {dof(versiones[0])}; "
+            f"no hay texto para el {dof(f)}."
+        )
+        if cita.ley.ley.antes:
+            r.motivo += " " + cita.ley.ley.antes
+        return r
+    vi = max(i for i, d in enumerate(versiones) if d <= f)
+    r.version_fecha = versiones[vi]
+    pendientes = [d for d in ley["decretos"] if versiones[vi] < d <= f]
+    if pendientes:
+        if vi == ultima:
+            r.avisos.append(
+                f"Hay reformas publicadas después de la versión más reciente del archivo "
+                f"(DOF {dof(versiones[ultima])}) que aún no están consolidadas: DOF "
+                + ", ".join(dof(d) for d in pendientes)
+                + ". El texto mostrado no las refleja."
+            )
+        else:
+            r.avisos.append(
+                f"Entre la versión DOF {dof(versiones[vi])} y el {dof(f)} se publicaron reformas "
+                "sin versión propia en el archivo (DOF "
+                + ", ".join(dof(d) for d in pendientes)
+                + "). El texto en la fecha puede no reflejarlas."
+            )
+    if cita.parrafo:
+        r.avisos.append(f"El {cita.parrafo} no se verifica por separado; revisa el texto.")
+    if cita.en_rango:
+        r.avisos.append("Artículo incluido por un rango («artículos X a Y»).")
+
+    art = ley["articulos"].get(cita.articulo)
+    if art is None:
+        r.estado = "no_existe"
+        numero = cita.articulo.split("-")[0]
+        r.sugerencias = [
+            ley["articulos"][k]["e"].rstrip(".")
+            for k in ley["articulos"]
+            if k.split("-")[0] == numero and k != cita.articulo
+        ][:6]
+        r.motivo = f"{la_ley[0].upper() + la_ley[1:]} no tiene artículo {cita.etiqueta} en ninguna versión del archivo."
+        if r.sugerencias:
+            r.motivo += " Existen: " + ", ".join(r.sugerencias) + "."
+        return r
+
+    r.etiqueta_ley = art["e"]
+    ti_vigente = _texto_en(art, ultima)
+    if ti_vigente is not None:
+        r.texto_vigente = ley["textos"][ti_vigente]
+        commit = ley["versiones"][ultima]["commit"]
+        r.enlace = f"{REPO_LEYES}/blob/{commit}/leyes/{slug}.md#{_ancla(art['e'])}"
+    ti = _texto_en(art, vi)
+    if ti is None:
+        despues = [d for d, _, _ in art["t"] if d > vi]
+        if despues:
+            r.estado = "no_existe"
+            r.motivo = (
+                f"El {dof(f)} {la_ley} no tenía artículo {cita.etiqueta}: aparece a partir "
+                f"de la versión DOF {dof(versiones[despues[0]])}."
+            )
+        else:
+            fin = max(h for _, h, _ in art["t"])
+            r.estado = "derogado"
+            r.motivo = (
+                f"El artículo {cita.etiqueta} {de_ley} dejó de aparecer en la versión "
+                f"DOF {dof(versiones[fin + 1])}."
+            )
+        return r
+    texto = ley["textos"][ti]
+    r.texto_fecha = texto
+    if esta_derogado(texto):
+        desde = vi
+        while desde > 0:
+            previo = _texto_en(art, desde - 1)
+            if previo is None or not esta_derogado(ley["textos"][previo]):
+                break
+            desde -= 1
+        r.estado = "derogado"
+        r.motivo = (
+            f"El artículo {cita.etiqueta} {de_ley} está derogado (dice «Se deroga») "
+            f"desde la versión DOF {dof(versiones[desde])}."
+        )
+        if desde == 0:
+            r.motivo = (
+                f"El artículo {cita.etiqueta} {de_ley} ya aparecía derogado en la versión "
+                f"más antigua del archivo (DOF {dof(versiones[0])})."
+            )
+        return r
+    unidad, falta = _unidad(texto, cita)
+    if unidad is None:
+        r.estado = "no_existe"
+        r.motivo = f"El artículo {cita.etiqueta} {de_ley} no tiene {falta} el {dof(f)}"
+        if falta.startswith("fracción"):
+            base = apartado(texto, cita.apartado) if cita.apartado else texto
+            r.motivo += f" ({_rango_fracciones(base or texto)})"
+        r.motivo += "."
+        return r
+    if (cita.fraccion or cita.inciso) and esta_derogado(unidad):
+        r.estado = "derogado"
+        r.motivo = f"En la versión DOF {dof(versiones[vi])}, {_que(cita)} del artículo {cita.etiqueta} {de_ley} está derogada."
+        if cita.inciso and not cita.fraccion:
+            r.motivo = r.motivo.replace("derogada", "derogado")
+        return r
+    base = quitar_notas(unidad)
+    # Buscar el primer cambio posterior a la fecha.
+    for desde, _hasta, tj in art["t"]:
+        if desde <= vi:
+            continue
+        if tj == ti:
+            continue
+        nueva, _ = _unidad(ley["textos"][tj], cita)
+        if nueva is None or esta_derogado(nueva) or esta_derogado(ley["textos"][tj]):
+            r.estado = "reformado"
+            r.motivo = (
+                f"Vigente el {dof(f)}, pero {_que(cita)} se derogó o dejó de aparecer en la "
+                f"versión DOF {dof(versiones[desde])}."
+            )
+            return r
+        if quitar_notas(nueva) != base:
+            r.estado = "reformado"
+            r.motivo = (
+                f"Vigente el {dof(f)}, pero {_que(cita)} cambió en la versión "
+                f"DOF {dof(versiones[desde])}."
+            )
+            return r
+    # ¿Desapareció después (hueco entre tramos)?
+    ultimo_tramo = max(h for _, h, _ in art["t"])
+    if ultimo_tramo < ultima:
+        r.estado = "reformado"
+        r.motivo = (
+            f"Vigente el {dof(f)}, pero el artículo dejó de aparecer en la versión "
+            f"DOF {dof(versiones[ultimo_tramo + 1])}."
+        )
+        return r
+    r.estado = "vigente"
+    if vi == ultima:
+        r.motivo = f"Existe en la versión vigente del archivo (DOF {dof(versiones[ultima])})."
+    else:
+        r.motivo = (
+            f"Existe el {dof(f)} (versión DOF {dof(versiones[vi])}) y su texto no ha cambiado "
+            f"hasta la versión vigente (DOF {dof(versiones[ultima])})."
+        )
+    return r
+
+
+def verificar_texto(
+    texto: str,
+    datos: Datos,
+    fecha: date | str | None = None,
+    *,
+    ley_por_omision: str | None = None,
+) -> list[Resultado]:
+    from .extraer import extraer
+
+    return [verificar(c, datos, fecha) for c in extraer(texto, ley_por_omision=ley_por_omision)]
+
+
+__all__ = ["ESTADOS", "Datos", "Resultado", "romano_a_entero", "verificar", "verificar_texto"]

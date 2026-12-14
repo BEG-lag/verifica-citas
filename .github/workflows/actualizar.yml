@@ -1,0 +1,51 @@
+name: Actualizar índice de leyes
+
+# Cada lunes reconstruye docs/data desde el historial de leyes-mx. Si cambió y las
+# pruebas pasan, lo publica en main (y el flujo de Pages lo despliega).
+on:
+  schedule:
+    - cron: "17 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Clonar leyes-mx
+        run: git clone --quiet https://github.com/BEG-lag/leyes-mx.git /tmp/leyes-mx
+      - name: Reconstruir el índice
+        run: uv run --frozen verifica-citas datos construir --leyes-mx /tmp/leyes-mx --destino docs/data
+      - name: ¿Cambió algo además de la fecha de generación?
+        id: cambio
+        run: |
+          if git diff --quiet -- docs/data/leyes docs/data/nombres.json docs/data/patrones.json; then
+            echo "hay=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "hay=si" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Pruebas y cifras del README
+        if: steps.cambio.outputs.hay == 'si'
+        run: |
+          uv run --frozen python scripts/actualizar_readme.py
+          uv run --frozen pytest -q
+      - name: Publicar
+        if: steps.cambio.outputs.hay == 'si'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add docs/data README.md README.es.md
+          git commit -m "chore(data): índice reconstruido desde leyes-mx $(git -C /tmp/leyes-mx rev-parse --short HEAD)"
+          git push

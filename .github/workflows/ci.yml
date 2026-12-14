@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Ruff y estilo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - run: uv run --frozen ruff check .
+      - run: uv run --frozen ruff format --check .
+      - name: Sin guion largo (U+2014) en código ni documentos
+        # Los textos de las leyes (docs/data/leyes) se copian tal cual de leyes-mx.
+        run: |
+          if grep -rIlP '\x{2014}' --exclude-dir=.git --exclude-dir=.venv --exclude-dir=leyes . ; then
+            echo "Hay guiones largos en los archivos de arriba." && exit 1
+          fi
+
+  test:
+    name: Pruebas (Python ${{ matrix.python-version }} y Node)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Pruebas sin red (repositorio git de juguete, índice publicado y paridad con el navegador)
+        run: uv run --frozen pytest -v
+      - name: Evaluación contra el conjunto de prueba
+        run: uv run --frozen verifica-citas evaluar --datos docs/data
+      - name: El CLI se instala y corre
+        run: |
+          printf 'Conforme al artículo 15-A de la LFT y al 27 constitucional.\n' > escrito.md
+          uv run --frozen verifica-citas revisar escrito.md --datos docs/data

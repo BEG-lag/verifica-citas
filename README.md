@@ -1,0 +1,219 @@
+<p align="center">
+  <a href="https://pivotek.mx"><img src="assets/pivotek-logo.svg" alt="PIVOTEK" width="200"></a>
+</p>
+
+<p align="center">
+  <img src="assets/banner.svg" alt="verifica-citas: is the article you cite still in force? A linter for Mexican legal citations" width="100%">
+</p>
+
+<p align="center">
+  <b>English</b> · <a href="README.es.md">Español</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/BEG-lag/verifica-citas/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/BEG-lag/verifica-citas/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://beg-lag.github.io/verifica-citas/"><img alt="Web app" src="https://img.shields.io/badge/web-GitHub%20Pages-cfff45?labelColor=0a0c10"></a>
+  <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-ffb648?labelColor=0a0c10">
+  <a href="https://github.com/BEG-lag/leyes-mx"><img alt="Data: leyes-mx" src="https://img.shields.io/badge/data-leyes--mx-7fd8ff?labelColor=0a0c10"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-eceee6?labelColor=0a0c10"></a>
+</p>
+
+# verifica-citas
+
+**A linter for Mexican legal citations.** Give it a brief, a legal opinion or a contract and it
+finds every citation like `art. 17-A del CFF`, `artículos 14 y 16 constitucionales` or
+`fracción VIII del art. 14 de la LFDA`, resolves the abbreviation to the official name of the
+law, and checks the article against [leyes-mx](https://github.com/BEG-lag/leyes-mx), the git
+history of 36 federal laws, **on the date you choose** (today by default). For each citation it
+says whether the article exists and is in force, was amended after that date, was repealed, does
+not exist, or belongs to a law the corpus does not cover, and it shows the text of the article
+next to it.
+
+**[Try it in your browser →](https://beg-lag.github.io/verifica-citas/)** Paste text or open a
+`.docx`, `.md` or `.txt`. Nothing is uploaded: the page runs entirely in your browser, downloads
+only the public index of the laws you cite, and its Content Security Policy blocks requests to
+any other site.
+
+<p align="center">
+  <img src="assets/captura.jpg" alt="The web app comparing article 123, section A, fraction IV of the Constitution on 01-06-2025 (one day of rest for every six days of work) with the text in force since the reform of 03-03-2026 (forty-hour work week), side by side, with the cited fraction highlighted." width="100%">
+</p>
+<p align="center"><sub>Real output: a citation checked on 01-06-2025 was amended afterwards, so the app shows both texts with the cited fraction highlighted.</sub></p>
+
+> [!IMPORTANT]
+> Unofficial. Not legal advice. Only the *Diario Oficial de la Federación* is authoritative;
+> validate any conclusion against the official publication and with the competent authority.
+
+## What it flags
+
+| Status | Meaning |
+| --- | --- |
+| **Existe y vigente** | The article (or the cited *fracción*, *inciso* or *apartado*) exists on the date and its text has not changed since. |
+| **Reformado después de la fecha** | It existed on the date, but a later version changed or repealed it. Your citation may need updating. |
+| **Derogado** | On the date it reads «Se deroga», or it no longer appears in the law. |
+| **No existe** | The law has no such article or fraction on that date. Usually a typo in the number or the law. |
+| **Ley no cubierta** | The law is not in the corpus (a tax law like the LIVA, a state code, a regulation), or there is no archived version for that date. |
+| **Ley no identificada** | The citation does not say which law («de esta Ley»). Set a default law. |
+
+It also warns when reforms were published between the archived version it used and your date,
+when an abbreviation is ambiguous (`LIE` is today the *Ley de Inversión Extranjera*, but used to
+mean the repealed *Ley de la Industria Eléctrica*), and when a paragraph is cited (paragraphs are
+shown, not checked separately).
+
+## Quickstart
+
+**Web:** <https://beg-lag.github.io/verifica-citas/>
+
+**Command line.** You need [uv](https://docs.astral.sh/uv/). The first run downloads the index
+of each cited law from the website into `~/.cache/verifica-citas`; after that it works offline.
+
+```bash
+uvx --from git+https://github.com/BEG-lag/verifica-citas verifica-citas revisar escrito.docx --fecha 2025-06-01
+```
+
+<!-- salida:inicio -->
+```console
+$ verifica-citas revisar escrito.md --fecha 2025-06-01
+escrito.md:1:23  OK     art. 14 · CPEUM
+    Existe y vigente. Existe el 01-06-2025 (versión DOF 15-04-2025) y su texto no ha cambiado hasta la versión vigente (DOF 07-10-2026).
+escrito.md:1:23  OK     art. 16 · CPEUM
+    Existe y vigente. Existe el 01-06-2025 (versión DOF 15-04-2025) y su texto no ha cambiado hasta la versión vigente (DOF 07-10-2026).
+escrito.md:1:71  OK     art. 17-A · CFF
+    Existe y vigente. Existe el 01-06-2025 (versión DOF 29-12-2023) y su texto no ha cambiado hasta la versión vigente (DOF 09-04-2026).
+escrito.md:1:176  DER    art. 15-A · LFT
+    Derogado. El artículo 15-A de la LFT está derogado (dice «Se deroga») desde la versión DOF 31-07-2021.
+escrito.md:3:23  REF    art. 123, apartado A, fr. IV · CPEUM
+    Reformado después de la fecha. Vigente el 01-06-2025, pero la fracción IV cambió en la versión DOF 03-03-2026.
+escrito.md:3:113  NOEX   art. 1011 · LFT
+    No existe. La LFT no tiene artículo 1011 en ninguna versión del archivo.
+escrito.md:3:181  NOEX   art. 14, fr. XI · LFDA
+    No existe. El artículo 14 de la LFDA no tiene fracción XI el 01-06-2025 (tiene fracciones I a X).
+
+escrito.md: 7 cita(s) al 01-06-2025. existe y vigente: 3, derogado: 1, reformado después de la fecha: 1, no existe: 2.
+```
+<!-- salida:fin -->
+
+Other options: `--ley LFT` resolves «esta Ley» and citations without a law; `--formato json` or
+`--formato markdown` for reports; `--solo-problemas` hides valid citations; `--texto` prints the
+article text; `--estricto` exits with code 1 if any citation is repealed, amended or missing, so
+you can use it in CI for a repository of contracts or templates. Use `-` to read standard input.
+
+Manage the index with `verifica-citas datos descargar` (all 36 laws, about 25 MB),
+`verifica-citas datos construir --leyes-mx ../leyes-mx` (build it yourself from a clone or the
+git URL of leyes-mx) and `verifica-citas datos estado`.
+
+**Library.**
+
+```python
+from verifica_citas import extraer, verificar
+from verifica_citas.fuentes import abrir
+
+datos = abrir()  # local cache; downloads each law the first time it is cited
+for cita in extraer("Conforme al artículo 15-A de la LFT y al 27 constitucional"):
+    r = verificar(cita, datos, "2020-06-01")
+    print(cita.describir(), cita.ley.slug, r.estado, r.motivo)
+```
+
+## How well it works
+
+The test set is [`evaluacion/casos.json`](evaluacion/casos.json) (built by
+[`generar_casos.py`](evaluacion/generar_casos.py), which documents the method). Every expected
+citation was annotated by hand, and every expected status was checked against the leyes-mx files
+with an independent script (plain `git show` and regular expressions, none of this code). Real
+citations come from the laws themselves; the held-out sets were drawn at random from leyes-mx
+with a fixed seed. CI recomputes these numbers on every push and fails if this table is stale.
+
+<!-- evaluacion:inicio -->
+| Set | Cases | Expected citations | Detected | Right law and status |
+| --- | ---: | ---: | ---: | ---: |
+| Real: sentences from federal laws that cite another law | 32 | 54 | 54 (100.0%) | 54 (100.0%) |
+| Drafted: brief, opinion and contract style, with dates | 34 | 57 | 55 (96.5%) | 55 (96.5%) |
+| Held out 1: random sentences, used later to fix bugs | 24 | 41 | 38 (92.7%) | 35 (85.4%) |
+| Held out 2: random sentences, measured blind once | 20 | 27 | 21 (77.8%) | 20 (74.1%) |
+| Negative: numbers and contract clauses, no citations | 3 | 0 | 0 (n/a) | 0 (n/a) |
+
+**Overall, 113 cases and 179 citations:** detection (recall) **93.9%**, precision **99.4%**, right law and status **91.6%** of all expected citations. Of the 16 citations that are wrong (repealed, amended after the date or nonexistent), **100.0%** are flagged with the right status; false alarms on correct citations: **0.0%** (0 of 139).
+
+**Blind measurement.** The second held-out set was drawn at random after the last change to the extractor and measured once without touching the code: 21 of 27 citations detected (77.8%) and 19 with the right law and status (70.4%), with one false alarm (an *apartado* inside a *fracción*, CFF art. 28, fr. I, apartado B) that was fixed afterwards. That is the honest number for unseen text. Most misses come from lists whose law is only named in a heading outside the sentence.
+<!-- evaluacion:fin -->
+
+**Real errors it found in the law itself.** Running the linter over the 36 laws shows that the
+*Código Fiscal de la Federación* in force still cites articles of the *Ley del Impuesto sobre la
+Renta* that no longer exist: articles 59, 63, 66 and 68 (the optional regime for groups of
+companies, repealed on 13-11-2026) and article 84 (repealed in 2020). They are in the test set
+as real erroneous citations.
+
+The same suite runs against the browser implementation, which must return exactly the same
+citations, statuses, positions and messages as Python for every case; in development it also
+matched on 20,390 citations extracted from nine full codes.
+
+## How it works
+
+```mermaid
+flowchart LR
+    T["Your text<br/>.docx · .md · .txt · paste"] --> X["Extractor<br/>regular expressions on a folded copy<br/>(lowercase, no accents, same length)"]
+    N["Names and abbreviations<br/>36 laws in the corpus<br/>+ 85 known laws outside it"] --> X
+    X --> C["Citations<br/>law · article · apartado · fracción · inciso"]
+    L[("leyes-mx<br/>one git commit per reform,<br/>dated on its DOF publication")] -->|"indice.py: every version,<br/>split into articles"| I["Index per law (JSON)<br/>versions · spans of each article · distinct texts"]
+    C --> V{"Verifier<br/>version in force on the date<br/>vs. latest version"}
+    I --> V
+    V --> R["Status · reason · warnings<br/>text on the date and text in force"]
+```
+
+- **Index.** `indice.py` walks the commits of each `leyes/<slug>.md` in leyes-mx (each one dated
+  on the DOF publication of the reform it reflects), splits every version into articles using the
+  same heading conventions as [mcp-leyes](https://github.com/BEG-lag/mcp-leyes), and stores for
+  each article the spans of versions in which it had each text. 36 laws, 375 versions, about 25 MB
+  of JSON, one file per law.
+- **Extractor.** Searches a *folded* copy of the text (lowercase, no accents, same length) so
+  that positions map back to the original; abbreviations are matched on the original because
+  case matters there (`LFT`, `CCom`, `LGAg`). It handles lists and ranges (`artículos 1o. a 5o.`,
+  `fracciones I a X`), suffixes (`3o. Bis`, `139 Quáter`, `1390 bis 49`), details before or after
+  the article (`fracción VIII del art. 14`, `artículo 123, apartado A, fracción IV`),
+  `constitucional(es)`, lists where the law comes at the end, and backward references
+  (`del mismo ordenamiento`, `del citado Código`, which look for the last law of that kind
+  mentioned in the text). It skips transitory articles and references to contracts or bylaws.
+- **One set of rules, two runtimes.** The regular expressions live in Python; the build writes
+  them to [`docs/data/patrones.json`](docs/data/patrones.json) and the browser compiles exactly
+  those. A test fails if the published file drifts from the code.
+- **Verifier.** Picks the latest archived version on or before your date, cuts the article down
+  to the cited *apartado*, *fracción* and *inciso*, and compares that unit (without the
+  Chamber's editorial notes) with every later version.
+
+## Limits
+
+- **Coverage is leyes-mx's:** 36 federal laws and codes, with history only where the Internet
+  Archive kept copies. No regulations, NOMs, state laws, tax laws such as the LIVA or the LSS,
+  or case law: those citations are reported as *ley no cubierta*, never as valid.
+- **Dates are DOF publication dates**, not entry into force; *vacatio legis* and transitory
+  articles are not evaluated. Between two archived versions there may be reforms without their
+  own copy; the tool says so.
+- **Paragraphs are not checked separately**; *fracciones*, *incisos* and *apartados* are.
+- **It is a linter, not a reader.** It finds the citation forms it knows. A list whose law is only
+  named in a heading outside the sentence will be reported as *ley no identificada* or, with a
+  default law, attributed to the wrong law.
+- Freshness depends on leyes-mx. A weekly workflow rebuilds the index; its latest run was on the
+  date shown at the bottom of the web page.
+
+## Privacy
+
+The web app has no backend. Your text is processed in your browser tab; the only requests are
+for the public index files under `data/` on the same site, and the page's Content Security
+Policy (`connect-src 'self'`) blocks connections to any other origin. No analytics, no fonts or
+scripts from third parties. The CLI and the library only download the public index.
+
+## Disclaimer
+
+Unofficial. This does not constitute legal opinion or tax advice. Only the *Diario Oficial de la
+Federación* is authoritative. Not affiliated with the Chamber of Deputies, the DOF or the
+Internet Archive. Verify any legal conclusion against the official publication and with the
+competent authority.
+
+## Author
+
+Made by **Benjamín Esponda García**, Mexican corporate lawyer (energy, hydrocarbons and mining)
+who builds with AI. More at [pivotek.mx](https://pivotek.mx). Sister projects:
+[leyes-mx](https://github.com/BEG-lag/leyes-mx), the law as code that this tool reads, and
+[mcp-leyes](https://github.com/BEG-lag/mcp-leyes), point-in-time federal law for AI agents.
+
+Code under the [MIT license](LICENSE). Law texts come from leyes-mx; see its
+[DATA-LICENSE](https://github.com/BEG-lag/leyes-mx/blob/main/DATA-LICENSE.md).

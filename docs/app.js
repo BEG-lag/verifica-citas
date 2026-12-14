@@ -1,0 +1,224 @@
+// Interfaz del sitio. Toda la lógica de citas está en verifica.js.
+import { configurar, crearCatalogo, describir, dof, ESTADOS, extraer, hoyMx, verificar, fracciones, apartado } from "./verifica.js";
+import { leerDocx } from "./docx.js";
+
+const $ = (id) => document.getElementById(id);
+const ORDEN = ["no_existe", "derogado", "reformado", "sin_ley", "no_cubierta", "vigente"];
+const leyes = new Map(); // slug -> índice cargado
+let catalogo = null;
+let cat = null;
+
+const EJEMPLO = `DICTAMEN
+
+Con fundamento en los artículos 14 y 16 constitucionales, así como en el art. 17-A del CFF y en el artículo 69-B del Código Fiscal de la Federación, se analiza la operación.
+
+1. La empresa contratante debía cerciorarse de las obligaciones de la contratista conforme al artículo 15-A de la LFT. La indemnización por despido se rige por el artículo 48 de la Ley Federal del Trabajo y el artículo 50 del mismo ordenamiento.
+
+2. La jornada pactada respeta el artículo 123, apartado A, fracción IV, de la Constitución, y la prescripción de las acciones se rige por el artículo 1011 de la LFT.
+
+3. No son objeto de protección los textos legislativos (fracción VIII del art. 14 de la LFDA) ni los refranes, según el artículo 14, fracción XI, de la Ley Federal del Derecho de Autor.
+
+4. El grupo de sociedades tributa conforme al artículo 59 de la LISR. La tasa aplicable está en el artículo 1o. de la Ley del Impuesto al Valor Agregado y el permiso se otorgó con base en el artículo 12 de la Ley de la Industria Eléctrica.
+
+5. En términos del artículo 5 de esta Ley, el plazo es de diez días.`;
+
+function esc(t) {
+  return t.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+function aviso(msg, error = false) {
+  const n = $("estado-carga");
+  n.textContent = msg;
+  n.classList.toggle("error", error);
+}
+
+async function json(ruta) {
+  const r = await fetch(ruta, { cache: "no-cache" });
+  if (!r.ok) throw new Error(`No se pudo cargar ${ruta} (${r.status}).`);
+  return r.json();
+}
+
+async function iniciar() {
+  try {
+    const [patrones, nombres, cata] = await Promise.all([json("data/patrones.json"), json("data/nombres.json"), json("data/catalogo.json")]);
+    configurar(patrones);
+    cat = crearCatalogo(nombres);
+    catalogo = cata;
+  } catch (e) {
+    aviso(e.message, true);
+    return;
+  }
+  $("fecha").value = hoyMx();
+  const sel = $("omision");
+  for (const l of [...catalogo.leyes].sort((a, b) => a.abreviatura.localeCompare(b.abreviatura))) {
+    const o = document.createElement("option");
+    o.value = l.slug;
+    o.textContent = `${l.abreviatura} · ${l.titulo.split(", Reglamentaria")[0]}`;
+    sel.append(o);
+  }
+  const lm = catalogo.leyes_mx;
+  $("datos-info").textContent = `Índice de ${catalogo.leyes.length} leyes construido el ${dof(catalogo.generado)} desde leyes-mx (commit ${lm.commit.slice(0, 7)}, ${dof(lm.fecha)}).`;
+  $("verificar").addEventListener("click", correr);
+  // El ejemplo se verifica al 01-06-2025 para que aparezcan citas reformadas después de esa fecha.
+  $("ejemplo").addEventListener("click", () => { $("texto").value = EJEMPLO; $("fecha").value = "2025-06-01"; correr(); });
+  $("limpiar").addEventListener("click", () => { $("texto").value = ""; $("resultados").hidden = true; aviso(""); });
+  $("archivo").addEventListener("change", abrirArchivo);
+  $("texto").addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") correr(); });
+}
+
+async function abrirArchivo(e) {
+  const archivo = e.target.files[0];
+  if (!archivo) return;
+  try {
+    aviso(`Leyendo ${archivo.name}…`);
+    const texto = /\.docx$/i.test(archivo.name) ? await leerDocx(archivo) : await archivo.text();
+    $("texto").value = texto;
+    aviso(`${archivo.name}: ${texto.length.toLocaleString("es-MX")} caracteres, leídos en tu navegador.`);
+    correr();
+  } catch (err) {
+    aviso(`No se pudo leer ${archivo.name}: ${err.message}`, true);
+  } finally {
+    e.target.value = "";
+  }
+}
+
+async function cargarLeyes(slugs) {
+  const faltan = slugs.filter((s) => !leyes.has(s));
+  if (!faltan.length) return;
+  const info = new Map(catalogo.leyes.map((l) => [l.slug, l]));
+  const mb = faltan.reduce((t, s) => t + (info.get(s)?.bytes || 0), 0) / 1e6;
+  aviso(`Descargando el historial de ${faltan.map((s) => info.get(s)?.abreviatura || s).join(", ")} (${mb.toFixed(1)} MB sin comprimir)…`);
+  await Promise.all(faltan.map(async (s) => leyes.set(s, await json(`data/leyes/${s}.json`))));
+}
+
+async function correr() {
+  const boton = $("verificar");
+  const texto = $("texto").value;
+  if (!texto.trim()) { aviso("Pega un texto o abre un archivo."); return; }
+  boton.disabled = true;
+  try {
+    const fecha = $("fecha").value || hoyMx();
+    const citas = extraer(texto, cat, { leyPorOmision: $("omision").value || null });
+    const slugs = [...new Set(citas.map((c) => c.ley.ley && c.ley.ley.slug).filter(Boolean))];
+    await cargarLeyes(slugs);
+    const datos = { ley: (s) => leyes.get(s) };
+    const resultados = citas.map((c) => verificar(c, datos, fecha));
+    pintar(texto, resultados, fecha);
+    aviso(resultados.length ? `${resultados.length} cita(s) revisadas al ${dof(fecha)}.` : "No se encontraron citas a artículos.");
+  } catch (e) {
+    aviso(e.message, true);
+  } finally {
+    boton.disabled = false;
+  }
+}
+
+function pintar(texto, resultados, fecha) {
+  $("resultados").hidden = false;
+  // Resumen
+  const cuenta = {};
+  for (const r of resultados) cuenta[r.estado] = (cuenta[r.estado] || 0) + 1;
+  $("resumen").innerHTML = ORDEN.filter((e) => cuenta[e]).map((e) => `<span class="chip ${e}">${esc(ESTADOS[e])}: ${cuenta[e]}</span>`).join("");
+
+  // Texto marcado: un <mark> por grupo de cita, con el color del peor estado.
+  const grupos = new Map();
+  resultados.forEach((r, i) => {
+    const k = `${r.cita.inicio}:${r.cita.fin}`;
+    if (!grupos.has(k)) grupos.set(k, { inicio: r.cita.inicio, fin: r.cita.fin, ids: [], peor: "vigente" });
+    const g = grupos.get(k);
+    g.ids.push(i);
+    if (ORDEN.indexOf(r.estado) < ORDEN.indexOf(g.peor)) g.peor = r.estado;
+  });
+  let html = "";
+  let pos = 0;
+  for (const g of [...grupos.values()].sort((a, b) => a.inicio - b.inicio)) {
+    if (g.inicio < pos) continue;
+    html += esc(texto.slice(pos, g.inicio));
+    html += `<mark class="${g.peor}" data-ids="${g.ids.join(",")}" tabindex="0" title="${esc(ESTADOS[g.peor])}"><span>${esc(texto.slice(g.inicio, g.fin))}</span></mark>`;
+    pos = g.fin;
+  }
+  html += esc(texto.slice(pos));
+  const marcado = $("marcado");
+  marcado.innerHTML = html;
+  marcado.querySelectorAll("mark").forEach((m) => {
+    const ir = () => activar(m.dataset.ids.split(",").map(Number), m);
+    m.addEventListener("click", ir);
+    m.addEventListener("keydown", (e) => { if (e.key === "Enter") ir(); });
+  });
+
+  // Lista
+  $("lista").innerHTML = resultados.map((r, i) => tarjeta(r, i, fecha)).join("") || `<li class="nota">Sin citas.</li>`;
+  $("lista").querySelectorAll("details").forEach((d) => {
+    d.addEventListener("toggle", () => d.open && irAFraccion(d));
+    if (d.open) irAFraccion(d);
+  });
+}
+
+// Desplaza cada recuadro de texto hasta la fracción citada.
+function irAFraccion(d) {
+  d.querySelectorAll("pre.articulo").forEach((pre) => {
+    const marca = pre.querySelector(".resaltar");
+    if (marca) pre.scrollTop = Math.max(0, marca.offsetTop - 12);
+  });
+}
+
+function activar(ids, mark) {
+  document.querySelectorAll(".activa").forEach((e) => e.classList.remove("activa"));
+  mark?.classList.add("activa");
+  ids.forEach((id, n) => {
+    const li = $(`cita-${id}`);
+    if (!li) return;
+    li.classList.add("activa");
+    if (n === 0) {
+      const d = li.querySelector("details");
+      if (d) { d.open = true; irAFraccion(d); }
+      li.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  });
+}
+
+function nombreLey(c) {
+  if (c.ley.ley) return c.ley.ley.nombre;
+  return c.ley.escrito || "Ley no indicada";
+}
+
+function lineasConFormato(texto, cita) {
+  // Notas editoriales en gris; la fracción citada, resaltada.
+  let objetivo = null;
+  if (cita.fraccion) {
+    const base = cita.apartado ? apartado(texto, cita.apartado) || texto : texto;
+    const k = cita.fraccion.toLowerCase().replace(" bis", "-bis");
+    objetivo = fracciones(base).get(k) || null;
+  }
+  const marcar = new Set(objetivo ? objetivo.split("\n") : []);
+  return texto.split("\n").map((ln) => {
+    const t = ln.trim();
+    if (/^\*(?!\*)(.+?)\*$/.test(t)) return `<span class="nota-ed">${esc(t.slice(1, -1))}</span>`;
+    if (marcar.has(ln) && t) return `<span class="resaltar">${esc(ln)}</span>`;
+    return esc(ln);
+  }).join("\n");
+}
+
+function tarjeta(r, i, fecha) {
+  const c = r.cita;
+  const abrev = c.ley.ley && c.ley.ley.slug ? (catalogo.leyes.find((l) => l.slug === c.ley.ley.slug)?.abreviatura || "") : "";
+  const ref = `${describir(c)}${abrev ? " · " + abrev : ""}`;
+  const avisos = r.avisos.length ? `<ul class="avisos">${r.avisos.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : "";
+  let textos = "";
+  const distinto = r.textoFecha && r.textoVigente && r.textoFecha !== r.textoVigente;
+  const columnas = [];
+  if (distinto) columnas.push(`<div><h3>Al ${esc(dof(fecha))} · versión DOF ${esc(dof(r.versionFecha))}</h3><pre class="articulo">${lineasConFormato(r.textoFecha, c)}</pre></div>`);
+  if (r.textoVigente) columnas.push(`<div><h3>Texto vigente · versión DOF ${esc(dof(r.versionVigente))}</h3><pre class="articulo">${lineasConFormato(r.textoVigente, c)}</pre></div>`);
+  else if (r.textoFecha) columnas.push(`<div><h3>Texto al ${esc(dof(fecha))} · versión DOF ${esc(dof(r.versionFecha))}</h3><pre class="articulo">${lineasConFormato(r.textoFecha, c)}</pre></div>`);
+  if (columnas.length) {
+    const abrir = r.estado === "reformado" ? " open" : "";
+    const titulo = distinto ? "Texto a la fecha y texto vigente" : "Texto vigente del artículo";
+    textos = `<details${abrir}><summary>${titulo}${r.etiquetaLey ? " · " + esc(r.etiquetaLey) : ""}</summary><div class="textos${columnas.length > 1 ? " dos" : ""}">${columnas.join("")}</div>${r.enlace ? `<a class="enlace" href="${esc(r.enlace)}" rel="noreferrer">Ver en leyes-mx ↗</a>` : ""}</details>`;
+  }
+  return `<li id="cita-${i}" class="cita ${r.estado}">
+    <div class="cita-cab"><span class="chip ${r.estado}">${esc(ESTADOS[r.estado])}</span><span class="cita-ref">${esc(ref)}</span><span class="cita-ley">${esc(nombreLey(c))}</span></div>
+    <p class="cita-texto">«${esc(c.texto)}»</p>
+    <p class="motivo">${esc(r.motivo)}</p>${avisos}${textos}
+  </li>`;
+}
+
+iniciar();

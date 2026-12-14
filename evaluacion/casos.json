@@ -1,0 +1,2119 @@
+{
+ "descripcion": "Conjunto de prueba de verifica-citas. Ver evaluacion/generar_casos.py para la metodología. Los estados se refieren al corpus de leyes-mx y a la fecha de cada caso (null = hoy).",
+ "casos": [
+  {
+   "id": "real-01",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "éstas deberán realizarse conforme a los requisitos previstos en la Norma Oficial Mexicana a que se refiere el artículo 49 del Código de Comercio, y",
+   "fuente": "leyes/lfpa.md",
+   "esperado": [
+    {
+     "ley": "ccom",
+     "articulo": "49",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-02",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "o bien, mediante fideicomiso de garantía en que no se hubiere convenido el procedimiento previsto en el artículo 403 de la Ley General de Títulos y Operaciones de Crédito.",
+   "fuente": "leyes/ccom.md",
+   "esperado": [
+    {
+     "ley": "lgtoc",
+     "articulo": "403",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-03",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "deberán cumplir con la obligación prevista en el artículo 113-C, fracción I de la Ley del Impuesto sobre la Renta, en los términos señalados por el Servicio de Administración Tributaria",
+   "fuente": "leyes/cff.md",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "113-c",
+     "fraccion": "I",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-04",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "Cuando el contribuyente hubiere interpuesto en tiempo y forma los recursos de inconformidad establecidos en los artículos 294 de la Ley del Seguro Social y 52 de la Ley del Instituto del Fondo Nacional de la Vivienda para los Trabajadores,",
+   "fuente": "leyes/cff.md",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "294",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": null,
+     "articulo": "52",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    }
+   ]
+  },
+  {
+   "id": "real-05",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "bastará que la autoridad jurisdiccional funde y motive su resolución en preceptos legales, su interpretación o principios jurídicos, de acuerdo con los artículos 14 y 16 de la Constitución Política de los Estados Unidos Mexicanos.",
+   "fuente": "leyes/cnpcf.md",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "14",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpeum",
+     "articulo": "16",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-06",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "falsas o actos jurídicos simulados, de conformidad con lo dispuesto en el artículo 113 Bis del Código Fiscal de la Federación, exclusivamente cuando las cifras",
+   "fuente": "leyes/cnpp.md",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "113-bis",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-07",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "Defraudación fiscal y su equiparable, de conformidad con lo dispuesto en los artículos 108 y 109, cuando el monto de lo defraudado supere 3 veces lo dispuesto en la fracción III del artículo 108 del Código Fiscal de la Federación, exclusivamente cuando sean calificados, y",
+   "fuente": "leyes/cnpp.md",
+   "nota": "Los artículos 108 y 109 son del CFF por el encabezado de la lista, que no está en la frase; sin él, lo correcto es no adivinar.",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "108",
+     "fraccion": null,
+     "estado": "sin_ley"
+    },
+    {
+     "ley": null,
+     "articulo": "109",
+     "fraccion": null,
+     "estado": "sin_ley"
+    },
+    {
+     "ley": "cff",
+     "articulo": "108",
+     "fraccion": "III",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-08",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "y el segundo párrafo de la fracción VII del artículo 27 constitucional;",
+   "fuente": "leyes/lagra.md",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "27",
+     "fraccion": "VII",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-09",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "se procederá a la notificación a que se refiere el tercer párrafo de la fracción II del artículo 107 de la Constitución Política de los Estados Unidos Mexicanos.",
+   "fuente": "leyes/lamp.md",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "107",
+     "fraccion": "II",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-10",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "destierro, extradición, desaparición forzada de personas o alguno de los prohibidos por el artículo 22 de la Constitución Política de los Estados Unidos Mexicanos, así como la incorporación forzosa",
+   "fuente": "leyes/lamp.md",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "22",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-11",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "Petróleos Mexicanos cuenta con un régimen especial de remuneraciones distinto del previsto en el artículo 127 constitucional.",
+   "fuente": "leyes/lepepm.md",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "127",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-12",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "En términos de lo dispuesto en el artículo 25, párrafo quinto, de la Constitución Política de los Estados Unidos Mexicanos, Petróleos Mexicanos cuenta con un régimen especial",
+   "fuente": "leyes/lepepm.md",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "25",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-13",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "La Comisión deberá emitir Disposiciones Regulatorias que detallen los criterios y supuestos en los que se presentará querella por el delito previsto en el artículo 254 Bis del Código Penal Federal ante la Fiscalía General de la República.",
+   "fuente": "leyes/lfce.md",
+   "esperado": [
+    {
+     "ley": "cpf",
+     "articulo": "254-bis",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-14",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "La presente Ley, reglamentaria del artículo 28 constitucional, tiene por objeto la salvaguarda y promoción del acervo cultural de la Nación;",
+   "fuente": "leyes/lfda.md",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "28",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-15",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "La orden de verificación a que se refiere el artículo 65 de la Ley Federal de Procedimiento Administrativo deberá ser exhibida y entregada en original a la persona con quien se entienda la diligencia.",
+   "fuente": "leyes/lfpc.md",
+   "esperado": [
+    {
+     "ley": "lfpa",
+     "articulo": "65",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-16",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "El monto de la reparación del daño a la que se refiere el artículo 30 del Código Penal Federal, en ningún caso podrá ser inferior al cuarenta por ciento del precio de venta al público",
+   "fuente": "leyes/lfppi.md",
+   "esperado": [
+    {
+     "ley": "cpf",
+     "articulo": "30",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-17",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "La presente Ley es reglamentaria de los artículos 25, párrafo quinto, 27, párrafos cuarto y sexto y 28, párrafo cuarto, de la Constitución Política de los Estados Unidos Mexicanos, y tiene por objeto regular la Exploración y la Explotación de Recursos Geotérmicos",
+   "fuente": "leyes/lgeo.md",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "25",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpeum",
+     "articulo": "27",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpeum",
+     "articulo": "28",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-18",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "Entidades de fiscalización superior de las entidades federativas: Los órganos a los que hacen referencian el sexto párrafo de la fracción segunda del artículo 116 y el sexto párrafo de la fracción II del Apartado A del artículo 122, de la Constitución Política de los Estados Unidos Mexicanos;",
+   "fuente": "leyes/lgra.md",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "116",
+     "fraccion": "II",
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpeum",
+     "articulo": "122",
+     "fraccion": "II",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-19",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "debiendo coincidir éste último con lo que al efecto establece el artículo 11 del Código Fiscal de la Federación.",
+   "fuente": "leyes/lgsm.md",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "11",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-20",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "sólo se entenderá que se realizaron esfuerzos razonables por parte de la institución fiduciaria cuando se observe el procedimiento de notificación previsto en el artículo 1070 del Código de Comercio.",
+   "fuente": "leyes/lgtoc.md",
+   "esperado": [
+    {
+     "ley": "ccom",
+     "articulo": "1070",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-21",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "De conformidad con lo dispuesto por la fracción I del artículo 27 de la Constitución Política de los Estados Unidos Mexicanos, las sociedades mexicanas con cláusula de exclusión de extranjeros",
+   "fuente": "leyes/lie.md",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "27",
+     "fraccion": "I",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-22",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "con motivo de las revisiones que se practiquen en términos de lo dispuesto por el artículo 42 y demás aplicables del Código Fiscal de la Federación respecto al cumplimiento del pago de los derechos",
+   "fuente": "leyes/lih.md",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "42",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-23",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "Para los efectos de este artículo, la publicación de la información en materia fiscal constituye una excepción a lo previsto en el artículo 69 del Código Fiscal de la Federación.",
+   "fuente": "leyes/lih.md",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "69",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-24",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "alguna omisión o irregularidad de cualquiera de los elementos de validez del acto administrativo establecidos en las fracciones I a X del artículo 3 de la Ley Federal de Procedimiento Administrativo;",
+   "fuente": "leyes/lmin.md",
+   "esperado": [
+    {
+     "ley": "lfpa",
+     "articulo": "3",
+     "fraccion": "I",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lfpa",
+     "articulo": "3",
+     "fraccion": "II",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lfpa",
+     "articulo": "3",
+     "fraccion": "III",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lfpa",
+     "articulo": "3",
+     "fraccion": "IV",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lfpa",
+     "articulo": "3",
+     "fraccion": "V",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lfpa",
+     "articulo": "3",
+     "fraccion": "VI",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lfpa",
+     "articulo": "3",
+     "fraccion": "VII",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lfpa",
+     "articulo": "3",
+     "fraccion": "VIII",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lfpa",
+     "articulo": "3",
+     "fraccion": "IX",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lfpa",
+     "articulo": "3",
+     "fraccion": "X",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-25",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "así como en los previstos en el artículo 29 constitucional;",
+   "fuente": "leyes/loapf.md",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "29",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-26",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "La presente Ley es reglamentaria de los artículos 25, párrafo tercero; 27, párrafos sexto y séptimo; 28, párrafo cuarto, de la Constitución Política de los Estados Unidos Mexicanos, es de orden público",
+   "fuente": "leyes/lpte.md",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "25",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpeum",
+     "articulo": "27",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpeum",
+     "articulo": "28",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-27",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "para la atención de las quejas de las personas físicas y morales usuarias del Suministro Básico y comprendidas en el artículo 2 de la Ley Federal de Protección al Consumidor,",
+   "fuente": "leyes/lse.md",
+   "esperado": [
+    {
+     "ley": "lfpc",
+     "articulo": "2",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "real-28",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "las que obliga la ley para la deducción en inversiones en activo fijo, y a las que se refiere el artículo 59 de la Ley del Impuesto sobre la Renta.",
+   "fuente": "leyes/cff.md",
+   "nota": "Error real del legislador: el CFF remite al artículo 59 de la LISR, derogado el 13-11-2026.",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "59",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   ]
+  },
+  {
+   "id": "real-29",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "No presentar los avisos de incorporación o desincorporación al régimen opcional para grupos de sociedades en términos de los artículos 66, cuarto párrafo y 68, quinto párrafo, de la Ley del Impuesto sobre la Renta o presentarlos en forma extemporánea.",
+   "fuente": "leyes/cff.md",
+   "nota": "Error real: remite a artículos de la LISR derogados el 13-11-2026.",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "66",
+     "fraccion": null,
+     "estado": "derogado"
+    },
+    {
+     "ley": "lisr",
+     "articulo": "68",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   ]
+  },
+  {
+   "id": "real-30",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "Cuando se trate de recibos de donativos que no correspondan a donativos deducibles sin contar con la autorización para recibir donativos deducibles a que se refieren los artículos 79, 82, 83 y 84 de la Ley del Impuesto sobre la Renta",
+   "fuente": "leyes/cff.md",
+   "nota": "Error real: el artículo 84 de la LISR está derogado desde 2020.",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "79",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lisr",
+     "articulo": "82",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lisr",
+     "articulo": "83",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lisr",
+     "articulo": "84",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   ]
+  },
+  {
+   "id": "real-31",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "Para proceder penalmente en los casos a que se refiere el artículo 115 bis del Código Fiscal de la Federación, en los términos de este Decreto",
+   "fuente": "leyes/cpf.md (transitorio de un decreto)",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "115-bis",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   ]
+  },
+  {
+   "id": "real-32",
+   "categoria": "real",
+   "fecha": null,
+   "texto": "de la entrada en vigor del presente Decreto, el Pleno publicará las Disposiciones Regulatorias a que hace referencia el artículo 12, fracción XXII de la Ley Federal de Competencia Económica.",
+   "fuente": "leyes/cpf.md (transitorio de un decreto)",
+   "esperado": [
+    {
+     "ley": "lfce",
+     "articulo": "12",
+     "fraccion": "XXII",
+     "estado": "derogado"
+    }
+   ]
+  },
+  {
+   "id": "esc-01",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "Con fundamento en los artículos 14 y 16 constitucionales, así como en el art. 17-A del CFF, solicito se actualicen las contribuciones omitidas.",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "14",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpeum",
+     "articulo": "16",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "17-a",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "esc-02",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "El despido injustificado previsto en el artículo 48 de la Ley Federal del Trabajo da derecho a la indemnización que establece el artículo 50 del mismo ordenamiento.",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "48",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lft",
+     "articulo": "50",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "esc-03",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "Conforme al artículo 15-A de la LFT, la empresa contratante debe cerciorarse de que la contratista cumple con sus obligaciones de seguridad social.",
+   "nota": "Error típico: el régimen de subcontratación del art. 15-A se derogó (DOF 23-04-2021).",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "15-a",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   ]
+  },
+  {
+   "id": "esc-04",
+   "categoria": "escrito",
+   "fecha": "2021-01-01",
+   "texto": "Conforme al artículo 15-A de la LFT, la empresa contratante debe cerciorarse de que la contratista cumple con sus obligaciones de seguridad social.",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "15-a",
+     "fraccion": null,
+     "estado": "reformado"
+    }
+   ]
+  },
+  {
+   "id": "esc-05",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "La prescripción de las acciones de trabajo se rige por el artículo 1011 de la Ley Federal del Trabajo.",
+   "nota": "La LFT termina en el artículo 1010.",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "1011",
+     "fraccion": null,
+     "estado": "no_existe"
+    }
+   ]
+  },
+  {
+   "id": "esc-06",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "No son objeto de protección los textos legislativos, según la fracción VIII del art. 14 de la LFDA, ni las ideas en sí mismas (fracción I del mismo artículo).",
+   "nota": "«fracción I del mismo artículo» no lleva número de artículo: es un caso difícil a propósito.",
+   "esperado": [
+    {
+     "ley": "lfda",
+     "articulo": "14",
+     "fraccion": "VIII",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lfda",
+     "articulo": "14",
+     "fraccion": "I",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "esc-07",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "Tampoco lo son los refranes y dichos, en términos del artículo 14, fracción XI, de la Ley Federal del Derecho de Autor.",
+   "nota": "El artículo 14 de la LFDA tiene fracciones I a X.",
+   "esperado": [
+    {
+     "ley": "lfda",
+     "articulo": "14",
+     "fraccion": "XI",
+     "estado": "no_existe"
+    }
+   ]
+  },
+  {
+   "id": "esc-08",
+   "categoria": "escrito",
+   "fecha": "2025-06-01",
+   "texto": "La jornada se ajusta al artículo 123, apartado A, fracción IV, de la Constitución, que exige un día de descanso por cada seis de trabajo.",
+   "nota": "La fracción IV se reformó el 03-03-2026 (jornada de cuarenta horas).",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "123",
+     "fraccion": "IV",
+     "estado": "reformado"
+    }
+   ]
+  },
+  {
+   "id": "esc-09",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "La enajenación está gravada conforme al artículo 1o. de la Ley del Impuesto al Valor Agregado y la tasa del artículo 2o.-A de la LIVA; las cuotas obrero patronales, en el artículo 27 de la Ley del Seguro Social.",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "1",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": null,
+     "articulo": "2-a",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": null,
+     "articulo": "27",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    }
+   ]
+  },
+  {
+   "id": "esc-10",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "El permiso se otorgó con base en el artículo 12 de la Ley de la Industria Eléctrica y el contrato en el artículo 41 de la Ley de Hidrocarburos.",
+   "nota": "Ambas leyes se abrogaron el 18-03-2025.",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "12",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": null,
+     "articulo": "41",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    }
+   ]
+  },
+  {
+   "id": "esc-11",
+   "categoria": "escrito",
+   "fecha": "2020-01-01",
+   "texto": "El aviso de privacidad debía cumplir el artículo 16 de la LFPDPPP.",
+   "nota": "En 2020 regía la ley de 2010, que no está en el corpus; la vigente es de 2025.",
+   "esperado": [
+    {
+     "ley": "lfpdppp",
+     "articulo": "16",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    }
+   ]
+  },
+  {
+   "id": "esc-12",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "La autoridad presumió operaciones inexistentes con fundamento en el artículo 69-B del Código Fiscal de la Federación y la transmisión indebida de pérdidas conforme al 69-B Bis del mismo Código.",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "69-b",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "69-b-bis",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "esc-13",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "Las dependencias deben verificar la opinión de cumplimiento prevista en el artículo 32-D del CFF.",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "32-d",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "esc-14",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "La sociedad se rige por los artículos 1o. a 3o. de la LGSM y, para su constitución, por el artículo 89, fracción I, de la Ley General de Sociedades Mercantiles.",
+   "esperado": [
+    {
+     "ley": "lgsm",
+     "articulo": "1",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lgsm",
+     "articulo": "2",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lgsm",
+     "articulo": "3",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lgsm",
+     "articulo": "89",
+     "fraccion": "I",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "esc-15",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "El pagaré cumple los requisitos del artículo 170 de la LGTOC y trae aparejada ejecución conforme a la fracción IV del artículo 1391 del Código de Comercio.",
+   "esperado": [
+    {
+     "ley": "lgtoc",
+     "articulo": "170",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "ccom",
+     "articulo": "1391",
+     "fraccion": "IV",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "esc-16",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "La multa se impuso con base en el art. 70 Bis del CFF.",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "70-bis",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   ]
+  },
+  {
+   "id": "esc-17",
+   "categoria": "escrito",
+   "fecha": "2026-06-01",
+   "texto": "El grupo de sociedades optó por el régimen del artículo 59 de la LISR.",
+   "nota": "Vigente el 01-06-2026; derogado el 13-11-2026.",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "59",
+     "fraccion": null,
+     "estado": "reformado"
+    }
+   ]
+  },
+  {
+   "id": "esc-18",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "Los ejidos se rigen por el artículo 27, fracción XX, constitucional, y no existe una fracción XXI del artículo 27 de la Constitución.",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "27",
+     "fraccion": "XX",
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpeum",
+     "articulo": "27",
+     "fraccion": "XXI",
+     "estado": "no_existe"
+    }
+   ]
+  },
+  {
+   "id": "esc-19",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "En términos del artículo 5 de esta Ley, el plazo es de diez días.",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "5",
+     "fraccion": null,
+     "estado": "sin_ley"
+    }
+   ]
+  },
+  {
+   "id": "esc-20",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "En términos del artículo 5 de esta Ley, el plazo es de diez días.",
+   "ley_por_omision": "LFPA",
+   "nota": "Con la ley por omisión, «esta Ley» se resuelve.",
+   "esperado": [
+    {
+     "ley": "lfpa",
+     "articulo": "5",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "esc-21",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "El daño moral se reclama conforme al artículo 1916 del Código Civil para el Distrito Federal y, en materia federal, al artículo 1916 del Código Civil Federal.",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "1916",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": "ccf",
+     "articulo": "1916",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "esc-22",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "Procede la prisión preventiva oficiosa en los supuestos del artículo 167 del CNPP y del artículo 19 constitucional.",
+   "esperado": [
+    {
+     "ley": "cnpp",
+     "articulo": "167",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpeum",
+     "articulo": "19",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "esc-23",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "La demanda de amparo indirecto procede contra normas generales, según el artículo 107, fracción I, de la Ley de Amparo, y el interés legítimo se define en su artículo 5o., fracción I, de la misma ley.",
+   "esperado": [
+    {
+     "ley": "lamp",
+     "articulo": "107",
+     "fraccion": "I",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lamp",
+     "articulo": "5",
+     "fraccion": "I",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "esc-24",
+   "categoria": "escrito",
+   "fecha": "2013-06-01",
+   "texto": "El monopolio estatal del petróleo estaba en el artículo 28 constitucional.",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "28",
+     "fraccion": null,
+     "estado": "reformado"
+    }
+   ]
+  },
+  {
+   "id": "esc-25",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "El hostigamiento y el acoso sexual se definen en el artículo 3o. Bis de la Ley Federal del Trabajo.",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "3-bis",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "esc-26",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "El consumidor puede reclamar conforme al artículo 76 Bis de la LFPC.",
+   "esperado": [
+    {
+     "ley": "lfpc",
+     "articulo": "76-bis",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "esc-27",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "Las partes se someten a los juicios mercantiles regulados por los artículos 1049 y 1050 del Código de Comercio.",
+   "esperado": [
+    {
+     "ley": "ccom",
+     "articulo": "1049",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "ccom",
+     "articulo": "1050",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "esc-28",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "La participación extranjera se ajusta al artículo 4 de la LIE.",
+   "nota": "LIE se resuelve como Ley de Inversión Extranjera, con aviso.",
+   "esperado": [
+    {
+     "ley": "lie",
+     "articulo": "4",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "esc-29",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "El contribuyente habilitó el buzón tributario del artículo 17-K del CFF, y el CFDI cumple el artículo 29-A, fracción IX, del mismo Código.",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "17-k",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "29-a",
+     "fraccion": "IX",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "esc-30",
+   "categoria": "escrito",
+   "fecha": "2010-01-01",
+   "texto": "Se le imputa el delito del artículo 115 Bis del Código Fiscal de la Federación.",
+   "nota": "Vigente en 2010; derogado en una versión posterior.",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "115-bis",
+     "fraccion": null,
+     "estado": "reformado"
+    }
+   ]
+  },
+  {
+   "id": "esc-31",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "La facultad de comprobación se ejerció conforme al artículo 109 del Reglamento del Código Fiscal de la Federación.",
+   "nota": "Los reglamentos no están en el corpus.",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "109",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    }
+   ]
+  },
+  {
+   "id": "esc-32",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "La residencia fiscal se determina conforme al artículo 9o. del CFF; las personas morales se definen en el artículo 7 de la LISR.",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "9",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lisr",
+     "articulo": "7",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "esc-33",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "Fundo mi petición en el artículo 8o. constitucional y en los artículos 1o., 4o. y 133 de la Constitución Política de los Estados Unidos Mexicanos.",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "8",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpeum",
+     "articulo": "1",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpeum",
+     "articulo": "4",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpeum",
+     "articulo": "133",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "esc-34",
+   "categoria": "escrito",
+   "fecha": null,
+   "texto": "La empresa incumplió el artículo 132, fracción XXXIII, de la LFT y el artículo 999 del mismo ordenamiento.",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "132",
+     "fraccion": "XXXIII",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lft",
+     "articulo": "999",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-01",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "Tratándose de las sesiones de comités, las personas consejeras a que se refieren las fracciones I a la V del artículo 17 de la presente Ley, pueden designar a distintas personas suplentes con nivel mínimo de las dos jerarquías inferiores a la de aquellas.",
+   "fuente": "leyes/lepecfe.md",
+   "ley_por_omision": "lepecfe",
+   "esperado": [
+    {
+     "ley": "lepecfe",
+     "articulo": "17",
+     "fraccion": "I",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lepecfe",
+     "articulo": "17",
+     "fraccion": "II",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lepecfe",
+     "articulo": "17",
+     "fraccion": "III",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lepecfe",
+     "articulo": "17",
+     "fraccion": "IV",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lepecfe",
+     "articulo": "17",
+     "fraccion": "V",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-02",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "Si el fiador viniere a estado de insolvencia, puede el acreedor pedir otro que reúna las cualidades exigidas por el artículo 2802.",
+   "fuente": "leyes/ccf.md",
+   "ley_por_omision": "ccf",
+   "esperado": [
+    {
+     "ley": "ccf",
+     "articulo": "2802",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-03",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "Los ejidos que decidan adoptar el régimen de comunidad podrán hacerlo con los requisitos de asistencia y votación previstos para la fracción XIII del artículo 23 de esta ley. La asignación parcelaria de los ejidos que opten por la calidad comunal será reconocida como legítima.",
+   "fuente": "leyes/lagra.md",
+   "ley_por_omision": "lagra",
+   "esperado": [
+    {
+     "ley": "lagra",
+     "articulo": "23",
+     "fraccion": "XIII",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-04",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "I. Contrabando y su equiparable, de conformidad con lo dispuesto en los artículos 102 y 105, fracciones I y IV, cuando estén a las sanciones previstas en las fracciones II o III, párrafo segundo, del artículo 104, exclusivamente cuando sean calificados;",
+   "fuente": "leyes/cnpp.md",
+   "ley_por_omision": "cnpp",
+   "nota": "Son artículos del CFF por el encabezado de la lista, que no está en la frase: con la CNPP por omisión, la ley sale mal.",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "102",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "105",
+     "fraccion": "I",
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "105",
+     "fraccion": "IV",
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "104",
+     "fraccion": "II",
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "104",
+     "fraccion": "III",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-05",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "I. El régimen de los ingresos que debe recibir el Estado Mexicano derivados de las actividades de Exploración y Extracción de Hidrocarburos que se realicen a través de las Asignaciones y Contratos a que se refieren el artículo 27, párrafo séptimo, de la Constitución Política de los Estados Unidos Mexicanos y la Ley del Sector Hidrocarburos, así como las Contraprestaciones que se establecerán en los Contratos;",
+   "fuente": "leyes/lih.md",
+   "ley_por_omision": "lih",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "27",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-06",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "Para efectos de lo anterior, el juez deberá considerar, en caso de que el responsable tenga el carácter de servidor público, además de lo previsto en el artículo 213 de este Código, los elementos del empleo, cargo o comisión que desempeñaba cuando incurrió en el delito.",
+   "fuente": "leyes/cpf.md",
+   "ley_por_omision": "cpf",
+   "esperado": [
+    {
+     "ley": "cpf",
+     "articulo": "213",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-07",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "d) Cuando obtengan ingresos, por los conceptos a que se refiere este Capítulo, de fuente de riqueza ubicada en el extranjero o provenientes de personas no obligadas a efectuar las retenciones del artículo 96 de esta Ley.",
+   "fuente": "leyes/lisr.md",
+   "ley_por_omision": "lisr",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "96",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-08",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "Además de los supuestos previstos en el párrafo segundo, tampoco será aplicable la reserva a que se refiere este precepto, cuando se trate de investigaciones sobre conductas previstas en los artículos 139, 139 Quáter, y 148 Bis del Código Penal Federal.",
+   "fuente": "leyes/cff.md",
+   "ley_por_omision": "cff",
+   "esperado": [
+    {
+     "ley": "cpf",
+     "articulo": "139",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "139-quater",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "148-bis",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-09",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "Cuando en el acta de emisión se haya estipulado que los certificados serán reembolsados por sorteos, se seguirá el procedimiento que establece el artículo 222 de esta Ley.",
+   "fuente": "leyes/lgtoc.md",
+   "ley_por_omision": "lgtoc",
+   "esperado": [
+    {
+     "ley": "lgtoc",
+     "articulo": "222",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-10",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "Si la solicitud divisional no cumple con los requisitos establecidos en este artículo, no se beneficiará de la fecha de presentación de la solicitud inicial de la que pretende derivarse, teniéndose por presentada en la fecha en que fue recibida, siempre y cuando cumpla con el artículo 105 de esta Ley.",
+   "fuente": "leyes/lfppi.md",
+   "ley_por_omision": "lfppi",
+   "esperado": [
+    {
+     "ley": "lfppi",
+     "articulo": "105",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-11",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "Los derechos reconocidos en este artículo permanecerán vigentes de conformidad con lo previsto en el artículo 122 de esta Ley.",
+   "fuente": "leyes/lfda.md",
+   "ley_por_omision": "lfda",
+   "esperado": [
+    {
+     "ley": "lfda",
+     "articulo": "122",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-12",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "Si no tuvieren plazo cierto, se aplicará lo prevenido en el artículo 2080, parte primera.",
+   "fuente": "leyes/ccf.md",
+   "ley_por_omision": "ccf",
+   "esperado": [
+    {
+     "ley": "ccf",
+     "articulo": "2080",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-13",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "IV Bis. De 250 a 5000 Unidades de Medida y Actualización, a la persona empleadora obligada que incumpla con lo dispuesto por la fracción XXXIV del artículo 132 de esta Ley.",
+   "fuente": "leyes/lft.md",
+   "ley_por_omision": "lft",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "132",
+     "fraccion": "XXXIV",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-14",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "XII. Reincidir en las conductas señaladas en el inciso e) de la fracción I, o el inciso g) de la fracción II del artículo 121 del presente ordenamiento;",
+   "fuente": "leyes/lsh.md",
+   "ley_por_omision": "lsh",
+   "esperado": [
+    {
+     "ley": "lsh",
+     "articulo": "121",
+     "fraccion": "I",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lsh",
+     "articulo": "121",
+     "fraccion": "II",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-15",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "Para los efectos de lo dispuesto en el artículo 16-A de este Código, se consideran como mercados reconocidos:",
+   "fuente": "leyes/cff.md",
+   "ley_por_omision": "cff",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "16-a",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-16",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "Los salarios de los trabajadores no podrán ser embargados, salvo el caso de pensiones alimenticias decretadas por la autoridad competente en beneficio de las personas señaladas en el artículo 110, fracción V.",
+   "fuente": "leyes/lft.md",
+   "ley_por_omision": "lft",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "110",
+     "fraccion": "V",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-17",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "II. Honorarios y, en general, por la prestación de un servicio profesional, los indicados en el artículo 100 de esta Ley.",
+   "fuente": "leyes/lisr.md",
+   "ley_por_omision": "lisr",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "100",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-18",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "IV. En caso de tener el control efectivo de conformidad con la fracción III o apartado C del artículo 176 de esta Ley, se considerará la participación directa o indirecta que le corresponda al contribuyente de conformidad con las fracciones I y II de este artículo.",
+   "fuente": "leyes/lisr.md",
+   "ley_por_omision": "lisr",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "176",
+     "fraccion": "III",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-19",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "Las unidades de riego que así lo convengan podrán integrar un distrito de riego. Independientemente de lo anterior, las unidades de riego se podrán asociar libremente entre sí, para los efectos del Artículo 14 de la presente Ley.",
+   "fuente": "leyes/lan.md",
+   "ley_por_omision": "lan",
+   "esperado": [
+    {
+     "ley": "lan",
+     "articulo": "14",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-20",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "El juez no admitirá pruebas que sean contrarias al derecho o la moral; que se hayan ofrecido extemporáneamente, salvo que se tratare de pruebas supervenientes, en términos del artículo 1390 bis 49; que se refieran a hechos no controvertidos o ajenos a la litis, o bien sobre hechos imposibles o notoriamente inverosímiles.",
+   "fuente": "leyes/ccom.md",
+   "ley_por_omision": "ccom",
+   "esperado": [
+    {
+     "ley": "ccom",
+     "articulo": "1390-bis-49",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-21",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "En el caso previsto en el artículo 697, si el cónyuge presente entrare como heredero en la posesión provisional, se observará lo que ese artículo dispone.",
+   "fuente": "leyes/ccf.md",
+   "ley_por_omision": "ccf",
+   "esperado": [
+    {
+     "ley": "ccf",
+     "articulo": "697",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-22",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "III.- Por no haberse admitido la aceptación por intervención de las personas a que se refiere el artículo 92;",
+   "fuente": "leyes/lgtoc.md",
+   "ley_por_omision": "lgtoc",
+   "esperado": [
+    {
+     "ley": "lgtoc",
+     "articulo": "92",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-23",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "III. El incumplimiento a lo dispuesto en los artículos 91, fracciones I, II, IV, VIII y IX; 102 y 103 de esta Ley, con multa de tres mil quinientas a diecinueve mil quinientas veces el valor diario de la Unidad de Medida y Actualización, y",
+   "fuente": "leyes/lse.md",
+   "ley_por_omision": "lse",
+   "esperado": [
+    {
+     "ley": "lse",
+     "articulo": "91",
+     "fraccion": "I",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lse",
+     "articulo": "91",
+     "fraccion": "II",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lse",
+     "articulo": "91",
+     "fraccion": "IV",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lse",
+     "articulo": "91",
+     "fraccion": "VIII",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lse",
+     "articulo": "91",
+     "fraccion": "IX",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lse",
+     "articulo": "102",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lse",
+     "articulo": "103",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res-24",
+   "categoria": "reservado",
+   "fecha": null,
+   "texto": "d) No realizar las ofertas al Mercado Eléctrico Mayorista en los términos del artículo 120 de esta Ley o manipular en cualquier forma los precios de energía eléctrica o Productos Asociados;",
+   "fuente": "leyes/lse.md",
+   "ley_por_omision": "lse",
+   "esperado": [
+    {
+     "ley": "lse",
+     "articulo": "120",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res2-01",
+   "categoria": "reservado2",
+   "fecha": null,
+   "texto": "Quince días después de la fecha en que la asamblea general de accionistas haya aprobado el informe a que se refiere el enunciado general del artículo 172, los accionistas podrán solicitar que se publiquen en el sistema electrónico establecido por la Secretaría de Economía los estados financieros, junto con sus notas y el dictamen de los comisarios.",
+   "fuente": "leyes/lgsm.md",
+   "ley_por_omision": "lgsm",
+   "esperado": [
+    {
+     "ley": "lgsm",
+     "articulo": "172",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res2-02",
+   "categoria": "reservado2",
+   "fecha": null,
+   "texto": "El procedimiento extrajudicial inicia en la fecha en la que la persona deudora entregue bajo protesta de decir verdad al facilitador o conciliador el formato único universal con toda la información precisada en el artículo 833 del presente Código Nacional, acompañado de su reporte especial de crédito emitido por una sociedad de información crediticia con no más de treinta días de antigüedad.",
+   "fuente": "leyes/cnpcf.md",
+   "ley_por_omision": "cnpcf",
+   "esperado": [
+    {
+     "ley": "cnpcf",
+     "articulo": "833",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res2-03",
+   "categoria": "reservado2",
+   "fecha": null,
+   "texto": "Cuando el contrato de adhesión de un proveedor contenga variaciones respecto del modelo de contrato publicado por la Procuraduría a que se refiere el artículo anterior, el proveedor deberá solicitar su registro en los términos del procedimiento previsto en el artículo 87.",
+   "fuente": "leyes/lfpc.md",
+   "ley_por_omision": "lfpc",
+   "esperado": [
+    {
+     "ley": "lfpc",
+     "articulo": "87",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res2-04",
+   "categoria": "reservado2",
+   "fecha": null,
+   "texto": "Si a pesar de la notificación prevista por la fracción V del artículo 45, el título fuere negociado en la Bolsa, el que lo adquiera en ésta, durante la vigencia de la orden de suspensión, se reputará de mala fe.",
+   "fuente": "leyes/lgtoc.md",
+   "ley_por_omision": "lgtoc",
+   "esperado": [
+    {
+     "ley": "lgtoc",
+     "articulo": "45",
+     "fraccion": "V",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res2-05",
+   "categoria": "reservado2",
+   "fecha": null,
+   "texto": "El plazo previsto en el artículo 65 de esta Ley se suspenderá con el inicio del procedimiento incidental previsto en la fracción I de este artículo, o con la emisión del acuerdo de apertura al que hace referencia la fracción II de este artículo.",
+   "fuente": "leyes/lfce.md",
+   "ley_por_omision": "lfce",
+   "esperado": [
+    {
+     "ley": "lfce",
+     "articulo": "65",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res2-06",
+   "categoria": "reservado2",
+   "fecha": null,
+   "texto": "IV. De 250 a 5000 Unidades de Medida y Actualización, al patrón que no cumpla con lo dispuesto por la fracción XV del artículo 132;",
+   "fuente": "leyes/lft.md",
+   "ley_por_omision": "lft",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "132",
+     "fraccion": "XV",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res2-07",
+   "categoria": "reservado2",
+   "fecha": null,
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos, y para su debida publicación y observancia, expido el presente Decreto en la Residencia del Poder Ejecutivo Federal, en la Ciudad de México, a veintitrés de febrero de dos mil diecisiete.",
+   "fuente": "leyes/cpeum.md",
+   "ley_por_omision": "cpeum",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "89",
+     "fraccion": "I",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res2-08",
+   "categoria": "reservado2",
+   "fecha": null,
+   "texto": "Los Agentes Económicos referidos en este artículo estarán sujetos a lo dispuesto en esta Ley respecto de los actos que no estén expresamente comprendidos dentro de la protección que señala el artículo 28 de la Constitución Política de los Estados Unidos Mexicanos.",
+   "fuente": "leyes/lfce.md",
+   "ley_por_omision": "lfce",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "28",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res2-09",
+   "categoria": "reservado2",
+   "fecha": null,
+   "texto": "Las acciones para el cobro de las obligaciones, prescribirán en cinco años a partir de la fecha en que se venzan los plazos estipulados para hacer la amortización, o en caso de sorteo, a partir de la fecha en que se publique la lista a que se refiere el artículo 222.",
+   "fuente": "leyes/lgtoc.md",
+   "ley_por_omision": "lgtoc",
+   "esperado": [
+    {
+     "ley": "lgtoc",
+     "articulo": "222",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res2-10",
+   "categoria": "reservado2",
+   "fecha": null,
+   "texto": "Las partes deberán designar perito o acordar las bases para su designación, cuya responsabilidad será dictaminar, una vez que haya oído a ambas partes, la actualización de los supuestos previstos en los artículos 361 y 362.",
+   "fuente": "leyes/lgtoc.md",
+   "ley_por_omision": "lgtoc",
+   "esperado": [
+    {
+     "ley": "lgtoc",
+     "articulo": "361",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lgtoc",
+     "articulo": "362",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res2-11",
+   "categoria": "reservado2",
+   "fecha": null,
+   "texto": "I. Homicidio doloso previsto en los artículos 302 en relación al 307, 313, 315, 315 Bis, 320 y 323;",
+   "fuente": "leyes/cnpp.md",
+   "ley_por_omision": "cnpp",
+   "nota": "Son artículos del Código Penal Federal por el encabezado de la lista, que no está en la frase.",
+   "esperado": [
+    {
+     "ley": "cpf",
+     "articulo": "302",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "307",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "313",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "315",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "315-bis",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "320",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "323",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res2-12",
+   "categoria": "reservado2",
+   "fecha": null,
+   "texto": "XII. 100% para adaptaciones que se realicen a instalaciones que impliquen adiciones o mejoras al activo fijo, siempre que dichas adaptaciones tengan como finalidad facilitar a las personas con discapacidad a que se refiere el artículo 186 de esta Ley, el acceso y uso de las instalaciones del contribuyente.",
+   "fuente": "leyes/lisr.md",
+   "ley_por_omision": "lisr",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "186",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res2-13",
+   "categoria": "reservado2",
+   "fecha": null,
+   "texto": "La prenda sin transmisión de posesión constituye un derecho real sobre bienes muebles que tiene por objeto garantizar el cumplimiento de una obligación y su preferencia en el pago, conservando el deudor la posesión de tales bienes, salvo en su caso, lo previsto en el artículo 363 de esta Ley.",
+   "fuente": "leyes/lgtoc.md",
+   "ley_por_omision": "lgtoc",
+   "esperado": [
+    {
+     "ley": "lgtoc",
+     "articulo": "363",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res2-14",
+   "categoria": "reservado2",
+   "fecha": null,
+   "texto": "II. Los contratos de compraventa de bienes muebles por los cuales el vendedor se reserva la propiedad de los mismos, a que se refiere el artículo 2312; y",
+   "fuente": "leyes/ccf.md",
+   "ley_por_omision": "ccf",
+   "esperado": [
+    {
+     "ley": "ccf",
+     "articulo": "2312",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res2-15",
+   "categoria": "reservado2",
+   "fecha": null,
+   "texto": "VI. En el caso del artículo 712 de esta Ley, el actuario se constituirá acompañado del trabajador y se cerciorará de que el local designado en autos es aquel en que se prestan o se prestaron los servicios.",
+   "fuente": "leyes/lft.md",
+   "ley_por_omision": "lft",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "712",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res2-16",
+   "categoria": "reservado2",
+   "fecha": null,
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos, y para su debida publicación y observancia, expido el presente Decreto en la Residencia del Poder Ejecutivo Federal, en la Ciudad de México, a 7 de junio de 2024.",
+   "fuente": "leyes/cpf.md",
+   "ley_por_omision": "cpf",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "89",
+     "fraccion": "I",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res2-17",
+   "categoria": "reservado2",
+   "fecha": null,
+   "texto": "c) Exploración y Extracción de Hidrocarburos, incluyendo la elaboración de los respectivos planes para la evaluación técnica a que se refiere el artículo 72 de esta Ley, así como el abandono;",
+   "fuente": "leyes/lsh.md",
+   "ley_por_omision": "lsh",
+   "esperado": [
+    {
+     "ley": "lsh",
+     "articulo": "72",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res2-18",
+   "categoria": "reservado2",
+   "fecha": null,
+   "texto": "a) No contar con el dictamen que determine el tipo de hidrocarburo o petrolífero de que se trate, el poder calorífico del gas natural y el octanaje en el caso de gasolina; o el certificado que acredite la correcta operación y funcionamiento de los equipos y programas para llevar los controles volumétricos a que se refiere el artículo 28, fracción I, apartado B de este Código.",
+   "fuente": "leyes/cff.md",
+   "ley_por_omision": "cff",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "28",
+     "fraccion": "I",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res2-19",
+   "categoria": "reservado2",
+   "fecha": null,
+   "texto": "III. No se tendrá la obligación de realizar los pagos provisionales del impuesto sobre la renta a los que se refiere el artículo 14 de esta Ley.",
+   "fuente": "leyes/lisr.md",
+   "ley_por_omision": "lisr",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "14",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res2-20",
+   "categoria": "reservado2",
+   "fecha": null,
+   "texto": "En caso de muerte del trabajador, mientras tanto comparecen a juicio sus beneficiarios, el Tribunal hará la solicitud al Procurador de la Defensa del Trabajo, en los términos y para los efectos a que se refiere el artículo 772 de esta Ley.",
+   "fuente": "leyes/lft.md",
+   "ley_por_omision": "lft",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "772",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "neg-01",
+   "categoria": "negativo",
+   "fecha": null,
+   "texto": "El artículo publicado el 5 de mayo de 2024 menciona 3 casos y 15 días de salario.",
+   "esperado": []
+  },
+  {
+   "id": "neg-02",
+   "categoria": "negativo",
+   "fecha": null,
+   "texto": "Conforme al numeral 3 del presente contrato y a la cláusula 5 de los estatutos, el plazo es de 30 días naturales.",
+   "esperado": []
+  },
+  {
+   "id": "neg-03",
+   "categoria": "negativo",
+   "fecha": null,
+   "texto": "La constitución de la sociedad se otorgó ante el notario 15 de la Ciudad de México, en el año 2019, con un capital de 50,000 pesos.",
+   "esperado": []
+  }
+ ]
+}

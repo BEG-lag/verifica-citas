@@ -1,0 +1,103 @@
+{
+ "descripcion": "Medición ciega de la segunda muestra reservada (reservado2), hecha una sola vez, antes de cualquier ajuste posterior. Fecha: 2026-12-14. verifica-citas 0.1.0 (antes de publicar).",
+ "reservado2": {
+  "casos": 20,
+  "esperadas": 27,
+  "detectadas": 21,
+  "estado_correcto": 19
+ },
+ "fallos": [
+  {
+   "caso": "res2-11",
+   "tipo": "estado",
+   "esperado": {
+    "ley": "cpf",
+    "articulo": "302",
+    "fraccion": null,
+    "estado": "vigente"
+   },
+   "obtenido": {
+    "ley": "cnpp",
+    "articulo": "302",
+    "fraccion": null,
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res2-11",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": "cpf",
+    "articulo": "307",
+    "fraccion": null,
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res2-11",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": "cpf",
+    "articulo": "313",
+    "fraccion": null,
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res2-11",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": "cpf",
+    "articulo": "315",
+    "fraccion": null,
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res2-11",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": "cpf",
+    "articulo": "315-bis",
+    "fraccion": null,
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res2-11",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": "cpf",
+    "articulo": "320",
+    "fraccion": null,
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res2-11",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": "cpf",
+    "articulo": "323",
+    "fraccion": null,
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res2-18",
+   "tipo": "estado",
+   "esperado": {
+    "ley": "cff",
+    "articulo": "28",
+    "fraccion": "I",
+    "estado": "vigente"
+   },
+   "obtenido": {
+    "ley": "cff",
+    "articulo": "28",
+    "fraccion": "I",
+    "estado": "no_existe"
+   }
+  }
+ ]
+}

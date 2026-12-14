@@ -1,0 +1,250 @@
+"""Artículos de una ley de leyes-mx: claves, división del archivo, fracciones e incisos.
+
+Las convenciones de leyes-mx (ver su ``parse.py``) son estables: cada artículo
+del cuerpo es un encabezado Markdown (``##### Artículo 17-A.``), las notas de la
+Cámara van en cursivas (``*Párrafo reformado DOF 01-05-2019*``) y los
+transitorios empiezan en un encabezado ``## TRANSITORIOS``. La lógica de
+etiquetas sigue la de mcp-leyes para que una cita se resuelva igual en ambos.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+from .texto import doblar, normalizar_espacios, romano_a_entero
+
+# Sufijos latinos; los sinónimos que usan distintas leyes van a una sola forma.
+SUFIJOS = {
+    "bis": "bis",
+    "ter": "ter",
+    "quater": "quater",
+    "quintus": "quinquies",
+    "quinquies": "quinquies",
+    "sextus": "sexies",
+    "sexies": "sexies",
+    "septimus": "septies",
+    "septies": "septies",
+    "octavus": "octies",
+    "octies": "octies",
+    "nonus": "nonies",
+    "nonies": "nonies",
+    "novies": "nonies",
+    "decimus": "decies",
+    "decies": "decies",
+}
+
+_ETIQUETA = re.compile(r"^(?:art[ií]culos?|arts?)?\.?\s*(\d+)(.*)$", re.IGNORECASE | re.DOTALL)
+_ORDINAL = re.compile(r"^(?:[oº°ª]|\s+[º°ª])(?![A-Za-zÁÉÍÓÚáéíóúÑñ])\.?")
+_RANGO = re.compile(r"^\s*\.?\s*(?:a|al|y)\s+(\d+)\s*(?:[oº°ª](?![A-Za-zñ]))?\.?", re.IGNORECASE)
+_SEPARA = re.compile(r"[\s.,;:\-–]+")
+
+ENCABEZADO = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
+ENCABEZADO_ARTICULO = re.compile(r"^art[ií]culos?\s+\d", re.IGNORECASE)
+ENCABEZADO_TRANSITORIOS = re.compile(
+    r"^(?:art[ií]culos?\s+)?(?:transitorios?|disposiciones\s+transitorias)\b", re.IGNORECASE
+)
+NOTA = re.compile(r"^\*(?!\*)(.+?)\*$")
+
+
+@dataclass(frozen=True)
+class Etiqueta:
+    numero: int
+    sufijo: tuple[str, ...] = ()
+    ultimo: int | None = None  # "Artículos 133 a 135."
+
+    @property
+    def clave(self) -> str:
+        return "-".join([str(self.numero), *self.sufijo])
+
+    @property
+    def texto(self) -> str:
+        salida = str(self.numero)
+        for s in self.sufijo:
+            if len(s) == 1 and s.isalpha():
+                salida += "-" + s.upper()
+            else:
+                salida += " " + (s if s.isdigit() else s.capitalize())
+        return salida
+
+
+def leer_etiqueta(texto: str) -> Etiqueta | None:
+    """``Artículo 3o. Bis.``, ``15-A``, ``353-Ñ``, ``29-A Bis``, ``21 bis 1``."""
+    m = _ETIQUETA.match(normalizar_espacios(texto))
+    if not m:
+        return None
+    numero = int(m[1])
+    resto = m[2]
+    if om := _ORDINAL.match(resto):
+        resto = resto[om.end() :]
+    ultimo = None
+    if rm := _RANGO.match(resto):
+        ultimo = int(rm[1])
+        resto = resto[rm.end() :]
+    sufijo: list[str] = []
+    for token in (t for t in _SEPARA.split(resto) if t):
+        palabra = doblar(token)
+        if palabra in SUFIJOS:
+            sufijo.append(SUFIJOS[palabra])
+        elif (len(palabra) == 1 and palabra.isalpha()) or (
+            palabra.isdigit() and sufijo and sufijo[-1] in SUFIJOS.values()
+        ):
+            sufijo.append(palabra)
+        else:
+            break
+    return Etiqueta(numero=numero, sufijo=tuple(sufijo), ultimo=ultimo)
+
+
+def clave_de(texto: str) -> str | None:
+    e = leer_etiqueta(texto)
+    return e.clave if e else None
+
+
+# ---------------------------------------------------------------- archivo de ley
+
+
+def separar_front_matter(texto: str) -> tuple[dict, list[str], int]:
+    import yaml
+
+    lineas = texto.split("\n")
+    if lineas and lineas[0].strip() == "---":
+        for i in range(1, len(lineas)):
+            if lineas[i].strip() == "---":
+                try:
+                    datos = yaml.safe_load("\n".join(lineas[1:i])) or {}
+                except yaml.YAMLError:
+                    datos = {}
+                return (datos if isinstance(datos, dict) else {}), lineas, i + 1
+    return {}, lineas, 0
+
+
+@dataclass
+class Articulo:
+    clave: str
+    etiqueta: str  # como aparece: "Artículo 17-A."
+    texto: str  # cuerpo sin el encabezado
+
+
+def articulos_de_ley(texto: str) -> tuple[dict, list[Articulo]]:
+    """Artículos del cuerpo de la ley (sin transitorios), en orden."""
+    front, lineas, inicio = separar_front_matter(texto)
+    encabezados: list[tuple[int, int, str]] = []
+    for i in range(inicio, len(lineas)):
+        if lineas[i].startswith("#") and (m := ENCABEZADO.match(lineas[i])):
+            encabezados.append((i, len(m[1]), m[2]))
+    fin_cuerpo = len(lineas)
+    for i, nivel, txt in encabezados:
+        if nivel >= 2 and ENCABEZADO_TRANSITORIOS.match(txt):
+            fin_cuerpo = i
+            break
+    cuerpo = [h for h in encabezados if h[0] < fin_cuerpo]
+    salida: list[Articulo] = []
+    vistos: set[str] = set()
+    for n, (i, nivel, txt) in enumerate(cuerpo):
+        if nivel < 2 or not ENCABEZADO_ARTICULO.match(txt):
+            continue
+        etiqueta = leer_etiqueta(txt)
+        if etiqueta is None:
+            continue
+        hasta = cuerpo[n + 1][0] if n + 1 < len(cuerpo) else fin_cuerpo
+        cuerpo_txt = "\n".join(lineas[i + 1 : hasta]).strip()
+        claves = [etiqueta.clave]
+        if etiqueta.ultimo and not etiqueta.sufijo and etiqueta.ultimo - etiqueta.numero < 50:
+            # "Artículos 133 a 135. (Se derogan)": cada número del rango.
+            claves = [str(k) for k in range(etiqueta.numero, etiqueta.ultimo + 1)]
+        for clave in claves:
+            if clave in vistos:
+                continue
+            vistos.add(clave)
+            salida.append(Articulo(clave=clave, etiqueta=txt, texto=cuerpo_txt))
+    return front, salida
+
+
+def quitar_notas(texto: str) -> str:
+    """Texto sin las notas editoriales en cursivas, con espacios normalizados."""
+    lineas = [ln for ln in texto.splitlines() if not NOTA.match(ln.strip())]
+    return normalizar_espacios(" ".join(lineas))
+
+
+def esta_derogado(texto: str) -> bool:
+    """``Se deroga.``, ``(Se deroga)``, ``Derogado.``, ``(Derogada)``."""
+    t = doblar(quitar_notas(texto)).strip()
+    t = re.sub(r"^[a-z]{1,6}[.)]\s*|^[ivxlc]+\.\s*", "", t) if len(t) < 80 else t
+    return len(t) < 60 and t.lstrip("(").startswith(("se deroga", "derogad"))
+
+
+# ---------------------------------------------------------- fracciones e incisos
+
+_FRACCION = re.compile(
+    r"^([IVXLC]+)(\s+(?:[Bb]is|BIS|[Tt]er|TER|[Qq]u[aá]ter|QU[AÁ]TER))?\s*\.(?:-)?\s*(.*)$"
+)
+_INCISO = re.compile(r"^([a-zñ])\)\s*(.*)$")
+_APARTADO = re.compile(r"^([A-Z])[.)]\s+(.*)$")
+
+
+def apartado(texto: str, letra: str) -> str | None:
+    """Segmento del apartado ``letra`` (``A.``, ``B.``) del artículo, o None."""
+    letra = letra.upper()
+    lineas = texto.splitlines()
+    inicio = None
+    for i, ln in enumerate(lineas):
+        m = _APARTADO.match(ln.strip())
+        if not m:
+            continue
+        if inicio is None and m[1] == letra:
+            inicio = i
+        elif inicio is not None and m[1] == chr(ord(letra) + 1):
+            return "\n".join(lineas[inicio:i])
+    return "\n".join(lineas[inicio:]) if inicio is not None else None
+
+
+def fracciones(texto: str) -> dict[str, str]:
+    """Fracciones del texto, en orden: ``{"i": "...", "ii": "...", "xv-bis": "..."}``.
+
+    Se recorren en secuencia (I, II, III...) para no confundir un apartado ``C.``
+    o una línea suelta con una fracción. Se tolera un salto de un número, porque
+    el texto oficial a veces trae erratas (el art. 123, apartado B, tiene una
+    fracción «XI (sic 05-12-1960).» donde va la IX).
+    """
+    salida: dict[str, list[str]] = {}
+    esperado = 1
+    actual: str | None = None
+    for ln in texto.splitlines():
+        m = _FRACCION.match(ln.strip())
+        if m:
+            valor = romano_a_entero(m[1])
+            if valor is not None and esperado <= valor <= esperado + 1 and not m[2]:
+                actual = m[1].lower()
+                salida[actual] = [ln]
+                esperado = valor + 1
+                continue
+            if valor == esperado - 1 and m[2] and actual:
+                actual = f"{m[1].lower()}-{doblar(m[2].strip())}"
+                salida[actual] = [ln]
+                continue
+        if actual is not None:
+            salida[actual].append(ln)
+    return {k: "\n".join(v).strip() for k, v in salida.items()}
+
+
+_LETRAS = "abcdefghijklmnñopqrstuvwxyz"
+
+
+def incisos(texto: str) -> dict[str, str]:
+    """Incisos ``a)``, ``b)``... de la primera lista del texto."""
+    salida: dict[str, list[str]] = {}
+    actual: str | None = None
+    for ln in texto.splitlines():
+        m = _INCISO.match(ln.strip())
+        if m:
+            pos = _LETRAS.index(m[1])
+            previo = _LETRAS.index(actual) if actual else -1
+            if pos == previo + 1 or (pos == previo + 2 and _LETRAS[previo + 1] == "ñ"):
+                actual = m[1]
+                salida[actual] = [ln]
+                continue
+            if m[1] == "a" and actual:
+                break  # empieza otra lista de incisos
+        if actual is not None:
+            salida[actual].append(ln)
+    return {k: "\n".join(v).strip() for k, v in salida.items()}

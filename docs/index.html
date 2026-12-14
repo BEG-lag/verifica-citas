@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>verifica-citas · linter de citas legales mexicanas</title>
+<meta name="description" content="Pega un escrito, dictamen o contrato y verifica cada cita a la ley federal mexicana contra el historial de leyes-mx, en cualquier fecha. Corre en tu navegador: el texto no sale de tu equipo.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/pivotek-isotipo-naranja.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker"><b>verifica-citas</b><a class="pvk" href="https://pivotek.mx" title="PIVOTEK"><img class="pvk-logo" src="assets/pivotek-logotipo-naranja.svg" alt="PIVOTEK" width="90" height="34"><img class="pvk-iso" src="assets/pivotek-isotipo-naranja.svg" alt="PIVOTEK" width="21" height="24"></a><span class="kicker-txt">· linter de citas legales</span></div>
+    <h1>verifica<span>-</span>citas</h1>
+    <p class="tag">¿Sigue vigente el artículo que citas?</p>
+    <p class="lede">Pega un escrito, dictamen o contrato. Cada cita del tipo <code>art. 17-A del CFF</code>, <code>artículos 14 y 16 constitucionales</code> o <code>fracción VIII del art. 14 de la LFDA</code> se compara con el historial de <a href="https://github.com/BEG-lag/leyes-mx">leyes-mx</a> en la fecha que indiques: vigente, reformado después, derogado, inexistente o fuera del corpus, con el texto del artículo al lado.</p>
+    <p class="privado"><span class="candado" aria-hidden="true">●</span> El texto no sale de tu navegador. La página sólo descarga los índices públicos de las leyes que citas; su política de seguridad (CSP) bloquea cualquier envío a otro sitio.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="entrada" aria-label="Texto a revisar">
+    <div class="barra">
+      <label class="archivo">
+        <input type="file" id="archivo" accept=".txt,.md,.docx,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+        <span>Abrir .docx, .md o .txt</span>
+      </label>
+      <button type="button" id="ejemplo" class="sec">Cargar ejemplo</button>
+      <button type="button" id="limpiar" class="sec">Limpiar</button>
+    </div>
+    <label for="texto" class="sr">Texto</label>
+    <textarea id="texto" spellcheck="false" placeholder="Pega aquí tu escrito. Por ejemplo: Con fundamento en los artículos 14 y 16 constitucionales y en el artículo 15-A de la LFT…"></textarea>
+    <div class="opciones">
+      <label>Fecha de referencia
+        <input type="date" id="fecha">
+      </label>
+      <label>Ley por omisión <small>(para «esta Ley»)</small>
+        <select id="omision"><option value="">Ninguna</option></select>
+      </label>
+      <button type="button" id="verificar" class="pri">Verificar citas</button>
+    </div>
+    <p id="estado-carga" class="nota" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="resultados" class="resultados" aria-label="Resultados" hidden>
+    <div id="resumen" class="resumen"></div>
+    <div class="vista">
+      <div>
+        <h2>Texto con citas marcadas</h2>
+        <div id="marcado" class="marcado"></div>
+      </div>
+      <div>
+        <h2>Citas</h2>
+        <ol id="lista" class="lista"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="ayuda">
+    <h2>Qué significa cada estado</h2>
+    <dl class="leyenda">
+      <div><dt><span class="chip vigente">Existe y vigente</span></dt><dd>El artículo (o la fracción citada) existe en la fecha y su texto no ha cambiado desde entonces.</dd></div>
+      <div><dt><span class="chip reformado">Reformado después</span></dt><dd>Existía en la fecha, pero una versión posterior cambió su texto o lo derogó. Revisa si tu cita debe actualizarse.</dd></div>
+      <div><dt><span class="chip derogado">Derogado</span></dt><dd>En la fecha dice «Se deroga» o ya no aparece en la ley.</dd></div>
+      <div><dt><span class="chip no_existe">No existe</span></dt><dd>La ley no tiene ese artículo, apartado o fracción en la fecha. Suele ser una errata de número o de ley.</dd></div>
+      <div><dt><span class="chip no_cubierta">Ley no cubierta</span></dt><dd>La ley no está en el corpus (36 leyes federales), es local, es un reglamento, o no hay versión archivada para esa fecha.</dd></div>
+      <div><dt><span class="chip sin_ley">Ley no identificada</span></dt><dd>La cita no dice de qué ley es («de esta Ley», «del artículo 5»). Elige una ley por omisión.</dd></div>
+    </dl>
+    <h2>Límites</h2>
+    <ul>
+      <li>Compara contra <a href="https://github.com/BEG-lag/leyes-mx">leyes-mx</a>: 36 leyes federales, con historia donde el Internet Archive guardó copias. Entre dos versiones archivadas puede haber reformas sin copia propia; la página lo avisa.</li>
+      <li>La fecha es la de publicación en el DOF, no la de entrada en vigor; los transitorios no se verifican.</li>
+      <li>Los párrafos se muestran pero no se verifican por separado; las fracciones, incisos y apartados sí.</li>
+      <li>Es un linter: encuentra lo que reconoce. Lee el <a href="https://github.com/BEG-lag/verifica-citas#how-well-it-works">conjunto de prueba y su tasa de detección</a>.</li>
+    </ul>
+    <p class="aviso"><b>Aviso.</b> No oficial. No constituye opinión legal ni asesoría de ningún tipo. Sólo el Diario Oficial de la Federación es fuente auténtica; valida cualquier conclusión contra la publicación oficial y con la autoridad competente.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p id="datos-info">Datos de leyes-mx.</p>
+    <p><a href="https://github.com/BEG-lag/verifica-citas">Código en GitHub</a> (MIT) · también como librería y CLI en Python · hecho por <a href="https://pivotek.mx">PIVOTEK</a> · Benjamín Esponda García</p>
+  </div>
+</footer>
+</body>
+</html>

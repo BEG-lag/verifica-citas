@@ -1,0 +1,664 @@
+"""Detección de citas legales en texto libre.
+
+Reconoce, entre otras, estas formas:
+
+    art. 17-A del CFF
+    artículos 14 y 16 constitucionales
+    el 27 constitucional
+    fracción VIII del art. 14 de la LFDA
+    artículo 123, apartado A, fracción IV, de la Constitución
+    artículos 1o. a 5o. de la LGSM
+    artículos 5 de la LFT y 14 del CFF
+    artículo 42 del mismo ordenamiento
+
+La búsqueda corre sobre el texto *doblado* (minúsculas, sin acentos, misma
+longitud; ver ``texto.doblar``) y las abreviaturas se comparan sobre el texto
+original, porque ahí sí importan las mayúsculas. Cada cita sale con su
+posición en el texto original.
+
+``docs/verifica.js`` implementa las mismas reglas para el sitio web; las
+pruebas corren el mismo conjunto de casos contra las dos implementaciones.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+
+from .articulos import SUFIJOS, Etiqueta
+from .leyes import Catalogo, Ley, catalogo
+from .texto import doblar, entero_a_romano, romano_a_entero
+
+_SUF = "|".join(sorted(SUFIJOS, key=lambda s: (-len(s), s)))
+
+ANCLA = re.compile(r"(?<![a-zñ])(?:articulos?|arts?\.?|numerales?|preceptos?)\s*(?=\d)")
+ETIQUETA = re.compile(
+    r"(\d{1,4})(?![\d])(?![.,]\d)(o\.?(?![a-zñ]))?(?:\s?-\s?([a-zñ])(?![a-zñ0-9]))?"
+    rf"((?:\s+(?:{_SUF})(?:\s?\d{{1,2}}(?!\d))?(?![a-zñ]))*)(?!\s*%|[a-zñ/])\.?"
+)
+RANGO = re.compile(r"\s+(?:a|al)\s+(?=\d)")
+SEPARADOR = re.compile(
+    r"\s*[,;]\s*(?:y\s+|e\s+)?(?:(?:el|los|del|al)\s+)?(?:(?:articulos?|arts?\.?|numerales?)\s*)?(?=\d)"
+    r"|\s*,?\s+(?:y|e)\s+(?:(?:el|los|del|al)\s+)?(?:(?:articulos?|arts?\.?|numerales?)\s*)?(?=\d)"
+)
+CONTINUA = re.compile(
+    r"\s*[,;]?\s*(?:y|e|asi\s+como|o)?\s*(?:(?:el|los|del|al|en\s+el|en\s+los)\s+)?"
+    r"(?:(?:articulos?|arts?\.?|numerales?)\s*)?(?=\d)"
+)
+
+_ORDINALES = (
+    "primer|primero|segundo|tercer|tercero|cuarto|quinto|sexto|septimo|octavo|noveno|decimo"
+    "|ultimo|penultimo"
+)
+_ORD_FRACCION = (
+    "primera|segunda|tercera|cuarta|quinta|sexta|septima|octava|novena|decima"
+    "|undecima|duodecima|decimoprimera|decimosegunda|decimotercera|decimocuarta|decimoquinta"
+)
+_LISTA_ROMANOS = (
+    r"(?:[ivxlc]+(?:\s+bis)?|" + _ORD_FRACCION + r")"
+    r"(?:\s*(?:,|y|e|o|a\s+la|a|al)\s*(?:[ivxlc]+(?:\s+bis)?|" + _ORD_FRACCION + r")(?![a-zñ]))*"
+)
+_PARRAFO = (
+    rf"(?:(?:{_ORDINALES})a?\s+parrafo|parrafos?\s+(?:{_ORDINALES}|\d+)"
+    rf"(?:\s*(?:,|y|e)\s*(?:{_ORDINALES})(?![a-zñ]))*)"
+)
+DET_PARRAFO = re.compile(rf"\s*,?\s*{_PARRAFO}(?![a-zñ])")
+DET_APARTADO = re.compile(r"\s*,?\s*apartado\s+([a-z])\)?(?![a-zñ])")
+DET_FRACCION = re.compile(
+    r"\s*,?\s*(?:fracci(?:on|ones)|fracc?\.|frs?\.|bases?)\s*(" + _LISTA_ROMANOS + r")(?![a-zñ])"
+)
+DET_INCISO = re.compile(r"\s*,?\s*incisos?\s+([a-z])\)?(?![a-zñ])")
+DEMAS = re.compile(
+    r"\s*,?\s+(?:y|e)\s+(?:demas|otros|los\s+demas)\s+(?:aplicables|relativos|conducentes|correlativos)"
+    r"|\s*,?\s+y\s+(?:relativos|correlativos|siguientes)(?![a-zñ])"
+)
+
+PREVIO = re.compile(
+    r"(?<![a-zñ])(?:(?:el|la|los|las)\s+)?"
+    rf"(?:(?P<par>{_PARRAFO})\s*,?\s*(?:de\s+la\s+|del\s+)?)?"
+    r"(?:incisos?\s+(?P<inc>[a-z])\)?\s*,?\s*(?:de\s+la\s+)?)?"
+    r"(?:(?:fracci(?:on|ones)|fracc?\.|frs?\.|bases?)\s*"
+    r"(?P<fr>" + _LISTA_ROMANOS + r")\s*,?\s*"
+    r"(?:del\s+apartado\s+(?P<ap1>[a-z])\)?\s*,?\s*)?)?"
+    r"(?:o\s+apartado\s+[a-z]\)?\s*,?\s*)?"
+    r"(?:apartado\s+(?P<ap2>[a-z])\)?\s*,?\s*)?"
+    r"(?:del|de\s+los|de\s+el|de\s+la)\s*$"
+)
+
+LEY_CONSTITUCIONAL = re.compile(r"\s*,?\s*constitucional(?:es)?(?![a-zñ])")
+LEY_DE = re.compile(r"\s*,?\s*(?:de\s+la|del|de\s+los|de\s+las|de\s+el|de)\s+")
+LEY_ESTA = re.compile(
+    r"(?:esta|la\s+presente|el\s+presente|este|presente)\s+"
+    r"(?:ley|codigo|constitucion|ordenamiento|decreto|reglamento)(?![a-zñ])"
+)
+LEY_ANTERIOR = re.compile(
+    r"(?:(?:mism[ao]|citad[ao]|propi[ao]|referid[ao]|aludid[ao]|invocad[ao]|precitad[ao]"
+    r"|mencionad[ao]|senalad[ao]|indicad[ao]|dich[ao])\s+"
+    r"(?:ley|codigo|ordenamiento|constitucion|cuerpo\s+(?:normativo|legal)|norma|legislacion)"
+    r"|(?:ley|codigo|ordenamiento)\s+(?:en\s+cita|citad[ao]|invocad[ao]|mencionad[ao]"
+    r"|referid[ao]|de\s+la\s+materia))(?![a-zñ])"
+)
+LEY_SOLA = re.compile(r"(?:ley|codigo)(?![a-zñ])")
+LOCAL = re.compile(
+    r"\s*,?\s+(?:del\s+estado|de\s+la\s+ciudad\s+de\s+mexico|para\s+el\s+estado|para\s+la\s+ciudad"
+    r"|del\s+distrito\s+federal|para\s+el\s+distrito\s+federal|de\s+la\s+cdmx|para\s+la\s+cdmx)"
+)
+NOMBRE_GENERICO = re.compile(
+    r"(?P<cab>Ley|LEY|Código|Codigo|CÓDIGO|Reglamento|REGLAMENTO|Constitución|Norma|NOM)"
+    r"(?P<resto>(?:,?\s+(?:[A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÑáéíóúñ-]*|de|del|la|las|los|el|y|e|en|para|sobre"
+    r"|al|a|por|contra|con)(?![\wÁÉÍÓÚÑáéíóúñ]))*)"
+)
+ABREV_DESCONOCIDA = re.compile(r"[LCR][A-Z][A-Za-z]{0,8}(?![A-Za-zÁÉÍÓÚÑáéíóúñ0-9])")
+NO_ES_LEY = re.compile(
+    r"\s*,?\s*(?:de\s+(?:este|esta|la\s+presente|el\s+presente|dich[ao]|l[ao]s?|el)|del(?:\s+presente)?)\s+"
+    r"(?:contrato|convenio|instrumento|acuerdo|anexo|documento|escrito|demanda|contestacion|clausula"
+    r"|capitulo|acta|estatutos?|poder|testamento|escritura|dictamen|informe|oficio|resolucion"
+    r"|sentencia|tesis|jurisprudencia|codigo\s+de\s+etica|manual|politica|programa|proyecto"
+    r"|pliego|anexos|bases|lineamientos|reglas\s+de\s+operacion)(?![a-zñ])"
+)
+HUECO = re.compile(r"^\s*[,;]?\s*(?:(?:y|e|asi\s+como)\s+)?$")
+TRANSITORIO = re.compile(r"\s*,?\s*(?:transitorios?)(?![a-zñ])")
+
+BARE_CONSTITUCIONAL = re.compile(
+    r"(?<![a-zñ0-9.,/$-])(?=\d{1,3}(?:o\.?)?(?:(?:\s*,\s*|\s*,?\s+[ye]\s+)\d{1,3}(?:o\.?)?)*"
+    r"\s+constitucional(?:es)?(?![a-zñ]))"
+)
+
+
+@dataclass
+class LeyCitada:
+    """La ley a la que apunta una cita, tal como se resolvió."""
+
+    tipo: str  # "corpus" | "fuera" | "desconocida" | "sin_ley"
+    escrito: str = ""  # como aparece en el texto: "CFF", "constitucionales"
+    ley: Ley | None = None
+    motivo: str = ""  # para sin_ley y desconocida
+    aviso: str = ""  # aviso de abreviatura ambigua
+
+    @property
+    def slug(self) -> str | None:
+        return self.ley.slug if self.ley else None
+
+
+@dataclass
+class Cita:
+    inicio: int  # posición en el texto original (inicio del grupo de la cita)
+    fin: int
+    texto: str  # el fragmento citado, tal cual
+    articulo: str  # clave: "17-a", "3-bis"
+    etiqueta: str  # "17-A", "3 Bis"
+    ley: LeyCitada
+    fraccion: str | None = None  # en romanos, mayúsculas: "VIII"
+    inciso: str | None = None
+    apartado: str | None = None
+    parrafo: str | None = None  # sólo informativo: no se verifica
+    en_rango: bool = False  # artículo intermedio de "artículos 1 a 5"
+
+    def describir(self) -> str:
+        partes = [f"art. {self.etiqueta}"]
+        if self.apartado:
+            partes.append(f"apartado {self.apartado}")
+        if self.fraccion:
+            partes.append(f"fr. {self.fraccion}")
+        if self.inciso:
+            partes.append(f"inciso {self.inciso})")
+        return ", ".join(partes)
+
+
+@dataclass
+class _Detalles:
+    fracciones: list[str] = field(default_factory=list)
+    inciso: str | None = None
+    apartado: str | None = None
+    parrafo: str | None = None
+
+    def vacio(self) -> bool:
+        return not (self.fracciones or self.inciso or self.apartado or self.parrafo)
+
+    def mezclar(self, otro: _Detalles) -> None:
+        self.fracciones = self.fracciones or otro.fracciones
+        self.inciso = self.inciso or otro.inciso
+        self.apartado = self.apartado or otro.apartado
+        self.parrafo = self.parrafo or otro.parrafo
+
+
+@dataclass
+class _Item:
+    etiqueta: Etiqueta
+    inicio: int
+    fin: int
+    detalles: _Detalles
+    rango_al_siguiente: bool = False
+
+
+@dataclass
+class _Grupo:
+    inicio: int
+    fin: int
+    items: list[_Item]
+    ley: tuple[str, object, str] | None  # (tipo, valor, escrito)
+    transitorio: bool = False
+
+
+_ORD_VALOR = {
+    "primera": 1,
+    "segunda": 2,
+    "tercera": 3,
+    "cuarta": 4,
+    "quinta": 5,
+    "sexta": 6,
+    "septima": 7,
+    "octava": 8,
+    "novena": 9,
+    "decima": 10,
+    "undecima": 11,
+    "duodecima": 12,
+    "decimoprimera": 11,
+    "decimosegunda": 12,
+    "decimotercera": 13,
+    "decimocuarta": 14,
+    "decimoquinta": 15,
+}
+
+
+def _valor(parte: str) -> int | None:
+    return _ORD_VALOR.get(parte) or romano_a_entero(parte)
+
+
+def _romanos(texto: str) -> list[str]:
+    """``viii`` -> ["VIII"]; ``i a x`` -> ["I", ..., "X"]; ``segunda`` -> ["II"]."""
+    salida: list[str] = []
+    rango = False
+    for parte in re.split(r"\s*(,|\by\b|\be\b|\bo\b|\ba\s+la\b|\ba\b|\bal\b)\s*", texto):
+        parte = parte.strip()
+        if parte in ("a", "al") or parte.startswith("a "):
+            rango = True
+            continue
+        if not parte or parte in (",", "y", "e", "o"):
+            continue
+        bis = ""
+        if parte.endswith(" bis"):
+            parte, bis = parte[:-4].strip(), " Bis"
+        valor = _valor(parte)
+        if valor is None:
+            continue
+        if rango and salida and not bis and " " not in salida[-1]:
+            inicio = romano_a_entero(salida[-1].lower()) or 0
+            salida += [entero_a_romano(n) for n in range(inicio + 1, valor) if valor - inicio <= 40]
+        rango = False
+        salida.append(entero_a_romano(valor) + bis)
+    return salida
+
+
+def _leer_detalles(f: str, o: str, pos: int) -> tuple[_Detalles, int]:
+    d = _Detalles()
+    while True:
+        if m := DET_FRACCION.match(f, pos):
+            romanos = _romanos(m[1])
+            if not romanos or d.fracciones:
+                break
+            d.fracciones = romanos
+        elif m := DET_APARTADO.match(f, pos):
+            if d.apartado:
+                break
+            d.apartado = m[1].upper()
+        elif m := DET_INCISO.match(f, pos):
+            if d.inciso:
+                break
+            d.inciso = m[1]
+        elif m := DET_PARRAFO.match(f, pos):
+            if d.parrafo:
+                break
+            d.parrafo = o[m.start() : m.end()].strip(" ,")
+        else:
+            break
+        pos = m.end()
+    return d, pos
+
+
+def _etiqueta(m: re.Match) -> Etiqueta:
+    sufijo: list[str] = []
+    if m[3]:
+        sufijo.append(m[3])
+    for token in (m[4] or "").split():
+        if token.isdigit() and sufijo:
+            sufijo.append(token)
+        elif token in SUFIJOS:
+            sufijo.append(SUFIJOS[token])
+        else:  # "bis1"
+            mm = re.match(r"([a-z]+)(\d)$", token)
+            if mm and mm[1] in SUFIJOS:
+                sufijo += [SUFIJOS[mm[1]], mm[2]]
+    return Etiqueta(numero=int(m[1]), sufijo=tuple(sufijo))
+
+
+def _leer_ley(
+    f: str, o: str, pos: int, cat: Catalogo
+) -> tuple[tuple[str, object, str], int] | None:
+    if m := LEY_CONSTITUCIONAL.match(f, pos):
+        return ("ley", cat.por_slug["cpeum"], o[m.start() : m.end()].strip(" ,")), m.end()
+    m = LEY_DE.match(f, pos)
+    if not m:
+        return None
+    q = m.end()
+    if mm := LEY_ESTA.match(f, q):
+        return ("esta", None, o[q : mm.end()]), mm.end()
+    # Nombre conocido (el más largo) o abreviatura.
+    por_nombre = cat.por_nombre(f, q)
+    if mm := LEY_ANTERIOR.match(f, q):
+        # "la citada Ley Federal del Trabajo": si sigue un nombre, manda el nombre.
+        nombre_despues = None
+        for salto in re.finditer(r"\s+", f[q : mm.end()]):
+            nombre_despues = cat.por_nombre(f, q + salto.end())
+            if nombre_despues:
+                break
+        if not nombre_despues:
+            return ("anterior", None, o[q : mm.end()]), mm.end()
+        por_nombre = nombre_despues
+    if por_nombre:
+        ley, fin = por_nombre
+        if LOCAL.match(f, fin) and ley.slug:
+            loc = LOCAL.match(f, fin)
+            fin_local = _fin_nombre(o, loc.end())
+            escrito = o[q:fin_local]
+            return ("local", escrito, escrito), fin_local
+        return ("ley", ley, o[q:fin]), fin
+    if ab := cat.por_abreviatura(o, q):
+        ley, fin, escrito = ab
+        return ("ley", ley, escrito), fin
+    if mm := NOMBRE_GENERICO.match(o, q):
+        nombre = _recortar_nombre(o[q : mm.end()])
+        if nombre and nombre.split()[0] in ("Norma", "NOM"):
+            return ("reglamento", nombre, nombre), q + len(nombre)
+        if nombre and len(nombre.split()) >= 2 and any(c.isupper() for c in nombre[3:]):
+            tipo = "reglamento" if doblar(nombre).startswith("reglamento") else "desconocida"
+            if LOCAL.search(doblar(nombre)):
+                tipo = "local"
+            return (tipo, nombre, nombre), q + len(nombre)
+    if mm := ABREV_DESCONOCIDA.match(o, q):
+        return ("abreviatura", mm[0], mm[0]), mm.end()
+    if mm := LEY_SOLA.match(f, q):
+        return ("definida", None, o[q : mm.end()]), mm.end()
+    return None
+
+
+def _fin_nombre(o: str, pos: int) -> int:
+    m = re.match(
+        r"(?:\s+(?:[A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÑáéíóúñ]*|de|del|la|y)(?![\wÁÉÍÓÚÑáéíóúñ]))*", o[pos:]
+    )
+    texto = o[pos : pos + (m.end() if m else 0)]
+    recorte = _recortar_nombre("x" + texto)[1:]
+    return pos + len(recorte)
+
+
+_CONECTORES = {"de", "del", "la", "las", "los", "el", "y", "e", "en", "para", "sobre", "al", "a"}
+_CONECTORES |= {"por", "contra", "con"}
+
+
+def _recortar_nombre(nombre: str) -> str:
+    palabras = nombre.rstrip(" ,").split(" ")
+    while palabras and (palabras[-1] in _CONECTORES or not palabras[-1]):
+        palabras.pop()
+    return " ".join(palabras).rstrip(",")
+
+
+def _leer_grupo(f: str, o: str, pos: int, cat: Catalogo) -> _Grupo | None:
+    items: list[_Item] = []
+    inicio = pos
+    while True:
+        m = ETIQUETA.match(f, pos)
+        if not m:
+            break
+        item = _Item(etiqueta=_etiqueta(m), inicio=m.start(), fin=m.end(), detalles=_Detalles())
+        pos = m.end()
+        item.detalles, pos = _leer_detalles(f, o, pos)
+        items.append(item)
+        if r := RANGO.match(f, pos):
+            item.rango_al_siguiente = True
+            pos = r.end()
+            continue
+        if s := SEPARADOR.match(f, pos):
+            # No partir "artículo 5, y de la ley" ni comerse un número que no es artículo.
+            if ETIQUETA.match(f, s.end()):
+                pos = s.end()
+                continue
+        break
+    if not items:
+        return None
+    if items[-1].rango_al_siguiente:
+        items[-1].rango_al_siguiente = False
+    if d := DEMAS.match(f, pos):
+        pos = d.end()
+    if NO_ES_LEY.match(f, pos):
+        return None
+    transitorio = bool(TRANSITORIO.match(f, pos))
+    ley = _leer_ley(f, o, pos, cat)
+    fin = items[-1].fin
+    if ley:
+        ley, pos = ley
+        fin = pos
+        despues, pos2 = _leer_detalles(f, o, pos)
+        if not despues.vacio() and len(items) == 1:
+            items[0].detalles.mezclar(despues)
+            fin = pos2
+    else:
+        fin = pos  # incluye detalles sueltos al final ("artículo 14, fracción II")
+    return _Grupo(inicio=inicio, fin=fin, items=items, ley=ley, transitorio=transitorio)
+
+
+_SUSTANTIVO = re.compile(r"(ley|codigo|constitucion)")
+
+
+def _encaja(sustantivo: str | None, cita: LeyCitada) -> bool:
+    if not sustantivo:
+        return True
+    nombre = doblar(cita.ley.nombre if cita.ley else cita.escrito)
+    if sustantivo == "constitucion":
+        return cita.slug == "cpeum" or nombre.startswith("constitucion")
+    return nombre.startswith(sustantivo)
+
+
+class _Contexto:
+    """Resuelve la ley de cada grupo; «del mismo ordenamiento» mira hacia atrás."""
+
+    def __init__(self, ley_por_omision: Ley | None, menciones: list[tuple[int, LeyCitada]]) -> None:
+        self.por_omision = ley_por_omision
+        self.historia = list(menciones)  # (posición final, ley), en cualquier orden
+
+    def _anterior(self, pos: int, sustantivo: str | None) -> LeyCitada | None:
+        mejor: tuple[int, LeyCitada] | None = None
+        for fin, cita in self.historia:
+            if fin <= pos and _encaja(sustantivo, cita) and (mejor is None or fin > mejor[0]):
+                mejor = (fin, cita)
+        return mejor[1] if mejor else None
+
+    def resolver(self, spec: tuple[str, object, str] | None, pos: int, fin: int) -> LeyCitada:
+        if spec is None:
+            if self.por_omision:
+                return LeyCitada(tipo=_tipo(self.por_omision), ley=self.por_omision)
+            return LeyCitada(tipo="sin_ley", motivo="La cita no dice de qué ley es.")
+        tipo, valor, escrito = spec
+        if tipo == "ley":
+            assert isinstance(valor, Ley)
+            aviso = valor.avisos_abreviatura.get(escrito, "")
+            r = LeyCitada(tipo=_tipo(valor), escrito=escrito, ley=valor, aviso=aviso)
+            self.historia.append((fin, r))
+            return r
+        if tipo == "anterior":
+            m = _SUSTANTIVO.search(doblar(escrito))
+            base = self._anterior(pos, m[1] if m else None)
+            if base:
+                return LeyCitada(
+                    tipo=base.tipo,
+                    escrito=escrito,
+                    ley=base.ley,
+                    motivo=base.motivo,
+                    aviso=base.aviso,
+                )
+            if self.por_omision:
+                return LeyCitada(
+                    tipo=_tipo(self.por_omision), escrito=escrito, ley=self.por_omision
+                )
+            return LeyCitada(
+                tipo="sin_ley",
+                escrito=escrito,
+                motivo=f"«{escrito}» no tiene una ley anterior a la cual referirse.",
+            )
+        if tipo in ("esta", "definida"):
+            if self.por_omision:
+                return LeyCitada(
+                    tipo=_tipo(self.por_omision), escrito=escrito, ley=self.por_omision
+                )
+            return LeyCitada(
+                tipo="sin_ley",
+                escrito=escrito,
+                motivo=f"«{escrito}» depende del documento; indica la ley por omisión para verificarla.",
+            )
+        motivos = {
+            "local": "Parece una ley o código local; el corpus sólo tiene leyes federales.",
+            "reglamento": "Reglamentos y normas no están en el corpus, que sólo tiene leyes.",
+            "desconocida": "Ley no reconocida.",
+            "abreviatura": "Abreviatura no reconocida.",
+        }
+        r = LeyCitada(tipo="desconocida", escrito=escrito, motivo=motivos[tipo])
+        self.historia.append((fin, r))
+        return r
+
+
+def _menciones(f: str, o: str, cat: Catalogo) -> list[tuple[int, LeyCitada]]:
+    """Nombres de leyes que aparecen en el texto aunque no acompañen a una cita."""
+    salida: list[tuple[int, LeyCitada]] = []
+    for m in cat.patron_nombres().finditer(f):
+        if not o[m.start()].isupper():
+            continue  # "la constitución de la sociedad" no es la Constitución
+        ley = cat.por_nombre(f, m.start())
+        if ley:
+            salida.append(
+                (m.end(), LeyCitada(tipo=_tipo(ley[0]), escrito=o[m.start() : m.end()], ley=ley[0]))
+            )
+    for m in cat.patron_abreviaturas().finditer(o):
+        ley = cat.abreviaturas.get(m[0])
+        if ley:
+            salida.append((m.end(), LeyCitada(tipo=_tipo(ley), escrito=m[0], ley=ley)))
+    return salida
+
+
+def _tipo(ley: Ley) -> str:
+    return "corpus" if ley.en_corpus else "fuera"
+
+
+def extraer(
+    texto: str, *, ley_por_omision: str | None = None, cat: Catalogo | None = None
+) -> list[Cita]:
+    """Todas las citas a artículos de ``texto``, en orden de aparición.
+
+    ``ley_por_omision`` (slug o abreviatura) resuelve las citas sin ley o con
+    «esta Ley», «la Ley»; sin ella, esas citas salen como ``sin_ley``.
+    """
+    cat = cat or catalogo()
+    omision = None
+    if ley_por_omision:
+        omision = cat.por_slug.get(ley_por_omision.lower()) or cat.abreviaturas.get(ley_por_omision)
+    f = doblar(texto)
+    ctx = _Contexto(omision, _menciones(f, texto, cat))
+    grupos: list[tuple[int, _Grupo, _Detalles, int]] = []  # (inicio visible, grupo, previos, ...)
+    ocupado_hasta = -1
+
+    candidatos: list[tuple[int, int, str]] = []  # (pos, pos_tras_ancla, tipo)
+    for m in ANCLA.finditer(f):
+        candidatos.append((m.start(), m.end(), "ancla"))
+    for m in BARE_CONSTITUCIONAL.finditer(f):
+        candidatos.append((m.start(), m.start(), "bare"))
+    candidatos.sort()
+
+    for inicio, pos, tipo in candidatos:
+        if inicio < ocupado_hasta:
+            continue
+        grupo = _leer_grupo(f, texto, pos, cat)
+        if grupo is None:
+            continue
+        if tipo == "bare" and not (grupo.ley and doblar(grupo.ley[2]).startswith("constitucional")):
+            continue
+        previos = _Detalles()
+        inicio_visible = inicio if tipo == "ancla" else grupo.inicio
+        if tipo == "ancla":
+            ventana = f[max(0, inicio - 160) : inicio]
+            if mp := PREVIO.search(ventana):
+                if mp["fr"] or mp["inc"] or mp["ap1"] or mp["ap2"] or mp["par"]:
+                    previos.fracciones = _romanos(mp["fr"]) if mp["fr"] else []
+                    previos.inciso = mp["inc"]
+                    previos.apartado = (mp["ap1"] or mp["ap2"] or "").upper() or None
+                    base = max(0, inicio - 160)
+                    previos.parrafo = (
+                        texto[base + mp.start("par") : base + mp.end("par")] if mp["par"] else None
+                    )
+                    inicio_visible = max(0, inicio - 160) + mp.start()
+                    inicio_visible += len(ventana[mp.start() :]) - len(
+                        ventana[mp.start() :].lstrip()
+                    )
+        grupos.append((inicio_visible, grupo, previos, 0))
+        ocupado_hasta = grupo.fin
+        # Continuaciones: "artículos 5 de la LFT y 14 del CFF".
+        while grupo.ley is not None:
+            c = CONTINUA.match(f, grupo.fin)
+            if not c:
+                break
+            siguiente = _leer_grupo(f, texto, c.end(), cat)
+            if siguiente is None or siguiente.ley is None:
+                break
+            grupos.append((siguiente.inicio, siguiente, _Detalles(), 0))
+            ocupado_hasta = siguiente.fin
+            grupo = siguiente
+
+    # "el párrafo quinto del artículo 25, los párrafos sexto y séptimo del artículo 27 y el
+    # párrafo cuarto del artículo 28 de la Constitución": la ley del último grupo vale para
+    # los anteriores si entre ellos sólo hay conectores.
+    for k in range(len(grupos) - 2, -1, -1):
+        actual, siguiente = grupos[k][1], grupos[k + 1]
+        if actual.ley is None and siguiente[1].ley is not None and not actual.transitorio:
+            hueco = f[actual.fin : siguiente[0]]
+            if HUECO.match(hueco):
+                actual.ley = siguiente[1].ley
+
+    citas: list[Cita] = []
+    for inicio_visible, grupo, previos, _ in grupos:
+        if grupo.transitorio:
+            continue
+        ley = ctx.resolver(grupo.ley, grupo.inicio, grupo.fin)
+        fragmento = texto[inicio_visible : grupo.fin]
+        for i, item in enumerate(grupo.items):
+            detalles = _Detalles(
+                fracciones=list(item.detalles.fracciones),
+                inciso=item.detalles.inciso,
+                apartado=item.detalles.apartado,
+                parrafo=item.detalles.parrafo,
+            )
+            if len(grupo.items) == 1:
+                detalles.mezclar(previos)
+            etiquetas = [(item.etiqueta, False)]
+            if item.rango_al_siguiente and i + 1 < len(grupo.items):
+                sig = grupo.items[i + 1].etiqueta
+                a, b = item.etiqueta, sig
+                if not a.sufijo and not b.sufijo and 0 < b.numero - a.numero <= 30:
+                    etiquetas += [(Etiqueta(numero=n), True) for n in range(a.numero + 1, b.numero)]
+            for etiqueta, en_rango in etiquetas:
+                for fr in detalles.fracciones or [None]:
+                    citas.append(
+                        Cita(
+                            inicio=inicio_visible,
+                            fin=grupo.fin,
+                            texto=fragmento,
+                            articulo=etiqueta.clave,
+                            etiqueta=etiqueta.texto,
+                            ley=ley,
+                            fraccion=fr,
+                            inciso=detalles.inciso if not en_rango else None,
+                            apartado=detalles.apartado if not en_rango else None,
+                            parrafo=detalles.parrafo if not en_rango else None,
+                            en_rango=en_rango,
+                        )
+                    )
+    return citas
+
+
+def patrones() -> dict:
+    """Las expresiones regulares y constantes del extractor, para el sitio web.
+
+    ``docs/verifica.js`` las compila tal cual (cambiando ``(?P<`` por ``(?<``), de
+    modo que el navegador y Python reconocen exactamente las mismas citas.
+    """
+    nombres = [
+        "ANCLA",
+        "ETIQUETA",
+        "RANGO",
+        "SEPARADOR",
+        "CONTINUA",
+        "DET_PARRAFO",
+        "DET_APARTADO",
+        "DET_FRACCION",
+        "DET_INCISO",
+        "DEMAS",
+        "PREVIO",
+        "LEY_CONSTITUCIONAL",
+        "LEY_DE",
+        "LEY_ESTA",
+        "LEY_ANTERIOR",
+        "LEY_SOLA",
+        "LOCAL",
+        "NOMBRE_GENERICO",
+        "ABREV_DESCONOCIDA",
+        "NO_ES_LEY",
+        "HUECO",
+        "TRANSITORIO",
+        "BARE_CONSTITUCIONAL",
+    ]
+    from .leyes import _TOKEN_ABREV
+
+    regex = {n: globals()[n].pattern.replace("(?P<", "(?<") for n in nombres}
+    regex["TOKEN_ABREV"] = _TOKEN_ABREV.pattern
+    return {
+        "regex": regex,
+        "sufijos": SUFIJOS,
+        "ordinales_fraccion": _ORD_VALOR,
+        "conectores": sorted(_CONECTORES),
+    }

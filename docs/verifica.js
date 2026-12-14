@@ -1,0 +1,790 @@
+// verifica-citas en el navegador: extractor y verificador de citas legales.
+//
+// Es un port de src/verifica_citas/{texto,articulos,leyes,extraer,verificar}.py.
+// Las expresiones regulares NO se copian a mano: vienen de data/patrones.json, que
+// genera Python, así que las dos implementaciones reconocen las mismas citas. Las
+// pruebas (tests/js/evaluar.mjs) corren el mismo conjunto de casos en ambas.
+//
+// Todo corre en el navegador: el texto nunca sale de la página. Sólo se descargan
+// los índices de las leyes citadas (data/leyes/<slug>.json), que son públicos.
+
+// ------------------------------------------------------------------ texto
+
+const ACENTOS = {
+  "á": "a", "é": "e", "í": "i", "ó": "o", "ú": "u", "ü": "u",
+  "à": "a", "è": "e", "ì": "i", "ò": "o", "ù": "u",
+  "\u00a0": " ", "\u202f": " ", "\u2009": " ",
+  "\u2011": "-", "\u2013": "-", "\u2014": "-", "\u2010": "-",
+  "º": "o", "°": "o", "ª": "a",
+};
+
+export function doblar(texto) {
+  // Por unidades de código de JS: la salida tiene la misma longitud que la entrada.
+  let out = "";
+  for (let i = 0; i < texto.length; i++) {
+    const c = texto[i];
+    let bajo = c.toLowerCase();
+    if (bajo.length !== 1) bajo = c;
+    out += ACENTOS[bajo] ?? bajo;
+  }
+  return out;
+}
+
+export function normalizarEspacios(t) {
+  return t.replace(/\s+/g, " ").trim();
+}
+
+const ROMANOS = { i: 1, v: 5, x: 10, l: 50, c: 100 };
+
+export function enteroARomano(n) {
+  const pares = [[100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
+  let s = "";
+  for (const [v, l] of pares) while (n >= v) { s += l; n -= v; }
+  return s;
+}
+
+export function romanoAEntero(r) {
+  r = r.toLowerCase();
+  if (!r || [...r].some((c) => !(c in ROMANOS))) return null;
+  let total = 0;
+  for (let i = 0; i < r.length; i++) {
+    const v = ROMANOS[r[i]];
+    if (i + 1 < r.length && ROMANOS[r[i + 1]] > v) total -= v; else total += v;
+  }
+  return enteroARomano(total).toLowerCase() === r ? total : null;
+}
+
+const esLetraONumero = (c) => /[\p{L}\p{N}]/u.test(c);
+const esMayuscula = (c) => c !== c.toLowerCase() && c === c.toUpperCase();
+
+// -------------------------------------------------------------- artículos
+
+const NOTA = /^\*(?!\*)(.+?)\*$/;
+
+export function quitarNotas(texto) {
+  const lineas = texto.split("\n").filter((ln) => !NOTA.test(ln.trim()));
+  return normalizarEspacios(lineas.join(" "));
+}
+
+export function estaDerogado(texto) {
+  let t = doblar(quitarNotas(texto)).trim();
+  if (t.length < 80) t = t.replace(/^[a-z]{1,6}[.)]\s*|^[ivxlc]+\.\s*/, "");
+  if (t.length >= 60) return false;
+  t = t.replace(/^\(+/, "");
+  return t.startsWith("se deroga") || t.startsWith("derogad");
+}
+
+const FRACCION = /^([IVXLC]+)(\s+(?:[Bb]is|BIS|[Tt]er|TER|[Qq]u[aá]ter|QU[AÁ]TER))?\s*\.(?:-)?\s*(.*)$/;
+const INCISO = /^([a-zñ])\)\s*(.*)$/;
+const APARTADO = /^([A-Z])[.)]\s+(.*)$/;
+const LETRAS = "abcdefghijklmnñopqrstuvwxyz";
+
+export function apartado(texto, letra) {
+  letra = letra.toUpperCase();
+  const siguiente = String.fromCharCode(letra.charCodeAt(0) + 1);
+  const lineas = texto.split("\n");
+  let inicio = null;
+  for (let i = 0; i < lineas.length; i++) {
+    const m = APARTADO.exec(lineas[i].trim());
+    if (!m) continue;
+    if (inicio === null && m[1] === letra) inicio = i;
+    else if (inicio !== null && m[1] === siguiente) return lineas.slice(inicio, i).join("\n");
+  }
+  return inicio !== null ? lineas.slice(inicio).join("\n") : null;
+}
+
+export function fracciones(texto) {
+  const salida = new Map();
+  let esperado = 1;
+  let actual = null;
+  for (const ln of texto.split("\n")) {
+    const m = FRACCION.exec(ln.trim());
+    if (m) {
+      const valor = romanoAEntero(m[1]);
+      if (valor !== null && valor >= esperado && valor <= esperado + 1 && !m[2]) {
+        actual = m[1].toLowerCase();
+        salida.set(actual, [ln]);
+        esperado = valor + 1;
+        continue;
+      }
+      if (valor === esperado - 1 && m[2] && actual) {
+        actual = `${m[1].toLowerCase()}-${doblar(m[2].trim())}`;
+        salida.set(actual, [ln]);
+        continue;
+      }
+    }
+    if (actual !== null) salida.get(actual).push(ln);
+  }
+  const out = new Map();
+  for (const [k, v] of salida) out.set(k, v.join("\n").trim());
+  return out;
+}
+
+export function incisos(texto) {
+  const salida = new Map();
+  let actual = null;
+  for (const ln of texto.split("\n")) {
+    const m = INCISO.exec(ln.trim());
+    if (m) {
+      const pos = LETRAS.indexOf(m[1]);
+      const previo = actual ? LETRAS.indexOf(actual) : -1;
+      if (pos === previo + 1 || (pos === previo + 2 && LETRAS[previo + 1] === "ñ")) {
+        actual = m[1];
+        salida.set(actual, [ln]);
+        continue;
+      }
+      if (m[1] === "a" && actual) break;
+    }
+    if (actual !== null) salida.get(actual).push(ln);
+  }
+  const out = new Map();
+  for (const [k, v] of salida) out.set(k, v.join("\n").trim());
+  return out;
+}
+
+// ---------------------------------------------------------------- catálogo
+
+export function crearCatalogo(nombresJson) {
+  const nombres = [];
+  const abreviaturas = new Map();
+  const porSlug = new Map();
+  for (const [slug, info] of Object.entries(nombresJson.corpus)) {
+    const ley = { nombre: info.nombres[0], slug, antes: info.antes ?? null, avisos: info.aviso_abreviatura ?? {}, nota: null };
+    porSlug.set(slug, ley);
+    for (const n of info.nombres) nombres.push([doblar(n), ley]);
+    for (const a of info.abreviaturas) abreviaturas.set(a, ley);
+  }
+  for (const info of nombresJson.fuera) {
+    const ley = { nombre: info.nombres[0], slug: null, antes: null, avisos: {}, nota: info.nota ?? null };
+    for (const n of info.nombres) nombres.push([doblar(n), ley]);
+    for (const a of info.abreviaturas) abreviaturas.set(a, ley);
+  }
+  // Orden estable del más largo al más corto, como sorted() de Python.
+  const indexados = nombres.map((par, i) => [par, i]);
+  indexados.sort((a, b) => b[0][0].length - a[0][0].length || a[1] - b[1]);
+  const ordenados = indexados.map(([par]) => par);
+  const escapar = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const patronNombres = new RegExp(`(?<![a-zñ0-9])(?:${ordenados.map(([n]) => escapar(n)).join("|")})(?![a-zñ0-9])`, "gu");
+  const largas = [...abreviaturas.keys()].filter((a) => a.length >= 3).sort((a, b) => b.length - a.length);
+  const patronAbrev = new RegExp(`(?<![A-Za-zÁÉÍÓÚÑáéíóúñ0-9])(?:${largas.map(escapar).join("|")})(?![A-Za-zÁÉÍÓÚÑáéíóúñ0-9])`, "gu");
+  return {
+    nombres: ordenados, abreviaturas, porSlug, patronNombres, patronAbrev,
+    porNombre(doblado, pos) {
+      for (const [nombre, ley] of ordenados) {
+        if (doblado.startsWith(nombre, pos)) {
+          const fin = pos + nombre.length;
+          if (fin >= doblado.length || !esLetraONumero(doblado[fin])) return [ley, fin];
+        }
+      }
+      return null;
+    },
+  };
+}
+
+// --------------------------------------------------------------- extractor
+
+let P = null; // patrones compilados
+let CONST = null;
+
+export function configurar(patronesJson) {
+  CONST = patronesJson;
+  P = {};
+  for (const [k, v] of Object.entries(patronesJson.regex)) {
+    P[k] = new RegExp(v, "uy"); // pegajosa: equivale a re.match(texto, pos)
+    P[k + "_g"] = new RegExp(v, "gu"); // global: finditer / search
+  }
+  P.PREVIO_d = new RegExp(patronesJson.regex.PREVIO, "uyd"); // con índices de grupos
+  P.SUFIJOS = patronesJson.sufijos;
+}
+
+function coincide(nombre, texto, pos) {
+  const re = P[nombre];
+  re.lastIndex = pos;
+  const m = re.exec(texto);
+  return m;
+}
+
+const fin = (m) => m.index + m[0].length;
+
+function valorOrdinal(parte) {
+  return CONST.ordinales_fraccion[parte] ?? romanoAEntero(parte);
+}
+
+function romanos(texto) {
+  const salida = [];
+  let rango = false;
+  for (let parte of texto.split(/\s*(,|\by\b|\be\b|\bo\b|\ba\s+la\b|\ba\b|\bal\b)\s*/u)) {
+    if (parte === undefined) continue;
+    parte = parte.trim();
+    if (parte === "a" || parte === "al" || parte.startsWith("a ")) { rango = true; continue; }
+    if (!parte || [",", "y", "e", "o"].includes(parte)) continue;
+    let bis = "";
+    if (parte.endsWith(" bis")) { parte = parte.slice(0, -4).trim(); bis = " Bis"; }
+    const valor = valorOrdinal(parte);
+    if (valor === null || valor === undefined) continue;
+    if (rango && salida.length && !bis && !salida[salida.length - 1].includes(" ")) {
+      const inicio = romanoAEntero(salida[salida.length - 1].toLowerCase()) || 0;
+      if (valor - inicio <= 40) for (let n = inicio + 1; n < valor; n++) salida.push(enteroARomano(n));
+    }
+    rango = false;
+    salida.push(enteroARomano(valor) + bis);
+  }
+  return salida;
+}
+
+function detallesVacios() {
+  return { fracciones: [], inciso: null, apartado: null, parrafo: null };
+}
+const vacio = (d) => !(d.fracciones.length || d.inciso || d.apartado || d.parrafo);
+function mezclar(d, otro) {
+  if (!d.fracciones.length) d.fracciones = otro.fracciones;
+  d.inciso = d.inciso || otro.inciso;
+  d.apartado = d.apartado || otro.apartado;
+  d.parrafo = d.parrafo || otro.parrafo;
+}
+
+function leerDetalles(f, o, pos) {
+  const d = detallesVacios();
+  while (true) {
+    let m;
+    if ((m = coincide("DET_FRACCION", f, pos))) {
+      const rs = romanos(m[1]);
+      if (!rs.length || d.fracciones.length) break;
+      d.fracciones = rs;
+    } else if ((m = coincide("DET_APARTADO", f, pos))) {
+      if (d.apartado) break;
+      d.apartado = m[1].toUpperCase();
+    } else if ((m = coincide("DET_INCISO", f, pos))) {
+      if (d.inciso) break;
+      d.inciso = m[1];
+    } else if ((m = coincide("DET_PARRAFO", f, pos))) {
+      if (d.parrafo) break;
+      d.parrafo = o.slice(m.index, fin(m)).replace(/^[ ,]+|[ ,]+$/g, "");
+    } else break;
+    pos = fin(m);
+  }
+  return [d, pos];
+}
+
+function etiquetaDe(m) {
+  const sufijo = [];
+  if (m[3]) sufijo.push(m[3]);
+  for (const token of (m[4] || "").split(/\s+/).filter(Boolean)) {
+    if (/^\d+$/.test(token) && sufijo.length) sufijo.push(token);
+    else if (token in P.SUFIJOS) sufijo.push(P.SUFIJOS[token]);
+    else {
+      const mm = /^([a-z]+)(\d)$/.exec(token);
+      if (mm && mm[1] in P.SUFIJOS) sufijo.push(P.SUFIJOS[mm[1]], mm[2]);
+    }
+  }
+  return { numero: parseInt(m[1], 10), sufijo };
+}
+
+const clave = (e) => [String(e.numero), ...e.sufijo].join("-");
+function textoEtiqueta(e) {
+  let s = String(e.numero);
+  for (const x of e.sufijo) {
+    if (x.length === 1 && /\p{L}/u.test(x)) s += "-" + x.toUpperCase();
+    else s += " " + (/^\d+$/.test(x) ? x : x[0].toUpperCase() + x.slice(1));
+  }
+  return s;
+}
+
+function recortarNombre(nombre) {
+  const palabras = nombre.replace(/[ ,]+$/, "").split(" ");
+  while (palabras.length && (CONST.conectores.includes(palabras[palabras.length - 1]) || !palabras[palabras.length - 1])) palabras.pop();
+  return palabras.join(" ").replace(/,+$/, "");
+}
+
+function finNombre(o, pos) {
+  const m = /^(?:\s+(?:[A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÑáéíóúñ]*|de|del|la|y)(?![\wÁÉÍÓÚÑáéíóúñ]))*/u.exec(o.slice(pos));
+  const texto = o.slice(pos, pos + (m ? m[0].length : 0));
+  return pos + recortarNombre("x" + texto).length - 1;
+}
+
+function porAbreviatura(cat, o, pos) {
+  const m = coincide("TOKEN_ABREV", o, pos);
+  if (!m) return null;
+  const token = m[0];
+  for (const c of [token, token.replace(/\.+$/, "")]) {
+    if (cat.abreviaturas.has(c)) return [cat.abreviaturas.get(c), pos + c.length, c];
+  }
+  return null;
+}
+
+function leerLey(f, o, pos, cat) {
+  let m;
+  if ((m = coincide("LEY_CONSTITUCIONAL", f, pos))) {
+    return [["ley", cat.porSlug.get("cpeum"), o.slice(m.index, fin(m)).replace(/^[ ,]+|[ ,]+$/g, "")], fin(m)];
+  }
+  m = coincide("LEY_DE", f, pos);
+  if (!m) return null;
+  const q = fin(m);
+  let mm;
+  if ((mm = coincide("LEY_ESTA", f, q))) return [["esta", null, o.slice(q, fin(mm))], fin(mm)];
+  let porNombre = cat.porNombre(f, q);
+  if ((mm = coincide("LEY_ANTERIOR", f, q))) {
+    let despues = null;
+    const tramo = f.slice(q, fin(mm));
+    for (const s of tramo.matchAll(/\s+/gu)) {
+      despues = cat.porNombre(f, q + s.index + s[0].length);
+      if (despues) break;
+    }
+    if (!despues) return [["anterior", null, o.slice(q, fin(mm))], fin(mm)];
+    porNombre = despues;
+  }
+  if (porNombre) {
+    const [ley, f2] = porNombre;
+    const loc = coincide("LOCAL", f, f2);
+    if (loc && ley.slug) {
+      const finLocal = finNombre(o, fin(loc));
+      const escrito = o.slice(q, finLocal);
+      return [["local", escrito, escrito], finLocal];
+    }
+    return [["ley", ley, o.slice(q, f2)], f2];
+  }
+  const ab = porAbreviatura(cat, o, q);
+  if (ab) return [["ley", ab[0], ab[2]], ab[1]];
+  if ((mm = coincide("NOMBRE_GENERICO", o, q))) {
+    const nombre = recortarNombre(o.slice(q, fin(mm)));
+    if (nombre && ["Norma", "NOM"].includes(nombre.split(" ")[0])) return [["reglamento", nombre, nombre], q + nombre.length];
+    if (nombre && nombre.split(" ").length >= 2 && [...nombre.slice(3)].some(esMayuscula)) {
+      let tipo = doblar(nombre).startsWith("reglamento") ? "reglamento" : "desconocida";
+      P.LOCAL_g.lastIndex = 0;
+      if (P.LOCAL_g.test(doblar(nombre))) tipo = "local";
+      return [[tipo, nombre, nombre], q + nombre.length];
+    }
+  }
+  if ((mm = coincide("ABREV_DESCONOCIDA", o, q))) return [["abreviatura", mm[0], mm[0]], fin(mm)];
+  if ((mm = coincide("LEY_SOLA", f, q))) return [["definida", null, o.slice(q, fin(mm))], fin(mm)];
+  return null;
+}
+
+function leerGrupo(f, o, pos, cat) {
+  const items = [];
+  const inicio = pos;
+  while (true) {
+    const m = coincide("ETIQUETA", f, pos);
+    if (!m) break;
+    const item = { etiqueta: etiquetaDe(m), inicio: m.index, fin: fin(m), detalles: detallesVacios(), rango: false };
+    pos = fin(m);
+    [item.detalles, pos] = leerDetalles(f, o, pos);
+    items.push(item);
+    const r = coincide("RANGO", f, pos);
+    if (r) { item.rango = true; pos = fin(r); continue; }
+    const s = coincide("SEPARADOR", f, pos);
+    if (s && coincide("ETIQUETA", f, fin(s))) { pos = fin(s); continue; }
+    break;
+  }
+  if (!items.length) return null;
+  items[items.length - 1].rango = false;
+  const d = coincide("DEMAS", f, pos);
+  if (d) pos = fin(d);
+  if (coincide("NO_ES_LEY", f, pos)) return null;
+  const transitorio = Boolean(coincide("TRANSITORIO", f, pos));
+  let ley = leerLey(f, o, pos, cat);
+  let finGrupo = items[items.length - 1].fin;
+  if (ley) {
+    [ley, pos] = ley;
+    finGrupo = pos;
+    const [despues, pos2] = leerDetalles(f, o, pos);
+    if (!vacio(despues) && items.length === 1) { mezclar(items[0].detalles, despues); finGrupo = pos2; }
+  } else {
+    finGrupo = pos;
+    ley = null;
+  }
+  return { inicio, fin: finGrupo, items, ley, transitorio };
+}
+
+const tipoDe = (ley) => (ley.slug ? "corpus" : "fuera");
+
+function encaja(sustantivo, cita) {
+  if (!sustantivo) return true;
+  const nombre = doblar(cita.ley ? cita.ley.nombre : cita.escrito);
+  if (sustantivo === "constitucion") return (cita.ley && cita.ley.slug === "cpeum") || nombre.startsWith("constitucion");
+  return nombre.startsWith(sustantivo);
+}
+
+const MOTIVOS = {
+  local: "Parece una ley o código local; el corpus sólo tiene leyes federales.",
+  reglamento: "Reglamentos y normas no están en el corpus, que sólo tiene leyes.",
+  desconocida: "Ley no reconocida.",
+  abreviatura: "Abreviatura no reconocida.",
+};
+
+function crearContexto(omision, menciones) {
+  const historia = [...menciones];
+  const ley = (l, escrito = "", extra = {}) => ({ tipo: tipoDe(l), escrito, ley: l, motivo: "", aviso: "", ...extra });
+  return {
+    resolver(spec, pos, finG) {
+      if (!spec) {
+        if (omision) return ley(omision);
+        return { tipo: "sin_ley", escrito: "", ley: null, motivo: "La cita no dice de qué ley es.", aviso: "" };
+      }
+      const [tipo, valor, escrito] = spec;
+      if (tipo === "ley") {
+        const r = ley(valor, escrito, { aviso: valor.avisos[escrito] ?? "" });
+        historia.push([finG, r]);
+        return r;
+      }
+      if (tipo === "anterior") {
+        const m = /(ley|codigo|constitucion)/u.exec(doblar(escrito));
+        const sust = m ? m[1] : null;
+        let mejor = null;
+        for (const [f2, c] of historia) {
+          if (f2 <= pos && encaja(sust, c) && (mejor === null || f2 > mejor[0])) mejor = [f2, c];
+        }
+        if (mejor) return { ...mejor[1], escrito };
+        if (omision) return ley(omision, escrito);
+        return { tipo: "sin_ley", escrito, ley: null, motivo: `«${escrito}» no tiene una ley anterior a la cual referirse.`, aviso: "" };
+      }
+      if (tipo === "esta" || tipo === "definida") {
+        if (omision) return ley(omision, escrito);
+        return { tipo: "sin_ley", escrito, ley: null, motivo: `«${escrito}» depende del documento; indica la ley por omisión para verificarla.`, aviso: "" };
+      }
+      const r = { tipo: "desconocida", escrito, ley: null, motivo: MOTIVOS[tipo], aviso: "" };
+      historia.push([finG, r]);
+      return r;
+    },
+  };
+}
+
+function menciones(f, o, cat) {
+  const salida = [];
+  cat.patronNombres.lastIndex = 0;
+  for (const m of f.matchAll(cat.patronNombres)) {
+    if (!esMayuscula(o[m.index])) continue;
+    const l = cat.porNombre(f, m.index);
+    if (l) salida.push([fin(m), { tipo: tipoDe(l[0]), escrito: o.slice(m.index, fin(m)), ley: l[0], motivo: "", aviso: "" }]);
+  }
+  for (const m of o.matchAll(cat.patronAbrev)) {
+    const l = cat.abreviaturas.get(m[0]);
+    if (l) salida.push([fin(m), { tipo: tipoDe(l), escrito: m[0], ley: l, motivo: "", aviso: "" }]);
+  }
+  return salida;
+}
+
+export function extraer(texto, cat, { leyPorOmision = null } = {}) {
+  let omision = null;
+  if (leyPorOmision) omision = cat.porSlug.get(leyPorOmision.toLowerCase()) || cat.abreviaturas.get(leyPorOmision) || null;
+  const f = doblar(texto);
+  const ctx = crearContexto(omision, menciones(f, texto, cat));
+  const grupos = [];
+  let ocupado = -1;
+  const candidatos = [];
+  for (const m of f.matchAll(P.ANCLA_g)) candidatos.push([m.index, fin(m), "ancla"]);
+  for (const m of f.matchAll(P.BARE_CONSTITUCIONAL_g)) candidatos.push([m.index, m.index, "bare"]);
+  candidatos.sort((a, b) => a[0] - b[0] || a[1] - b[1] || (a[2] < b[2] ? -1 : a[2] > b[2] ? 1 : 0));
+
+  for (const [inicio, pos, tipo] of candidatos) {
+    if (inicio < ocupado) continue;
+    let grupo = leerGrupo(f, texto, pos, cat);
+    if (!grupo) continue;
+    if (tipo === "bare" && !(grupo.ley && doblar(grupo.ley[2]).startsWith("constitucional"))) continue;
+    const previos = detallesVacios();
+    let inicioVisible = tipo === "ancla" ? inicio : grupo.inicio;
+    if (tipo === "ancla") {
+      const base = Math.max(0, inicio - 160);
+      const ventana = f.slice(base, inicio);
+      const mp = buscar(P.PREVIO_d, ventana);
+      if (mp && (mp.groups.fr || mp.groups.inc || mp.groups.ap1 || mp.groups.ap2 || mp.groups.par)) {
+        previos.fracciones = mp.groups.fr ? romanos(mp.groups.fr) : [];
+        previos.inciso = mp.groups.inc || null;
+        previos.apartado = (mp.groups.ap1 || mp.groups.ap2 || "").toUpperCase() || null;
+        if (mp.groups.par) {
+          const [a, b] = mp.indices.groups.par;
+          previos.parrafo = texto.slice(base + a, base + b);
+        }
+        const resto = ventana.slice(mp.index);
+        inicioVisible = base + mp.index + (resto.length - resto.trimStart().length);
+      }
+    }
+    grupos.push([inicioVisible, grupo, previos]);
+    ocupado = grupo.fin;
+    while (grupo.ley !== null) {
+      const c = coincide("CONTINUA", f, grupo.fin);
+      if (!c) break;
+      const sig = leerGrupo(f, texto, fin(c), cat);
+      if (!sig || sig.ley === null) break;
+      grupos.push([sig.inicio, sig, detallesVacios()]);
+      ocupado = sig.fin;
+      grupo = sig;
+    }
+  }
+
+  for (let k = grupos.length - 2; k >= 0; k--) {
+    const actual = grupos[k][1];
+    const sig = grupos[k + 1];
+    if (actual.ley === null && sig[1].ley !== null && !actual.transitorio) {
+      P.HUECO.lastIndex = 0;
+      if (P.HUECO.test(f.slice(actual.fin, sig[0]))) actual.ley = sig[1].ley;
+    }
+  }
+
+  const citas = [];
+  for (const [inicioVisible, grupo, previos] of grupos) {
+    if (grupo.transitorio) continue;
+    const ley = ctx.resolver(grupo.ley, grupo.inicio, grupo.fin);
+    const fragmento = texto.slice(inicioVisible, grupo.fin);
+    grupo.items.forEach((item, i) => {
+      const d = { fracciones: [...item.detalles.fracciones], inciso: item.detalles.inciso, apartado: item.detalles.apartado, parrafo: item.detalles.parrafo };
+      if (grupo.items.length === 1) mezclar(d, previos);
+      const etiquetas = [[item.etiqueta, false]];
+      if (item.rango && i + 1 < grupo.items.length) {
+        const a = item.etiqueta, b = grupo.items[i + 1].etiqueta;
+        if (!a.sufijo.length && !b.sufijo.length && b.numero - a.numero > 0 && b.numero - a.numero <= 30) {
+          for (let n = a.numero + 1; n < b.numero; n++) etiquetas.push([{ numero: n, sufijo: [] }, true]);
+        }
+      }
+      for (const [et, enRango] of etiquetas) {
+        for (const fr of d.fracciones.length ? d.fracciones : [null]) {
+          citas.push({
+            inicio: inicioVisible, fin: grupo.fin, texto: fragmento,
+            articulo: clave(et), etiqueta: textoEtiqueta(et), ley,
+            fraccion: fr,
+            inciso: enRango ? null : d.inciso,
+            apartado: enRango ? null : d.apartado,
+            parrafo: enRango ? null : d.parrafo,
+            enRango,
+          });
+        }
+      }
+    });
+  }
+  return citas;
+}
+
+// re.search() de Python con una expresión pegajosa: la primera posición que coincide.
+function buscar(rePegajosa, texto) {
+  for (let i = 0; i <= texto.length; i++) {
+    rePegajosa.lastIndex = i;
+    const m = rePegajosa.exec(texto);
+    if (m) return m;
+  }
+  return null;
+}
+
+export function describir(c) {
+  const partes = [`art. ${c.etiqueta}`];
+  if (c.apartado) partes.push(`apartado ${c.apartado}`);
+  if (c.fraccion) partes.push(`fr. ${c.fraccion}`);
+  if (c.inciso) partes.push(`inciso ${c.inciso})`);
+  return partes.join(", ");
+}
+
+// ------------------------------------------------------------- verificador
+
+export const ESTADOS = {
+  vigente: "Existe y vigente",
+  reformado: "Reformado después de la fecha",
+  derogado: "Derogado",
+  no_existe: "No existe",
+  no_cubierta: "Ley no cubierta",
+  sin_ley: "Ley no identificada",
+};
+
+const REPO_LEYES = "https://github.com/BEG-lag/leyes-mx";
+
+export function dof(fecha) {
+  const [a, m, d] = fecha.split("-");
+  return `${d}-${m}-${a}`;
+}
+
+export function hoyMx() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+}
+
+function textoEn(art, vi) {
+  for (const [desde, hasta, ti] of art.t) if (desde <= vi && vi <= hasta) return ti;
+  return null;
+}
+
+function recortar(texto, cita, apartadoPrimero) {
+  let unidad = texto;
+  const pasos = apartadoPrimero ? ["apartado", "fraccion"] : ["fraccion", "apartado"];
+  for (const paso of pasos) {
+    if (paso === "apartado" && cita.apartado) {
+      const seg = apartado(unidad, cita.apartado);
+      if (seg === null) return [null, `apartado ${cita.apartado}`];
+      unidad = seg;
+    }
+    if (paso === "fraccion" && cita.fraccion) {
+      const k = cita.fraccion.toLowerCase().replace(" bis", "-bis");
+      const fr = fracciones(unidad);
+      if (!fr.has(k)) return [null, `fracción ${cita.fraccion}`];
+      unidad = fr.get(k);
+    }
+  }
+  if (cita.inciso) {
+    const inc = incisos(unidad);
+    if (!inc.has(cita.inciso)) return [null, `inciso ${cita.inciso})`];
+    unidad = inc.get(cita.inciso);
+  }
+  return [unidad, null];
+}
+
+function unidadDe(texto, cita) {
+  const [u, falta] = recortar(texto, cita, true);
+  if (u === null && cita.apartado && cita.fraccion) {
+    const [otra] = recortar(texto, cita, false);
+    if (otra !== null) return [otra, null];
+  }
+  return [u, falta];
+}
+
+function que(c) {
+  if (c.inciso) return `el inciso ${c.inciso})`;
+  if (c.fraccion) return `la fracción ${c.fraccion}`;
+  if (c.apartado) return `el apartado ${c.apartado}`;
+  return "el artículo";
+}
+
+function ancla(etiqueta) {
+  return etiqueta.trim().toLowerCase().replace(/[^\p{L}\p{N}_\- ]/gu, "").replace(/ /g, "-");
+}
+
+function rangoFracciones(texto) {
+  const claves = [...fracciones(texto).keys()].filter((k) => !k.includes("-"));
+  if (!claves.length) return "no está dividido en fracciones";
+  if (claves.length === 1) return `sólo tiene la fracción ${claves[0].toUpperCase()}`;
+  return `tiene fracciones ${claves[0].toUpperCase()} a ${claves[claves.length - 1].toUpperCase()}`;
+}
+
+// datos: { ley(slug) -> índice ya cargado }
+export function verificar(cita, datos, fecha) {
+  const r = verificarSinLimpiar(cita, datos, fecha);
+  // El aviso de reformas sin versión propia sobra si versiones posteriores ya
+  // confirman el resultado: el artículo no existe en ninguna, o sigue derogado.
+  const confirmado = (r.estado === "no_existe" && r.motivo.includes("ninguna versión")) ||
+    (r.estado === "derogado" && r.versionFecha !== r.versionVigente && r.textoVigente !== null && estaDerogado(r.textoVigente));
+  if (confirmado) r.avisos = r.avisos.filter((a) => !a.startsWith("Entre la versión DOF"));
+  return r;
+}
+
+function verificarSinLimpiar(cita, datos, fecha) {
+  const f = fecha || hoyMx();
+  const r = { cita, estado: "no_cubierta", motivo: "", avisos: [], fecha: f, versionFecha: null, versionVigente: null, textoFecha: null, textoVigente: null, etiquetaLey: null, enlace: null, sugerencias: [] };
+  const tipo = cita.ley.tipo;
+  if (tipo === "sin_ley") { r.estado = "sin_ley"; r.motivo = cita.ley.motivo; return r; }
+  if (tipo === "fuera") {
+    r.motivo = `${cita.ley.ley.nombre}: no está en el corpus de leyes-mx.`;
+    if (cita.ley.ley.nota) r.motivo += " " + cita.ley.ley.nota;
+    return r;
+  }
+  if (tipo === "desconocida") { r.motivo = `«${cita.ley.escrito}»: ${cita.ley.motivo}`; return r; }
+  const slug = cita.ley.ley.slug;
+  const ley = datos.ley(slug);
+  if (!ley) { r.motivo = `${cita.ley.ley.nombre}: falta en el índice.`; return r; }
+  if (cita.ley.aviso) r.avisos.push(cita.ley.aviso);
+  const versiones = ley.versiones.map((v) => v.dof);
+  const ultima = versiones.length - 1;
+  r.versionVigente = versiones[ultima];
+  const abrev = ley.abreviatura;
+  const masculino = ley.titulo.startsWith("Código");
+  const deLey = (masculino ? "del " : "de la ") + abrev;
+  const laLey = (masculino ? "el " : "la ") + abrev;
+  const LaLey = laLey[0].toUpperCase() + laLey.slice(1);
+  if (f < versiones[0]) {
+    r.motivo = `El archivo de leyes-mx tiene ${laLey} desde la versión DOF ${dof(versiones[0])}; no hay texto para el ${dof(f)}.`;
+    if (cita.ley.ley.antes) r.motivo += " " + cita.ley.ley.antes;
+    return r;
+  }
+  let vi = 0;
+  versiones.forEach((d, i) => { if (d <= f) vi = i; });
+  r.versionFecha = versiones[vi];
+  const pendientes = ley.decretos.filter((d) => versiones[vi] < d && d <= f);
+  if (pendientes.length) {
+    const lista = pendientes.map(dof).join(", ");
+    if (vi === ultima) r.avisos.push(`Hay reformas publicadas después de la versión más reciente del archivo (DOF ${dof(versiones[ultima])}) que aún no están consolidadas: DOF ${lista}. El texto mostrado no las refleja.`);
+    else r.avisos.push(`Entre la versión DOF ${dof(versiones[vi])} y el ${dof(f)} se publicaron reformas sin versión propia en el archivo (DOF ${lista}). El texto en la fecha puede no reflejarlas.`);
+  }
+  if (cita.parrafo) r.avisos.push(`El ${cita.parrafo} no se verifica por separado; revisa el texto.`);
+  if (cita.enRango) r.avisos.push("Artículo incluido por un rango («artículos X a Y»).");
+
+  const art = ley.articulos[cita.articulo];
+  if (!art) {
+    r.estado = "no_existe";
+    const numero = cita.articulo.split("-")[0];
+    r.sugerencias = Object.keys(ley.articulos).filter((k) => k.split("-")[0] === numero && k !== cita.articulo).map((k) => ley.articulos[k].e.replace(/\.$/, "")).slice(0, 6);
+    r.motivo = `${LaLey} no tiene artículo ${cita.etiqueta} en ninguna versión del archivo.`;
+    if (r.sugerencias.length) r.motivo += " Existen: " + r.sugerencias.join(", ") + ".";
+    return r;
+  }
+  r.etiquetaLey = art.e;
+  const tiVig = textoEn(art, ultima);
+  if (tiVig !== null) {
+    r.textoVigente = ley.textos[tiVig];
+    r.enlace = `${REPO_LEYES}/blob/${ley.versiones[ultima].commit}/leyes/${slug}.md#${ancla(art.e)}`;
+  }
+  const ti = textoEn(art, vi);
+  if (ti === null) {
+    const despues = art.t.filter(([d]) => d > vi).map(([d]) => d);
+    if (despues.length) {
+      r.estado = "no_existe";
+      r.motivo = `El ${dof(f)} ${laLey} no tenía artículo ${cita.etiqueta}: aparece a partir de la versión DOF ${dof(versiones[despues[0]])}.`;
+    } else {
+      const finT = Math.max(...art.t.map(([, h]) => h));
+      r.estado = "derogado";
+      r.motivo = `El artículo ${cita.etiqueta} ${deLey} dejó de aparecer en la versión DOF ${dof(versiones[finT + 1])}.`;
+    }
+    return r;
+  }
+  const texto = ley.textos[ti];
+  r.textoFecha = texto;
+  if (estaDerogado(texto)) {
+    let desde = vi;
+    while (desde > 0) {
+      const previo = textoEn(art, desde - 1);
+      if (previo === null || !estaDerogado(ley.textos[previo])) break;
+      desde--;
+    }
+    r.estado = "derogado";
+    r.motivo = desde === 0
+      ? `El artículo ${cita.etiqueta} ${deLey} ya aparecía derogado en la versión más antigua del archivo (DOF ${dof(versiones[0])}).`
+      : `El artículo ${cita.etiqueta} ${deLey} está derogado (dice «Se deroga») desde la versión DOF ${dof(versiones[desde])}.`;
+    return r;
+  }
+  const [unidad, falta] = unidadDe(texto, cita);
+  if (unidad === null) {
+    r.estado = "no_existe";
+    r.motivo = `El artículo ${cita.etiqueta} ${deLey} no tiene ${falta} el ${dof(f)}`;
+    if (falta.startsWith("fracción")) {
+      const base = cita.apartado ? apartado(texto, cita.apartado) : texto;
+      r.motivo += ` (${rangoFracciones(base || texto)})`;
+    }
+    r.motivo += ".";
+    return r;
+  }
+  if ((cita.fraccion || cita.inciso) && estaDerogado(unidad)) {
+    r.estado = "derogado";
+    r.motivo = `En la versión DOF ${dof(versiones[vi])}, ${que(cita)} del artículo ${cita.etiqueta} ${deLey} está derogada.`;
+    if (cita.inciso && !cita.fraccion) r.motivo = r.motivo.replace("derogada", "derogado");
+    return r;
+  }
+  const base = quitarNotas(unidad);
+  for (const [desde, , tj] of art.t) {
+    if (desde <= vi || tj === ti) continue;
+    const [nueva] = unidadDe(ley.textos[tj], cita);
+    if (nueva === null || estaDerogado(nueva) || estaDerogado(ley.textos[tj])) {
+      r.estado = "reformado";
+      r.motivo = `Vigente el ${dof(f)}, pero ${que(cita)} se derogó o dejó de aparecer en la versión DOF ${dof(versiones[desde])}.`;
+      return r;
+    }
+    if (quitarNotas(nueva) !== base) {
+      r.estado = "reformado";
+      r.motivo = `Vigente el ${dof(f)}, pero ${que(cita)} cambió en la versión DOF ${dof(versiones[desde])}.`;
+      return r;
+    }
+  }
+  const ultimoTramo = Math.max(...art.t.map(([, h]) => h));
+  if (ultimoTramo < ultima) {
+    r.estado = "reformado";
+    r.motivo = `Vigente el ${dof(f)}, pero el artículo dejó de aparecer en la versión DOF ${dof(versiones[ultimoTramo + 1])}.`;
+    return r;
+  }
+  r.estado = "vigente";
+  r.motivo = vi === ultima
+    ? `Existe en la versión vigente del archivo (DOF ${dof(versiones[ultima])}).`
+    : `Existe el ${dof(f)} (versión DOF ${dof(versiones[vi])}) y su texto no ha cambiado hasta la versión vigente (DOF ${dof(versiones[ultima])}).`;
+  return r;
+}

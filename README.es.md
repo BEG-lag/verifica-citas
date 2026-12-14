@@ -1,0 +1,225 @@
+<p align="center">
+  <a href="https://pivotek.mx"><img src="assets/pivotek-logo.svg" alt="PIVOTEK" width="200"></a>
+</p>
+
+<p align="center">
+  <img src="assets/banner.svg" alt="verifica-citas: ¿sigue vigente el artículo que citas? Linter de citas legales mexicanas" width="100%">
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> · <b>Español</b>
+</p>
+
+<p align="center">
+  <a href="https://github.com/BEG-lag/verifica-citas/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/BEG-lag/verifica-citas/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://beg-lag.github.io/verifica-citas/"><img alt="Sitio web" src="https://img.shields.io/badge/web-GitHub%20Pages-cfff45?labelColor=0a0c10"></a>
+  <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-ffb648?labelColor=0a0c10">
+  <a href="https://github.com/BEG-lag/leyes-mx"><img alt="Datos: leyes-mx" src="https://img.shields.io/badge/datos-leyes--mx-7fd8ff?labelColor=0a0c10"></a>
+  <a href="LICENSE"><img alt="Licencia: MIT" src="https://img.shields.io/badge/licencia-MIT-eceee6?labelColor=0a0c10"></a>
+</p>
+
+# verifica-citas
+
+**Un linter de citas legales mexicanas.** Recibe un escrito, un dictamen o un contrato, detecta
+cada cita del tipo `art. 17-A del CFF`, `artículos 14 y 16 constitucionales` o
+`fracción VIII del art. 14 de la LFDA`, resuelve la abreviatura al nombre oficial de la ley y
+compara el artículo contra [leyes-mx](https://github.com/BEG-lag/leyes-mx), el historial en git
+de 36 leyes federales, **en la fecha que indiques** (por omisión, hoy). Por cada cita dice si el
+artículo existe y está vigente, si se reformó después de esa fecha, si está derogado, si no
+existe o si la ley no está en el corpus, y muestra el texto del artículo al lado.
+
+**[Pruébalo en tu navegador →](https://beg-lag.github.io/verifica-citas/)** Pega el texto o abre
+un `.docx`, `.md` o `.txt`. No se sube nada: la página corre completa en tu navegador, sólo
+descarga el índice público de las leyes que citas y su política de seguridad (CSP) bloquea
+cualquier envío a otro sitio.
+
+<p align="center">
+  <img src="assets/captura.jpg" alt="El sitio compara el artículo 123, apartado A, fracción IV, de la Constitución al 01-06-2025 (un día de descanso por cada seis de trabajo) con el texto vigente desde la reforma del 03-03-2026 (jornada de cuarenta horas), lado a lado y con la fracción citada resaltada." width="100%">
+</p>
+<p align="center"><sub>Salida real: una cita verificada al 01-06-2025 se reformó después, así que el sitio muestra ambos textos con la fracción citada resaltada.</sub></p>
+
+> [!IMPORTANT]
+> No oficial. No constituye opinión legal ni asesoría fiscal. Sólo el *Diario Oficial de la
+> Federación* es fuente auténtica; valida cualquier conclusión contra la publicación oficial y
+> con la autoridad competente.
+
+## Qué marca
+
+| Estado | Significado |
+| --- | --- |
+| **Existe y vigente** | El artículo (o la fracción, inciso o apartado citado) existe en la fecha y su texto no ha cambiado desde entonces. |
+| **Reformado después de la fecha** | Existía en la fecha, pero una versión posterior lo cambió o lo derogó. Quizá debas actualizar la cita. |
+| **Derogado** | En la fecha dice «Se deroga» o ya no aparece en la ley. |
+| **No existe** | La ley no tiene ese artículo o esa fracción en la fecha. Suele ser una errata de número o de ley. |
+| **Ley no cubierta** | La ley no está en el corpus (una ley fiscal como la LIVA, un código local, un reglamento) o no hay versión archivada para esa fecha. |
+| **Ley no identificada** | La cita no dice de qué ley es («de esta Ley»). Indica una ley por omisión. |
+
+También avisa cuando entre la versión archivada que usó y tu fecha se publicaron reformas sin
+copia propia, cuando una abreviatura es ambigua (`LIE` hoy es la *Ley de Inversión Extranjera*,
+pero se usaba para la abrogada *Ley de la Industria Eléctrica*) y cuando se cita un párrafo (los
+párrafos se muestran, no se verifican por separado).
+
+## Cómo usarlo
+
+**Web:** <https://beg-lag.github.io/verifica-citas/>
+
+**Línea de comandos.** Necesitas [uv](https://docs.astral.sh/uv/). La primera vez descarga del
+sitio el índice de cada ley citada a `~/.cache/verifica-citas`; después funciona sin conexión.
+
+```bash
+uvx --from git+https://github.com/BEG-lag/verifica-citas verifica-citas revisar escrito.docx --fecha 2025-06-01
+```
+
+<!-- salida:inicio -->
+```console
+$ verifica-citas revisar escrito.md --fecha 2025-06-01
+escrito.md:1:23  OK     art. 14 · CPEUM
+    Existe y vigente. Existe el 01-06-2025 (versión DOF 15-04-2025) y su texto no ha cambiado hasta la versión vigente (DOF 07-10-2026).
+escrito.md:1:23  OK     art. 16 · CPEUM
+    Existe y vigente. Existe el 01-06-2025 (versión DOF 15-04-2025) y su texto no ha cambiado hasta la versión vigente (DOF 07-10-2026).
+escrito.md:1:71  OK     art. 17-A · CFF
+    Existe y vigente. Existe el 01-06-2025 (versión DOF 29-12-2023) y su texto no ha cambiado hasta la versión vigente (DOF 09-04-2026).
+escrito.md:1:176  DER    art. 15-A · LFT
+    Derogado. El artículo 15-A de la LFT está derogado (dice «Se deroga») desde la versión DOF 31-07-2021.
+escrito.md:3:23  REF    art. 123, apartado A, fr. IV · CPEUM
+    Reformado después de la fecha. Vigente el 01-06-2025, pero la fracción IV cambió en la versión DOF 03-03-2026.
+escrito.md:3:113  NOEX   art. 1011 · LFT
+    No existe. La LFT no tiene artículo 1011 en ninguna versión del archivo.
+escrito.md:3:181  NOEX   art. 14, fr. XI · LFDA
+    No existe. El artículo 14 de la LFDA no tiene fracción XI el 01-06-2025 (tiene fracciones I a X).
+
+escrito.md: 7 cita(s) al 01-06-2025. existe y vigente: 3, derogado: 1, reformado después de la fecha: 1, no existe: 2.
+```
+<!-- salida:fin -->
+
+Otras opciones: `--ley LFT` resuelve «esta Ley» y las citas sin ley; `--formato json` o
+`--formato markdown` para reportes; `--solo-problemas` oculta las citas válidas; `--texto`
+imprime el texto del artículo; `--estricto` sale con código 1 si alguna cita está derogada,
+reformada o no existe, para usarlo en CI sobre un repositorio de contratos o formatos. Con `-`
+lee la entrada estándar.
+
+El índice se administra con `verifica-citas datos descargar` (las 36 leyes, unos 25 MB),
+`verifica-citas datos construir --leyes-mx ../leyes-mx` (constrúyelo tú desde una copia o la URL
+git de leyes-mx) y `verifica-citas datos estado`.
+
+**Librería.**
+
+```python
+from verifica_citas import extraer, verificar
+from verifica_citas.fuentes import abrir
+
+datos = abrir()  # caché local; baja cada ley la primera vez que se cita
+for cita in extraer("Conforme al artículo 15-A de la LFT y al 27 constitucional"):
+    r = verificar(cita, datos, "2020-06-01")
+    print(cita.describir(), cita.ley.slug, r.estado, r.motivo)
+```
+
+## Qué tan bien funciona
+
+El conjunto de prueba es [`evaluacion/casos.json`](evaluacion/casos.json) (lo genera
+[`generar_casos.py`](evaluacion/generar_casos.py), que documenta el método). Cada cita esperada
+se anotó a mano y cada estado esperado se comprobó contra los archivos de leyes-mx con un script
+independiente (`git show` y expresiones regulares, sin este código). Las citas reales salen de
+las propias leyes; los conjuntos reservados se sacaron al azar de leyes-mx con una semilla fija.
+El CI recalcula estas cifras en cada cambio y falla si esta tabla quedó vieja.
+
+<!-- evaluacion:inicio -->
+| Conjunto | Casos | Citas esperadas | Detectadas | Ley y estado correctos |
+| --- | ---: | ---: | ---: | ---: |
+| Reales: frases de leyes federales que citan otra ley | 32 | 54 | 54 (100.0%) | 54 (100.0%) |
+| Redactados: estilo demanda, dictamen y contrato, con fechas | 34 | 57 | 55 (96.5%) | 55 (96.5%) |
+| Reservados 1: frases al azar, usadas después para corregir fallas | 24 | 41 | 38 (92.7%) | 35 (85.4%) |
+| Reservados 2: frases al azar, medidas a ciegas una vez | 20 | 27 | 21 (77.8%) | 20 (74.1%) |
+| Negativos: números y cláusulas, sin citas | 3 | 0 | 0 (n/a) | 0 (n/a) |
+
+**En total, 113 casos y 179 citas:** detección (recall) **93.9%**, precisión **99.4%**, ley y estado correctos en **91.6%** de las citas esperadas. De las 16 citas erróneas (derogadas, reformadas después de la fecha o inexistentes), **100.0%** se marcan con el estado correcto; falsas alarmas sobre citas correctas: **0.0%** (0 de 139).
+
+**Medición a ciegas.** El segundo conjunto reservado se sacó al azar después del último cambio al extractor y se midió una sola vez sin tocar el código: 21 de 27 citas detectadas (77.8%) y 19 con ley y estado correctos (70.4%), con una falsa alarma (un apartado dentro de una fracción, CFF art. 28, fr. I, apartado B) que se corrigió después. Esa es la cifra honesta para texto nuevo. La mayoría de las fallas son listas cuya ley sólo se nombra en un encabezado fuera de la frase.
+<!-- evaluacion:fin -->
+
+**Errores reales que encontró en la propia ley.** Al correr el linter sobre las 36 leyes se ve
+que el *Código Fiscal de la Federación* vigente todavía cita artículos de la *Ley del Impuesto
+sobre la Renta* que ya no existen: los artículos 59, 63, 66 y 68 (régimen opcional para grupos
+de sociedades, derogado el 13-11-2026) y el 84 (derogado en 2020). Están en el conjunto de prueba
+como citas reales erróneas.
+
+El mismo conjunto corre contra la versión del navegador, que debe devolver exactamente las
+mismas citas, estados, posiciones y mensajes que Python en cada caso; en desarrollo también
+coincidió en 20,390 citas extraídas de nueve códigos completos.
+
+## Cómo funciona
+
+```mermaid
+flowchart LR
+    T["Tu texto<br/>.docx · .md · .txt · pegado"] --> X["Extractor<br/>expresiones regulares sobre una copia doblada<br/>(minúsculas, sin acentos, misma longitud)"]
+    N["Nombres y abreviaturas<br/>36 leyes del corpus<br/>+ 85 leyes conocidas fuera de él"] --> X
+    X --> C["Citas<br/>ley · artículo · apartado · fracción · inciso"]
+    L[("leyes-mx<br/>un commit por reforma,<br/>fechado en su publicación en el DOF")] -->|"indice.py: cada versión,<br/>dividida en artículos"| I["Índice por ley (JSON)<br/>versiones · tramos de cada artículo · textos distintos"]
+    C --> V{"Verificador<br/>versión aplicable en la fecha<br/>contra la versión más reciente"}
+    I --> V
+    V --> R["Estado · motivo · avisos<br/>texto en la fecha y texto vigente"]
+```
+
+- **Índice.** `indice.py` recorre los commits de cada `leyes/<slug>.md` de leyes-mx (cada uno
+  fechado en la publicación en el DOF de la reforma que refleja), divide cada versión en
+  artículos con las mismas convenciones de encabezados que
+  [mcp-leyes](https://github.com/BEG-lag/mcp-leyes) y guarda, por artículo, los tramos de
+  versiones en que tuvo cada texto. 36 leyes, 375 versiones, unos 25 MB de JSON, un archivo por
+  ley.
+- **Extractor.** Busca sobre una copia *doblada* del texto (minúsculas, sin acentos, misma
+  longitud) para que las posiciones correspondan al original; las abreviaturas se comparan
+  sobre el original porque ahí importan las mayúsculas (`LFT`, `CCom`, `LGAg`). Maneja listas y
+  rangos (`artículos 1o. a 5o.`, `fracciones I a X`), sufijos (`3o. Bis`, `139 Quáter`,
+  `1390 bis 49`), detalles antes o después del artículo (`fracción VIII del art. 14`,
+  `artículo 123, apartado A, fracción IV`), `constitucional(es)`, listas con la ley al final y
+  referencias hacia atrás (`del mismo ordenamiento`, `del citado Código`, que buscan la última
+  ley de ese tipo mencionada en el texto). Omite artículos transitorios y referencias a
+  contratos o estatutos.
+- **Unas reglas, dos entornos.** Las expresiones regulares viven en Python; la construcción las
+  escribe en [`docs/data/patrones.json`](docs/data/patrones.json) y el navegador compila
+  exactamente esas. Una prueba falla si el archivo publicado se aparta del código.
+- **Verificador.** Toma la última versión archivada en o antes de tu fecha, recorta el artículo
+  al apartado, fracción e inciso citados y compara esa unidad (sin las notas editoriales de la
+  Cámara) con cada versión posterior.
+
+## Límites
+
+- **La cobertura es la de leyes-mx:** 36 leyes y códigos federales, con historia sólo donde el
+  Internet Archive guardó copias. No incluye reglamentos, NOM, leyes estatales, leyes fiscales
+  como la LIVA o la LSS, ni jurisprudencia: esas citas salen como *ley no cubierta*, nunca como
+  válidas.
+- **Las fechas son de publicación en el DOF**, no de entrada en vigor; la *vacatio legis* y los
+  transitorios no se evalúan. Entre dos versiones archivadas puede haber reformas sin copia
+  propia; la herramienta lo avisa.
+- **Los párrafos no se verifican por separado**; las fracciones, incisos y apartados sí.
+- **Es un linter, no un lector.** Encuentra las formas de cita que conoce. Una lista cuya ley sólo
+  se nombra en un encabezado fuera de la frase saldrá como *ley no identificada* o, con ley por
+  omisión, atribuida a la ley equivocada.
+- La frescura depende de leyes-mx. Un flujo semanal reconstruye el índice; la fecha de la última
+  construcción aparece al pie del sitio.
+
+## Privacidad
+
+El sitio no tiene servidor propio. Tu texto se procesa en la pestaña de tu navegador; las únicas
+peticiones son a los archivos públicos del índice en `data/` del mismo sitio, y la política de
+seguridad de la página (`connect-src 'self'`) bloquea conexiones a cualquier otro origen. Sin
+analítica, sin fuentes ni scripts de terceros. El CLI y la librería sólo descargan el índice
+público.
+
+## Aviso
+
+No oficial. No constituye opinión legal ni asesoría fiscal. Sólo el *Diario Oficial de la
+Federación* es fuente auténtica. Este proyecto no está afiliado a la Cámara de Diputados, al DOF
+ni al Internet Archive. Verifica cualquier conclusión jurídica contra la publicación oficial y
+con la autoridad competente.
+
+## Autor
+
+Hecho por **Benjamín Esponda García**, abogado corporativo mexicano (energía, hidrocarburos y
+minería) que construye con IA. Más en [pivotek.mx](https://pivotek.mx). Proyectos hermanos:
+[leyes-mx](https://github.com/BEG-lag/leyes-mx), la ley como código que lee esta herramienta, y
+[mcp-leyes](https://github.com/BEG-lag/mcp-leyes), la ley federal en cualquier fecha para agentes
+de IA.
+
+Código bajo [licencia MIT](LICENSE). Los textos de las leyes vienen de leyes-mx; consulta su
+[DATA-LICENSE](https://github.com/BEG-lag/leyes-mx/blob/main/DATA-LICENSE.md).
