@@ -19,6 +19,7 @@ class Ley:
     slug: str | None = None
     nota: str | None = None  # para leyes fuera del corpus: abrogada, local, ambigua...
     antes: str | None = None  # para leyes del corpus: qué hubo antes de su primera versión
+    vigor_desde: str | None = None  # si abrogó a una ley homónima: su entrada en vigor
     avisos_abreviatura: dict[str, str] = field(default_factory=dict, compare=False, hash=False)
 
     @property
@@ -92,6 +93,7 @@ def catalogo_de(crudo: dict) -> Catalogo:
             nombre=info["nombres"][0],
             slug=slug,
             antes=info.get("antes"),
+            vigor_desde=info.get("vigor_desde"),
             avisos_abreviatura=info.get("aviso_abreviatura", {}),
         )
         por_slug[slug] = ley

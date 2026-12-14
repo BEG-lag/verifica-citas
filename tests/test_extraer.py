@@ -103,3 +103,12 @@ def test_posiciones_en_el_texto_original():
     texto = "Según el artículo 17-A del Código Fiscal de la Federación, se actualiza."
     [c] = extraer(texto)
     assert texto[c.inicio : c.fin] == "artículo 17-A del Código Fiscal de la Federación"
+
+
+def test_ley_abrogada_y_fecha_propia():
+    [c] = extraer("el artículo 220 de la Ley del Impuesto sobre la Renta que se abroga")
+    assert c.ley.tipo == "desconocida" and "abrogada" in c.ley.escrito
+    [c] = extraer("el artículo 47 de la LFT vigente hasta el 30 de noviembre de 2012")
+    assert (c.ley.slug, c.fecha) == ("lft", "2012-11-30")
+    [c] = extraer("el artículo 27 de la Ley Federal del Trabajo vigente en 2018")
+    assert c.fecha == "2018-12-31"

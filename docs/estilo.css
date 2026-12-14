@@ -127,3 +127,10 @@ footer p { margin: 4px 0; }
   .barra .archivo { flex-basis: 100%; }
   .barra button, .archivo span { width: 100%; justify-content: center; }
 }
+.casilla { flex-direction: row !important; align-items: center; gap: 8px !important; font-size: 13.5px !important; color: var(--paper) !important; }
+.casilla input { width: 18px; height: 18px; accent-color: var(--lime); }
+.cita .nota { margin-top: 6px; }
+.enlaces-sec { margin: 6px 0 0; font-size: 13.5px; }
+.descarga { margin-top: 16px; background: var(--ink-2); border: 1px solid rgba(207,255,69,.3); border-radius: 12px; padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.descarga .nota { width: 100%; margin: 0; }
+.cita .enlace, .cita a { color: var(--paper); }

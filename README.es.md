@@ -29,7 +29,8 @@ artículo existe y está vigente, si se reformó después de esa fecha, si está
 existe o si la ley no está en el corpus, y muestra el texto del artículo al lado.
 
 **[Pruébalo en tu navegador →](https://beg-lag.github.io/verifica-citas/)** Pega el texto o abre
-un `.docx`, `.md` o `.txt`. No se sube nada: la página corre completa en tu navegador, sólo
+un `.docx`, `.md` o `.txt`, y **descarga el `.docx` de vuelta con un comentario de Word en cada
+cita que requiere atención**. No se sube nada: la página corre completa en tu navegador, sólo
 descarga el índice público de las leyes que citas y su política de seguridad (CSP) bloquea
 cualquier envío a otro sitio.
 
@@ -53,6 +54,13 @@ cualquier envío a otro sitio.
 | **No existe** | La ley no tiene ese artículo o esa fracción en la fecha. Suele ser una errata de número o de ley. |
 | **Ley no cubierta** | La ley no está en el corpus (una ley fiscal como la LIVA, un código local, un reglamento) o no hay versión archivada para esa fecha. |
 | **Ley no identificada** | La cita no dice de qué ley es («de esta Ley»). Indica una ley por omisión. |
+
+Lee las fechas como las escribe un abogado: `artículo 47 de la LFT vigente hasta el 30 de
+noviembre de 2012` se verifica en esa fecha y no en la del documento, y
+`de la Ley del Impuesto sobre la Renta que se abroga` se reporta como la ley abrogada, no como la
+vigente. En las leyes que sustituyeron a otra del mismo nombre (LISR 2014, Ley de Amparo 2013,
+LFCE 2014, LFPDPPP 2025), una fecha anterior a la entrada en vigor de la nueva sale como *ley no
+cubierta*, porque entonces la cita se refiere a la ley anterior.
 
 También avisa cuando entre la versión archivada que usó y tu fecha se publicaron reformas sin
 copia propia, cuando una abreviatura es ambigua (`LIE` hoy es la *Ley de Inversión Extranjera*,
@@ -91,6 +99,12 @@ escrito.md:3:181  NOEX   art. 14, fr. XI · LFDA
 escrito.md: 7 cita(s) al 01-06-2025. existe y vigente: 3, derogado: 1, reformado después de la fecha: 1, no existe: 2.
 ```
 <!-- salida:fin -->
+
+**Comentarios en Word.** Con `--anotar` escribe `escrito.verificado.docx` junto al original, con
+un comentario de Word anclado exactamente en cada cita reformada, derogada, inexistente o no
+verificable (estado, motivo, avisos y, si se reformó o derogó, el texto vigente), más un
+comentario de resumen al inicio. El resto del documento queda intacto, byte por byte. Con
+`--anotar-todas` comenta también las citas vigentes. El sitio hace lo mismo en tu navegador.
 
 Otras opciones: `--ley LFT` resuelve «esta Ley» y las citas sin ley; `--formato json` o
 `--formato markdown` para reportes; `--solo-problemas` oculta las citas válidas; `--texto`
@@ -137,11 +151,20 @@ El CI recalcula estas cifras en cada cambio y falla si esta tabla quedó vieja.
 **Medición a ciegas.** El segundo conjunto reservado se sacó al azar después del último cambio al extractor y se midió una sola vez sin tocar el código: 21 de 27 citas detectadas (77.8%) y 19 con ley y estado correctos (70.4%), con una falsa alarma (un apartado dentro de una fracción, CFF art. 28, fr. I, apartado B) que se corrigió después. Esa es la cifra honesta para texto nuevo. La mayoría de las fallas son listas cuya ley sólo se nombra en un encabezado fuera de la frase.
 <!-- evaluacion:fin -->
 
-**Errores reales que encontró en la propia ley.** Al correr el linter sobre las 36 leyes se ve
-que el *Código Fiscal de la Federación* vigente todavía cita artículos de la *Ley del Impuesto
-sobre la Renta* que ya no existen: los artículos 59, 63, 66 y 68 (régimen opcional para grupos
-de sociedades, derogado el 13-11-2026) y el 84 (derogado en 2020). Están en el conjunto de prueba
-como citas reales erróneas.
+## Remisiones rotas en la ley federal
+
+Al correr el linter sobre cada artículo vigente de las 36 leyes aparecen
+**[23 remisiones rotas](https://beg-lag.github.io/verifica-citas/remisiones.html)** en 8 leyes:
+artículos que citan, con el nombre de la ley, un artículo, fracción o inciso que hoy está
+derogado o no existe ([Markdown](informes/remisiones-rotas.md),
+[JSON](docs/data/remisiones.json)). Por ejemplo, el *Código Fiscal de la Federación* todavía cita
+los artículos 59, 63, 66 y 68 de la *Ley del Impuesto sobre la Renta* (régimen opcional para
+grupos de sociedades, derogado el 13-11-2026) y el 84 (derogado en 2020); en cuatro casos el
+artículo que remite se escribió o se reformó *después* de que se derogara su destino. Cada una
+se revisó contra el texto fuente. Las citas cuya ley sólo se sobrentiende (61) quedan fuera para
+no dar falsos positivos. El reporte dice qué remite a qué y qué dice hoy el destino; qué alcance
+tiene esa remisión es cuestión de interpretación que esta herramienta no responde.
+`scripts/remisiones_rotas.py` lo regenera y el flujo semanal lo mantiene al día.
 
 El mismo conjunto corre contra la versión del navegador, que debe devolver exactamente las
 mismas citas, estados, posiciones y mensajes que Python en cada caso; en desarrollo también
@@ -192,6 +215,8 @@ flowchart LR
   transitorios no se evalúan. Entre dos versiones archivadas puede haber reformas sin copia
   propia; la herramienta lo avisa.
 - **Los párrafos no se verifican por separado**; las fracciones, incisos y apartados sí.
+- **Los comentarios de Word** se anclan en el cuerpo del documento; las citas en notas al pie se
+  listan en el comentario de resumen.
 - **Es un linter, no un lector.** Encuentra las formas de cita que conoce. Una lista cuya ley sólo
   se nombra en un encabezado fuera de la frase saldrá como *ley no identificada* o, con ley por
   omisión, atribuida a la ley equivocada.

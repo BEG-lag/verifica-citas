@@ -71,3 +71,19 @@ def test_cli_json(tmp_path, capsys):
     salida = json.loads(capsys.readouterr().out)
     assert salida[0]["citas"][0]["estado"] == "derogado"
     assert main(["revisar", str(ruta), "--datos", str(DATOS), "--estricto"]) == 1
+
+
+def test_ley_homonima_anterior_y_fechas_propias(datos):
+    [r] = verificar_texto("artículo 32 de la LISR vigente hasta el 31 de diciembre de 2013", datos)
+    assert r.estado == "no_cubierta" and "01-01-2014" in r.motivo
+    [r] = verificar_texto("artículo 15-A de la LFT vigente hasta el 22 de abril de 2021", datos)
+    assert r.estado == "reformado" and any("22-04-2021" in a for a in r.avisos)
+
+
+def test_incisos_con_punto_y_guion(datos):
+    [r] = verificar_texto("el inciso h) de la fracción I del artículo 33 del CFF", datos)
+    assert r.estado == "vigente"
+    [r] = verificar_texto(
+        "el inciso b de la fracción XXV del artículo 3 de la Ley de Aguas Nacionales", datos
+    )
+    assert r.estado == "vigente"

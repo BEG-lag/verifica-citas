@@ -45,6 +45,10 @@ ENCABEZADO_TRANSITORIOS = re.compile(
     r"^(?:art[ií]culos?\s+)?(?:transitorios?|disposiciones\s+transitorias)\b", re.IGNORECASE
 )
 NOTA = re.compile(r"^\*(?!\*)(.+?)\*$")
+SECCION_TRANSITORIA = re.compile(
+    r"^(?:DISPOSICIONES\s+(?:TRANSITORIAS|DE\s+VIGENCIA\s+TEMPORAL)\b"
+    r"|(?:ART[IÍ]CULOS\s+)?TRANSITORIOS?\s*$)"
+)
 
 
 @dataclass(frozen=True)
@@ -147,7 +151,14 @@ def articulos_de_ley(texto: str) -> tuple[dict, list[Articulo]]:
         if etiqueta is None:
             continue
         hasta = cuerpo[n + 1][0] if n + 1 < len(cuerpo) else fin_cuerpo
-        cuerpo_txt = "\n".join(lineas[i + 1 : hasta]).strip()
+        bloque = lineas[i + 1 : hasta]
+        for k, ln in enumerate(bloque):
+            # Sin encabezado propio, leyes-mx deja dentro del último artículo las
+            # "DISPOSICIONES TRANSITORIAS" de algunos decretos (LISR, art. 215).
+            if SECCION_TRANSITORIA.match(ln.strip()):
+                bloque = bloque[:k]
+                break
+        cuerpo_txt = "\n".join(bloque).strip()
         claves = [etiqueta.clave]
         if etiqueta.ultimo and not etiqueta.sufijo and etiqueta.ultimo - etiqueta.numero < 50:
             # "Artículos 133 a 135. (Se derogan)": cada número del rango.
@@ -178,7 +189,7 @@ def esta_derogado(texto: str) -> bool:
 _FRACCION = re.compile(
     r"^([IVXLC]+)(\s+(?:[Bb]is|BIS|[Tt]er|TER|[Qq]u[aá]ter|QU[AÁ]TER))?\s*\.(?:-)?\s*(.*)$"
 )
-_INCISO = re.compile(r"^([a-zñ])\)\s*(.*)$")
+_INCISO = re.compile(r"^(?:[IVXLC]+\.\s+)?([a-zñ])[.)](?:\.?-)?\s+(.*)$")
 _APARTADO = re.compile(r"^([A-Z])[.)]\s+(.*)$")
 
 

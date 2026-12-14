@@ -30,7 +30,8 @@ not exist, or belongs to a law the corpus does not cover, and it shows the text 
 next to it.
 
 **[Try it in your browser →](https://beg-lag.github.io/verifica-citas/)** Paste text or open a
-`.docx`, `.md` or `.txt`. Nothing is uploaded: the page runs entirely in your browser, downloads
+`.docx`, `.md` or `.txt`, and **download the `.docx` back with a Word comment on every citation
+that needs attention**. Nothing is uploaded: the page runs entirely in your browser, downloads
 only the public index of the laws you cite, and its Content Security Policy blocks requests to
 any other site.
 
@@ -53,6 +54,13 @@ any other site.
 | **No existe** | The law has no such article or fraction on that date. Usually a typo in the number or the law. |
 | **Ley no cubierta** | The law is not in the corpus (a tax law like the LIVA, a state code, a regulation), or there is no archived version for that date. |
 | **Ley no identificada** | The citation does not say which law («de esta Ley»). Set a default law. |
+
+It reads date qualifiers the way a lawyer writes them: `artículo 47 de la LFT vigente hasta el 30
+de noviembre de 2012` is checked on that date, not on the date of your document, and
+`de la Ley del Impuesto sobre la Renta que se abroga` is reported as the repealed law, not the
+current one. For laws that replaced a law with the same name (LISR 2014, Ley de Amparo 2013,
+LFCE 2014, LFPDPPP 2025), a date before the new law took effect is reported as *ley no
+cubierta*, because the citation then refers to the old law.
 
 It also warns when reforms were published between the archived version it used and your date,
 when an abbreviation is ambiguous (`LIE` is today the *Ley de Inversión Extranjera*, but used to
@@ -91,6 +99,12 @@ escrito.md:3:181  NOEX   art. 14, fr. XI · LFDA
 escrito.md: 7 cita(s) al 01-06-2025. existe y vigente: 3, derogado: 1, reformado después de la fecha: 1, no existe: 2.
 ```
 <!-- salida:fin -->
+
+**Word comments.** Add `--anotar` and it writes `escrito.verificado.docx` next to the original,
+with a Word comment anchored exactly on each citation that is amended, repealed, missing or
+unverifiable (status, reason, warnings and, for amended or repealed articles, the text in force),
+plus a summary comment at the top. The rest of the document is untouched, byte for byte. Use
+`--anotar-todas` to comment valid citations too. The web app does the same in your browser.
 
 Other options: `--ley LFT` resolves «esta Ley» and citations without a law; `--formato json` or
 `--formato markdown` for reports; `--solo-problemas` hides valid citations; `--texto` prints the
@@ -136,11 +150,20 @@ with a fixed seed. CI recomputes these numbers on every push and fails if this t
 **Blind measurement.** The second held-out set was drawn at random after the last change to the extractor and measured once without touching the code: 21 of 27 citations detected (77.8%) and 19 with the right law and status (70.4%), with one false alarm (an *apartado* inside a *fracción*, CFF art. 28, fr. I, apartado B) that was fixed afterwards. That is the honest number for unseen text. Most misses come from lists whose law is only named in a heading outside the sentence.
 <!-- evaluacion:fin -->
 
-**Real errors it found in the law itself.** Running the linter over the 36 laws shows that the
-*Código Fiscal de la Federación* in force still cites articles of the *Ley del Impuesto sobre la
-Renta* that no longer exist: articles 59, 63, 66 and 68 (the optional regime for groups of
-companies, repealed on 13-11-2026) and article 84 (repealed in 2020). They are in the test set
-as real erroneous citations.
+## Broken cross-references in federal law
+
+Running the linter over every article in force of the 36 laws finds
+**[23 broken cross-references](https://beg-lag.github.io/verifica-citas/remisiones.html)** in
+8 laws: articles that cite, by name of the law, an article, *fracción* or *inciso* that is
+repealed or does not exist today ([Markdown](informes/remisiones-rotas.md),
+[JSON](docs/data/remisiones.json)). For example, the *Código Fiscal de la Federación* still cites
+articles 59, 63, 66 and 68 of the *Ley del Impuesto sobre la Renta* (the optional regime for
+groups of companies, repealed on 13-11-2026) and article 84 (repealed in 2020); in four cases the
+citing article was written or amended *after* its target was repealed. Each one was checked
+against the source text. Citations whose law is only implied (61) are left out to avoid false
+positives. The report says what cites what and what the target says today; what such a
+reference means is a question of interpretation, not something this tool answers.
+`scripts/remisiones_rotas.py` regenerates it, and the weekly workflow keeps it current.
 
 The same suite runs against the browser implementation, which must return exactly the same
 citations, statuses, positions and messages as Python for every case; in development it also
@@ -188,6 +211,8 @@ flowchart LR
   articles are not evaluated. Between two archived versions there may be reforms without their
   own copy; the tool says so.
 - **Paragraphs are not checked separately**; *fracciones*, *incisos* and *apartados* are.
+- **Word comments** are anchored in the body of the document; citations in footnotes are listed
+  in the summary comment instead.
 - **It is a linter, not a reader.** It finds the citation forms it knows. A list whose law is only
   named in a heading outside the sentence will be reported as *ley no identificada* or, with a
   default law, attributed to the wrong law.

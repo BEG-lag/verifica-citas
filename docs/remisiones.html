@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Remisiones rotas en las leyes federales · verifica-citas</title>
+<meta name="description" content="Artículos vigentes de las leyes federales mexicanas que remiten a artículos o fracciones derogados o inexistentes, detectados con verifica-citas sobre leyes-mx.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/pivotek-isotipo-naranja.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<script type="module" src="remisiones.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker"><a href="./" style="text-decoration:none"><b>verifica-citas</b></a><a class="pvk" href="https://pivotek.mx" title="PIVOTEK"><img class="pvk-logo" src="assets/pivotek-logotipo-naranja.svg" alt="PIVOTEK" width="90" height="34"><img class="pvk-iso" src="assets/pivotek-isotipo-naranja.svg" alt="PIVOTEK" width="21" height="24"></a><span class="kicker-txt">· remisiones rotas</span></div>
+    <h1 style="font-size:clamp(30px,6vw,56px)">remisiones<span>-</span>rotas</h1>
+    <p class="tag">Artículos vigentes que remiten a lo que ya no existe.</p>
+    <p class="lede" id="intro">Cargando…</p>
+    <p class="aviso"><b>Aviso.</b> No constituye opinión legal. Esta lista sólo dice qué remite a qué y qué dice hoy el texto de destino. Si una remisión a un precepto derogado se entiende hecha a la disposición que lo sustituyó, o si deja sin materia la norma que remite, es cuestión de interpretación que debe validarse con la autoridad competente. Sólo el DOF es fuente auténtica.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="opciones" style="margin-top:0">
+    <label>Ley que remite
+      <select id="filtro-ley"><option value="">Todas</option></select>
+    </label>
+    <label class="casilla"><input type="checkbox" id="solo-posteriores"> Sólo las escritas o reformadas después de la derogación (⚠)</label>
+  </div>
+  <p id="cuenta" class="nota"></p>
+  <ol id="remisiones" class="lista"></ol>
+  <section class="ayuda">
+    <h2>Cómo se hizo</h2>
+    <ul>
+      <li>Se revisó el cuerpo de cada artículo no derogado en la versión más reciente de las 36 leyes de <a href="https://github.com/BEG-lag/leyes-mx">leyes-mx</a> con el mismo extractor del <a href="./">linter</a>.</li>
+      <li>Sólo cuentan las citas que dicen su ley en la propia frase («de esta Ley», «del Código Fiscal de la Federación»). Las que no la dicen suelen ser listas cuya ley está en un encabezado y darían falsos positivos; quedan fuera, igual que una fracción derogada que sólo cae dentro de un rango («fracciones I a V»).</li>
+      <li>Cada remisión se revisó contra el texto fuente. «Texto desde» es la versión del archivo desde la que el artículo que remite tiene su redacción actual; las fechas son de versiones del archivo, que pueden agrupar varios decretos.</li>
+      <li>Se regenera con <code>scripts/remisiones_rotas.py</code>; también hay versión en <a href="https://github.com/BEG-lag/verifica-citas/blob/main/informes/remisiones-rotas.md">Markdown</a> y <a href="data/remisiones.json">JSON</a>.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p id="datos-info"></p>
+    <p><a href="./">verifica-citas</a> · <a href="https://github.com/BEG-lag/verifica-citas">Código en GitHub</a> (MIT) · hecho por <a href="https://pivotek.mx">PIVOTEK</a> · Benjamín Esponda García</p>
+  </div>
+</footer>
+</body>
+</html>

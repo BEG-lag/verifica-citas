@@ -75,7 +75,7 @@ export function estaDerogado(texto) {
 }
 
 const FRACCION = /^([IVXLC]+)(\s+(?:[Bb]is|BIS|[Tt]er|TER|[Qq]u[aá]ter|QU[AÁ]TER))?\s*\.(?:-)?\s*(.*)$/;
-const INCISO = /^([a-zñ])\)\s*(.*)$/;
+const INCISO = /^(?:[IVXLC]+\.\s+)?([a-zñ])[.)](?:\.?-)?\s+(.*)$/;
 const APARTADO = /^([A-Z])[.)]\s+(.*)$/;
 const LETRAS = "abcdefghijklmnñopqrstuvwxyz";
 
@@ -149,13 +149,13 @@ export function crearCatalogo(nombresJson) {
   const abreviaturas = new Map();
   const porSlug = new Map();
   for (const [slug, info] of Object.entries(nombresJson.corpus)) {
-    const ley = { nombre: info.nombres[0], slug, antes: info.antes ?? null, avisos: info.aviso_abreviatura ?? {}, nota: null };
+    const ley = { nombre: info.nombres[0], slug, antes: info.antes ?? null, vigorDesde: info.vigor_desde ?? null, avisos: info.aviso_abreviatura ?? {}, nota: null };
     porSlug.set(slug, ley);
     for (const n of info.nombres) nombres.push([doblar(n), ley]);
     for (const a of info.abreviaturas) abreviaturas.set(a, ley);
   }
   for (const info of nombresJson.fuera) {
-    const ley = { nombre: info.nombres[0], slug: null, antes: null, avisos: {}, nota: info.nota ?? null };
+    const ley = { nombre: info.nombres[0], slug: null, antes: null, vigorDesde: null, avisos: {}, nota: info.nota ?? null };
     for (const n of info.nombres) nombres.push([doblar(n), ley]);
     for (const a of info.abreviaturas) abreviaturas.set(a, ley);
   }
@@ -384,8 +384,16 @@ function leerGrupo(f, o, pos, cat) {
   const transitorio = Boolean(coincide("TRANSITORIO", f, pos));
   let ley = leerLey(f, o, pos, cat);
   let finGrupo = items[items.length - 1].fin;
+  let fecha = null;
+  let abrogada = false;
   if (ley) {
     [ley, pos] = ley;
+    const cal = coincide("CALIFICA", f, pos);
+    if (cal) {
+      abrogada = Boolean(cal.groups.abroga);
+      fecha = abrogada ? null : fechaCalificada(cal);
+      pos = fin(cal);
+    }
     finGrupo = pos;
     const [despues, pos2] = leerDetalles(f, o, pos);
     if (!vacio(despues) && items.length === 1) { mezclar(items[0].detalles, despues); finGrupo = pos2; }
@@ -393,7 +401,19 @@ function leerGrupo(f, o, pos, cat) {
     finGrupo = pos;
     ley = null;
   }
-  return { inicio, fin: finGrupo, items, ley, transitorio };
+  return { inicio, fin: finGrupo, items, ley, transitorio, fecha, abrogada };
+}
+
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
+// «vigente hasta el 31 de diciembre de 2013» -> 2013-12-31; sólo el año, fin de año.
+function fechaCalificada(m) {
+  const anio = m.groups.anio;
+  if (m.groups.mes && m.groups.dia) {
+    const mes = m.groups.mes === "setiembre" ? 9 : MESES.indexOf(m.groups.mes) + 1;
+    return `${anio}-${String(mes).padStart(2, "0")}-${m.groups.dia.padStart(2, "0")}`;
+  }
+  return `${anio}-12-31`;
 }
 
 const tipoDe = (ley) => (ley.slug ? "corpus" : "fuera");
@@ -416,6 +436,7 @@ function crearContexto(omision, menciones) {
   const historia = [...menciones];
   const ley = (l, escrito = "", extra = {}) => ({ tipo: tipoDe(l), escrito, ley: l, motivo: "", aviso: "", ...extra });
   return {
+    historia,
     resolver(spec, pos, finG) {
       if (!spec) {
         if (omision) return ley(omision);
@@ -524,7 +545,14 @@ export function extraer(texto, cat, { leyPorOmision = null } = {}) {
   const citas = [];
   for (const [inicioVisible, grupo, previos] of grupos) {
     if (grupo.transitorio) continue;
-    const ley = ctx.resolver(grupo.ley, grupo.inicio, grupo.fin);
+    let ley;
+    if (grupo.abrogada) {
+      const escrito = grupo.ley ? grupo.ley[2] : "";
+      ley = { tipo: "desconocida", escrito: `${escrito} (abrogada)`, ley: null, motivo: "Se refiere a la ley abrogada; el corpus sólo tiene la ley vigente del mismo nombre.", aviso: "" };
+      ctx.historia.push([grupo.fin, ley]);
+    } else {
+      ley = ctx.resolver(grupo.ley, grupo.inicio, grupo.fin);
+    }
     const fragmento = texto.slice(inicioVisible, grupo.fin);
     grupo.items.forEach((item, i) => {
       const d = { fracciones: [...item.detalles.fracciones], inciso: item.detalles.inciso, apartado: item.detalles.apartado, parrafo: item.detalles.parrafo };
@@ -546,6 +574,7 @@ export function extraer(texto, cat, { leyPorOmision = null } = {}) {
             apartado: enRango ? null : d.apartado,
             parrafo: enRango ? null : d.parrafo,
             enRango,
+            fecha: grupo.fecha,
           });
         }
       }
@@ -662,7 +691,7 @@ export function verificar(cita, datos, fecha) {
 }
 
 function verificarSinLimpiar(cita, datos, fecha) {
-  const f = fecha || hoyMx();
+  const f = cita.fecha || fecha || hoyMx();
   const r = { cita, estado: "no_cubierta", motivo: "", avisos: [], fecha: f, versionFecha: null, versionVigente: null, textoFecha: null, textoVigente: null, etiquetaLey: null, enlace: null, sugerencias: [] };
   const tipo = cita.ley.tipo;
   if (tipo === "sin_ley") { r.estado = "sin_ley"; r.motivo = cita.ley.motivo; return r; }
@@ -684,6 +713,10 @@ function verificarSinLimpiar(cita, datos, fecha) {
   const deLey = (masculino ? "del " : "de la ") + abrev;
   const laLey = (masculino ? "el " : "la ") + abrev;
   const LaLey = laLey[0].toUpperCase() + laLey.slice(1);
+  if (cita.ley.ley.vigorDesde && f < cita.ley.ley.vigorDesde) {
+    r.motivo = (`El ${dof(f)} todavía regía la ley anterior del mismo nombre. ` + (cita.ley.ley.antes || "")).trim();
+    return r;
+  }
   if (f < versiones[0]) {
     r.motivo = `El archivo de leyes-mx tiene ${laLey} desde la versión DOF ${dof(versiones[0])}; no hay texto para el ${dof(f)}.`;
     if (cita.ley.ley.antes) r.motivo += " " + cita.ley.ley.antes;
@@ -698,6 +731,7 @@ function verificarSinLimpiar(cita, datos, fecha) {
     if (vi === ultima) r.avisos.push(`Hay reformas publicadas después de la versión más reciente del archivo (DOF ${dof(versiones[ultima])}) que aún no están consolidadas: DOF ${lista}. El texto mostrado no las refleja.`);
     else r.avisos.push(`Entre la versión DOF ${dof(versiones[vi])} y el ${dof(f)} se publicaron reformas sin versión propia en el archivo (DOF ${lista}). El texto en la fecha puede no reflejarlas.`);
   }
+  if (cita.fecha) r.avisos.push(`Se verificó al ${dof(f)} porque la cita indica la ley vigente en esa fecha, no en la fecha del documento.`);
   if (cita.parrafo) r.avisos.push(`El ${cita.parrafo} no se verifica por separado; revisa el texto.`);
   if (cita.enRango) r.avisos.push("Artículo incluido por un rango («artículos X a Y»).");
 
@@ -756,9 +790,19 @@ function verificarSinLimpiar(cita, datos, fecha) {
     return r;
   }
   if ((cita.fraccion || cita.inciso) && estaDerogado(unidad)) {
+    let desde = vi;
+    while (desde > 0) {
+      const previo = textoEn(art, desde - 1);
+      const u = previo !== null ? unidadDe(ley.textos[previo], cita)[0] : null;
+      if (u === null || !estaDerogado(u)) break;
+      desde--;
+    }
     r.estado = "derogado";
-    r.motivo = `En la versión DOF ${dof(versiones[vi])}, ${que(cita)} del artículo ${cita.etiqueta} ${deLey} está derogada.`;
-    if (cita.inciso && !cita.fraccion) r.motivo = r.motivo.replace("derogada", "derogado");
+    const genero = cita.inciso && !cita.fraccion ? "derogado" : "derogada";
+    const Que = que(cita)[0].toUpperCase() + que(cita).slice(1);
+    r.motivo = desde === 0
+      ? `${Que} del artículo ${cita.etiqueta} ${deLey} ya aparecía ${genero} en la versión más antigua del archivo (DOF ${dof(versiones[0])}).`
+      : `${Que} del artículo ${cita.etiqueta} ${deLey} está ${genero} desde la versión DOF ${dof(versiones[desde])}.`;
     return r;
   }
   const base = quitarNotas(unidad);

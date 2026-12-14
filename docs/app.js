@@ -1,12 +1,14 @@
 // Interfaz del sitio. Toda la lógica de citas está en verifica.js.
 import { configurar, crearCatalogo, describir, dof, ESTADOS, extraer, hoyMx, verificar, fracciones, apartado } from "./verifica.js";
-import { leerDocx } from "./docx.js";
+import { anotarArchivos, escribirZip, leerDocx, notasDeResultados } from "./docx.js";
 
 const $ = (id) => document.getElementById(id);
 const ORDEN = ["no_existe", "derogado", "reformado", "sin_ley", "no_cubierta", "vigente"];
 const leyes = new Map(); // slug -> índice cargado
 let catalogo = null;
 let cat = null;
+let docxCargado = null; // { nombre, texto, largoCuerpo, zip } del último .docx abierto
+let ultimos = null; // resultados de la última verificación
 
 const EJEMPLO = `DICTAMEN
 
@@ -63,6 +65,7 @@ async function iniciar() {
   $("ejemplo").addEventListener("click", () => { $("texto").value = EJEMPLO; $("fecha").value = "2025-06-01"; correr(); });
   $("limpiar").addEventListener("click", () => { $("texto").value = ""; $("resultados").hidden = true; aviso(""); });
   $("archivo").addEventListener("change", abrirArchivo);
+  $("descargar").addEventListener("click", descargarDocx);
   $("texto").addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") correr(); });
 }
 
@@ -71,7 +74,15 @@ async function abrirArchivo(e) {
   if (!archivo) return;
   try {
     aviso(`Leyendo ${archivo.name}…`);
-    const texto = /\.docx$/i.test(archivo.name) ? await leerDocx(archivo) : await archivo.text();
+    let texto;
+    if (/\.docx$/i.test(archivo.name)) {
+      const d = await leerDocx(archivo);
+      texto = d.texto;
+      docxCargado = { nombre: archivo.name, ...d };
+    } else {
+      texto = await archivo.text();
+      docxCargado = null;
+    }
     $("texto").value = texto;
     aviso(`${archivo.name}: ${texto.length.toLocaleString("es-MX")} caracteres, leídos en tu navegador.`);
     correr();
@@ -103,7 +114,9 @@ async function correr() {
     await cargarLeyes(slugs);
     const datos = { ley: (s) => leyes.get(s) };
     const resultados = citas.map((c) => verificar(c, datos, fecha));
+    ultimos = resultados;
     pintar(texto, resultados, fecha);
+    prepararDescarga(texto);
     aviso(resultados.length ? `${resultados.length} cita(s) revisadas al ${dof(fecha)}.` : "No se encontraron citas a artículos.");
   } catch (e) {
     aviso(e.message, true);
@@ -159,6 +172,39 @@ function irAFraccion(d) {
     const marca = pre.querySelector(".resaltar");
     if (marca) pre.scrollTop = Math.max(0, marca.offsetTop - 12);
   });
+}
+
+function prepararDescarga(texto) {
+  const caja = $("descarga");
+  const vale = docxCargado && docxCargado.texto === texto;
+  caja.hidden = !vale;
+  if (vale) $("descarga-nombre").textContent = docxCargado.nombre;
+}
+
+async function descargarDocx() {
+  if (!docxCargado || !ultimos) return;
+  const boton = $("descargar");
+  boton.disabled = true;
+  try {
+    const abrev = Object.fromEntries(catalogo.leyes.map((l) => [l.slug, l.abreviatura]));
+    const { notas, fuera } = notasDeResultados(ultimos, abrev, docxCargado.largoCuerpo, { todas: $("anotar-todas").checked });
+    const fecha = new Date().toISOString().replace(/\.\d+Z$/, "Z");
+    const { archivos, anotadas, sinAncla } = anotarArchivos(docxCargado.zip, notas, fecha);
+    const blob = await escribirZip(archivos);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = docxCargado.nombre.replace(/\.docx$/i, "") + ".verificado.docx";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    const extra = (sinAncla.length ? `; ${sinAncla.length} sin ancla` : "") + (fuera.length ? `; ${fuera.length} en notas al pie, listadas en el comentario de resumen` : "");
+    aviso(`Listo: ${anotadas} comentario(s) en ${a.download}${extra}. El archivo se generó en tu navegador.`);
+  } catch (e) {
+    aviso(`No se pudo generar el .docx: ${e.message}`, true);
+  } finally {
+    boton.disabled = false;
+  }
 }
 
 function activar(ids, mark) {

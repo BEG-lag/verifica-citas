@@ -39,6 +39,7 @@ jobs:
       - name: Pruebas y cifras del README
         if: steps.cambio.outputs.hay == 'si'
         run: |
+          uv run --frozen python scripts/remisiones_rotas.py
           uv run --frozen python scripts/actualizar_readme.py
           uv run --frozen pytest -q
       - name: Publicar
@@ -46,6 +47,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
-          git add docs/data README.md README.es.md
+          git add docs/data informes README.md README.es.md
           git commit -m "chore(data): índice reconstruido desde leyes-mx $(git -C /tmp/leyes-mx rev-parse --short HEAD)"
           git push

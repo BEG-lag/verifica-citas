@@ -20,6 +20,7 @@
   "NOMBRE_GENERICO": "(?<cab>Ley|LEY|Código|Codigo|CÓDIGO|Reglamento|REGLAMENTO|Constitución|Norma|NOM)(?<resto>(?:,?\\s+(?:[A-ZÁÉÍÓÚÑ][\\wÁÉÍÓÚÑáéíóúñ-]*|de|del|la|las|los|el|y|e|en|para|sobre|al|a|por|contra|con)(?![\\wÁÉÍÓÚÑáéíóúñ]))*)",
   "ABREV_DESCONOCIDA": "[LCR][A-Z][A-Za-z]{0,8}(?![A-Za-zÁÉÍÓÚÑáéíóúñ0-9])",
   "NO_ES_LEY": "\\s*,?\\s*(?:de\\s+(?:este|esta|la\\s+presente|el\\s+presente|dich[ao]|l[ao]s?|el)|del(?:\\s+presente)?)\\s+(?:contrato|convenio|instrumento|acuerdo|anexo|documento|escrito|demanda|contestacion|clausula|capitulo|acta|estatutos?|poder|testamento|escritura|dictamen|informe|oficio|resolucion|sentencia|tesis|jurisprudencia|codigo\\s+de\\s+etica|manual|politica|programa|proyecto|pliego|anexos|bases|lineamientos|reglas\\s+de\\s+operacion)(?![a-zñ])",
+  "CALIFICA": "\\s*,?\\s*(?:(?<abroga>que\\s+se\\s+abroga|abrogad[ao]|que\\s+fue\\s+abrogad[ao])|(?:vigente|en\\s+vigor)\\s+(?:hasta\\s+(?:el\\s+)?|al\\s+|el\\s+|en\\s+(?:el\\s+)?(?:ano\\s+)?)(?:(?<dia>\\d{1,2})(?:o)?\\s+de\\s+(?<mes>enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)\\s+(?:de(?:l)?\\s+)?)?(?<anio>(?:19|20)\\d\\d))(?![\\d])",
   "HUECO": "^\\s*[,;]?\\s*(?:(?:y|e|asi\\s+como)\\s+)?$",
   "TRANSITORIO": "\\s*,?\\s*(?:transitorios?)(?![a-zñ])",
   "BARE_CONSTITUCIONAL": "(?<![a-zñ0-9.,/$-])(?=\\d{1,3}(?:o\\.?)?(?:(?:\\s*,\\s*|\\s*,?\\s+[ye]\\s+)\\d{1,3}(?:o\\.?)?)*\\s+constitucional(?:es)?(?![a-zñ]))",

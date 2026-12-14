@@ -18,7 +18,7 @@
     <div class="kicker"><b>verifica-citas</b><a class="pvk" href="https://pivotek.mx" title="PIVOTEK"><img class="pvk-logo" src="assets/pivotek-logotipo-naranja.svg" alt="PIVOTEK" width="90" height="34"><img class="pvk-iso" src="assets/pivotek-isotipo-naranja.svg" alt="PIVOTEK" width="21" height="24"></a><span class="kicker-txt">· linter de citas legales</span></div>
     <h1>verifica<span>-</span>citas</h1>
     <p class="tag">¿Sigue vigente el artículo que citas?</p>
-    <p class="lede">Pega un escrito, dictamen o contrato. Cada cita del tipo <code>art. 17-A del CFF</code>, <code>artículos 14 y 16 constitucionales</code> o <code>fracción VIII del art. 14 de la LFDA</code> se compara con el historial de <a href="https://github.com/BEG-lag/leyes-mx">leyes-mx</a> en la fecha que indiques: vigente, reformado después, derogado, inexistente o fuera del corpus, con el texto del artículo al lado.</p>
+    <p class="lede">Pega un escrito, dictamen o contrato, o abre el .docx y descárgalo de vuelta con un comentario de Word en cada cita con problema. Cada cita del tipo <code>art. 17-A del CFF</code>, <code>artículos 14 y 16 constitucionales</code> o <code>fracción VIII del art. 14 de la LFDA</code> se compara con el historial de <a href="https://github.com/BEG-lag/leyes-mx">leyes-mx</a> en la fecha que indiques: vigente, reformado después, derogado, inexistente o fuera del corpus, con el texto del artículo al lado.</p>
     <p class="privado"><span class="candado" aria-hidden="true">●</span> El texto no sale de tu navegador. La página sólo descarga los índices públicos de las leyes que citas; su política de seguridad (CSP) bloquea cualquier envío a otro sitio.</p>
   </div>
 </header>
@@ -49,6 +49,11 @@
 
   <section id="resultados" class="resultados" aria-label="Resultados" hidden>
     <div id="resumen" class="resumen"></div>
+    <div id="descarga" class="descarga" hidden>
+      <button type="button" id="descargar" class="pri">Descargar .docx con comentarios</button>
+      <label class="casilla"><input type="checkbox" id="anotar-todas"> Comentar también las citas vigentes</label>
+      <p class="nota">Copia de <b id="descarga-nombre"></b> con un comentario de Word en cada cita reformada, derogada, inexistente o no verificable, y un resumen al inicio. Se arma en tu navegador; el original no cambia.</p>
+    </div>
     <div class="vista">
       <div>
         <h2>Texto con citas marcadas</h2>
@@ -76,6 +81,7 @@
       <li>Compara contra <a href="https://github.com/BEG-lag/leyes-mx">leyes-mx</a>: 36 leyes federales, con historia donde el Internet Archive guardó copias. Entre dos versiones archivadas puede haber reformas sin copia propia; la página lo avisa.</li>
       <li>La fecha es la de publicación en el DOF, no la de entrada en vigor; los transitorios no se verifican.</li>
       <li>Los párrafos se muestran pero no se verifican por separado; las fracciones, incisos y apartados sí.</li>
+      <li>Hallazgo del propio linter: <a href="remisiones.html">remisiones rotas en el texto vigente de las leyes federales</a> (por ejemplo, el CFF remite a artículos de la LISR derogados).</li>
       <li>Es un linter: encuentra lo que reconoce. Lee el <a href="https://github.com/BEG-lag/verifica-citas#how-well-it-works">conjunto de prueba y su tasa de detección</a>.</li>
     </ul>
     <p class="aviso"><b>Aviso.</b> No oficial. No constituye opinión legal ni asesoría de ningún tipo. Sólo el Diario Oficial de la Federación es fuente auténtica; valida cualquier conclusión contra la publicación oficial y con la autoridad competente.</p>

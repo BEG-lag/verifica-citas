@@ -208,6 +208,8 @@ def verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Resu
 
 def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Resultado:
     hoy = hoy_mx()
+    if cita.fecha:
+        fecha = cita.fecha
     if fecha is None or fecha == "":
         fecha_d = hoy
     elif isinstance(fecha, str):
@@ -242,6 +244,12 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
     masculino = ley["titulo"].startswith("Código")
     de_ley = ("del " if masculino else "de la ") + abrev
     la_ley = ("el " if masculino else "la ") + abrev
+    if cita.ley.ley.vigor_desde and f < cita.ley.ley.vigor_desde:
+        r.motivo = (
+            f"El {dof(f)} todavía regía la ley anterior del mismo nombre. "
+            + (cita.ley.ley.antes or "")
+        ).strip()
+        return r
     if f < versiones[0]:
         r.motivo = (
             f"El archivo de leyes-mx tiene {la_ley} desde la versión DOF {dof(versiones[0])}; "
@@ -268,6 +276,11 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
                 + ", ".join(dof(d) for d in pendientes)
                 + "). El texto en la fecha puede no reflejarlas."
             )
+    if cita.fecha:
+        r.avisos.append(
+            f"Se verificó al {dof(f)} porque la cita indica la ley vigente en esa fecha, "
+            "no en la fecha del documento."
+        )
     if cita.parrafo:
         r.avisos.append(f"El {cita.parrafo} no se verifica por separado; revisa el texto.")
     if cita.en_rango:
@@ -340,10 +353,24 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
         r.motivo += "."
         return r
     if (cita.fraccion or cita.inciso) and esta_derogado(unidad):
+        desde = vi
+        while desde > 0:
+            previo = _texto_en(art, desde - 1)
+            u = _unidad(ley["textos"][previo], cita)[0] if previo is not None else None
+            if u is None or not esta_derogado(u):
+                break
+            desde -= 1
         r.estado = "derogado"
-        r.motivo = f"En la versión DOF {dof(versiones[vi])}, {_que(cita)} del artículo {cita.etiqueta} {de_ley} está derogada."
-        if cita.inciso and not cita.fraccion:
-            r.motivo = r.motivo.replace("derogada", "derogado")
+        genero = "derogado" if cita.inciso and not cita.fraccion else "derogada"
+        r.motivo = (
+            f"{_que(cita)[0].upper()}{_que(cita)[1:]} del artículo {cita.etiqueta} {de_ley} "
+            f"está {genero} desde la versión DOF {dof(versiones[desde])}."
+        )
+        if desde == 0:
+            r.motivo = (
+                f"{_que(cita)[0].upper()}{_que(cita)[1:]} del artículo {cita.etiqueta} {de_ley} "
+                f"ya aparecía {genero} en la versión más antigua del archivo (DOF {dof(versiones[0])})."
+            )
         return r
     base = quitar_notas(unidad)
     # Buscar el primer cambio posterior a la fecha.

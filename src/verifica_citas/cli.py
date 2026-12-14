@@ -78,6 +78,27 @@ def _markdown(nombre: str, resultados: list[Resultado], fecha: str) -> str:
     return "\n".join(filas) + "\n"
 
 
+def _anotar(
+    archivo: str, resultados: list[Resultado], abrev: dict[str, str], *, todas: bool
+) -> None:
+    """Escribe <archivo>.verificado.docx con un comentario de Word por cita con problema."""
+    import zipfile
+
+    from .docx import anotar_docx, mapear, notas_de_resultados
+
+    ruta = Path(archivo)
+    if ruta.suffix.lower() != ".docx":
+        print(f"{archivo}: --anotar sólo funciona con .docx; se omite.", file=sys.stderr)
+        return
+    with zipfile.ZipFile(ruta) as z:
+        largo = len(mapear(z.read("word/document.xml").decode("utf-8")).texto)
+    notas, _fuera = notas_de_resultados(resultados, abrev, largo, todas=todas)
+    destino = ruta.with_name(ruta.stem + ".verificado.docx")
+    info = anotar_docx(ruta, destino, notas)
+    extra = f"; {len(info['sin_ancla'])} sin ancla" if info["sin_ancla"] else ""
+    print(f"Comentarios: {info['anotadas']} en {destino}{extra}.", file=sys.stderr)
+
+
 def cmd_revisar(args: argparse.Namespace) -> int:
     datos = abrir(args.datos)
     abrev = {ley["slug"]: ley["abreviatura"] for ley in datos.catalogo["leyes"]}
@@ -90,6 +111,8 @@ def cmd_revisar(args: argparse.Namespace) -> int:
             nombre, texto = archivo, leer(archivo)
         citas = extraer(texto, ley_por_omision=args.ley)
         resultados = [verificar(c, datos, args.fecha or None) for c in citas]
+        if args.anotar or args.anotar_todas:
+            _anotar(archivo, resultados, abrev, todas=args.anotar_todas)
         hubo_problemas |= any(r.estado in PROBLEMAS for r in resultados)
         mostrar = [r for r in resultados if not args.solo_problemas or r.estado != "vigente"]
         fecha = resultados[0].fecha if resultados else (args.fecha or date.today().isoformat())
@@ -176,6 +199,17 @@ def main(argv: list[str] | None = None) -> int:
         "--estricto",
         action="store_true",
         help="Sale con código 1 si hay citas reformadas, derogadas o inexistentes.",
+    )
+    r.add_argument(
+        "--anotar",
+        action="store_true",
+        help="Con .docx: escribe <nombre>.verificado.docx con un comentario de Word en cada cita "
+        "reformada, derogada, inexistente o no verificable, más un resumen al inicio.",
+    )
+    r.add_argument(
+        "--anotar-todas",
+        action="store_true",
+        help="Como --anotar, pero comenta también las vigentes.",
     )
     r.add_argument("--datos", help="Directorio del índice (por omisión, la caché).")
     r.set_defaults(func=cmd_revisar)

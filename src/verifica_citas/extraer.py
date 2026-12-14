@@ -116,6 +116,16 @@ NO_ES_LEY = re.compile(
     r"|sentencia|tesis|jurisprudencia|codigo\s+de\s+etica|manual|politica|programa|proyecto"
     r"|pliego|anexos|bases|lineamientos|reglas\s+de\s+operacion)(?![a-zñ])"
 )
+_MESES = (
+    "enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre"
+    "|noviembre|diciembre"
+)
+CALIFICA = re.compile(
+    r"\s*,?\s*(?:(?P<abroga>que\s+se\s+abroga|abrogad[ao]|que\s+fue\s+abrogad[ao])"
+    r"|(?:vigente|en\s+vigor)\s+(?:hasta\s+(?:el\s+)?|al\s+|el\s+|en\s+(?:el\s+)?(?:ano\s+)?)"
+    rf"(?:(?P<dia>\d{{1,2}})(?:o)?\s+de\s+(?P<mes>{_MESES})\s+(?:de(?:l)?\s+)?)?(?P<anio>(?:19|20)\d\d))"
+    r"(?![\d])"
+)
 HUECO = re.compile(r"^\s*[,;]?\s*(?:(?:y|e|asi\s+como)\s+)?$")
 TRANSITORIO = re.compile(r"\s*,?\s*(?:transitorios?)(?![a-zñ])")
 
@@ -153,6 +163,7 @@ class Cita:
     apartado: str | None = None
     parrafo: str | None = None  # sólo informativo: no se verifica
     en_rango: bool = False  # artículo intermedio de "artículos 1 a 5"
+    fecha: str | None = None  # fecha propia: "vigente hasta el 31 de diciembre de 2013"
 
     def describir(self) -> str:
         partes = [f"art. {self.etiqueta}"]
@@ -198,6 +209,8 @@ class _Grupo:
     items: list[_Item]
     ley: tuple[str, object, str] | None  # (tipo, valor, escrito)
     transitorio: bool = False
+    fecha: str | None = None  # "vigente hasta el 31 de diciembre de 2013"
+    abrogada: bool = False  # "de la Ley ... que se abroga"
 
 
 _ORD_VALOR = {
@@ -394,8 +407,14 @@ def _leer_grupo(f: str, o: str, pos: int, cat: Catalogo) -> _Grupo | None:
     transitorio = bool(TRANSITORIO.match(f, pos))
     ley = _leer_ley(f, o, pos, cat)
     fin = items[-1].fin
+    fecha = None
+    abrogada = False
     if ley:
         ley, pos = ley
+        if cal := CALIFICA.match(f, pos):
+            abrogada = bool(cal["abroga"])
+            fecha = None if abrogada else _fecha_calificada(cal)
+            pos = cal.end()
         fin = pos
         despues, pos2 = _leer_detalles(f, o, pos)
         if not despues.vacio() and len(items) == 1:
@@ -403,7 +422,46 @@ def _leer_grupo(f: str, o: str, pos: int, cat: Catalogo) -> _Grupo | None:
             fin = pos2
     else:
         fin = pos  # incluye detalles sueltos al final ("artículo 14, fracción II")
-    return _Grupo(inicio=inicio, fin=fin, items=items, ley=ley, transitorio=transitorio)
+    return _Grupo(
+        inicio=inicio,
+        fin=fin,
+        items=items,
+        ley=ley,
+        transitorio=transitorio,
+        fecha=fecha,
+        abrogada=abrogada,
+    )
+
+
+_NUM_MES = {
+    m: i
+    for i, m in enumerate(
+        [
+            "enero",
+            "febrero",
+            "marzo",
+            "abril",
+            "mayo",
+            "junio",
+            "julio",
+            "agosto",
+            "septiembre",
+            "octubre",
+            "noviembre",
+            "diciembre",
+        ],
+        1,
+    )
+}
+_NUM_MES["setiembre"] = 9
+
+
+def _fecha_calificada(m: re.Match) -> str:
+    """«vigente hasta el 31 de diciembre de 2013» -> 2013-12-31; sólo el año, fin de año."""
+    anio = int(m["anio"])
+    if m["mes"] and m["dia"]:
+        return f"{anio:04d}-{_NUM_MES[m['mes']]:02d}-{int(m['dia']):02d}"
+    return f"{anio:04d}-12-31"
 
 
 _SUSTANTIVO = re.compile(r"(ley|codigo|constitucion)")
@@ -584,7 +642,16 @@ def extraer(
     for inicio_visible, grupo, previos, _ in grupos:
         if grupo.transitorio:
             continue
-        ley = ctx.resolver(grupo.ley, grupo.inicio, grupo.fin)
+        if grupo.abrogada:
+            escrito = grupo.ley[2] if grupo.ley else ""
+            ley = LeyCitada(
+                tipo="desconocida",
+                escrito=f"{escrito} (abrogada)",
+                motivo="Se refiere a la ley abrogada; el corpus sólo tiene la ley vigente del mismo nombre.",
+            )
+            ctx.historia.append((grupo.fin, ley))
+        else:
+            ley = ctx.resolver(grupo.ley, grupo.inicio, grupo.fin)
         fragmento = texto[inicio_visible : grupo.fin]
         for i, item in enumerate(grupo.items):
             detalles = _Detalles(
@@ -616,6 +683,7 @@ def extraer(
                             apartado=detalles.apartado if not en_rango else None,
                             parrafo=detalles.parrafo if not en_rango else None,
                             en_rango=en_rango,
+                            fecha=grupo.fecha,
                         )
                     )
     return citas
@@ -648,6 +716,7 @@ def patrones() -> dict:
         "NOMBRE_GENERICO",
         "ABREV_DESCONOCIDA",
         "NO_ES_LEY",
+        "CALIFICA",
         "HUECO",
         "TRANSITORIO",
         "BARE_CONSTITUCIONAL",
