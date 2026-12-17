@@ -36,17 +36,18 @@ jobs:
           else
             echo "hay=si" >> "$GITHUB_OUTPUT"
           fi
-      - name: Pruebas y cifras del README
+      - name: Pruebas, cifras del README y página de exactitud
         if: steps.cambio.outputs.hay == 'si'
         run: |
           uv run --frozen python scripts/remisiones_rotas.py
           uv run --frozen python scripts/actualizar_readme.py
+          uv run --frozen python scripts/actualizar_exactitud.py
           uv run --frozen pytest -q
       - name: Publicar
         if: steps.cambio.outputs.hay == 'si'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
-          git add docs/data informes README.md README.es.md
+          git add docs/data docs/exactitud.html informes README.md README.es.md
           git commit -m "chore(data): índice reconstruido desde leyes-mx $(git -C /tmp/leyes-mx rev-parse --short HEAD)"
           git push
