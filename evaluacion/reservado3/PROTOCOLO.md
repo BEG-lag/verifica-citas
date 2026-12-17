@@ -91,3 +91,31 @@ mano. **Nunca se corre verifica-citas para decidir una anotación.**
 
 Las leyes no citan tesis, así que esta muestra no mide la detección de tesis. Esa
 cifra sigue siendo la de `evaluacion/tesis.json`, escrita por el autor y no a ciegas.
+
+## Precisiones de anotación (escritas al anotar, antes de medir)
+
+Al leer las 75 frases aparecieron casos que las reglas de arriba no resolvían del
+todo. Se decidieron así, antes de correr verifica-citas:
+
+1. **Citas repetidas.** Si una frase cita dos veces el mismo artículo y fracción de
+   la misma ley, se anota una sola vez.
+2. **Rangos.** Los rangos se expanden, también los de letra: «87-B a 87-Ñ» son 14
+   artículos; «382 a 399» son 18.
+3. **Rótulos de decretos.** «ARTICULO 2o.-» o «ARTÍCULO TERCERO.» al inicio de un
+   artículo de un decreto es su rótulo, no una cita.
+4. **«Esta Ley» en transitorios de otros decretos.** Dos frases del archivo del CPF
+   (res3-07 y res3-69) son transitorios del decreto de la Ley General en Materia de
+   Desaparición: en rigor «esta Ley» es esa ley. Por la regla de ley por omisión se
+   anotan como CPF, con nota. Favorece un poco a la herramienta.
+5. **Nombres anteriores.** «Código Penal para el Distrito Federal en Materia de Fuero
+   Común, y para toda la República en Materia de Fuero Federal» es el CPF y «Código
+   Civil para el Distrito Federal en Materia Común y para toda la República en Materia
+   Federal» es el CCF; se anotan con su slug.
+6. **Errata del corpus.** En la LFT, la fracción IV del artículo 539 está escrita
+   «lV.» (L minúscula). La fracción existe y se anota vigente; el comprobador la marca
+   como inexistente y es la única discrepancia que queda.
+7. **Error del comprobador corregido.** La primera versión de `comprobar_estados.py`
+   borraba los dígitos de las claves («167 Bis 1» quedaba como «167-bis») y la tilde
+   de la ñ. Se corrigió antes de fijar los estados.
+
+Resultado de la anotación: 75 frases, 165 citas esperadas (139 con ley del corpus).

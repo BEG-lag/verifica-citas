@@ -24,6 +24,7 @@ NOMBRES = {
         "escrito": "Drafted: brief, opinion and contract style, with dates",
         "reservado": "Held out 1: random sentences, used later to fix bugs",
         "reservado2": "Held out 2: random sentences, measured blind once",
+        "reservado3": "Held out 3: random sentences, protocol fixed in advance, measured blind once",
         "negativo": "Negative: numbers and contract clauses, no citations",
     },
     "es": {
@@ -31,6 +32,7 @@ NOMBRES = {
         "escrito": "Redactados: estilo demanda, dictamen y contrato, con fechas",
         "reservado": "Reservados 1: frases al azar, usadas después para corregir fallas",
         "reservado2": "Reservados 2: frases al azar, medidas a ciegas una vez",
+        "reservado3": "Reservados 3: frases al azar, protocolo previo, medidas a ciegas una vez",
         "negativo": "Negativos: números y cláusulas, sin citas",
     },
 }

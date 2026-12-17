@@ -29,8 +29,9 @@ REPO = Path()
 
 
 def doblar(texto: str) -> str:
-    sin = unicodedata.normalize("NFD", texto.lower())
-    return "".join(c for c in sin if unicodedata.category(c) != "Mn")
+    """Minúsculas sin acentos; conserva la ñ (en «353-Ñ» distingue artículos)."""
+    sin = unicodedata.normalize("NFD", texto.lower().replace("ñ", "\0"))
+    return "".join(c for c in sin if unicodedata.category(c) != "Mn").replace("\0", "ñ")
 
 
 def clave(encabezado: str) -> str | None:
@@ -39,7 +40,7 @@ def clave(encabezado: str) -> str | None:
     m = re.match(r"^articulo\s+(\d+)\s*(?:o\.?)?(.*)$", f)
     if not m:
         return None
-    resto = re.sub(r"[^a-z]+", " ", m.group(2)).split()
+    resto = re.sub(r"[^a-z0-9ñ]+", " ", m.group(2)).split()
     return "-".join([m.group(1), *resto])
 
 
