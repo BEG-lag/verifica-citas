@@ -2971,7 +2971,7 @@
    "texto": "**ARTICULO SEGUNDO.-** Se adicionan los artículos 213 bis; 315 bis; 366 con un párrafo final y 381 con las fracciones XI a XV, del Código Penal para el Distrito Federal en Materia de Fuero Común, y para toda la República en Materia de Fuero Federal, para quedar como sigue:",
    "fuente": "leyes/cpf.md",
    "ley_por_omision": "cpf",
-   "nota": "«Código Penal para el Distrito Federal en Materia de Fuero Común, y para toda la República en Materia de Fuero Federal» es el nombre anterior del CPF.",
+   "nota": "«Código Penal para el Distrito Federal en Materia de Fuero Común, y para toda la República en Materia de Fuero Federal» es el nombre anterior del CPF. Corregido después de la medición ciega: el artículo 366 del CPF dice «Derogado.», forma que el comprobador no reconocía. La cifra medida usó la anotación anterior (vigente).",
    "esperado": [
     {
      "ley": "cpf",
@@ -2989,7 +2989,7 @@
      "ley": "cpf",
      "articulo": "366",
      "fraccion": null,
-     "estado": "vigente"
+     "estado": "derogado"
     },
     {
      "ley": "cpf",
@@ -3549,6 +3549,7 @@
    "texto": "Se perseguirán por querella los delitos previstos en los artículos 380 y 382 a 399, salvo el artículo 390 y los casos a que se refieren los dos últimos párrafos de los artículos 395 y 399.",
    "fuente": "leyes/cpf.md",
    "ley_por_omision": "cpf",
+   "nota": "Corregido después de la medición ciega: el artículo 390 del CPF dice «Derogado.», forma que el comprobador no reconocía. La cifra medida usó la anotación anterior (vigente).",
    "esperado": [
     {
      "ley": "cpf",
@@ -3608,7 +3609,7 @@
      "ley": "cpf",
      "articulo": "390",
      "fraccion": null,
-     "estado": "vigente"
+     "estado": "derogado"
     },
     {
      "ley": "cpf",

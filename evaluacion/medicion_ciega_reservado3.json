@@ -1,0 +1,535 @@
+{
+ "descripcion": "Medición ciega de la tercera muestra reservada (reservado3), hecha una sola vez el 2026-12-17 a las 13:14 (hora de la Ciudad de México) con el protocolo de evaluacion/reservado3/PROTOCOLO.md.",
+ "commits": {
+  "verifica_citas_medido": "89ccf290e9b2d410cf058fd8036fced4416335ec",
+  "anotaciones_congeladas": "886ff5d",
+  "leyes_mx": "f85ed2dfbdea6b7f34d8e930aa55f97f36e6efab"
+ },
+ "reservado3": {
+  "casos": 75,
+  "esperadas": 165,
+  "obtenidas": 145,
+  "detectadas": 139,
+  "ley_correcta": 133,
+  "estado_correcto": 130,
+  "con_error": 6,
+  "errores_marcados": 5,
+  "correctas_detectadas": 122,
+  "falsas_alarmas": 3
+ },
+ "tasas": {
+  "deteccion": 84.2,
+  "deteccion_ic95_wilson": [
+   77.9,
+   89.0
+  ],
+  "ley_y_estado_correctos": 78.8,
+  "ley_y_estado_ic95_wilson": [
+   71.9,
+   84.3
+  ],
+  "precision": 95.9,
+  "frases_con_todas_sus_citas_bien": "65 de 73 frases con citas (no estaba en el protocolo; se reporta por la concentración de citas en pocas frases)"
+ },
+ "correcciones_posteriores": {
+  "nota": "Después de medir se encontraron dos errores de anotación, ambos a favor de la herramienta: el comprobador no reconocía la forma «Derogado.» del CPF. Se revisaron TODAS las anotaciones con la regla corregida y sólo salieron esos dos. La cifra oficial es la medida; la corregida se reporta aparte.",
+  "cambios": [
+   {
+    "caso": "res3-36",
+    "cita": "CPF 366",
+    "antes": "vigente",
+    "despues": "derogado"
+   },
+   {
+    "caso": "res3-66",
+    "cita": "CPF 390",
+    "antes": "vigente",
+    "despues": "derogado"
+   }
+  ],
+  "reservado3_corregido": {
+   "casos": 75,
+   "esperadas": 165,
+   "obtenidas": 145,
+   "detectadas": 139,
+   "ley_correcta": 133,
+   "estado_correcto": 132,
+   "con_error": 8,
+   "errores_marcados": 7,
+   "correctas_detectadas": 120,
+   "falsas_alarmas": 1
+  },
+  "ley_y_estado_corregido": 80.0,
+  "ley_y_estado_corregido_ic95_wilson": [
+   73.2,
+   85.4
+  ]
+ },
+ "errata_del_corpus": "LFT 539, fracción IV: leyes-mx la escribe «lV.» (L minúscula); la herramienta la da por inexistente. Es el único caso que sigue contando como falsa alarma y se corrige en leyes-mx, no en el extractor.",
+ "fallos": [
+  {
+   "caso": "res3-01",
+   "tipo": "de más",
+   "obtenido": {
+    "ley": "ccom",
+    "articulo": "2",
+    "fraccion": null,
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res3-10",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": null,
+    "articulo": "14",
+    "fraccion": null,
+    "estado": "no_cubierta"
+   }
+  },
+  {
+   "caso": "res3-10",
+   "tipo": "estado",
+   "esperado": {
+    "ley": null,
+    "articulo": "54",
+    "fraccion": null,
+    "estado": "no_cubierta"
+   },
+   "obtenido": {
+    "ley": "ccf",
+    "articulo": "54",
+    "fraccion": null,
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res3-20",
+   "tipo": "estado",
+   "esperado": {
+    "ley": "lft",
+    "articulo": "539",
+    "fraccion": "IV",
+    "estado": "vigente"
+   },
+   "obtenido": {
+    "ley": "lft",
+    "articulo": "539",
+    "fraccion": "IV",
+    "estado": "no_existe"
+   }
+  },
+  {
+   "caso": "res3-29",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": "lagra",
+    "articulo": "178",
+    "fraccion": null,
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res3-29",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": "lagra",
+    "articulo": "185",
+    "fraccion": "VI",
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res3-29",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": "lagra",
+    "articulo": "198",
+    "fraccion": "I",
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res3-29",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": "lagra",
+    "articulo": "173",
+    "fraccion": null,
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res3-29",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": "lagra",
+    "articulo": "180",
+    "fraccion": null,
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res3-29",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": "lagra",
+    "articulo": "185",
+    "fraccion": null,
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res3-29",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": "lagra",
+    "articulo": "191",
+    "fraccion": null,
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res3-29",
+   "tipo": "de más",
+   "obtenido": {
+    "ley": "lagra",
+    "articulo": "166",
+    "fraccion": null,
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res3-30",
+   "tipo": "estado",
+   "esperado": {
+    "ley": null,
+    "articulo": "88",
+    "fraccion": null,
+    "estado": "no_cubierta"
+   },
+   "obtenido": {
+    "ley": "lfce",
+    "articulo": "88",
+    "fraccion": null,
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res3-34",
+   "tipo": "estado",
+   "esperado": {
+    "ley": null,
+    "articulo": "4",
+    "fraccion": null,
+    "estado": "no_cubierta"
+   },
+   "obtenido": {
+    "ley": "cff",
+    "articulo": "4",
+    "fraccion": null,
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res3-34",
+   "tipo": "estado",
+   "esperado": {
+    "ley": null,
+    "articulo": "7",
+    "fraccion": null,
+    "estado": "no_cubierta"
+   },
+   "obtenido": {
+    "ley": "cff",
+    "articulo": "7",
+    "fraccion": null,
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res3-34",
+   "tipo": "estado",
+   "esperado": {
+    "ley": null,
+    "articulo": "95-bis",
+    "fraccion": null,
+    "estado": "no_cubierta"
+   },
+   "obtenido": {
+    "ley": "cff",
+    "articulo": "95-bis",
+    "fraccion": null,
+    "estado": "no_existe"
+   }
+  },
+  {
+   "caso": "res3-34",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": null,
+    "articulo": "87-c",
+    "fraccion": null,
+    "estado": "no_cubierta"
+   }
+  },
+  {
+   "caso": "res3-34",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": null,
+    "articulo": "87-d",
+    "fraccion": null,
+    "estado": "no_cubierta"
+   }
+  },
+  {
+   "caso": "res3-34",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": null,
+    "articulo": "87-e",
+    "fraccion": null,
+    "estado": "no_cubierta"
+   }
+  },
+  {
+   "caso": "res3-34",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": null,
+    "articulo": "87-f",
+    "fraccion": null,
+    "estado": "no_cubierta"
+   }
+  },
+  {
+   "caso": "res3-34",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": null,
+    "articulo": "87-g",
+    "fraccion": null,
+    "estado": "no_cubierta"
+   }
+  },
+  {
+   "caso": "res3-34",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": null,
+    "articulo": "87-h",
+    "fraccion": null,
+    "estado": "no_cubierta"
+   }
+  },
+  {
+   "caso": "res3-34",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": null,
+    "articulo": "87-i",
+    "fraccion": null,
+    "estado": "no_cubierta"
+   }
+  },
+  {
+   "caso": "res3-34",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": null,
+    "articulo": "87-j",
+    "fraccion": null,
+    "estado": "no_cubierta"
+   }
+  },
+  {
+   "caso": "res3-34",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": null,
+    "articulo": "87-k",
+    "fraccion": null,
+    "estado": "no_cubierta"
+   }
+  },
+  {
+   "caso": "res3-34",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": null,
+    "articulo": "87-l",
+    "fraccion": null,
+    "estado": "no_cubierta"
+   }
+  },
+  {
+   "caso": "res3-34",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": null,
+    "articulo": "87-m",
+    "fraccion": null,
+    "estado": "no_cubierta"
+   }
+  },
+  {
+   "caso": "res3-34",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": null,
+    "articulo": "87-n",
+    "fraccion": null,
+    "estado": "no_cubierta"
+   }
+  },
+  {
+   "caso": "res3-36",
+   "tipo": "estado",
+   "esperado": {
+    "ley": "cpf",
+    "articulo": "366",
+    "fraccion": null,
+    "estado": "vigente"
+   },
+   "obtenido": {
+    "ley": "cpf",
+    "articulo": "366",
+    "fraccion": null,
+    "estado": "derogado"
+   }
+  },
+  {
+   "caso": "res3-36",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": "cpf",
+    "articulo": "381",
+    "fraccion": "XI",
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res3-36",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": "cpf",
+    "articulo": "381",
+    "fraccion": "XII",
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res3-36",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": "cpf",
+    "articulo": "381",
+    "fraccion": "XIII",
+    "estado": "derogado"
+   }
+  },
+  {
+   "caso": "res3-36",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": "cpf",
+    "articulo": "381",
+    "fraccion": "XIV",
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res3-36",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": "cpf",
+    "articulo": "381",
+    "fraccion": "XV",
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res3-43",
+   "tipo": "no detectada",
+   "esperado": {
+    "ley": null,
+    "articulo": "14",
+    "fraccion": null,
+    "estado": "no_cubierta"
+   }
+  },
+  {
+   "caso": "res3-43",
+   "tipo": "estado",
+   "esperado": {
+    "ley": null,
+    "articulo": "54",
+    "fraccion": null,
+    "estado": "no_cubierta"
+   },
+   "obtenido": {
+    "ley": "ccf",
+    "articulo": "54",
+    "fraccion": null,
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res3-52",
+   "tipo": "de más",
+   "obtenido": {
+    "ley": "ccom",
+    "articulo": "4",
+    "fraccion": null,
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res3-66",
+   "tipo": "estado",
+   "esperado": {
+    "ley": "cpf",
+    "articulo": "390",
+    "fraccion": null,
+    "estado": "vigente"
+   },
+   "obtenido": {
+    "ley": "cpf",
+    "articulo": "390",
+    "fraccion": null,
+    "estado": "derogado"
+   }
+  },
+  {
+   "caso": "res3-66",
+   "tipo": "de más",
+   "obtenido": {
+    "ley": "cpf",
+    "articulo": "390",
+    "fraccion": null,
+    "estado": "derogado"
+   }
+  },
+  {
+   "caso": "res3-66",
+   "tipo": "de más",
+   "obtenido": {
+    "ley": "cpf",
+    "articulo": "395",
+    "fraccion": null,
+    "estado": "vigente"
+   }
+  },
+  {
+   "caso": "res3-66",
+   "tipo": "de más",
+   "obtenido": {
+    "ley": "cpf",
+    "articulo": "399",
+    "fraccion": null,
+    "estado": "vigente"
+   }
+  }
+ ]
+}

@@ -169,11 +169,14 @@ El CI recalcula estas cifras en cada cambio y falla si esta tabla quedó vieja.
 | Redactados: estilo demanda, dictamen y contrato, con fechas | 34 | 57 | 55 (96.5%) | 55 (96.5%) |
 | Reservados 1: frases al azar, usadas después para corregir fallas | 24 | 41 | 38 (92.7%) | 35 (85.4%) |
 | Reservados 2: frases al azar, medidas a ciegas una vez | 20 | 27 | 21 (77.8%) | 20 (74.1%) |
+| Reservados 3: frases al azar, protocolo previo, medidas a ciegas una vez | 75 | 165 | 139 (84.2%) | 132 (80.0%) |
 | Negativos: números y cláusulas, sin citas | 3 | 0 | 0 (n/a) | 0 (n/a) |
 
-**En total, 113 casos y 179 citas:** detección (recall) **93.9%**, precisión **99.4%**, ley y estado correctos en **91.6%** de las citas esperadas. De las 16 citas erróneas (derogadas, reformadas después de la fecha o inexistentes), **100.0%** se marcan con el estado correcto; falsas alarmas sobre citas correctas: **0.0%** (0 de 139).
+**En total, 188 casos y 344 citas:** detección (recall) **89.2%**, precisión **97.8%**, ley y estado correctos en **86.0%** de las citas esperadas. De las 24 citas erróneas (derogadas, reformadas después de la fecha o inexistentes), **95.8%** se marcan con el estado correcto; falsas alarmas sobre citas correctas: **0.4%** (1 de 259).
 
-**Medición a ciegas.** El segundo conjunto reservado se sacó al azar después del último cambio al extractor y se midió una sola vez sin tocar el código: 21 de 27 citas detectadas (77.8%) y 19 con ley y estado correctos (70.4%), con una falsa alarma (un apartado dentro de una fracción, CFF art. 28, fr. I, apartado B) que se corrigió después. Esa es la cifra honesta para texto nuevo. La mayoría de las fallas son listas cuya ley sólo se nombra en un encabezado fuera de la frase.
+**Medición a ciegas.** El segundo conjunto reservado se sacó al azar después del último cambio al extractor y se midió una sola vez sin tocar el código: 21 de 27 citas detectadas (77.8%) y 19 con ley y estado correctos (70.4%), con una falsa alarma (un apartado dentro de una fracción, CFF art. 28, fr. I, apartado B) que se corrigió después. La mayoría de las fallas son listas cuya ley sólo se nombra en un encabezado fuera de la frase.
+
+**Tercera medición a ciegas (la cifra de referencia).** 75 frases al azar y 165 citas, con el protocolo, la semilla y los commits congelados escritos antes de ver las frases ([`evaluacion/reservado3/PROTOCOLO.md`](evaluacion/reservado3/PROTOCOLO.md)), anotadas a mano antes de correr la herramienta y medidas una sola vez: **139 de 165 detectadas (84.2%, IC 95% 77.9 a 89.0)**, precisión 95.9%, y **130 con ley y estado correctos (78.8%, IC 95% 71.9 a 84.3)**. Después de medir aparecieron dos errores de anotación, ambos a favor de la herramienta (dos artículos del CPF que dicen «Derogado.»); corregidos, 132 (80.0%). La cifra oficial es la medida. Fallas: listas separadas por punto y coma en decretos de reforma, rangos con letra («87-B a 87-Ñ»), «381 con las fracciones XI a XV», citas a «el presente Decreto» o a otra ley que sólo se nombra al final de la lista, y rótulos de artículos de decretos («ARTICULO 2o.-») tomados como citas.
 <!-- evaluacion:fin -->
 
 ## Remisiones rotas en la ley federal

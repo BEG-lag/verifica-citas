@@ -1243,7 +1243,7 @@ CASOS = [
         [
             ("cpf", "213-bis", None, V),
             ("cpf", "315-bis", None, V),
-            ("cpf", "366", None, V),
+            ("cpf", "366", None, D),
             ("cpf", "381", "XI", V),
             ("cpf", "381", "XII", V),
             ("cpf", "381", "XIII", D),
@@ -1252,7 +1252,7 @@ CASOS = [
         ],
         fuente="leyes/cpf.md",
         ley="cpf",
-        nota="«Código Penal para el Distrito Federal en Materia de Fuero Común, y para toda la República en Materia de Fuero Federal» es el nombre anterior del CPF.",
+        nota="«Código Penal para el Distrito Federal en Materia de Fuero Común, y para toda la República en Materia de Fuero Federal» es el nombre anterior del CPF. Corregido después de la medición ciega: el artículo 366 del CPF dice «Derogado.», forma que el comprobador no reconocía. La cifra medida usó la anotación anterior (vigente).",
     ),
     caso(
         "res3-37",
@@ -1507,7 +1507,7 @@ CASOS = [
             ("cpf", "387", None, V),
             ("cpf", "388", None, V),
             ("cpf", "389", None, V),
-            ("cpf", "390", None, V),
+            ("cpf", "390", None, D),
             ("cpf", "391", None, D),
             ("cpf", "392", None, D),
             ("cpf", "393", None, D),
@@ -1520,6 +1520,7 @@ CASOS = [
         ],
         fuente="leyes/cpf.md",
         ley="cpf",
+        nota="Corregido después de la medición ciega: el artículo 390 del CPF dice «Derogado.», forma que el comprobador no reconocía. La cifra medida usó la anotación anterior (vigente).",
     ),
     caso(
         "res3-67",

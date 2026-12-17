@@ -24,7 +24,8 @@ AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parents[1]
 ENCABEZADO = re.compile(r"^#{1,6}\s+(.*)$")
 TRANSITORIOS = re.compile(r"^#{1,6}\s+(?:art[ií]culos?\s+)?transitorios?\b", re.IGNORECASE)
-DEROGA = re.compile(r"^\(?\s*se\s+deroga", re.IGNORECASE)
+# «(Se deroga).» o «Derogado.»; la segunda forma se agregó después de la medición ciega.
+DEROGA = re.compile(r"^\(?\s*(?:se\s+deroga|derogad[oa])", re.IGNORECASE)
 REPO = Path()
 
 
