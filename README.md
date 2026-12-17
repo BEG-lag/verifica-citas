@@ -178,6 +178,8 @@ with a fixed seed. CI recomputes these numbers on every push and fails if this t
 **Third blind measurement (the reference figure).** 75 random sentences and 165 citations, with the protocol, seed and frozen commits written down before seeing the sentences ([`evaluacion/reservado3/PROTOCOLO.md`](evaluacion/reservado3/PROTOCOLO.md)), annotated by hand before running the tool and measured once: **139 of 165 detected (84.2%, 95% CI 77.9 to 89.0)**, precision 95.9%, and **130 with the right law and status (78.8%, 95% CI 71.9 to 84.3)**. After measuring, two annotation errors were found, both in favor of the tool (two CPF articles that read «Derogado.»); with them fixed, 132 (80.0%). The official figure is the measured one. Misses: lists separated by semicolons in amending decrees, letter ranges («87-B a 87-Ñ»), «381 con las fracciones XI a XV», citations to «el presente Decreto» or to another law named only at the end of a list, and decree article labels («ARTICULO 2o.-») taken as citations.
 <!-- evaluacion:fin -->
 
+Details and method on the [accuracy page](https://beg-lag.github.io/verifica-citas/exactitud.html) (Spanish).
+
 ## Broken cross-references in federal law
 
 Running the linter over every article in force of the 36 laws finds
