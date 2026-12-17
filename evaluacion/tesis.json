@@ -1,0 +1,291 @@
+{
+ "descripcion": "Casos de prueba de citas de tesis (fase 1: formato y enlace al SJF). Los registros y claves son de forma; no se afirma que cada tesis exista.",
+ "casos": [
+  {
+   "id": "scjn-j-con-registro",
+   "texto": "Sirve de apoyo la jurisprudencia 2a./J. 58/2010, de rubro: \"TÍTULO DE PRUEBA.\", registro digital 164618.",
+   "esperado": [
+    {
+     "clave": "2a./J. 58/2010",
+     "registro": "164618",
+     "estado": "enlazada",
+     "tipo": "jurisprudencia",
+     "avisos": 0
+    }
+   ]
+  },
+  {
+   "id": "aislada-llamada-jurisprudencia",
+   "texto": "Es aplicable la jurisprudencia 1a. CCLXXIV/2016 (10a.) de la Primera Sala.",
+   "esperado": [
+    {
+     "clave": "1a. CCLXXIV/2016 (10a.)",
+     "registro": null,
+     "estado": "sin_registro",
+     "tipo": "aislada",
+     "avisos": 1
+    }
+   ]
+  },
+  {
+   "id": "ficha-sjf-registro-primero",
+   "texto": "Registro digital: 2023456\nInstancia: Tribunales Colegiados de Circuito\nUndécima Época\nMateria(s): Común\nTesis: I.4o.C.3 K (11a.)",
+   "esperado": [
+    {
+     "clave": "I.4o.C.3 K (11a.)",
+     "registro": "2023456",
+     "estado": "enlazada",
+     "tipo": "aislada",
+     "avisos": 0
+    }
+   ]
+  },
+  {
+   "id": "ficha-ius-novena",
+   "texto": "No. Registro: 168,124\nJurisprudencia\nMateria(s): Común\nNovena Época\nInstancia: Segunda Sala\nTesis: 2a./J. 22/97",
+   "esperado": [
+    {
+     "clave": "2a./J. 22/97",
+     "registro": "168124",
+     "estado": "enlazada",
+     "tipo": "jurisprudencia",
+     "avisos": 0
+    }
+   ]
+  },
+  {
+   "id": "registro-solo-digital",
+   "texto": "Así lo resolvió la Corte (registro digital: 2026789).",
+   "esperado": [
+    {
+     "clave": null,
+     "registro": "2026789",
+     "estado": "enlazada",
+     "tipo": null,
+     "avisos": 0
+    }
+   ]
+  },
+  {
+   "id": "registro-solo-con-contexto",
+   "texto": "Consulta el Semanario Judicial, registro 168,124.",
+   "esperado": [
+    {
+     "clave": null,
+     "registro": "168124",
+     "estado": "enlazada",
+     "tipo": null,
+     "avisos": 0
+    }
+   ]
+  },
+  {
+   "id": "marca-no-es-tesis",
+   "texto": "La marca con registro número 1234567 se otorgó en 2010 por el IMPI.",
+   "esperado": []
+  },
+  {
+   "id": "rfc-no-es-tesis",
+   "texto": "Su Registro Federal de Contribuyentes es XAXX010101000.",
+   "esperado": []
+  },
+  {
+   "id": "tcc-j-sin-epoca",
+   "texto": "Véase la jurisprudencia XXI.1o.P.A. J/12 del Primer Tribunal Colegiado.",
+   "esperado": [
+    {
+     "clave": "XXI.1o.P.A. J/12",
+     "registro": null,
+     "estado": "sin_registro",
+     "tipo": "jurisprudencia",
+     "avisos": 0
+    }
+   ]
+  },
+  {
+   "id": "pleno-circuito",
+   "texto": "Conforme a la tesis PC.I.A. J/123 A (10a.), el plazo es improrrogable.",
+   "esperado": [
+    {
+     "clave": "PC.I.A. J/123 A (10a.)",
+     "registro": null,
+     "estado": "sin_registro",
+     "tipo": "jurisprudencia",
+     "avisos": 0
+    }
+   ]
+  },
+  {
+   "id": "pleno-regional",
+   "texto": "La jurisprudencia PR.A.C.CS. J/5 A (11a.) resolvió la contradicción.",
+   "esperado": [
+    {
+     "clave": "PR.A.C.CS. J/5 A (11a.)",
+     "registro": null,
+     "estado": "sin_registro",
+     "tipo": "jurisprudencia",
+     "avisos": 0
+    }
+   ]
+  },
+  {
+   "id": "auxiliar-registro-invalido",
+   "texto": "Tesis (I Región)8o.1 L (10a.) con registro digital 12345678.",
+   "esperado": [
+    {
+     "clave": "(I Región)8o.1 L (10a.)",
+     "registro": "12345678",
+     "estado": "registro_invalido",
+     "tipo": "aislada",
+     "avisos": 0
+    }
+   ]
+  },
+  {
+   "id": "ordinal-con-signo",
+   "texto": "Así lo sostiene la tesis I.11º.C. J/8 (10a.), registro digital 2001234.",
+   "esperado": [
+    {
+     "clave": "I.11º.C. J/8 (10a.)",
+     "registro": "2001234",
+     "estado": "enlazada",
+     "tipo": "jurisprudencia",
+     "avisos": 0
+    }
+   ]
+  },
+  {
+   "id": "sala-con-a-volada",
+   "texto": "Jurisprudencia 1ª./J. 81/2004, registro 180,262.",
+   "esperado": [
+    {
+     "clave": "1ª./J. 81/2004",
+     "registro": "180262",
+     "estado": "enlazada",
+     "tipo": "jurisprudencia",
+     "avisos": 0
+    }
+   ]
+  },
+  {
+   "id": "j-llamada-aislada",
+   "texto": "Invoco la tesis aislada P./J. 11/2021 (11a.), registro digital 2023123.",
+   "esperado": [
+    {
+     "clave": "P./J. 11/2021 (11a.)",
+     "registro": "2023123",
+     "estado": "enlazada",
+     "tipo": "jurisprudencia",
+     "avisos": 1
+    }
+   ]
+  },
+  {
+   "id": "anio-imposible",
+   "texto": "La jurisprudencia 2a./J. 15/2099 no puede existir.",
+   "esperado": [
+    {
+     "clave": "2a./J. 15/2099",
+     "registro": null,
+     "estado": "sin_registro",
+     "tipo": "jurisprudencia",
+     "avisos": 1
+    }
+   ]
+  },
+  {
+   "id": "dos-tesis-dos-registros",
+   "texto": "Véanse las jurisprudencias 2a./J. 58/2010 (registro 164618) y 1a./J. 10/2015 (10a.) (registro digital 2008555).",
+   "esperado": [
+    {
+     "clave": "2a./J. 58/2010",
+     "registro": "164618",
+     "estado": "enlazada",
+     "tipo": "jurisprudencia",
+     "avisos": 0
+    },
+    {
+     "clave": "1a./J. 10/2015 (10a.)",
+     "registro": "2008555",
+     "estado": "enlazada",
+     "tipo": "jurisprudencia",
+     "avisos": 0
+    }
+   ]
+  },
+  {
+   "id": "romanos-del-escrito",
+   "texto": "conforme a la fracción I.4o. del artículo VII.2o.C.123 C del reglamento interno",
+   "esperado": []
+  },
+  {
+   "id": "pleno-aislada",
+   "texto": "El Pleno emitió la tesis P. XXV/2013 (10a.) sobre el tema.",
+   "esperado": [
+    {
+     "clave": "P. XXV/2013 (10a.)",
+     "registro": null,
+     "estado": "sin_registro",
+     "tipo": "aislada",
+     "avisos": 0
+    }
+   ]
+  },
+  {
+   "id": "solo-articulos",
+   "texto": "Con fundamento en el artículo 17-A del CFF y el 14 constitucional.",
+   "esperado": []
+  },
+  {
+   "id": "registro-con-comas",
+   "texto": "Tesis I.3o.C.45 C (11a.), registro digital 2,023,456.",
+   "esperado": [
+    {
+     "clave": "I.3o.C.45 C (11a.)",
+     "registro": "2023456",
+     "estado": "enlazada",
+     "tipo": "aislada",
+     "avisos": 0
+    }
+   ]
+  },
+  {
+   "id": "clave-y-registro-lejanos",
+   "texto": "La jurisprudencia 2a./J. 58/2010 dice algo.\nLorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. Lorem ipsum. \nVéase también el registro digital 2026789.",
+   "esperado": [
+    {
+     "clave": "2a./J. 58/2010",
+     "registro": null,
+     "estado": "sin_registro",
+     "tipo": "jurisprudencia",
+     "avisos": 0
+    },
+    {
+     "clave": null,
+     "registro": "2026789",
+     "estado": "enlazada",
+     "tipo": null,
+     "avisos": 0
+    }
+   ]
+  },
+  {
+   "id": "inicial-de-nombre",
+   "texto": "Firmó el Lic. P. Pérez, 1a. Sala de audiencias, el 2a. vez.",
+   "esperado": []
+  },
+  {
+   "id": "transcripcion-multilinea",
+   "texto": "Resulta aplicable la jurisprudencia 2a./J. 58/2010:\n\n\"TÍTULO DE PRUEBA. Texto de la tesis transcrito en el escrito, con varias líneas de contenido.\"\n\nRegistro digital: 164618.",
+   "esperado": [
+    {
+     "clave": "2a./J. 58/2010",
+     "registro": "164618",
+     "estado": "enlazada",
+     "tipo": "jurisprudencia",
+     "avisos": 0
+    }
+   ]
+  }
+ ]
+}

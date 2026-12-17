@@ -69,6 +69,29 @@ copia propia, cuando una abreviatura es ambigua (`LIE` hoy es la *Ley de Inversi
 pero se usaba para la abrogada *Ley de la Industria Eléctrica*) y cuando se cita un párrafo (los
 párrafos se muestran, no se verifican por separado).
 
+## Tesis del SJF
+
+Además de los artículos, reconoce las **tesis y jurisprudencias** citadas: claves de la Suprema
+Corte (`2a./J. 58/2010`, `1a. CCLXXIV/2016 (10a.)`, `P./J. 11/2021 (11a.)`), de tribunales
+colegiados (`I.4o.C.3 K (11a.)`, `XVI.1o.A. J/12 (10a.)`), de plenos de circuito y regionales
+(`PC.I.A. J/123 A (10a.)`), y el **registro digital** (`Registro digital: 2023456`,
+`No. Registro: 168,124`). Empareja la clave con su registro aunque vayan separados por la
+transcripción de la tesis o en el orden de la ficha copiada del SJF.
+
+| Estado | Significado |
+| --- | --- |
+| **Con registro digital** | Trae registro de 5 a 7 dígitos y se enlaza su ficha en el Semanario Judicial (`sjf2.scjn.gob.mx/detalle/tesis/<registro>`). |
+| **Sin registro digital** | Se reconoció la clave, pero no su registro. Agrégalo para que el lector abra la tesis directo. |
+| **Registro no válido** | El número que acompaña a «registro» no tiene el formato del SJF. Suele ser una errata. |
+
+También avisa cuando el texto llama *jurisprudencia* a una clave de tesis aislada (no lleva «J»)
+o *tesis aislada* a una jurisprudencia, y cuando el año de la clave no es posible.
+
+**Lo que todavía no hace:** comprobar que la tesis exista, que el rubro coincida o que siga
+vigente. Eso requiere el acervo de tesis de la SCJN, que no tiene una vía abierta de descarga
+masiva; mientras tanto, abre la ficha y léela antes de citarla. `--sin-tesis` apaga esta
+revisión, y `--estricto` también sale con código 1 si hay registros no válidos.
+
 ## Cómo usarlo
 
 **Web:** <https://beg-lag.github.io/verifica-citas/>
@@ -211,8 +234,8 @@ flowchart LR
 
 - **La cobertura es la de leyes-mx:** 36 leyes y códigos federales, con historia sólo donde el
   Internet Archive guardó copias. No incluye reglamentos, NOM, leyes estatales, leyes fiscales
-  como la LIVA o la LSS, ni jurisprudencia: esas citas salen como *ley no cubierta*, nunca como
-  válidas.
+  como la LIVA o la LSS: esas citas salen como *ley no cubierta*, nunca como válidas. Las tesis se
+  reconocen y se enlazan al SJF, pero no se verifica su contenido (ver *Tesis del SJF*).
 - **Las fechas son de publicación en el DOF**, no de entrada en vigor; la *vacatio legis* y los
   transitorios no se evalúan. Entre dos versiones archivadas puede haber reformas sin copia
   propia; la herramienta lo avisa.

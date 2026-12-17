@@ -17,6 +17,7 @@ from verifica_citas.cli import main
 from verifica_citas.documentos import leer
 from verifica_citas.docx import anotar_docx, mapear, notas_de_resultados, partir_runs
 from verifica_citas.extraer import extraer
+from verifica_citas.tesis import extraer_tesis
 from verifica_citas.verificar import Datos, verificar
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -32,8 +33,9 @@ def datos():
 def _anotar(datos, destino):
     abrev = {ley["slug"]: ley["abreviatura"] for ley in datos.catalogo["leyes"]}
     largo = len(mapear(zipfile.ZipFile(ESCRITO).read("word/document.xml").decode()).texto)
-    resultados = [verificar(c, datos, "2020-06-01") for c in extraer(leer(ESCRITO))]
-    notas, fuera = notas_de_resultados(resultados, abrev, largo)
+    texto = leer(ESCRITO)
+    resultados = [verificar(c, datos, "2020-06-01") for c in extraer(texto)]
+    notas, fuera = notas_de_resultados(resultados, abrev, largo, tesis=extraer_tesis(texto))
     return anotar_docx(ESCRITO, destino, notas, fecha=FECHA), fuera
 
 

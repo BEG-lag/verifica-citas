@@ -295,12 +295,20 @@ def _recortar(texto: str, limite: int = 700) -> str:
 
 
 def notas_de_resultados(
-    resultados: list, abreviaturas: dict[str, str], largo_cuerpo: int, *, todas: bool = False
+    resultados: list,
+    abreviaturas: dict[str, str],
+    largo_cuerpo: int,
+    *,
+    todas: bool = False,
+    tesis: list | tuple = (),
 ) -> tuple[list[Nota], list]:
     """Un comentario por cita (o grupo de citas) con problema y uno de resumen.
 
+    ``tesis`` son las tesis de ``tesis.extraer_tesis``: se comenta cada una sin
+    registro digital, con registro no válido o con avisos (todas, con ``todas``).
     Devuelve las notas y los resultados que caen fuera del cuerpo (notas al pie).
     """
+    from .tesis import ESTADOS_TESIS
     from .verificar import ESTADOS, dof
 
     grupos: dict[tuple[int, int], list] = {}
@@ -332,14 +340,47 @@ def notas_de_resultados(
             "verifica-citas con leyes-mx. No constituye opinión legal; sólo el DOF es fuente auténtica."
         )
         notas.append(Nota(inicio, fin, parrafos))
-    if resultados:
-        conteo: dict[str, int] = {}
-        for r in resultados:
-            conteo[r.estado] = conteo.get(r.estado, 0) + 1
-        resumen = [
-            f"verifica-citas: {len(resultados)} cita(s) revisadas al {dof(resultados[0].fecha)}.",
-            "; ".join(f"{ESTADOS[k]}: {v}" for k, v in conteo.items()) + ".",
+    tesis_fuera = []
+    for t in tesis:
+        problema = t.estado != "enlazada" or bool(t.avisos)
+        if t.inicio >= largo_cuerpo:
+            if problema or todas:
+                tesis_fuera.append(t)
+            continue
+        if not (problema or todas):
+            continue
+        parrafos = [
+            f"{ESTADOS_TESIS[t.estado].upper()} · {t.describir()}"
+            + (f" · {t.organo}" if t.organo else ""),
+            t.motivo,
         ]
+        parrafos += [f"Aviso: {a}" for a in t.avisos]
+        if t.url:
+            parrafos.append(f"Ficha en el SJF: {t.url}")
+        parrafos.append(
+            "verifica-citas revisa el formato de la tesis y la enlaza al SJF; no comprueba que "
+            "exista ni lo que dice. No constituye opinión legal."
+        )
+        notas.append(Nota(t.inicio, t.fin, parrafos))
+    if resultados or tesis:
+        resumen: list[str] = []
+        if resultados:
+            conteo: dict[str, int] = {}
+            for r in resultados:
+                conteo[r.estado] = conteo.get(r.estado, 0) + 1
+            resumen += [
+                f"verifica-citas: {len(resultados)} cita(s) revisadas al {dof(resultados[0].fecha)}.",
+                "; ".join(f"{ESTADOS[k]}: {v}" for k, v in conteo.items()) + ".",
+            ]
+        if tesis:
+            conteo_t: dict[str, int] = {}
+            for t in tesis:
+                conteo_t[t.estado] = conteo_t.get(t.estado, 0) + 1
+            resumen.append(
+                f"Tesis del SJF: {len(tesis)}; "
+                + "; ".join(f"{ESTADOS_TESIS[k]}: {v}" for k, v in conteo_t.items())
+                + "."
+            )
         if fuera:
             resumen.append(
                 "En notas al pie (no se anotan ahí): "
@@ -347,6 +388,12 @@ def notas_de_resultados(
                     f"{r.cita.describir()} {abreviaturas.get(r.cita.ley.slug or '', '')}: {ESTADOS[r.estado]}"
                     for r in fuera
                 )
+                + "."
+            )
+        if tesis_fuera:
+            resumen.append(
+                "Tesis en notas al pie (no se anotan ahí): "
+                + "; ".join(f"{t.describir()}: {ESTADOS_TESIS[t.estado]}" for t in tesis_fuera)
                 + "."
             )
         resumen.append(

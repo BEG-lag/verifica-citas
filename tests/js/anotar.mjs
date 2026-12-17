@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { configurar, crearCatalogo, extraer, verificar } from "../../docs/verifica.js";
+import { configurar, crearCatalogo, extraer, extraerTesis, verificar } from "../../docs/verifica.js";
 import { anotarArchivos, escribirZip, leerDocx, notasDeResultados } from "../../docs/docx.js";
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -18,6 +18,6 @@ const bytes = readFileSync(entrada);
 const d = await leerDocx({ arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) });
 const resultados = extraer(d.texto, cat).map((c) => verificar(c, datos, dia));
 const abrev = Object.fromEntries(catalogo.leyes.map((l) => [l.slug, l.abreviatura]));
-const { notas } = notasDeResultados(resultados, abrev, d.largoCuerpo);
+const { notas } = notasDeResultados(resultados, abrev, d.largoCuerpo, { tesis: extraerTesis(d.texto) });
 const { archivos } = anotarArchivos(d.zip, notas, fechaIso);
 writeFileSync(salida, Buffer.from(await (await escribirZip(archivos)).arrayBuffer()));

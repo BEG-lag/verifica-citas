@@ -19,6 +19,7 @@ from .fuentes import (
     descargar_todo,
     directorio_por_omision,
 )
+from .tesis import ESTADOS_TESIS, CitaTesis, extraer_tesis
 from .verificar import ESTADOS, Resultado, dof, verificar
 
 MARCAS = {
@@ -30,6 +31,7 @@ MARCAS = {
     "sin_ley": "SINLEY",
 }
 PROBLEMAS = {"reformado", "derogado", "no_existe"}
+MARCAS_TESIS = {"enlazada": "TESIS", "sin_registro": "SINREG", "registro_invalido": "REGINV"}
 
 
 def _fecha(texto: str) -> str:
@@ -59,6 +61,40 @@ def _linea(nombre: str, texto: str, r: Resultado, abrev: dict[str, str]) -> str:
     )
 
 
+def _linea_tesis(nombre: str, texto: str, t: CitaTesis) -> str:
+    ln, col = linea_columna(texto, t.inicio)
+    cola = f"\n    {t.url}" if t.url else ""
+    return (
+        f"{nombre}:{ln}:{col}  {MARCAS_TESIS[t.estado]:<6} {t.describir()}"
+        + (f" · {t.organo}" if t.organo else "")
+        + f"\n    {ESTADOS_TESIS[t.estado]}. {t.motivo}"
+        + "".join(f"\n    Aviso: {a}" for a in t.avisos)
+        + cola
+    )
+
+
+def _markdown_tesis(tesis: list[CitaTesis]) -> str:
+    if not tesis:
+        return ""
+    filas = [
+        "",
+        "## Tesis citadas",
+        "",
+        "Se revisa el formato y se enlaza al SJF por registro digital; no se comprueba que la tesis "
+        "exista ni lo que dice.",
+        "",
+        "| # | Tesis | Órgano | Estado | Detalle |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for i, t in enumerate(tesis, 1):
+        detalle = t.motivo + "".join(f" Aviso: {a}" for a in t.avisos)
+        cita = f"[{t.describir()}]({t.url})" if t.url else t.describir()
+        filas.append(
+            f"| {i} | {cita} | {t.organo or ''} | {ESTADOS_TESIS[t.estado]} | {detalle.replace('|', '/')} |"
+        )
+    return "\n".join(filas) + "\n"
+
+
 def _markdown(nombre: str, resultados: list[Resultado], fecha: str) -> str:
     filas = [
         f"# Citas de {nombre}",
@@ -79,7 +115,12 @@ def _markdown(nombre: str, resultados: list[Resultado], fecha: str) -> str:
 
 
 def _anotar(
-    archivo: str, resultados: list[Resultado], abrev: dict[str, str], *, todas: bool
+    archivo: str,
+    resultados: list[Resultado],
+    abrev: dict[str, str],
+    *,
+    todas: bool,
+    tesis: list[CitaTesis] | None = None,
 ) -> None:
     """Escribe <archivo>.verificado.docx con un comentario de Word por cita con problema."""
     import zipfile
@@ -92,7 +133,7 @@ def _anotar(
         return
     with zipfile.ZipFile(ruta) as z:
         largo = len(mapear(z.read("word/document.xml").decode("utf-8")).texto)
-    notas, _fuera = notas_de_resultados(resultados, abrev, largo, todas=todas)
+    notas, _fuera = notas_de_resultados(resultados, abrev, largo, todas=todas, tesis=tesis or [])
     destino = ruta.with_name(ruta.stem + ".verificado.docx")
     info = anotar_docx(ruta, destino, notas)
     extra = f"; {len(info['sin_ancla'])} sin ancla" if info["sin_ancla"] else ""
@@ -111,18 +152,28 @@ def cmd_revisar(args: argparse.Namespace) -> int:
             nombre, texto = archivo, leer(archivo)
         citas = extraer(texto, ley_por_omision=args.ley)
         resultados = [verificar(c, datos, args.fecha or None) for c in citas]
+        tesis = [] if args.sin_tesis else extraer_tesis(texto)
         if args.anotar or args.anotar_todas:
-            _anotar(archivo, resultados, abrev, todas=args.anotar_todas)
+            _anotar(archivo, resultados, abrev, todas=args.anotar_todas, tesis=tesis)
         hubo_problemas |= any(r.estado in PROBLEMAS for r in resultados)
+        hubo_problemas |= any(t.estado == "registro_invalido" for t in tesis)
         mostrar = [r for r in resultados if not args.solo_problemas or r.estado != "vigente"]
+        tesis_mostrar = [
+            t for t in tesis if not args.solo_problemas or t.estado != "enlazada" or t.avisos
+        ]
         fecha = resultados[0].fecha if resultados else (args.fecha or date.today().isoformat())
         if args.formato == "json":
             salida_json.append(
-                {"archivo": nombre, "fecha": fecha, "citas": [r.como_dict() for r in mostrar]}
+                {
+                    "archivo": nombre,
+                    "fecha": fecha,
+                    "citas": [r.como_dict() for r in mostrar],
+                    "tesis": [t.como_dict() for t in tesis_mostrar],
+                }
             )
             continue
         if args.formato == "markdown":
-            print(_markdown(nombre, mostrar, fecha))
+            print(_markdown(nombre, mostrar, fecha) + _markdown_tesis(tesis_mostrar))
             continue
         for r in mostrar:
             print(_linea(nombre, texto, r, abrev))
@@ -131,8 +182,20 @@ def cmd_revisar(args: argparse.Namespace) -> int:
         conteo: dict[str, int] = {}
         for r in resultados:
             conteo[r.estado] = conteo.get(r.estado, 0) + 1
+        for t in tesis_mostrar:
+            print(_linea_tesis(nombre, texto, t))
         resumen = ", ".join(f"{ESTADOS[k].lower()}: {v}" for k, v in conteo.items()) or "ninguna"
-        print(f"\n{nombre}: {len(resultados)} cita(s) al {dof(fecha)}. {resumen}.")
+        linea = f"\n{nombre}: {len(resultados)} cita(s) al {dof(fecha)}. {resumen}."
+        if tesis:
+            conteo_t: dict[str, int] = {}
+            for t in tesis:
+                conteo_t[t.estado] = conteo_t.get(t.estado, 0) + 1
+            linea += (
+                f" Tesis: {len(tesis)} ("
+                + ", ".join(f"{ESTADOS_TESIS[k].lower()}: {v}" for k, v in conteo_t.items())
+                + ")."
+            )
+        print(linea)
     if args.formato == "json":
         print(json.dumps(salida_json, ensure_ascii=False, indent=2))
     return 1 if (args.estricto and hubo_problemas) else 0
@@ -198,7 +261,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument(
         "--estricto",
         action="store_true",
-        help="Sale con código 1 si hay citas reformadas, derogadas o inexistentes.",
+        help="Sale con código 1 si hay citas reformadas, derogadas o inexistentes, "
+        "o registros de tesis con formato no válido.",
     )
     r.add_argument(
         "--anotar",
@@ -210,6 +274,11 @@ def main(argv: list[str] | None = None) -> int:
         "--anotar-todas",
         action="store_true",
         help="Como --anotar, pero comenta también las vigentes.",
+    )
+    r.add_argument(
+        "--sin-tesis",
+        action="store_true",
+        help="No busca claves ni registros digitales de tesis del SJF.",
     )
     r.add_argument("--datos", help="Directorio del índice (por omisión, la caché).")
     r.set_defaults(func=cmd_revisar)

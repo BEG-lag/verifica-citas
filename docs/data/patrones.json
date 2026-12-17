@@ -24,7 +24,12 @@
   "HUECO": "^\\s*[,;]?\\s*(?:(?:y|e|asi\\s+como)\\s+)?$",
   "TRANSITORIO": "\\s*,?\\s*(?:transitorios?)(?![a-zñ])",
   "BARE_CONSTITUCIONAL": "(?<![a-zñ0-9.,/$-])(?=\\d{1,3}(?:o\\.?)?(?:(?:\\s*,\\s*|\\s*,?\\s+[ye]\\s+)\\d{1,3}(?:o\\.?)?)*\\s+constitucional(?:es)?(?![a-zñ]))",
-  "TOKEN_ABREV": "[A-Z][A-Za-z]*(?:\\.[A-Z][A-Za-z]*)*\\.?(?![A-Za-zÁÉÍÓÚÑáéíóúñ0-9])"
+  "TOKEN_ABREV": "[A-Z][A-Za-z]*(?:\\.[A-Z][A-Za-z]*)*\\.?(?![A-Za-zÁÉÍÓÚÑáéíóúñ0-9])",
+  "TESIS_SCJN": "(?<![A-Za-z0-9_.])(?<org>P|1a|2a)\\.\\s?(?:/\\s?J\\.\\s?(?<jnum>\\d{1,4})\\s?/\\s?(?<janio>\\d{4}|\\d{2})|(?<rom>[IVXLCDM]{1,10})\\s?/\\s?(?<ranio>\\d{4}|\\d{2}))(?!\\d)(?:\\s?\\((?<epoca>\\d{1,2})a\\.\\))?",
+  "TESIS_TCC": "(?<![A-Za-z0-9_.])(?<org>(?:PC|PR)\\.(?:[A-Z]{1,3}\\.){1,4}|\\([IVX]{1,4}\\s+Regi[oó]n\\)\\s?\\d{1,2}o\\.(?:[A-Z]{1,3}\\.){0,3}|[IVXL]{1,6}\\.\\d{1,2}o\\.(?:[A-Z]{1,3}\\.){0,3})\\s?(?:(?<j>J/)\\s?)?(?<num>\\d{1,4})(?!\\d)(?:\\s?(?<mat>[A-Z]{1,2})(?![A-Za-z]))?(?:\\s?\\((?<epoca>\\d{1,2})a\\.\\))?",
+  "TESIS_REGISTRO": "(?<![a-zñ])(?:(?:numero|num\\.|no\\.)\\s+(?:de\\s+)?)?(?:registro|reg\\.)(?<dig>\\s+digital)?\\s*(?:numero|num\\.|no\\.)?\\s*:?\\s*(?<num>\\d{1,3}(?:[.,]\\d{3})+(?!\\d)|\\d+)(?!\\d)",
+  "TESIS_CONTEXTO": "(?<![a-zñ])(?:tesis|jurisprudencias?|semanario|sjf|rubro|epoca)(?![a-zñ])",
+  "TESIS_TIPO": "(?<![a-zñ])(?:(?<j>jurisprudencias?)|(?<a>tesis\\s+aisladas?|criterios?\\s+aislados?)|tesis)(?![a-zñ])"
  },
  "sufijos": {
   "bis": "bis",
@@ -80,5 +85,12 @@
   "por",
   "sobre",
   "y"
- ]
+ ],
+ "tesis": {
+  "distancia_clave_registro": 1500,
+  "distancia_registro_clave": 400,
+  "contexto_antes": 300,
+  "contexto_despues": 150,
+  "ventana_tipo": 80
+ }
 }
