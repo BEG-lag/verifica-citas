@@ -37,12 +37,22 @@ def test_errata_del_articulo_123_apartado_b(datos):
     assert r.estado == "vigente"
 
 
-def test_evaluacion_y_readme(datos):
+CIEGAS = {"reservado2", "reservado3"}
+
+
+def test_evaluacion_y_readme(datos, tmp_path):
     reporte = evaluar(RAIZ / "evaluacion" / "casos.json", datos)
     t = reporte["tasas"]
-    assert t["deteccion"] >= 90
-    assert t["errores_marcados"] == 100
-    assert t["falsas_alarmas"] == 0
+    # Las metas aplican a los conjuntos con los que se desarrolló el extractor. Las
+    # muestras a ciegas no son metas: se miden una vez y se publican tal cual.
+    casos = json.loads((RAIZ / "evaluacion" / "casos.json").read_text("utf-8"))
+    casos["casos"] = [c for c in casos["casos"] if c["categoria"] not in CIEGAS]
+    desarrollo = tmp_path / "desarrollo.json"
+    desarrollo.write_text(json.dumps(casos, ensure_ascii=False), encoding="utf-8")
+    td = evaluar(desarrollo, datos)["tasas"]
+    assert td["deteccion"] >= 90
+    assert td["errores_marcados"] == 100
+    assert td["falsas_alarmas"] == 0
     # Las cifras del README son las que calcula la evaluación.
     for nombre in ("README.md", "README.es.md"):
         readme = (RAIZ / nombre).read_text("utf-8")
@@ -50,6 +60,12 @@ def test_evaluacion_y_readme(datos):
         assert bloque, nombre
         assert f"{t['deteccion']}" in bloque[1], nombre
         assert f"{t['estado_correcto']}" in bloque[1], nombre
+    # Y la medición a ciegas publicada es la que quedó registrada.
+    ciega3 = json.loads((RAIZ / "evaluacion" / "medicion_ciega_reservado3.json").read_text("utf-8"))
+    for nombre in ("README.md", "README.es.md"):
+        readme = (RAIZ / nombre).read_text("utf-8")
+        assert f"{ciega3['tasas']['deteccion']}%" in readme, nombre
+        assert f"{ciega3['tasas']['ley_y_estado_correctos']}%" in readme, nombre
 
 
 def test_docx(tmp_path):

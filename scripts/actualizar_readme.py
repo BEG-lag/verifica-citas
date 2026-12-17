@@ -24,6 +24,7 @@ NOMBRES = {
         "escrito": "Drafted: brief, opinion and contract style, with dates",
         "reservado": "Held out 1: random sentences, used later to fix bugs",
         "reservado2": "Held out 2: random sentences, measured blind once",
+        "reservado3": "Held out 3: random sentences, protocol fixed in advance, measured blind once",
         "negativo": "Negative: numbers and contract clauses, no citations",
     },
     "es": {
@@ -31,6 +32,7 @@ NOMBRES = {
         "escrito": "Redactados: estilo demanda, dictamen y contrato, con fechas",
         "reservado": "Reservados 1: frases al azar, usadas después para corregir fallas",
         "reservado2": "Reservados 2: frases al azar, medidas a ciegas una vez",
+        "reservado3": "Reservados 3: frases al azar, protocolo previo, medidas a ciegas una vez",
         "negativo": "Negativos: números y cláusulas, sin citas",
     },
 }
@@ -40,7 +42,7 @@ def pct(a: int, b: int) -> str:
     return f"{round(100 * a / b, 1)}%" if b else "n/a"
 
 
-def bloque(reporte: dict, ciega: dict, idioma: str) -> str:
+def bloque(reporte: dict, ciega: dict, ciega3: dict, idioma: str) -> str:
     t, c = reporte["tasas"], reporte["cuentas"]
     n = NOMBRES[idioma]
     if idioma == "en":
@@ -55,6 +57,7 @@ def bloque(reporte: dict, ciega: dict, idioma: str) -> str:
             f"{cat['estado_correcto']} ({pct(cat['estado_correcto'], cat['esperadas'])}) |"
         )
     r2 = ciega["reservado2"]
+    r3, t3, k3 = ciega3["reservado3"], ciega3["tasas"], ciega3["correcciones_posteriores"]
     if idioma == "en":
         resumen = [
             f"**Overall, {reporte['casos']} cases and {c['esperadas']} citations:** detection "
@@ -71,8 +74,26 @@ def bloque(reporte: dict, ciega: dict, idioma: str) -> str:
             f"({pct(r2['detectadas'], r2['esperadas'])}) and {r2['estado_correcto']} with the "
             f"right law and status ({pct(r2['estado_correcto'], r2['esperadas'])}), with one "
             "false alarm (an *apartado* inside a *fracción*, CFF art. 28, fr. I, apartado B) "
-            "that was fixed afterwards. That is the honest number for unseen text. Most misses "
-            "come from lists whose law is only named in a heading outside the sentence.",
+            "that was fixed afterwards. Most misses come from lists whose law is only named in a "
+            "heading outside the sentence.",
+            "",
+            f"**Third blind measurement (the reference figure).** {r3['casos']} random sentences "
+            f"and {r3['esperadas']} citations, with the protocol, seed and frozen commits written "
+            "down before seeing the sentences "
+            "([`evaluacion/reservado3/PROTOCOLO.md`](evaluacion/reservado3/PROTOCOLO.md)), "
+            "annotated by hand before running the tool and measured once: "
+            f"**{r3['detectadas']} of {r3['esperadas']} detected ({t3['deteccion']}%, 95% CI "
+            f"{t3['deteccion_ic95_wilson'][0]} to {t3['deteccion_ic95_wilson'][1]})**, "
+            f"precision {t3['precision']}%, and **{r3['estado_correcto']} with the right law and "
+            f"status ({t3['ley_y_estado_correctos']}%, 95% CI {t3['ley_y_estado_ic95_wilson'][0]} "
+            f"to {t3['ley_y_estado_ic95_wilson'][1]})**. After measuring, two annotation errors "
+            "were found, both in favor of the tool (two CPF articles that read «Derogado.»); "
+            f"with them fixed, {k3['reservado3_corregido']['estado_correcto']} "
+            f"({k3['ley_y_estado_corregido']}%). The official figure is the measured one. "
+            "Misses: lists separated by semicolons in amending decrees, letter ranges "
+            "(«87-B a 87-Ñ»), «381 con las fracciones XI a XV», citations to «el presente "
+            "Decreto» or to another law named only at the end of a list, and decree article "
+            "labels («ARTICULO 2o.-») taken as citations.",
         ]
     else:
         resumen = [
@@ -90,8 +111,26 @@ def bloque(reporte: dict, ciega: dict, idioma: str) -> str:
             f"({pct(r2['detectadas'], r2['esperadas'])}) y {r2['estado_correcto']} con ley y "
             f"estado correctos ({pct(r2['estado_correcto'], r2['esperadas'])}), con una falsa "
             "alarma (un apartado dentro de una fracción, CFF art. 28, fr. I, apartado B) que "
-            "se corrigió después. Esa es la cifra honesta para texto nuevo. La mayoría de las "
-            "fallas son listas cuya ley sólo se nombra en un encabezado fuera de la frase.",
+            "se corrigió después. La mayoría de las fallas son listas cuya ley sólo se nombra en "
+            "un encabezado fuera de la frase.",
+            "",
+            f"**Tercera medición a ciegas (la cifra de referencia).** {r3['casos']} frases al azar "
+            f"y {r3['esperadas']} citas, con el protocolo, la semilla y los commits congelados "
+            "escritos antes de ver las frases "
+            "([`evaluacion/reservado3/PROTOCOLO.md`](evaluacion/reservado3/PROTOCOLO.md)), "
+            "anotadas a mano antes de correr la herramienta y medidas una sola vez: "
+            f"**{r3['detectadas']} de {r3['esperadas']} detectadas ({t3['deteccion']}%, IC 95% "
+            f"{t3['deteccion_ic95_wilson'][0]} a {t3['deteccion_ic95_wilson'][1]})**, precisión "
+            f"{t3['precision']}%, y **{r3['estado_correcto']} con ley y estado correctos "
+            f"({t3['ley_y_estado_correctos']}%, IC 95% {t3['ley_y_estado_ic95_wilson'][0]} a "
+            f"{t3['ley_y_estado_ic95_wilson'][1]})**. Después de medir aparecieron dos errores "
+            "de anotación, ambos a favor de la herramienta (dos artículos del CPF que dicen "
+            f"«Derogado.»); corregidos, {k3['reservado3_corregido']['estado_correcto']} "
+            f"({k3['ley_y_estado_corregido']}%). La cifra oficial es la medida. Fallas: listas "
+            "separadas por punto y coma en decretos de reforma, rangos con letra («87-B a "
+            "87-Ñ»), «381 con las fracciones XI a XV», citas a «el presente Decreto» o a otra "
+            "ley que sólo se nombra al final de la lista, y rótulos de artículos de decretos "
+            "(«ARTICULO 2o.-») tomados como citas.",
         ]
     return "\n".join(filas) + "\n\n" + "\n".join(resumen)
 
@@ -99,12 +138,13 @@ def bloque(reporte: dict, ciega: dict, idioma: str) -> str:
 def main() -> None:
     reporte = evaluar(RAIZ / "evaluacion" / "casos.json", Datos(RAIZ / "docs" / "data"))
     ciega = json.loads((RAIZ / "evaluacion" / "medicion_ciega_reservado2.json").read_text("utf-8"))
+    ciega3 = json.loads((RAIZ / "evaluacion" / "medicion_ciega_reservado3.json").read_text("utf-8"))
     for nombre, idioma in (("README.md", "en"), ("README.es.md", "es")):
         ruta = RAIZ / nombre
         texto = ruta.read_text("utf-8")
         nuevo = re.sub(
             r"(<!-- evaluacion:inicio -->).*?(<!-- evaluacion:fin -->)",
-            lambda m, i=idioma: m[1] + "\n" + bloque(reporte, ciega, i) + "\n" + m[2],
+            lambda m, i=idioma: m[1] + "\n" + bloque(reporte, ciega, ciega3, i) + "\n" + m[2],
             texto,
             flags=re.S,
         )

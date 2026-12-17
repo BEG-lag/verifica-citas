@@ -2095,6 +2095,1755 @@
    ]
   },
   {
+   "id": "res3-01",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "**ARTICULO 2o.-** Se derogan los artículos del Libro Tercero del Código de Comercio y las demás disposiciones legales en lo que (sic DOF 21-11-1963) opongan a este ordenamiento.",
+   "fuente": "leyes/ccom.md",
+   "ley_por_omision": "ccom",
+   "nota": "«ARTICULO 2o.-» es el rótulo del propio artículo del decreto, no una cita.",
+   "esperado": []
+  },
+  {
+   "id": "res3-02",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Las partes o terceros interesados están obligados a ingresar al buzón electrónico asignado todos los días y obtener la constancia a que se refiere la fracción IV del artículo 747 de esta Ley, en un plazo máximo de dos días a partir de que el órgano jurisdiccional la hubiere enviado.",
+   "fuente": "leyes/lft.md",
+   "ley_por_omision": "lft",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "747",
+     "fraccion": "IV",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-03",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "En estos casos, el delito se perseguirá por querella, salvo en el que contempla el artículo 295, en cuyo caso se perseguirá de oficio.",
+   "fuente": "leyes/cpf.md",
+   "ley_por_omision": "cpf",
+   "esperado": [
+    {
+     "ley": "cpf",
+     "articulo": "295",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-04",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos, y para su debida publicación y observancia, expido el presente Decreto en la Residencia del Poder Ejecutivo Federal, en la Ciudad de México, a catorce de diciembre de dos mil dieciséis.- Enrique Peña Nieto.- Rúbrica.- El Secretario de Gobernación, Miguel Ángel Osorio Chong.- Rúbrica.",
+   "fuente": "leyes/lagra.md",
+   "ley_por_omision": "lagra",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "89",
+     "fraccion": "I",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-05",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos y para su debida publicación y observancia, expido el presente Decreto en la residencia del Poder Ejecutivo Federal, en la Ciudad de México, Distrito Federal, a los diecisiete días del mes de septiembre de mil novecientos noventa y tres.- Carlos Salinas de Gortari.- Rúbrica.- El Secretario de Gobernación, José Patrocinio González Blanco Garrido.- Rúbrica.",
+   "fuente": "leyes/ccf.md",
+   "ley_por_omision": "ccf",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "89",
+     "fraccion": "I",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-06",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "**SEGUNDO.** El Congreso de la Unión deberá expedir la legislación en las materias que se adicionan por virtud del presente Decreto al artículo 73, fracción XXI, inciso a), dentro de los 180 días siguientes a la entrada en vigor del mismo.",
+   "fuente": "leyes/cpeum.md",
+   "ley_por_omision": "cpeum",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "73",
+     "fraccion": "XXI",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-07",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "**Octavo.** En tanto comiencen a operar los registros de Personas Desaparecidas y No Localizadas, las Procuradurías Locales deberán incorporar en un registro provisional, electrónico o impreso, la información de los Reportes, Denuncias o Noticias recibidas conforme a lo que establece el artículo 106 de esta Ley.",
+   "fuente": "leyes/cpf.md",
+   "ley_por_omision": "cpf",
+   "nota": "Transitorio del decreto de la Ley General en Materia de Desaparición: en rigor «esta Ley» es esa ley; por la regla del protocolo se anota la ley por omisión (cpf).",
+   "esperado": [
+    {
+     "ley": "cpf",
+     "articulo": "106",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-08",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "El Reglamento del Registro Federal de Contribuyentes de fecha 13 de junio de 1980, el Reglamento del Artículo 85 del Código Fiscal de la Federación de fecha 9 de abril de 1980, el Reglamento para el Cobro y Aplicación de los Gastos de Ejecución y Pago de Honorarios por Notificación de Créditos de fecha 29 de diciembre de 1973, continuarán aplicándose en lo que no se opongan al presente Código hasta en tanto se expida su Reglamento.",
+   "fuente": "leyes/cff.md",
+   "ley_por_omision": "cff",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "85",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-09",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Honorarios y, en general, por la prestación de un servicio profesional, los indicados en el artículo 100 de esta Ley.",
+   "fuente": "leyes/lisr.md",
+   "ley_por_omision": "lisr",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "100",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-10",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "> Nota: El Artículo 14 Transitorio de la Ley del Notariado para el Distrito Federal y Territorios, publicada en el DOF 23-02-1946, estableció que el artículo 2345, entre otros, del entonces Código Civil para el Distrito y Territorios Federales, “se modifican (…) en los términos del artículo 54 de la presente Ley”.",
+   "fuente": "leyes/ccf.md",
+   "ley_por_omision": "ccf",
+   "nota": "Nota de la Cámara: el «entonces Código Civil para el Distrito y Territorios Federales» es el actual CCF; el artículo 14 transitorio y el 54 son de la Ley del Notariado de 1946, fuera del corpus.",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "14",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": "ccf",
+     "articulo": "2345",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": null,
+     "articulo": "54",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    }
+   ]
+  },
+  {
+   "id": "res3-11",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "2\\) Sabotaje, previsto en el artículo 140;",
+   "fuente": "leyes/cpf.md",
+   "ley_por_omision": "cpf",
+   "esperado": [
+    {
+     "ley": "cpf",
+     "articulo": "140",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-12",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Para la constitución de créditos con garantía hipotecaria se observarán las formalidades establecidas en los artículos 2317 y 2320.",
+   "fuente": "leyes/ccf.md",
+   "ley_por_omision": "ccf",
+   "esperado": [
+    {
+     "ley": "ccf",
+     "articulo": "2317",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "ccf",
+     "articulo": "2320",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-13",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "**ARTÍCULO TERCERO.** Se reforma la fracción XXV del artículo 30 Bis de la Ley Orgánica de la Administración Pública Federal, para quedar como sigue:",
+   "fuente": "leyes/loapf.md",
+   "ley_por_omision": "loapf",
+   "esperado": [
+    {
+     "ley": "loapf",
+     "articulo": "30-bis",
+     "fraccion": "XXV",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-14",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Para efectos del artículo 14, fracción I, de la Ley del Impuesto sobre la Renta, las personas contribuyentes adicionarán la utilidad fiscal o reducirán la pérdida fiscal del ejercicio por el que calculen el coeficiente de utilidad, según sea el caso, con el importe de la deducción a que se refiere este inciso realizada en el citado ejercicio.",
+   "fuente": "leyes/lisr.md",
+   "ley_por_omision": "lisr",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "14",
+     "fraccion": "I",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-15",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Los agravios que en su caso se deban expresar en contra de resoluciones de tramitación conjunta con la sentencia definitiva se expresarán en la forma y términos previstos en el artículo 1344 de este Código.",
+   "fuente": "leyes/ccom.md",
+   "ley_por_omision": "ccom",
+   "esperado": [
+    {
+     "ley": "ccom",
+     "articulo": "1344",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-16",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Las solicitudes de prórroga de concesiones de radiodifusión sonora presentadas con anterioridad a la fecha de terminación de la vigencia original establecida en los títulos correspondientes se resolverán en términos de lo dispuesto en el artículo 114 de la Ley Federal de Telecomunicaciones y Radiodifusión, sin que resulte aplicable el plazo previsto para la solicitud de prórroga de que se trate.",
+   "fuente": "leyes/cpf.md",
+   "ley_por_omision": "cpf",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "114",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    }
+   ]
+  },
+  {
+   "id": "res3-17",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "**CUARTO.-** El monto señalado en el artículo 126 de la Ley Federal de Protección al Consumidor, se actualiza para quedar en un mínimo de \\$222.16 y un máximo de \\$710,925.72.",
+   "fuente": "leyes/lfpc.md",
+   "ley_por_omision": "lfpc",
+   "esperado": [
+    {
+     "ley": "lfpc",
+     "articulo": "126",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-18",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Registrar las operaciones que impliquen la cesión de derechos sobre tierras ejidales y la garantía a que se refiere el artículo 46, así como las de los censos ejidales;",
+   "fuente": "leyes/lagra.md",
+   "ley_por_omision": "lagra",
+   "esperado": [
+    {
+     "ley": "lagra",
+     "articulo": "46",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-19",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "**CUARTO.-** El monto de la multa a que se refiere el artículo 126 de la Ley Federal de Protección al Consumidor, se actualiza para quedar en un mínimo de \\$380.44 y un máximo de \\$1,217,423.72.",
+   "fuente": "leyes/lfpc.md",
+   "ley_por_omision": "lfpc",
+   "esperado": [
+    {
+     "ley": "lfpc",
+     "articulo": "126",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-20",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Los certificados, diplomas, títulos o grados que expidan el Estado, sus organismos descentralizados o los particulares con reconocimiento de validez oficial de estudios, a quienes hayan concluido un tipo de educación con carácter terminal, serán inscritos en los registros de que trata el artículo 539, fracción IV, cuando el puesto y categoría correspondientes figuren en el Catálogo Nacional de Ocupaciones o sean similares a los incluidos en él.",
+   "fuente": "leyes/lft.md",
+   "ley_por_omision": "lft",
+   "nota": "leyes-mx escribe la fracción como «lV.» (L minúscula): errata del corpus; la fracción IV existe.",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "539",
+     "fraccion": "IV",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-21",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "**Segundo.** La ley a que se refiere el tercer párrafo del artículo 1o. constitucional sobre reparación deberá ser expedida en un plazo máximo de un año contado a partir de la entrada en vigor del presente decreto.",
+   "fuente": "leyes/cpeum.md",
+   "ley_por_omision": "cpeum",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "1",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-22",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "**SEGUNDO.-** El monto de la multa a que se refiere el artículo 25, fracción I de la Ley Federal de Protección al Consumidor, se actualiza para quedar en un mínimo de \\$350.57 y un máximo de \\$35,057.35.",
+   "fuente": "leyes/lfpc.md",
+   "ley_por_omision": "lfpc",
+   "esperado": [
+    {
+     "ley": "lfpc",
+     "articulo": "25",
+     "fraccion": "I",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-23",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Los fideicomisos públicos a que se refiere el artículo 3o., fracción III, de esta Ley, son aquellos que el gobierno federal o alguna de las demás entidades paraestatales constituyen, con el propósito de auxiliar al Ejecutivo Federal en las atribuciones del Estado para impulsar las áreas prioritarias del desarrollo, que cuenten con una estructura orgánica análoga a las otras entidades y que tengan comités técnicos.",
+   "fuente": "leyes/loapf.md",
+   "ley_por_omision": "loapf",
+   "esperado": [
+    {
+     "ley": "loapf",
+     "articulo": "3",
+     "fraccion": "III",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-24",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Dicho sistema dará definitividad a las distintas etapas de los procesos electorales, de consulta popular y de revocación de mandato, y garantizará la protección de los derechos políticos de los ciudadanos de votar, ser votados y de asociación, en los términos del artículo 99 de esta Constitución.",
+   "fuente": "leyes/cpeum.md",
+   "ley_por_omision": "cpeum",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "99",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-25",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "El saldo de la cuenta prevista en este artículo se actualizará en los términos del artículo 77 de esta Ley.",
+   "fuente": "leyes/lisr.md",
+   "ley_por_omision": "lisr",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "77",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-26",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Las personas que obtengan ingresos por enajenación de bienes, podrán efectuar las deducciones a que se refiere el artículo 121 de esta Ley; con la ganancia así determinada se calculará el impuesto anual como sigue:",
+   "fuente": "leyes/lisr.md",
+   "ley_por_omision": "lisr",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "121",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-27",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "I.- Señalar los números telefónicos, en su caso, del contribuyente y el de los autorizados en los términos del artículo 19 de este Código.",
+   "fuente": "leyes/cff.md",
+   "ley_por_omision": "cff",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "19",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-28",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "**ARTÍCULO PRIMERO.-** Se reforman las fracciones V y VII Bis del artículo 30, y la fracción XVII del artículo 36 de la Ley Orgánica de la Administración Pública Federal, para quedar como sigue:",
+   "fuente": "leyes/loapf.md",
+   "ley_por_omision": "loapf",
+   "esperado": [
+    {
+     "ley": "loapf",
+     "articulo": "30",
+     "fraccion": "V",
+     "estado": "vigente"
+    },
+    {
+     "ley": "loapf",
+     "articulo": "30",
+     "fraccion": "VII Bis",
+     "estado": "vigente"
+    },
+    {
+     "ley": "loapf",
+     "articulo": "36",
+     "fraccion": "XVII",
+     "estado": "derogado"
+    }
+   ]
+  },
+  {
+   "id": "res3-29",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "**ARTICULO SEGUNDO.-** Se reforman los artículos 166; 170, primer y segundo párrafos; 178; 185, fracción VI y 198, fracción I; y se adicionan los artículos 166, con un párrafo segundo; 173, con los párrafos segundo a séptimo; 180, con un párrafo segundo; 185, con un párrafo último, y 191, con los párrafos segundo a cuarto a la Ley Agraria, para quedar como sigue:",
+   "fuente": "leyes/lagra.md",
+   "ley_por_omision": "lagra",
+   "esperado": [
+    {
+     "ley": "lagra",
+     "articulo": "166",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lagra",
+     "articulo": "170",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lagra",
+     "articulo": "178",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lagra",
+     "articulo": "185",
+     "fraccion": "VI",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lagra",
+     "articulo": "198",
+     "fraccion": "I",
+     "estado": "vigente"
+    },
+    {
+     "ley": "lagra",
+     "articulo": "173",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lagra",
+     "articulo": "180",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lagra",
+     "articulo": "185",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lagra",
+     "articulo": "191",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-30",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "**Décimo Segundo.** La persona titular de la Fiscalía General de la República contará con un plazo de un año a partir de la publicación del presente Decreto para emitir el Plan Estratégico de Procuración de Justicia de la Fiscalía General de la República, con el que se conducirá la labor sustantiva de la Institución conforme a la obligación a que refiere el artículo 88 del presente Decreto.",
+   "fuente": "leyes/lfce.md",
+   "ley_por_omision": "lfce",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "88",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    }
+   ]
+  },
+  {
+   "id": "res3-31",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "La negativa injustificada de los cónyuges a cumplir con las obligaciones señaladas en el Artículo 164, sin que sea necesario agotar previamente los procedimientos tendientes a su cumplimiento, así como el incumplimiento, sin justa causa, por alguno de los cónyuges, de la sentencia ejecutoriada en el caso del Artículo 168;",
+   "fuente": "leyes/ccf.md",
+   "ley_por_omision": "ccf",
+   "esperado": [
+    {
+     "ley": "ccf",
+     "articulo": "164",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "ccf",
+     "articulo": "168",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-32",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Las reformas a la fracción XVI del artículo 107, entrarán en vigor en la misma fecha en que entren en vigor las reformas a la ley reglamentaria de los artículos 103 y 107 constitucionales.",
+   "fuente": "leyes/cpeum.md",
+   "ley_por_omision": "cpeum",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "107",
+     "fraccion": "XVI",
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpeum",
+     "articulo": "103",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpeum",
+     "articulo": "107",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-33",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "b) Cuando se trate de los casos comprendidos en las fracciones II y III del artículo 103 de esta Constitución.",
+   "fuente": "leyes/cpeum.md",
+   "ley_por_omision": "cpeum",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "103",
+     "fraccion": "II",
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpeum",
+     "articulo": "103",
+     "fraccion": "III",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-34",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Las reformas a los artículos 4; 7 y 95 Bis, así como a la identificación del Capítulo Único del Título Quinto y las adiciones al Título Quinto con el Capítulo II, que incluye los artículos 87-B a 87-Ñ, y al artículo 89 de la Ley General de Organizaciones y Actividades Auxiliares del Crédito, contenidas en el artículo Segundo de este Decreto;",
+   "fuente": "leyes/cff.md",
+   "ley_por_omision": "cff",
+   "nota": "Todas las citas son de la Ley General de Organizaciones y Actividades Auxiliares del Crédito, fuera del corpus; el rango 87-B a 87-Ñ se expande.",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "4",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": null,
+     "articulo": "7",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": null,
+     "articulo": "95-bis",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": null,
+     "articulo": "87-b",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": null,
+     "articulo": "87-c",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": null,
+     "articulo": "87-d",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": null,
+     "articulo": "87-e",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": null,
+     "articulo": "87-f",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": null,
+     "articulo": "87-g",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": null,
+     "articulo": "87-h",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": null,
+     "articulo": "87-i",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": null,
+     "articulo": "87-j",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": null,
+     "articulo": "87-k",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": null,
+     "articulo": "87-l",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": null,
+     "articulo": "87-m",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": null,
+     "articulo": "87-n",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": null,
+     "articulo": "87-ñ",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": null,
+     "articulo": "89",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    }
+   ]
+  },
+  {
+   "id": "res3-35",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "> Nota: Se actualizan las cantidades de los artículos 32-A, 70, 80, 82, 84, 84-B, 84-D, 84-F, 84-H, 86, 86-B, 86-D, 86-F, 88, 90, 91, 102, 104 y 150 del Código Fiscal de la Federación.",
+   "fuente": "leyes/cff.md",
+   "ley_por_omision": "cff",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "32-a",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "70",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "80",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "82",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "84",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "84-b",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "84-d",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "84-f",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "84-h",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "86",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "86-b",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "86-d",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "86-f",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "88",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "90",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "91",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "102",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "104",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cff",
+     "articulo": "150",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-36",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "**ARTICULO SEGUNDO.-** Se adicionan los artículos 213 bis; 315 bis; 366 con un párrafo final y 381 con las fracciones XI a XV, del Código Penal para el Distrito Federal en Materia de Fuero Común, y para toda la República en Materia de Fuero Federal, para quedar como sigue:",
+   "fuente": "leyes/cpf.md",
+   "ley_por_omision": "cpf",
+   "nota": "«Código Penal para el Distrito Federal en Materia de Fuero Común, y para toda la República en Materia de Fuero Federal» es el nombre anterior del CPF. Corregido después de la medición ciega: el artículo 366 del CPF dice «Derogado.», forma que el comprobador no reconocía. La cifra medida usó la anotación anterior (vigente).",
+   "esperado": [
+    {
+     "ley": "cpf",
+     "articulo": "213-bis",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "315-bis",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "366",
+     "fraccion": null,
+     "estado": "derogado"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "381",
+     "fraccion": "XI",
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "381",
+     "fraccion": "XII",
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "381",
+     "fraccion": "XIII",
+     "estado": "derogado"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "381",
+     "fraccion": "XIV",
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "381",
+     "fraccion": "XV",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-37",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "El escrito de emplazamiento de huelga se presentará por los sindicatos coaligados, con una copia para cada uno de los patrones emplazados, o por los de cada empresa o establecimiento, ante el Tribunal, o ante las autoridades mencionadas en el artículo 920 fracción II de esta Ley;",
+   "fuente": "leyes/lft.md",
+   "ley_por_omision": "lft",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "920",
+     "fraccion": "II",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-38",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "II.- Resolver, a través de la Secretaría, sobre la procedencia y en su caso, sobre los términos y condiciones de la participación de la inversión extranjera de las actividades o adquisiciones con regulación específica, conforme a los artículos 8o. y 9o. de esta Ley;",
+   "fuente": "leyes/lie.md",
+   "ley_por_omision": "lie",
+   "esperado": [
+    {
+     "ley": "lie",
+     "articulo": "8",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lie",
+     "articulo": "9",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-39",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "**Artículo Segundo.** Se reforman los artículos 177 y 194, último párrafo, de la Ley General de Sociedades Mercantiles, para quedar como sigue:",
+   "fuente": "leyes/lgsm.md",
+   "ley_por_omision": "lgsm",
+   "esperado": [
+    {
+     "ley": "lgsm",
+     "articulo": "177",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lgsm",
+     "articulo": "194",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-40",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos, y para su debida publicación y observancia, expido el presente Decreto en la Residencia del Poder Ejecutivo Federal, en la Ciudad de México, a veinticuatro de enero de dos mil diecisiete.- Enrique Peña Nieto.- Rúbrica.- El Secretario de Gobernación, Miguel Ángel Osorio Chong.- Rúbrica.",
+   "fuente": "leyes/ccom.md",
+   "ley_por_omision": "ccom",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "89",
+     "fraccion": "I",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-41",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "La Inspección del Trabajo se integrará con un Director General y con el número de Inspectores, hombres y mujeres, que se juzgue necesario para el cumplimiento de las funciones que se mencionan en el artículo 540.",
+   "fuente": "leyes/lft.md",
+   "ley_por_omision": "lft",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "540",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-42",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "El Tribunal Electoral será, con excepción de lo dispuesto en la fracción II del artículo 105 de esta Constitución, la máxima autoridad jurisdiccional en la materia y órgano especializado del Poder Judicial de la Federación.",
+   "fuente": "leyes/cpeum.md",
+   "ley_por_omision": "cpeum",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "105",
+     "fraccion": "II",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-43",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "> Nota: El Artículo 14 Transitorio de la Ley del Notariado para el Distrito Federal y Territorios, publicada en el DOF 23-02-1946, estableció que el artículo 2316, entre otros, del entonces Código Civil para el Distrito y Territorios Federales, “se modifican (…) en los términos del artículo 54 de la presente Ley”.",
+   "fuente": "leyes/ccf.md",
+   "ley_por_omision": "ccf",
+   "nota": "Nota de la Cámara: el «entonces Código Civil para el Distrito y Territorios Federales» es el actual CCF; el artículo 14 transitorio y el 54 son de la Ley del Notariado de 1946, fuera del corpus.",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "14",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    {
+     "ley": "ccf",
+     "articulo": "2316",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": null,
+     "articulo": "54",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    }
+   ]
+  },
+  {
+   "id": "res3-44",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Artículo 1253, fracción VI: \\$5,545.7624 (cinco mil quinientos cuarenta y cinco pesos 7624/100 M.N.).",
+   "fuente": "leyes/ccom.md",
+   "ley_por_omision": "ccom",
+   "esperado": [
+    {
+     "ley": "ccom",
+     "articulo": "1253",
+     "fraccion": "VI",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-45",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Cuando la infracción sea cometida por quien haya sido sancionado previamente por la realización de prácticas monopólicas o concentraciones ilícitas, la Comisión considerará los elementos a que hace referencia el artículo 130 de esta Ley y en lugar de la sanción que corresponda, podrá resolver la desincorporación o enajenación de activos, derechos, partes sociales o acciones de los Agentes Económicos, en las porciones necesarias para eliminar efectos anticompetitivos.",
+   "fuente": "leyes/lfce.md",
+   "ley_por_omision": "lfce",
+   "esperado": [
+    {
+     "ley": "lfce",
+     "articulo": "130",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-46",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Para los efectos del artículo 44 de esta Ley, se considerará deuda, cualquier obligación en numerario pendiente de cumplimiento, entre otras: las derivadas de contratos de arrendamiento financiero, de operaciones financieras derivadas a que se refiere la fracción IX del artículo 20 de la misma, las aportaciones para futuros aumentos de capital y las contribuciones causadas desde el último día del periodo al que correspondan y hasta el día en el que deban pagarse.",
+   "fuente": "leyes/lisr.md",
+   "ley_por_omision": "lisr",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "44",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lisr",
+     "articulo": "20",
+     "fraccion": "IX",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-47",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Si alguna de las personas designadas en la demanda de cancelación como signatarias del título, manifiesta su inconformidad en los términos del artículo 52, no puede exigírsele el pago del documento ni que suscriba un duplicado del mismo en los procedimientos previstos por los artículos 54, 55 y 57, a menos que lo que se le demande resulte de la calidad en que hubiere declarado haber firmado aquél; pero el reclamante conservará expeditas las acciones que en su contra tenga, para ejercitarlas en la vía correspondiente.",
+   "fuente": "leyes/lgtoc.md",
+   "ley_por_omision": "lgtoc",
+   "esperado": [
+    {
+     "ley": "lgtoc",
+     "articulo": "52",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lgtoc",
+     "articulo": "54",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lgtoc",
+     "articulo": "55",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lgtoc",
+     "articulo": "57",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-48",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Conocer de las imputaciones que se hagan a los servidores públicos a que se refiere el artículo 110 de esta Constitución y fungir como órgano de acusación en los juicios políticos que contra éstos se instauren.",
+   "fuente": "leyes/cpeum.md",
+   "ley_por_omision": "cpeum",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "110",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-49",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Para los efectos de esta Ley las autoridades fiscales podrán, como resultado del ejercicio de las facultades de comprobación que les conceden las leyes, determinar la simulación de los actos jurídicos exclusivamente para efectos fiscales, la cual tendrá que quedar debidamente fundada y motivada dentro del procedimiento de comprobación y declarada su existencia en el propio acto de determinación de su situación fiscal a que se refiere el artículo 50 del Código Fiscal de la Federación, siempre que se trate de operaciones entre partes relacionadas en términos del artículo 179 de esta Ley.",
+   "fuente": "leyes/lisr.md",
+   "ley_por_omision": "lisr",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "50",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lisr",
+     "articulo": "179",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-50",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Pensiones alimenticias decretadas por la autoridad competente en favor de las personas mencionadas en el artículo 110, fracción V; y",
+   "fuente": "leyes/lft.md",
+   "ley_por_omision": "lft",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "110",
+     "fraccion": "V",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-51",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Para determinar el monto del salario de los días de vacaciones y de las indemnizaciones, se estará a lo dispuesto en el párrafo segundo del artículo 89.",
+   "fuente": "leyes/lft.md",
+   "ley_por_omision": "lft",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "89",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-52",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "**ARTICULO 4°.-** A aquellos matrimonios contraídos bajo los regímenes vigentes, con arreglo a la legislación anterior, a la Ley de Relaciones Familiares y al Código Civil del Distrito Federal, se les aplicarán las disposiciones del Código de Comercio vigente, en el caso de quiebra de uno o ambos cónyuges.",
+   "fuente": "leyes/ccom.md",
+   "ley_por_omision": "ccom",
+   "nota": "«ARTICULO 4°.-» es el rótulo del propio artículo del decreto, no una cita.",
+   "esperado": []
+  },
+  {
+   "id": "res3-53",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos, y para su debida publicación y observancia, expido el presente Decreto en la Residencia del Poder Ejecutivo Federal, en la Ciudad de México, a 23 de mayo de 2024.- Andrés Manuel López Obrador.- Rúbrica.- La Secretaria de Gobernación, Luisa María Alcalde Luján.- Rúbrica.",
+   "fuente": "leyes/lie.md",
+   "ley_por_omision": "lie",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "89",
+     "fraccion": "I",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-54",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos, y para su debida publicación y observancia, expido el presente Decreto en la Residencia del Poder Ejecutivo Federal, en la Ciudad de México, a 14 de mayo de 2021.- Andrés Manuel López Obrador.- Rúbrica.- La Secretaria de Gobernación, Dra.",
+   "fuente": "leyes/cpeum.md",
+   "ley_por_omision": "cpeum",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "89",
+     "fraccion": "I",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-55",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Promovida la suspensión del acto reclamado, el órgano jurisdiccional deberá analizar los elementos que obren en autos para determinar si se actualizan los requisitos previstos en el artículo 128 de esta Ley, atendiendo a la naturaleza provisional e inmediata de la medida cautelar.",
+   "fuente": "leyes/lamp.md",
+   "ley_por_omision": "lamp",
+   "esperado": [
+    {
+     "ley": "lamp",
+     "articulo": "128",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-56",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Si hubiere algunas noticias u oposición, el juez no declarará la ausencia sin repetir las publicaciones que establece el artículo 674, y hacer la averiguación por los medios que el oponente proponga, y por los que el mismo juez crea oportunos.",
+   "fuente": "leyes/ccf.md",
+   "ley_por_omision": "ccf",
+   "esperado": [
+    {
+     "ley": "ccf",
+     "articulo": "674",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-57",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "**Artículo Único.-** Se adicionan los artículos 65 Ter y 65 Ter 1 a la Ley Federal de Protección al Consumidor, para quedar como sigue:",
+   "fuente": "leyes/lfpc.md",
+   "ley_por_omision": "lfpc",
+   "esperado": [
+    {
+     "ley": "lfpc",
+     "articulo": "65-ter",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lfpc",
+     "articulo": "65-ter-1",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-58",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "**ARTICULO UNICO.-** Se adiciona la fracción VIII del artículo 75 del Código de Comercio, en los siguientes términos:",
+   "fuente": "leyes/ccom.md",
+   "ley_por_omision": "ccom",
+   "esperado": [
+    {
+     "ley": "ccom",
+     "articulo": "75",
+     "fraccion": "VIII",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-59",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Los contribuyentes que realicen actividades empresariales cuyos ingresos en el ejercicio inmediato anterior no hayan excedido de \\$13’000,000.00, así como los contribuyentes cuyos ingresos derivados de prestación de servicios profesionales no hubiesen excedido en dicho ejercicio de \\$3’000,000.00 no estarán obligados a cumplir con la obligación establecida en esta fracción, excepto aquéllos que se encuentren en el supuesto a que se refiere el penúltimo párrafo del artículo 179 de esta Ley y los que tengan el carácter de contratistas o asignatarios en términos de la Ley de Ingresos sobre Hidrocarburos.",
+   "fuente": "leyes/lisr.md",
+   "ley_por_omision": "lisr",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "179",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-60",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "**ARTÍCULO DÉCIMO QUINTO.-** El artículo 112, fracción III de la Ley de Instituciones de Crédito vigente hasta la entrada en vigor del presente Decreto seguirá aplicándose por los hechos realizados durante su vigencia.",
+   "fuente": "leyes/lgtoc.md",
+   "ley_por_omision": "lgtoc",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "112",
+     "fraccion": "III",
+     "estado": "no_cubierta"
+    }
+   ]
+  },
+  {
+   "id": "res3-61",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "La deducción de las inversiones a que se refiere este artículo, se actualizará en los términos del séptimo párrafo del artículo 31 de esta Ley y aplicando lo dispuesto en los párrafos primero, quinto, sexto y octavo del mismo artículo.",
+   "fuente": "leyes/lisr.md",
+   "ley_por_omision": "lisr",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "31",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-62",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Promover ante el Juez de Distrito en materia civil o Tribunal Unitario Agrario competente la constitución de la servidumbre legal de Hidrocarburos a que se refiere el artículo 141 de esta Ley, o",
+   "fuente": "leyes/lsh.md",
+   "ley_por_omision": "lsh",
+   "esperado": [
+    {
+     "ley": "lsh",
+     "articulo": "141",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-63",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Los Tribunales tendrán una unidad receptora que proporcionará servicio durante los días señalados en el artículo 715 de esta Ley, y remitirán los escritos que reciba al Tribunal que corresponda, a más tardar al día siguiente.",
+   "fuente": "leyes/lft.md",
+   "ley_por_omision": "lft",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "715",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-64",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Las credenciales deberán registrarse ante la Secretaría del Trabajo y Previsión Social o ante las Direcciones o Departamentos del Trabajo de las Entidades Federativas, conforme a lo dispuesto en el artículo 678 de esta Ley.",
+   "fuente": "leyes/lft.md",
+   "ley_por_omision": "lft",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "678",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-65",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Para los efectos de este párrafo se entenderá por control y grupo de personas, las definidas como tales en el artículo 2 de la Ley del Mercado de Valores.",
+   "fuente": "leyes/lisr.md",
+   "ley_por_omision": "lisr",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "2",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    }
+   ]
+  },
+  {
+   "id": "res3-66",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Se perseguirán por querella los delitos previstos en los artículos 380 y 382 a 399, salvo el artículo 390 y los casos a que se refieren los dos últimos párrafos de los artículos 395 y 399.",
+   "fuente": "leyes/cpf.md",
+   "ley_por_omision": "cpf",
+   "nota": "Corregido después de la medición ciega: el artículo 390 del CPF dice «Derogado.», forma que el comprobador no reconocía. La cifra medida usó la anotación anterior (vigente).",
+   "esperado": [
+    {
+     "ley": "cpf",
+     "articulo": "380",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "382",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "383",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "384",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "385",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "386",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "387",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "388",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "389",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "390",
+     "fraccion": null,
+     "estado": "derogado"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "391",
+     "fraccion": null,
+     "estado": "derogado"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "392",
+     "fraccion": null,
+     "estado": "derogado"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "393",
+     "fraccion": null,
+     "estado": "derogado"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "394",
+     "fraccion": null,
+     "estado": "derogado"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "395",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "396",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "397",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "398",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "cpf",
+     "articulo": "399",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-67",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "**ARTÍCULO ÚNICO.** Se adicionan los artículos 167 BIS, 167 BIS 1, 167 BIS 2, 167 BIS 3 y 167 BIS 4 a la Ley General del Equilibrio Ecológico y la Protección al Ambiente, para quedar como sigue:",
+   "fuente": "leyes/lgeepa.md",
+   "ley_por_omision": "lgeepa",
+   "esperado": [
+    {
+     "ley": "lgeepa",
+     "articulo": "167-bis",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lgeepa",
+     "articulo": "167-bis-1",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lgeepa",
+     "articulo": "167-bis-2",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lgeepa",
+     "articulo": "167-bis-3",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lgeepa",
+     "articulo": "167-bis-4",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-68",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Las personas morales que no presenten la información a que se refiere esta fracción serán responsables solidarios en el cálculo y entero del impuesto correspondiente al residente en el extranjero, en los términos del artículo 26, fracción XI del Código Fiscal de la Federación.",
+   "fuente": "leyes/lisr.md",
+   "ley_por_omision": "lisr",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "26",
+     "fraccion": "XI",
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-69",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "En la segunda sesión ordinaria del Sistema Nacional de Búsqueda, que se lleve conforme a lo dispuesto por esta Ley, se deberán emitir los criterios de certificación y especialización previstos en el artículo 55.",
+   "fuente": "leyes/cpf.md",
+   "ley_por_omision": "cpf",
+   "nota": "Transitorio del decreto de la Ley General en Materia de Desaparición: en rigor «esta Ley» es esa ley; por la regla del protocolo se anota la ley por omisión (cpf).",
+   "esperado": [
+    {
+     "ley": "cpf",
+     "articulo": "55",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-70",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Para los efectos del párrafo anterior, se deberá nombrar un representante legal que reúna los requisitos establecidos en el artículo 174 de esta Ley.",
+   "fuente": "leyes/lisr.md",
+   "ley_por_omision": "lisr",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "174",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-71",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "El Servicio de Administración Tributaria podrá emitir las reglas de carácter general necesarias para que las personas físicas y morales a que se refieren los artículos 113-E y 206 de la Ley del Impuesto sobre la Renta en vigor a partir de 2022, puedan cumplir sus obligaciones tributarias.",
+   "fuente": "leyes/lisr.md",
+   "ley_por_omision": "lisr",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "113-e",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    {
+     "ley": "lisr",
+     "articulo": "206",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-72",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Una vez publicada la solicitud de patente, el Instituto iniciará el examen de fondo previsto en el artículo 110 de esta Ley.",
+   "fuente": "leyes/lfppi.md",
+   "ley_por_omision": "lfppi",
+   "esperado": [
+    {
+     "ley": "lfppi",
+     "articulo": "110",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-73",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "**ARTICULO PRIMERO.-** Se reforma el artículo 705 del Código Civil para el Distrito Federal en Materia Común y para toda la República en Materia Federal, para quedar en los siguientes términos:",
+   "fuente": "leyes/ccf.md",
+   "ley_por_omision": "ccf",
+   "nota": "«Código Civil para el Distrito Federal en Materia Común y para toda la República en Materia Federal» es el nombre anterior del CCF.",
+   "esperado": [
+    {
+     "ley": "ccf",
+     "articulo": "705",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-74",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "En la página 40, segunda columna, renglón 47 del artículo 114, tercer párrafo, dice:",
+   "fuente": "leyes/lan.md",
+   "ley_por_omision": "lan",
+   "esperado": [
+    {
+     "ley": "lan",
+     "articulo": "114",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
+   "id": "res3-75",
+   "categoria": "reservado3",
+   "fecha": null,
+   "texto": "Si ésta fuere en el sentido de que existe repetición del acto reclamado, ordenará la remisión de los autos al tribunal colegiado de circuito o a la Suprema Corte de Justicia de la Nación, según corresponda, siguiendo, en lo aplicable, lo establecido en el artículo 193 de esta Ley.",
+   "fuente": "leyes/lamp.md",
+   "ley_por_omision": "lamp",
+   "esperado": [
+    {
+     "ley": "lamp",
+     "articulo": "193",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   ]
+  },
+  {
    "id": "neg-01",
    "categoria": "negativo",
    "fecha": null,
