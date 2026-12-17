@@ -6,7 +6,7 @@
 // vuelve a comprimir con CompressionStream("deflate-raw"), que traen los
 // navegadores actuales y Node 18+.
 
-import { ESTADOS, describir, dof } from "./verifica.js";
+import { ESTADOS, ESTADOS_TESIS, describir, describirTesis, dof } from "./verifica.js";
 
 // ------------------------------------------------------------------ ZIP
 
@@ -297,7 +297,7 @@ function recortarTexto(texto, limite = 700) {
 }
 
 // Mismo texto que notas_de_resultados() en Python.
-export function notasDeResultados(resultados, abreviaturas, largoCuerpo, { todas = false } = {}) {
+export function notasDeResultados(resultados, abreviaturas, largoCuerpo, { todas = false, tesis = [] } = {}) {
   const grupos = new Map();
   const fuera = [];
   for (const r of resultados) {
@@ -325,15 +325,40 @@ export function notasDeResultados(resultados, abreviaturas, largoCuerpo, { todas
     parrafos.push("verifica-citas con leyes-mx. No constituye opinión legal; sólo el DOF es fuente auténtica.");
     notas.push({ inicio: rs[0].cita.inicio, fin: rs[0].cita.fin, parrafos });
   }
-  if (resultados.length) {
-    const conteo = new Map();
-    for (const r of resultados) conteo.set(r.estado, (conteo.get(r.estado) || 0) + 1);
-    const resumen = [
-      `verifica-citas: ${resultados.length} cita(s) revisadas al ${dof(resultados[0].fecha)}.`,
-      [...conteo].map(([k, v]) => `${ESTADOS[k]}: ${v}`).join("; ") + ".",
-    ];
+  const tesisFuera = [];
+  for (const t of tesis) {
+    const problema = t.estado !== "enlazada" || t.avisos.length > 0;
+    if (t.inicio >= largoCuerpo) {
+      if (problema || todas) tesisFuera.push(t);
+      continue;
+    }
+    if (!(problema || todas)) continue;
+    const parrafos = [`${ESTADOS_TESIS[t.estado].toUpperCase()} · ${describirTesis(t)}${t.organo ? " · " + t.organo : ""}`, t.motivo];
+    for (const a of t.avisos) parrafos.push(`Aviso: ${a}`);
+    if (t.url) parrafos.push(`Ficha en el SJF: ${t.url}`);
+    parrafos.push("verifica-citas revisa el formato de la tesis y la enlaza al SJF; no comprueba que exista ni lo que dice. No constituye opinión legal.");
+    notas.push({ inicio: t.inicio, fin: t.fin, parrafos });
+  }
+  if (resultados.length || tesis.length) {
+    const resumen = [];
+    if (resultados.length) {
+      const conteo = new Map();
+      for (const r of resultados) conteo.set(r.estado, (conteo.get(r.estado) || 0) + 1);
+      resumen.push(
+        `verifica-citas: ${resultados.length} cita(s) revisadas al ${dof(resultados[0].fecha)}.`,
+        [...conteo].map(([k, v]) => `${ESTADOS[k]}: ${v}`).join("; ") + ".",
+      );
+    }
+    if (tesis.length) {
+      const conteoT = new Map();
+      for (const t of tesis) conteoT.set(t.estado, (conteoT.get(t.estado) || 0) + 1);
+      resumen.push(`Tesis del SJF: ${tesis.length}; ` + [...conteoT].map(([k, v]) => `${ESTADOS_TESIS[k]}: ${v}`).join("; ") + ".");
+    }
     if (fuera.length) {
       resumen.push("En notas al pie (no se anotan ahí): " + fuera.map((r) => `${describir(r.cita)} ${abreviaturas[r.cita.ley.ley?.slug ?? ""] || ""}: ${ESTADOS[r.estado]}`).join("; ") + ".");
+    }
+    if (tesisFuera.length) {
+      resumen.push("Tesis en notas al pie (no se anotan ahí): " + tesisFuera.map((t) => `${describirTesis(t)}: ${ESTADOS_TESIS[t.estado]}`).join("; ") + ".");
     }
     resumen.push("Revisa cada comentario contra el texto oficial. No constituye opinión legal.");
     notas.unshift({ inicio: 0, fin: 1, parrafos: resumen });

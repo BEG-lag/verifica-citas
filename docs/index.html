@@ -18,7 +18,7 @@
     <div class="kicker"><b>verifica-citas</b><a class="pvk" href="https://pivotek.mx" title="PIVOTEK"><img class="pvk-logo" src="assets/pivotek-logotipo-naranja.svg" alt="PIVOTEK" width="90" height="34"><img class="pvk-iso" src="assets/pivotek-isotipo-naranja.svg" alt="PIVOTEK" width="21" height="24"></a><span class="kicker-txt">· linter de citas legales</span></div>
     <h1>verifica<span>-</span>citas</h1>
     <p class="tag">¿Sigue vigente el artículo que citas?</p>
-    <p class="lede">Pega un escrito, dictamen o contrato, o abre el .docx y descárgalo de vuelta con un comentario de Word en cada cita con problema. Cada cita del tipo <code>art. 17-A del CFF</code>, <code>artículos 14 y 16 constitucionales</code> o <code>fracción VIII del art. 14 de la LFDA</code> se compara con el historial de <a href="https://github.com/BEG-lag/leyes-mx">leyes-mx</a> en la fecha que indiques: vigente, reformado después, derogado, inexistente o fuera del corpus, con el texto del artículo al lado.</p>
+    <p class="lede">Pega un escrito, dictamen o contrato, o abre el .docx y descárgalo de vuelta con un comentario de Word en cada cita con problema. Cada cita del tipo <code>art. 17-A del CFF</code>, <code>artículos 14 y 16 constitucionales</code> o <code>fracción VIII del art. 14 de la LFDA</code> se compara con el historial de <a href="https://github.com/BEG-lag/leyes-mx">leyes-mx</a> en la fecha que indiques: vigente, reformado después, derogado, inexistente o fuera del corpus, con el texto del artículo al lado. También reconoce las tesis del SJF y enlaza su ficha por registro digital.</p>
     <p class="hallazgo" id="hallazgo" hidden></p>
     <p class="privado"><span class="candado" aria-hidden="true">●</span> El texto no sale de tu navegador. La página sólo descarga los índices públicos de las leyes que citas; su política de seguridad (CSP) bloquea cualquier envío a otro sitio.</p>
   </div>
@@ -63,6 +63,11 @@
       <div>
         <h2>Citas</h2>
         <ol id="lista" class="lista"></ol>
+        <div id="bloque-tesis" hidden>
+          <h2>Tesis del SJF</h2>
+          <p class="nota">Se revisa el formato y se enlaza la ficha del Semanario Judicial por registro digital. No se comprueba que la tesis exista ni lo que dice: ábrela antes de citarla.</p>
+          <ol id="lista-tesis" class="lista"></ol>
+        </div>
       </div>
     </div>
   </section>
@@ -76,12 +81,16 @@
       <div><dt><span class="chip no_existe">No existe</span></dt><dd>La ley no tiene ese artículo, apartado o fracción en la fecha. Suele ser una errata de número o de ley.</dd></div>
       <div><dt><span class="chip no_cubierta">Ley no cubierta</span></dt><dd>La ley no está en el corpus (36 leyes federales), es local, es un reglamento, o no hay versión archivada para esa fecha.</dd></div>
       <div><dt><span class="chip sin_ley">Ley no identificada</span></dt><dd>La cita no dice de qué ley es («de esta Ley», «del artículo 5»). Elige una ley por omisión.</dd></div>
+      <div><dt><span class="chip t-enlazada">Tesis con registro digital</span></dt><dd>La tesis trae su registro digital (5 a 7 dígitos) y se enlaza su ficha en el SJF. Ábrela: aquí no se comprueba que exista ni lo que dice.</dd></div>
+      <div><dt><span class="chip t-sin_registro">Tesis sin registro digital</span></dt><dd>Se reconoció la clave (por ejemplo <code>2a./J. 58/2010</code>) pero no su registro. Agrégalo para que el lector la abra directo.</dd></div>
+      <div><dt><span class="chip t-registro_invalido">Registro no válido</span></dt><dd>El número que acompaña a «registro» no tiene el formato del SJF. Suele ser una errata.</dd></div>
     </dl>
     <h2>Límites</h2>
     <ul>
       <li>Compara contra <a href="https://github.com/BEG-lag/leyes-mx">leyes-mx</a>: 36 leyes federales, con historia donde el Internet Archive guardó copias. Entre dos versiones archivadas puede haber reformas sin copia propia; la página lo avisa.</li>
       <li>La fecha es la de publicación en el DOF, no la de entrada en vigor; los transitorios no se verifican.</li>
       <li>Los párrafos se muestran pero no se verifican por separado; las fracciones, incisos y apartados sí.</li>
+      <li>Tesis: reconoce claves de la Suprema Corte, tribunales colegiados y plenos, y el registro digital. Avisa si el texto llama jurisprudencia a una tesis aislada (o al revés), pero todavía no comprueba que la tesis exista: no hay un acervo de tesis abierto que se pueda consultar.</li>
       <li>Hallazgo del propio linter: <a href="remisiones.html">remisiones rotas en el texto vigente de las leyes federales</a> (por ejemplo, el CFF remite a artículos de la LISR derogados).</li>
       <li>Es un linter: encuentra lo que reconoce. Lee el <a href="https://github.com/BEG-lag/verifica-citas#how-well-it-works">conjunto de prueba y su tasa de detección</a>.</li>
     </ul>

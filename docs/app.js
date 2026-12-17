@@ -1,5 +1,5 @@
 // Interfaz del sitio. Toda la lógica de citas está en verifica.js.
-import { configurar, crearCatalogo, describir, dof, ESTADOS, extraer, hoyMx, verificar, fracciones, apartado } from "./verifica.js";
+import { configurar, crearCatalogo, describir, describirTesis, dof, ESTADOS, ESTADOS_TESIS, extraer, extraerTesis, hoyMx, verificar, fracciones, apartado } from "./verifica.js";
 import { anotarArchivos, escribirZip, leerDocx, notasDeResultados } from "./docx.js";
 
 const $ = (id) => document.getElementById(id);
@@ -9,6 +9,8 @@ let catalogo = null;
 let cat = null;
 let docxCargado = null; // { nombre, texto, largoCuerpo, zip } del último .docx abierto
 let ultimos = null; // resultados de la última verificación
+let ultimasTesis = []; // tesis de la última verificación
+const ORDEN_TESIS = ["registro_invalido", "sin_registro", "enlazada"];
 
 const EJEMPLO = `DICTAMEN
 
@@ -130,10 +132,15 @@ async function correr() {
     await cargarLeyes(slugs);
     const datos = { ley: (s) => leyes.get(s) };
     const resultados = citas.map((c) => verificar(c, datos, fecha));
+    const tesis = extraerTesis(texto);
     ultimos = resultados;
-    pintar(texto, resultados, fecha);
+    ultimasTesis = tesis;
+    pintar(texto, resultados, fecha, tesis);
     prepararDescarga(texto);
-    aviso(resultados.length ? `${resultados.length} cita(s) revisadas al ${dof(fecha)}.` : "No se encontraron citas a artículos.");
+    const partes = [];
+    if (resultados.length) partes.push(`${resultados.length} cita(s) revisadas al ${dof(fecha)}`);
+    if (tesis.length) partes.push(`${tesis.length} tesis del SJF`);
+    aviso(partes.length ? partes.join("; ") + "." : "No se encontraron citas a artículos ni tesis.");
   } catch (e) {
     aviso(e.message, true);
   } finally {
@@ -141,12 +148,15 @@ async function correr() {
   }
 }
 
-function pintar(texto, resultados, fecha) {
+function pintar(texto, resultados, fecha, tesis = []) {
   $("resultados").hidden = false;
   // Resumen
   const cuenta = {};
   for (const r of resultados) cuenta[r.estado] = (cuenta[r.estado] || 0) + 1;
-  $("resumen").innerHTML = ORDEN.filter((e) => cuenta[e]).map((e) => `<span class="chip ${e}">${esc(ESTADOS[e])}: ${cuenta[e]}</span>`).join("");
+  const cuentaT = {};
+  for (const t of tesis) cuentaT[t.estado] = (cuentaT[t.estado] || 0) + 1;
+  $("resumen").innerHTML = ORDEN.filter((e) => cuenta[e]).map((e) => `<span class="chip ${e}">${esc(ESTADOS[e])}: ${cuenta[e]}</span>`).join("")
+    + ORDEN_TESIS.filter((e) => cuentaT[e]).map((e) => `<span class="chip t-${e}">Tesis · ${esc(ESTADOS_TESIS[e])}: ${cuentaT[e]}</span>`).join("");
 
   // Texto marcado: un <mark> por grupo de cita, con el color del peor estado.
   const grupos = new Map();
@@ -157,25 +167,29 @@ function pintar(texto, resultados, fecha) {
     g.ids.push(i);
     if (ORDEN.indexOf(r.estado) < ORDEN.indexOf(g.peor)) g.peor = r.estado;
   });
+  tesis.forEach((t, i) => grupos.set(`t${t.inicio}:${t.fin}`, { inicio: t.inicio, fin: t.fin, ids: [], tesis: i, peor: `t-${t.estado}`, titulo: `Tesis · ${ESTADOS_TESIS[t.estado]}` }));
   let html = "";
   let pos = 0;
   for (const g of [...grupos.values()].sort((a, b) => a.inicio - b.inicio)) {
     if (g.inicio < pos) continue;
     html += esc(texto.slice(pos, g.inicio));
-    html += `<mark class="${g.peor}" data-ids="${g.ids.join(",")}" tabindex="0" title="${esc(ESTADOS[g.peor])}"><span>${esc(texto.slice(g.inicio, g.fin))}</span></mark>`;
+    const datosMarca = g.tesis !== undefined ? `data-tesis="${g.tesis}"` : `data-ids="${g.ids.join(",")}"`;
+    html += `<mark class="${g.peor}" ${datosMarca} tabindex="0" title="${esc(g.titulo || ESTADOS[g.peor])}"><span>${esc(texto.slice(g.inicio, g.fin))}</span></mark>`;
     pos = g.fin;
   }
   html += esc(texto.slice(pos));
   const marcado = $("marcado");
   marcado.innerHTML = html;
   marcado.querySelectorAll("mark").forEach((m) => {
-    const ir = () => activar(m.dataset.ids.split(",").map(Number), m);
+    const ir = () => (m.dataset.tesis !== undefined ? activarTesis(Number(m.dataset.tesis), m) : activar(m.dataset.ids.split(",").map(Number), m));
     m.addEventListener("click", ir);
     m.addEventListener("keydown", (e) => { if (e.key === "Enter") ir(); });
   });
 
   // Lista
-  $("lista").innerHTML = resultados.map((r, i) => tarjeta(r, i, fecha)).join("") || `<li class="nota">Sin citas.</li>`;
+  $("lista").innerHTML = resultados.map((r, i) => tarjeta(r, i, fecha)).join("") || `<li class="nota">Sin citas a artículos.</li>`;
+  $("bloque-tesis").hidden = !tesis.length;
+  $("lista-tesis").innerHTML = tesis.map((t, i) => tarjetaTesis(t, i)).join("");
   $("lista").querySelectorAll("details").forEach((d) => {
     d.addEventListener("toggle", () => d.open && irAFraccion(d));
     if (d.open) irAFraccion(d);
@@ -203,7 +217,7 @@ async function descargarDocx() {
   boton.disabled = true;
   try {
     const abrev = Object.fromEntries(catalogo.leyes.map((l) => [l.slug, l.abreviatura]));
-    const { notas, fuera } = notasDeResultados(ultimos, abrev, docxCargado.largoCuerpo, { todas: $("anotar-todas").checked });
+    const { notas, fuera } = notasDeResultados(ultimos, abrev, docxCargado.largoCuerpo, { todas: $("anotar-todas").checked, tesis: ultimasTesis });
     const fecha = new Date().toISOString().replace(/\.\d+Z$/, "Z");
     const { archivos, anotadas, sinAncla } = anotarArchivos(docxCargado.zip, notas, fecha);
     const blob = await escribirZip(archivos);
@@ -236,6 +250,25 @@ function activar(ids, mark) {
       li.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   });
+}
+
+function activarTesis(i, mark) {
+  document.querySelectorAll(".activa").forEach((e) => e.classList.remove("activa"));
+  mark?.classList.add("activa");
+  const li = $(`tesis-${i}`);
+  if (!li) return;
+  li.classList.add("activa");
+  li.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function tarjetaTesis(t, i) {
+  const avisos = t.avisos.length ? `<ul class="avisos">${t.avisos.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : "";
+  const detalle = [t.organo, t.tipo === "jurisprudencia" ? "jurisprudencia" : t.tipo === "aislada" ? "tesis aislada" : null, t.epoca ? `${t.epoca}a. Época` : null].filter(Boolean).join(" · ");
+  const enlace = t.url ? `<a class="enlace" href="${esc(t.url)}" rel="noreferrer" target="_blank">Abrir la ficha en el SJF ↗</a>` : "";
+  return `<li id="tesis-${i}" class="cita t-${t.estado}">
+    <div class="cita-cab"><span class="chip t-${t.estado}">${esc(ESTADOS_TESIS[t.estado])}</span><span class="cita-ref">${esc(describirTesis(t))}</span>${detalle ? `<span class="cita-ley">${esc(detalle)}</span>` : ""}</div>
+    <p class="motivo">${esc(t.motivo)}</p>${avisos}${enlace}
+  </li>`;
 }
 
 function nombreLey(c) {

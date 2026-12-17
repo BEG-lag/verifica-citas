@@ -722,12 +722,15 @@ def patrones() -> dict:
         "BARE_CONSTITUCIONAL",
     ]
     from .leyes import _TOKEN_ABREV
+    from .tesis import constantes_tesis, patrones_tesis
 
     regex = {n: globals()[n].pattern.replace("(?P<", "(?<") for n in nombres}
     regex["TOKEN_ABREV"] = _TOKEN_ABREV.pattern
+    regex.update(patrones_tesis())
     return {
         "regex": regex,
         "sufijos": SUFIJOS,
         "ordinales_fraccion": _ORD_VALOR,
         "conectores": sorted(_CONECTORES),
+        "tesis": constantes_tesis(),
     }

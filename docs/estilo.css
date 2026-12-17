@@ -73,6 +73,7 @@ textarea:focus, select:focus, input:focus, button:focus-visible { outline: 2px s
 .chip { display: inline-block; font: 600 12px/1.2 var(--mono); padding: 4px 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
 .vigente { color: var(--lime); } .reformado { color: var(--amber); } .derogado { color: var(--coral); }
 .no_existe { color: #ff8a7a; } .no_cubierta { color: var(--cyan); } .sin_ley { color: var(--violet); }
+.t-enlazada { color: var(--lime); } .t-sin_registro { color: var(--amber); } .t-registro_invalido { color: var(--coral); }
 
 .vista { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px; }
 @media (max-width: 900px) { .vista { grid-template-columns: minmax(0, 1fr); } }

@@ -69,6 +69,29 @@ when an abbreviation is ambiguous (`LIE` is today the *Ley de Inversión Extranj
 mean the repealed *Ley de la Industria Eléctrica*), and when a paragraph is cited (paragraphs are
 shown, not checked separately).
 
+## SJF case law (tesis)
+
+Besides articles, it recognizes cited **tesis and jurisprudencia**: Supreme Court keys
+(`2a./J. 58/2010`, `1a. CCLXXIV/2016 (10a.)`, `P./J. 11/2021 (11a.)`), collegiate circuit
+courts (`I.4o.C.3 K (11a.)`, `XVI.1o.A. J/12 (10a.)`), circuit and regional plenaries
+(`PC.I.A. J/123 A (10a.)`), and the **registro digital** (`Registro digital: 2023456`,
+`No. Registro: 168,124`). It pairs each key with its registro even when the transcribed text of
+the tesis sits between them, or when they come in the order of a record copied from the SJF.
+
+| Status | Meaning |
+| --- | --- |
+| **Con registro digital** | It has a 5 to 7 digit registro, linked to its record in the *Semanario Judicial* (`sjf2.scjn.gob.mx/detalle/tesis/<registro>`). |
+| **Sin registro digital** | The key was recognized, but not its registro. Add it so readers can open the tesis directly. |
+| **Registro no válido** | The number next to «registro» does not have the SJF format. Usually a typo. |
+
+It also warns when the text calls an isolated tesis key (no «J») *jurisprudencia*, or a
+jurisprudencia an *isolated tesis*, and when the year in the key is impossible.
+
+**What it does not do yet:** check that the tesis exists, that its heading matches or that it is
+still binding. That needs the Supreme Court's tesis collection, which has no open bulk download;
+meanwhile, open the record and read it before citing it. `--sin-tesis` turns this check off, and
+`--estricto` also exits with code 1 when a registro is not valid.
+
 ## Quickstart
 
 **Web:** <https://beg-lag.github.io/verifica-citas/>
@@ -207,8 +230,9 @@ flowchart LR
 ## Limits
 
 - **Coverage is leyes-mx's:** 36 federal laws and codes, with history only where the Internet
-  Archive kept copies. No regulations, NOMs, state laws, tax laws such as the LIVA or the LSS,
-  or case law: those citations are reported as *ley no cubierta*, never as valid.
+  Archive kept copies. No regulations, NOMs, state laws or tax laws such as the LIVA or the LSS:
+  those citations are reported as *ley no cubierta*, never as valid. Tesis are recognized and
+  linked to the SJF, but their content is not checked (see *SJF case law*).
 - **Dates are DOF publication dates**, not entry into force; *vacatio legis* and transitory
   articles are not evaluated. Between two archived versions there may be reforms without their
   own copy; the tool says so.

@@ -832,3 +832,167 @@ function verificarSinLimpiar(cita, datos, fecha) {
     : `Existe el ${dof(f)} (versión DOF ${dof(versiones[vi])}) y su texto no ha cambiado hasta la versión vigente (DOF ${dof(versiones[ultima])}).`;
   return r;
 }
+
+// ------------------------------------------------------------------ tesis
+//
+// Port de src/verifica_citas/tesis.py: claves de tesis, registro digital y enlace
+// a la ficha del SJF. Sólo revisa el formato; no comprueba que la tesis exista.
+
+export const URL_SJF = "https://sjf2.scjn.gob.mx/detalle/tesis/";
+
+export const ESTADOS_TESIS = {
+  enlazada: "Con registro digital",
+  sin_registro: "Sin registro digital",
+  registro_invalido: "Registro no válido",
+};
+
+const ORGANOS_SCJN = { P: "Pleno de la SCJN", "1a": "Primera Sala de la SCJN", "2a": "Segunda Sala de la SCJN" };
+
+function normalTesis(texto) {
+  // Misma longitud: «4º.» → «4o.», «1ª.» → «1a.».
+  return texto.replace(/[º°]/g, "o").replace(/ª/g, "a").replace(/[   ]/g, " ");
+}
+
+function anioClave(t) {
+  return t.length === 2 ? 1900 + Number(t) : Number(t);
+}
+
+function clavesTesis(n) {
+  const vistas = [];
+  for (const m of n.matchAll(P.TESIS_SCJN_g)) {
+    const g = m.groups;
+    const jur = g.jnum !== undefined;
+    vistas.push({
+      inicio: m.index, fin: m.index + m[0].length, clave: m[0],
+      organo: ORGANOS_SCJN[g.org], tipo: jur ? "jurisprudencia" : "aislada",
+      epoca: g.epoca !== undefined ? Number(g.epoca) : null,
+      anio: anioClave(jur ? g.janio : g.ranio),
+    });
+  }
+  for (const m of n.matchAll(P.TESIS_TCC_g)) {
+    const g = m.groups;
+    if (g.j === undefined && g.epoca === undefined) continue;
+    const org = g.org;
+    const organo = org.startsWith("PC.") ? "Pleno de Circuito"
+      : org.startsWith("PR.") ? "Pleno Regional"
+      : org.startsWith("(") ? "Tribunal Colegiado auxiliar"
+      : "Tribunal Colegiado de Circuito";
+    vistas.push({
+      inicio: m.index, fin: m.index + m[0].length, clave: m[0], organo,
+      tipo: g.j !== undefined ? "jurisprudencia" : "aislada",
+      epoca: g.epoca !== undefined ? Number(g.epoca) : null, anio: null,
+    });
+  }
+  vistas.sort((a, b) => a.inicio - b.inicio || b.fin - a.fin);
+  const salida = [];
+  for (const c of vistas) {
+    if (salida.length && c.inicio < salida[salida.length - 1].fin) continue;
+    salida.push(c);
+  }
+  return salida;
+}
+
+function registrosTesis(f) {
+  return [...f.matchAll(P.TESIS_REGISTRO_g)].map((m) => [
+    m.index, m.index + m[0].length, m.groups.num.replace(/[.,]/g, ""), m.groups.dig !== undefined,
+  ]);
+}
+
+function conContexto(f, inicio, fin) {
+  const k = CONST.tesis;
+  const re = new RegExp(P.TESIS_CONTEXTO_g.source, "u");
+  return re.test(f.slice(Math.max(0, inicio - k.contexto_antes), inicio)) || re.test(f.slice(fin, fin + k.contexto_despues));
+}
+
+function emparejar(claves, registros) {
+  const k = CONST.tesis;
+  const items = [
+    ...claves.map((c, i) => [c.inicio, c.fin, "c", i]),
+    ...registros.map((r, i) => [r[0], r[1], "r", i]),
+  ].sort((a, b) => a[0] - b[0] || (a[2] < b[2] ? -1 : a[2] > b[2] ? 1 : 0));
+  const pares = [];
+  for (let i = 0; i + 1 < items.length; i++) {
+    const [a, b] = [items[i], items[i + 1]];
+    if (a[2] === b[2]) continue;
+    const hueco = b[0] - a[1];
+    const limite = a[2] === "c" ? k.distancia_clave_registro : k.distancia_registro_clave;
+    if (hueco >= 0 && hueco <= limite) pares.push([hueco, a, b]);
+  }
+  pares.sort((p, q) => p[0] - q[0] || p[1][0] - q[1][0]);
+  const usados = new Set();
+  const salida = new Map();
+  for (const [, a, b] of pares) {
+    const ka = a[2] + a[3], kb = b[2] + b[3];
+    if (usados.has(ka) || usados.has(kb)) continue;
+    usados.add(ka); usados.add(kb);
+    const [c, r] = a[2] === "c" ? [a, b] : [b, a];
+    salida.set(c[3], r[3]);
+  }
+  return salida;
+}
+
+function revisarTesis(c, f) {
+  if (c.registro === null) {
+    c.estado = "sin_registro";
+    c.motivo = "Sin registro digital: agrégalo para que la tesis se pueda abrir directo en el SJF.";
+  } else if (c.registro.length < 5 || c.registro.length > 7) {
+    c.estado = "registro_invalido";
+    c.motivo = `El registro digital ${c.registro} no tiene el formato del SJF (de 5 a 7 dígitos).`;
+  } else {
+    c.estado = "enlazada";
+    c.url = URL_SJF + c.registro;
+    c.motivo = `Registro digital ${c.registro}: abre la ficha en el SJF y confirma que la tesis existe y dice lo que se cita.`;
+  }
+  if (c.clave !== null) {
+    const inicioParrafo = f.lastIndexOf("\n", c.inicio - 1) + 1;
+    const ventana = f.slice(Math.max(inicioParrafo, c.inicio - CONST.tesis.ventana_tipo), c.inicio);
+    let ultimo = null;
+    for (const m of ventana.matchAll(P.TESIS_TIPO_g)) ultimo = m;
+    if (ultimo) {
+      if (ultimo.groups.j !== undefined && c.tipo === "aislada") {
+        c.avisos.push(`La clave ${c.clave} es de tesis aislada (no lleva «J»), pero el texto la llama jurisprudencia.`);
+      } else if (ultimo.groups.a !== undefined && c.tipo === "jurisprudencia") {
+        c.avisos.push(`La clave ${c.clave} es de jurisprudencia (lleva «J»), pero el texto la llama tesis aislada.`);
+      }
+    }
+    if (c.anio !== null && (c.anio < 1917 || c.anio > new Date().getFullYear())) {
+      c.avisos.push(`El año de la clave (${c.anio}) no es posible.`);
+    }
+  }
+}
+
+export function describirTesis(c) {
+  if (c.clave && c.registro) return `${c.clave} · registro ${c.registro}`;
+  if (c.clave) return c.clave;
+  return `Registro digital ${c.registro}`;
+}
+
+export function extraerTesis(texto) {
+  const n = normalTesis(texto);
+  const f = doblar(texto);
+  const claves = clavesTesis(n);
+  const registros = registrosTesis(f);
+  const pares = emparejar(claves, registros);
+  const usados = new Set(pares.values());
+  const vacia = (o) => ({ clave: null, organo: null, tipo: null, epoca: null, anio: null, registro: null,
+    inicioRegistro: null, finRegistro: null, estado: "sin_registro", motivo: "", avisos: [], url: null, ...o });
+  const citas = claves.map((c, i) => {
+    const t = vacia(c);
+    if (pares.has(i)) {
+      const r = registros[pares.get(i)];
+      Object.assign(t, { registro: r[2], inicioRegistro: r[0], finRegistro: r[1] });
+    }
+    return t;
+  });
+  registros.forEach(([ini, fin, num, digital], j) => {
+    if (usados.has(j) || !(digital || conContexto(f, ini, fin))) return;
+    citas.push(vacia({ inicio: ini, fin, registro: num, inicioRegistro: ini, finRegistro: fin }));
+  });
+  citas.sort((a, b) => a.inicio - b.inicio);
+  for (const c of citas) {
+    c.texto = texto.slice(c.inicio, c.fin);
+    if (c.clave !== null) c.clave = c.texto;
+    revisarTesis(c, f);
+  }
+  return citas;
+}
