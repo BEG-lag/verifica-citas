@@ -66,6 +66,20 @@ def test_evaluacion_y_readme(datos, tmp_path):
         readme = (RAIZ / nombre).read_text("utf-8")
         assert f"{ciega3['tasas']['deteccion']}%" in readme, nombre
         assert f"{ciega3['tasas']['ley_y_estado_correctos']}%" in readme, nombre
+    # La página de exactitud del sitio también.
+    pagina = (RAIZ / "docs" / "exactitud.html").read_text("utf-8")
+    bloque = re.search(r"<!-- exactitud:inicio -->(.*?)<!-- exactitud:fin -->", pagina, re.S)
+    assert bloque, "docs/exactitud.html sin marcas: corre scripts/actualizar_exactitud.py"
+    for valor in (
+        f"{ciega3['tasas']['deteccion']}%",
+        f"{ciega3['tasas']['precision']}%",
+        f"{ciega3['tasas']['ley_y_estado_correctos']}%",
+        f"detección {t['deteccion']}%",
+        f"ley y estado correctos {t['estado_correcto']}%",
+    ):
+        assert valor in bloque[1], (
+            f"docs/exactitud.html desactualizada ({valor}): corre scripts/actualizar_exactitud.py"
+        )
 
 
 def test_docx(tmp_path):

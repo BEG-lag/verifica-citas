@@ -138,3 +138,26 @@ footer p { margin: 4px 0; }
 .hallazgo { max-width: 760px; margin: 0 0 12px; font-size: 14px; color: var(--paper); background: rgba(255,182,72,.07); border: 1px solid rgba(255,182,72,.35); border-radius: 8px; padding: 9px 12px; }
 .hallazgo b { color: var(--amber); }
 .hallazgo a { color: var(--amber); white-space: nowrap; }
+
+/* Página de exactitud */
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 6px 0 4px; }
+.cifra { background: var(--ink-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+.cifra .valor { font: 700 clamp(30px, 6vw, 44px)/1 var(--mono); color: var(--lime); letter-spacing: -.02em; }
+.cifra .etiqueta { color: var(--paper); font-size: 14px; }
+.cifra .detalle { color: var(--muted); font: 12px/1.4 var(--mono); }
+.tabla { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+.tabla table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 13.5px; }
+.tabla td:not(:first-child), .tabla th { white-space: nowrap; }
+.tabla th, .tabla td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tabla th { font: 600 11.5px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tabla td small { color: var(--muted); }
+.tabla tr.ciega td { background: rgba(207,255,69,.05); }
+.tabla tr:last-child td { border-bottom: 0; }
+.fallas { color: var(--paper); padding-left: 20px; }
+.fallas li { margin: 8px 0; }
+.fallas small { color: var(--muted); }
+.pasos { color: var(--muted); padding-left: 22px; }
+.pasos li { margin: 6px 0; }
+.pasos b, .ayuda li b { color: var(--paper); }
+.medido { margin: 0 0 12px; font-size: 14px; }
+.medido a { color: var(--lime); }

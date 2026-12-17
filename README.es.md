@@ -179,6 +179,8 @@ El CI recalcula estas cifras en cada cambio y falla si esta tabla quedó vieja.
 **Tercera medición a ciegas (la cifra de referencia).** 75 frases al azar y 165 citas, con el protocolo, la semilla y los commits congelados escritos antes de ver las frases ([`evaluacion/reservado3/PROTOCOLO.md`](evaluacion/reservado3/PROTOCOLO.md)), anotadas a mano antes de correr la herramienta y medidas una sola vez: **139 de 165 detectadas (84.2%, IC 95% 77.9 a 89.0)**, precisión 95.9%, y **130 con ley y estado correctos (78.8%, IC 95% 71.9 a 84.3)**. Después de medir aparecieron dos errores de anotación, ambos a favor de la herramienta (dos artículos del CPF que dicen «Derogado.»); corregidos, 132 (80.0%). La cifra oficial es la medida. Fallas: listas separadas por punto y coma en decretos de reforma, rangos con letra («87-B a 87-Ñ»), «381 con las fracciones XI a XV», citas a «el presente Decreto» o a otra ley que sólo se nombra al final de la lista, y rótulos de artículos de decretos («ARTICULO 2o.-») tomados como citas.
 <!-- evaluacion:fin -->
 
+Detalle y método en la [página de exactitud](https://beg-lag.github.io/verifica-citas/exactitud.html).
+
 ## Remisiones rotas en la ley federal
 
 Al correr el linter sobre cada artículo vigente de las 36 leyes aparecen
