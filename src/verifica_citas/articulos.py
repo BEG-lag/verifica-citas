@@ -178,7 +178,14 @@ _ERRATA_MINUSCULAS = re.compile(r"^l{1,3}(?=\.\s+[A-ZÁÉÍÓÚÑ])", re.MULTILI
 _INCISO_K = re.compile(r"^k\s*[.)]", re.MULTILINE)
 # Lo que leyes-mx escribe donde el .doc trae una imagen. Las versiones anteriores a esa
 # marca no la tienen: no cuenta para decidir si un artículo cambió.
-_MARCA_IMAGEN = re.compile(r"\[Imagen en el documento original:[^\]]*\]|\[imagen\]")
+_MARCA_IMAGEN = re.compile(
+    r"\[Imagen en el documento original:[^\]]*\]|\[imagen\]"
+    # La imagen ya transcrita a mano: tampoco es una reforma que ahora se pueda leer. Si el
+    # decreto cambia la tabla, la nota «Párrafo reformado DOF...» sí cambia.
+    r"|<!-- imagen:[0-9a-f-]+ -->.*?<!-- /imagen -->",
+    re.DOTALL,
+)
+_COMENTARIO_IMAGEN = re.compile(r"<!-- /?imagen(?::[0-9a-f-]+)? -->")
 
 
 # Versiones anteriores traen, tras el último párrafo de algunos artículos, el encabezado de la
@@ -203,6 +210,13 @@ def _sin_encabezado_final(texto: str) -> str:
 def para_comparar(texto: str) -> str:
     """El texto sin las marcas de imagen ni espacios de más, para saber si dos versiones dicen lo mismo."""
     return normalizar_espacios(_MARCA_IMAGEN.sub("", _sin_encabezado_final(texto)))
+
+
+def sin_comentarios_de_imagen(texto: str) -> str:
+    """El texto como se muestra: la transcripción se queda, sus comentarios no."""
+    if "<!-- " not in texto:
+        return texto
+    return re.sub(r"\n{3,}", "\n\n", _COMENTARIO_IMAGEN.sub("", texto)).strip()
 
 
 def corregir_romanos(texto: str) -> str:

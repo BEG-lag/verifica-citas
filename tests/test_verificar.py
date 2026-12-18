@@ -322,6 +322,32 @@ def test_marca_de_imagen_y_l_minuscula_no_son_reforma(tmp_path):
     assert r.estado == "vigente" and marca in r.texto_vigente
 
 
+def test_imagen_transcrita_no_es_reforma_y_se_muestra_sin_comentarios(tmp_path):
+    marca = "[Imagen en el documento original: su contenido no se incluye en este texto]"
+    tabla = "TARIFA\n\n| A | B |\n|---|---|\n| 0.01 | 1.92% |"
+    cuerpo = FRONT + "##### Artículo 96.\n\nLa siguiente:\n\n{}MRU {}\n\nSigue.\n"
+    sin_marca = cuerpo.format("", "")
+    con_marca = cuerpo.format(marca + "\n\n", "[imagen]")
+    transcrita = cuerpo.format(
+        f"<!-- imagen:64654c2be6b5bbb1 -->\n\n*Transcripción.*\n\n{tabla}\n\n<!-- /imagen -->\n\n",
+        "<!-- imagen:d6222138b2f705a1-0-0-57-0 -->= (D) - AC<!-- /imagen -->",
+    )
+    d = _indice(
+        tmp_path, (sin_marca, "2020-01-01"), (con_marca, "2021-11-12"), (transcrita, "2026-11-13")
+    )
+    r = _estado(d, "artículo 96 de la LFT", "2020-06-01")
+    assert r.estado == "vigente"
+    assert tabla in r.texto_vigente and "MRU = (D) - AC" in r.texto_vigente
+    assert "<!--" not in r.texto_vigente and "\n\n\n" not in r.texto_vigente
+    # Un cambio fuera de la imagen sí cuenta.
+    otra = _indice(
+        tmp_path / "otra",
+        (con_marca, "2021-11-12"),
+        (transcrita.replace("Sigue", "Cambia"), "2026-11-13"),
+    )
+    assert _estado(otra, "artículo 96 de la LFT", "2022-01-01").estado == "reformado"
+
+
 def test_etiquetas_de_todo_el_corpus_federal():
     from verifica_citas.articulos import leer_etiqueta
 

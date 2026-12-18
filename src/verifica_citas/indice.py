@@ -39,7 +39,7 @@ from pathlib import Path
 
 import yaml
 
-from .articulos import articulos_de_ley, para_comparar
+from .articulos import articulos_de_ley, para_comparar, sin_comentarios_de_imagen
 
 FORMATO = 1
 AUTOR_DOF = "Diario Oficial"  # autor de los commits de leyes-mx que son versiones de una ley
@@ -220,9 +220,10 @@ def indexar_ley(repo: Path, slug: str) -> dict:
             igual = para_comparar(a.texto)
             if igual not in id_texto:
                 id_texto[igual] = len(textos)
-                textos.append(a.texto)
+                textos.append("")
             ti = id_texto[igual]
-            textos[ti] = a.texto  # la versión más reciente es la que lleva la marca de imagen
+            # La versión más reciente es la que lleva la marca de imagen o su transcripción.
+            textos[ti] = sin_comentarios_de_imagen(a.texto)
             entrada = articulos.setdefault(a.clave, {"e": a.etiqueta, "t": []})
             entrada["e"] = a.etiqueta
             tramos = entrada["t"]
