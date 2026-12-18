@@ -39,8 +39,18 @@ def main() -> None:
     frases = json.loads((AQUI / "muestra.json").read_text("utf-8"))["frases"]
     notas = json.loads((AQUI / "anotaciones.json").read_text("utf-8"))
     c = dict.fromkeys(
-        "frases esperadas obtenidas detectadas ley_correcta estado_correcto con_error "
-        "errores_marcados correctas_detectadas falsas_alarmas".split(),
+        [
+            "frases",
+            "esperadas",
+            "obtenidas",
+            "detectadas",
+            "ley_correcta",
+            "estado_correcto",
+            "con_error",
+            "errores_marcados",
+            "correctas_detectadas",
+            "falsas_alarmas",
+        ],
         0,
     )
     fallos = []

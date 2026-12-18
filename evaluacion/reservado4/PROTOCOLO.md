@@ -18,7 +18,7 @@ falta para leerlo solo.
 
 | Pieza | Versión |
 | --- | --- |
-| verifica-citas «antes» | commit `2643fcfe` (último con 36 leyes), con su propio `docs/data` |
+| verifica-citas «antes» | commit `2643fcf6` (último con 36 leyes), con su propio `docs/data` |
 | verifica-citas «actual» | commit `d4d24da81452b385f02c0b364bd64ddd6edb8470`, con su propio `docs/data` (318 leyes) |
 | leyes-mx (universo y estados) | commit `f3172421c5d81c1a797a5754640a03912ac3c2b0` |
 | Semilla | `20261218` |
