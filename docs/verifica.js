@@ -438,8 +438,46 @@ const MOTIVOS = {
   abreviatura: "Abreviatura no reconocida.",
 };
 
-function crearContexto(omision, menciones) {
+const COMILLAS = { "“": "”", "«": "»" };
+const CIERRES = new Set(Object.values(COMILLAS));
+
+// Dónde abre la cita textual que sigue abierta en la línea antes de `pos`.
+function comillaAbierta(f, pos) {
+  const inicio = f.lastIndexOf("\n", pos - 1) + 1;
+  const pila = [];
+  for (let i = inicio; i < pos; i++) {
+    const c = f[i];
+    if (c in COMILLAS) pila.push(i);
+    else if (CIERRES.has(c)) {
+      if (pila.length && COMILLAS[f[pila[pila.length - 1]]] === c) pila.pop();
+    } else if (c === '"') {
+      if (pila.length && f[pila[pila.length - 1]] === '"') pila.pop();
+      else pila.push(i);
+    }
+  }
+  return pila.length ? pila[0] : null;
+}
+
+function crearContexto(omision, menciones, f = "") {
   const historia = [...menciones];
+  // «la presente Ley» dentro de comillas: la ley de la que se copió el texto.
+  const citada = (pos, escrito) => {
+    const abre = comillaAbierta(f, pos);
+    if (abre === null) return null;
+    const inicio = f.lastIndexOf("\n", abre - 1) + 1;
+    const vistas = new Map();
+    for (const [fin, c] of historia) {
+      if (inicio <= fin && fin <= abre) {
+        const nombre = doblar(c.ley ? c.ley.nombre : c.escrito);
+        if (!vistas.has(nombre)) vistas.set(nombre, c);
+      }
+    }
+    if (vistas.size === 1) return { ...vistas.values().next().value, escrito };
+    if (vistas.size > 1) {
+      return { tipo: "desconocida", escrito, ley: null, motivo: `«${escrito}» está dentro de una cita textual y antes se nombran varias leyes; no se sabe de cuál se copió.`, aviso: "" };
+    }
+    return null;
+  };
   const ley = (l, escrito = "", extra = {}) => ({ tipo: tipoDe(l), escrito, ley: l, motivo: "", aviso: "", ...extra });
   return {
     historia,
@@ -464,6 +502,10 @@ function crearContexto(omision, menciones) {
         if (mejor) return { ...mejor[1], escrito };
         if (omision) return ley(omision, escrito);
         return { tipo: "sin_ley", escrito, ley: null, motivo: `«${escrito}» no tiene una ley anterior a la cual referirse.`, aviso: "" };
+      }
+      if (tipo === "esta") {
+        const c = citada(pos, escrito);
+        if (c) return c;
       }
       if (tipo === "esta" || tipo === "definida") {
         if (omision) return ley(omision, escrito);
@@ -498,7 +540,7 @@ export function extraer(texto, cat, { leyPorOmision = null } = {}) {
   let omision = null;
   if (leyPorOmision) omision = cat.porSlug.get(leyPorOmision.toLowerCase()) || cat.abreviaturas.get(leyPorOmision) || null;
   const f = doblar(texto);
-  const ctx = crearContexto(omision, menciones(f, texto, cat));
+  const ctx = crearContexto(omision, menciones(f, texto, cat), f);
   const grupos = [];
   let ocupado = -1;
   const candidatos = [];
@@ -578,6 +620,7 @@ export function extraer(texto, cat, { leyPorOmision = null } = {}) {
     if (grupo.transitorio && (grupo.ley === null || NO_EXPLICITA.includes(grupo.ley[0]))) continue;
     let ley;
     if (grupo.transitorio) {
+      ctx.resolver(grupo.ley, grupo.inicio, grupo.fin); // la ley queda en la historia
       ley = { tipo: "desconocida", escrito: `${grupo.ley[2]} (transitorio)`, ley: null, motivo: "Artículo transitorio: los transitorios no se verifican.", aviso: "" };
     } else if (grupo.abrogada) {
       const escrito = grupo.ley ? grupo.ley[2] : "";

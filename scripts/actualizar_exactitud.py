@@ -63,9 +63,9 @@ GRUPOS = [
         ],
         "Citas a «el presente Decreto», a otra ley que sólo se nombra al final de una lista "
         "larga, o a la Ley del Notariado citada dentro de una nota, se atribuyen a la ley del "
-        "archivo. Las dos primeras ya se corrigen; «la presente Ley» dentro de una cita "
-        "textual de otra ley, todavía no.",
-        "corregido en parte",
+        "archivo. Ya se corrigen: «la presente Ley» entre comillas se atribuye a la ley de la "
+        "que se copió el texto y, si antes se nombran varias, se reporta como no verificable.",
+        "corregido",
     ),
     (
         "Fracciones que siguen a «con las»",

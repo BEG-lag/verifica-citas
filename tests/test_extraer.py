@@ -198,3 +198,22 @@ def test_ley_al_final_de_una_frase_de_reforma():
     # Fuera de una frase de reforma no se propaga.
     texto = "Conforme al artículo 2 y en términos del artículo 9 de la Ley de Amparo."
     assert _resumen(texto, ley_por_omision="cff")[0] == ("cff", "2", None)
+
+
+def test_presente_ley_dentro_de_comillas():
+    # Una sola ley antes de las comillas: «esta Ley» es esa.
+    texto = "El artículo 5 de la Ley Federal del Trabajo dice: «en términos del artículo 3 de esta Ley»."
+    assert _resumen(texto, ley_por_omision="cff") == [("lft", "5", None), ("lft", "3", None)]
+    texto = 'La LFT, en su artículo 5, dispone: "conforme al artículo 9 de la presente Ley".'
+    assert _resumen(texto, ley_por_omision="cff")[-1] == ("lft", "9", None)
+    # Varias leyes antes de las comillas: no se sabe de cuál se copió.
+    texto = (
+        "El artículo 2 transitorio de la Ley Orgánica del Ejército, según el artículo 8 del CFF, "
+        "“se aplica (…) en los términos del artículo 54 de la presente Ley”."
+    )
+    [*_, c] = extraer(texto, ley_por_omision="cff")
+    assert (c.articulo, c.ley.slug, c.ley.tipo) == ("54", None, "desconocida")
+    # Sin comillas, o con las comillas ya cerradas, sigue siendo la ley del documento.
+    assert _resumen("el artículo 3 de esta Ley", ley_por_omision="cff") == [("cff", "3", None)]
+    texto = "La LFT dice «trabajador» y el artículo 3 de esta Ley lo repite."
+    assert _resumen(texto, ley_por_omision="cff")[-1] == ("cff", "3", None)
