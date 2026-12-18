@@ -19,6 +19,7 @@ SUFIJOS = {
     "bis": "bis",
     "ter": "ter",
     "quater": "quater",
+    "quat": "quater",  # «83 Quat», así abrevia un decreto de la LFAFE
     "quintus": "quinquies",
     "quinquies": "quinquies",
     "sextus": "sexies",
@@ -283,6 +284,7 @@ _FRACCION = re.compile(
     r"^([IVXLC]+)(\s+(?:[Bb]is|BIS|[Tt]er|TER|[Qq]u[aá]ter|QU[AÁ]TER))?\s*\.(?:-)?\s*(.*)$"
 )
 _INCISO = re.compile(r"^(?:[IVXLC]+\.\s+)?([a-zñ])[.)](?:\.?-)?\s+(.*)$")
+_INCISO_MAYUSCULA = re.compile(r"^(?:[IVXLC]+\.\s+)?([A-ZÑ])\)(?:\.?-)?\s+(.*)$")
 _APARTADO = re.compile(r"^([A-Z])[.)]\s+(.*)$")
 
 
@@ -335,19 +337,24 @@ _LETRAS = "abcdefghijklmnñopqrstuvwxyz"
 
 
 def incisos(texto: str) -> dict[str, str]:
-    """Incisos ``a)``, ``b)``... de la primera lista del texto."""
+    """Incisos ``a)``, ``b)``... de la primera lista del texto, o ``A)``, ``B)``... (LIEPS 2)."""
+    return _incisos(texto, _INCISO) or _incisos(texto, _INCISO_MAYUSCULA)
+
+
+def _incisos(texto: str, patron: re.Pattern) -> dict[str, str]:
     salida: dict[str, list[str]] = {}
     actual: str | None = None
     for ln in texto.splitlines():
-        m = _INCISO.match(ln.strip())
+        m = patron.match(ln.strip())
         if m:
-            pos = _LETRAS.index(m[1])
+            letra = m[1].lower()
+            pos = _LETRAS.index(letra)
             previo = _LETRAS.index(actual) if actual else -1
             if pos == previo + 1 or (pos == previo + 2 and _LETRAS[previo + 1] == "ñ"):
-                actual = m[1]
+                actual = letra
                 salida[actual] = [ln]
                 continue
-            if m[1] == "a" and actual:
+            if letra == "a" and actual:
                 break  # empieza otra lista de incisos
         if actual is not None:
             salida[actual].append(ln)

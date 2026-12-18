@@ -123,15 +123,15 @@ GRUPOS4 = [
         "La fracción va antes del artículo",
         ["res4a-08", "res4a-04", "res4a-26", "res4b-49", "res4b-12", "res4b-52", "res4b-45"],
         "«las fracciones III, V y VI, previstas en el artículo 93» o «la fracción II del Apartado A "
-        "del artículo 13»: se reconoce el artículo, pero no todas sus fracciones.",
-        "pendiente",
+        "del artículo 13»: se reconocía el artículo, pero no todas sus fracciones.",
+        "corregido",
     ),
     (
         "Listas con numerales o con una ley ajena en medio",
         ["res4b-25", "res4a-63", "res4b-72"],
         "«15, numeral 9; 22, numeral 2», «17 de la Ley … o 19, fracciones …» y «83 Quat»: la "
-        "lista se corta antes de terminar.",
-        "pendiente",
+        "lista se cortaba antes de terminar.",
+        "corregido",
     ),
     (
         "Ley equivocada",

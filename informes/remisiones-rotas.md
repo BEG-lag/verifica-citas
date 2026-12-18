@@ -1,13 +1,13 @@
 # Remisiones rotas en el texto vigente de las leyes federales
 
-Generado con verifica-citas sobre leyes-mx (commit `f317242`, 18-12-2026). **17 remisiones, en 15 artículos de 7 leyes,** de un artículo vigente a un artículo, fracción o inciso que hoy está derogado o no existe. Se regenera con `uv run python scripts/remisiones_rotas.py`; versión navegable en <https://beg-lag.github.io/verifica-citas/remisiones.html>.
+Generado con verifica-citas sobre leyes-mx (commit `f317242`, 18-12-2026). **19 remisiones, en 17 artículos de 7 leyes,** de un artículo vigente a un artículo, fracción o inciso que hoy está derogado o no existe. Se regenera con `uv run python scripts/remisiones_rotas.py`; versión navegable en <https://beg-lag.github.io/verifica-citas/remisiones.html>.
 
 > [!IMPORTANT]
 > No constituye opinión legal. El informe sólo dice qué remite a qué y qué dice hoy el texto de destino; el alcance de una remisión a un precepto derogado (si se entiende hecha a la disposición que lo sustituyó, si deja sin materia la norma que remite) es cuestión de interpretación que debe validarse con la autoridad competente. Sólo el DOF es fuente auténtica.
 
 Columnas: *escrita desde* es la versión del archivo desde la que el artículo contiene esa remisión con esas palabras. La marca **⚠** indica que se escribió en una versión posterior a la que derogó el destino. La fecha de derogación es la del decreto, según la nota de la Cámara.
 
-Descartados: fracción dentro de un rango: 10; sin ley escrita en la cita: 56 (ver el método en `scripts/remisiones_rotas.py`).
+Descartados: fracción dentro de un rango: 10; sin ley escrita en la cita: 54 (ver el método en `scripts/remisiones_rotas.py`).
 
 ## Rotas hoy
 
@@ -16,6 +16,7 @@ Descartados: fracción dentro de un rango: 10; sin ley escrita en la cita: 56 (v
 | Artículo que remite | Escrita desde | Remite a | Estado del destino | Fragmento |
 | --- | --- | --- | --- | --- |
 | Artículo 23 | DOF 27-03-2020 ⚠ | [art. 435 CCF](https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/ccf.md#artículo-435) | Derogado (DOF 03-06-2019) | «artículo 435 de este Código» |
+| Artículo 1916 | DOF 31-12-2004 | [art. 1927 CCF](https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/ccf.md#artículo-1927) | Derogado | «artículos 1927 y 1928, todos ellos del presente Código» |
 
 ### CFF
 
@@ -47,6 +48,7 @@ Descartados: fracción dentro de un rango: 10; sin ley escrita en la cita: 56 (v
 | Artículo que remite | Escrita desde | Remite a | Estado del destino | Fragmento |
 | --- | --- | --- | --- | --- |
 | Artículo 811 | DOF 17-01-2006 | [art. 884 LFT](https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lft.md#artículo-884) | Derogado (DOF 01-05-2019) | «artículo 884 de esta Ley» |
+| Artículo 897-F | DOF 02-07-2019 | [art. 390 Bis, fr. II, inciso c) LFT](https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lft.md#artículo-390-bis) | No existe | «artículo 390 Bis, fracción II, incisos c) a j), de la presente Ley» |
 | Artículo 899-F | DOF 30-11-2012 | [art. 707 LFT](https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lft.md#artículo-707) | Derogado (DOF 01-05-2019) | «artículo 707 de esta Ley» |
 | Artículo 1004-B | DOF 30-11-2012 | [art. 15-B LFT](https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lft.md#artículo-15-b) | Derogado (DOF 23-04-2021) | «artículo 15-B de la Ley» |
 

@@ -278,3 +278,75 @@ def test_rango_de_mas_de_treinta_articulos():
     assert articulos == [str(n) for n in (*range(29, 39), *range(40, 85), 86)]
     # Un salto enorme no es un rango de artículos.
     assert len(_resumen("los artículos 5 a 900 de la LFT")) == 2
+
+
+def test_varias_fracciones_antes_del_articulo():
+    assert _resumen(
+        "supuestos de las fracciones III, V y XII, previstas en el artículo 93 de la LFT"
+    ) == [("lft", "93", "III"), ("lft", "93", "V"), ("lft", "93", "XII")]
+    assert _resumen(
+        "Se reforma la fracción IV y se deroga la fracción VII del artículo 5 de la LFT"
+    ) == [("lft", "5", "IV"), ("lft", "5", "VII")]
+    assert _resumen(
+        "el inciso c) de la fracción I y en la fracción V del artículo 82 y la fracción VIII "
+        "del artículo 84, del Código Fiscal de la Federación"
+    ) == [("cff", "82", "I"), ("cff", "82", "V"), ("cff", "84", "VIII")]
+    assert _resumen("se adicionan las fracciones X Bis y X Ter al artículo 58 de la LFT") == [
+        ("lft", "58", "X Bis"),
+        ("lft", "58", "X Ter"),
+    ]
+
+
+def test_fraccion_del_primer_articulo_de_la_lista():
+    assert _resumen("la fracción V del artículo 100 y el artículo 461 de la LFT") == [
+        ("lft", "100", "V"),
+        ("lft", "461", None),
+    ]
+    # Con «los artículos» no se sabe de cuál es: no se asigna.
+    assert _resumen("la fracción V de los artículos 100 y 461 de la LFT") == [
+        ("lft", "100", None),
+        ("lft", "461", None),
+    ]
+
+
+def test_fraccion_anterior_no_pasa_al_articulo_siguiente():
+    texto = "123, Apartado A, fracción VII y Apartado B, fracción V; y un último párrafo al artículo 4o. de la LFT"
+    assert ("lft", "4", "V") not in _resumen("los artículos " + texto)
+    assert _resumen(
+        "El artículo 47 de la LMV a las fracciones VII y VIII del artículo 41 del mismo ordenamiento"
+    ) == [("lmv", "47", None), ("lmv", "41", "VII"), ("lmv", "41", "VIII")]
+
+
+def test_listas_con_numerales_y_detalles():
+    assert _resumen(
+        "los artículos 15, numeral 9; 22, numerales 1 y 2; 66, numeral 1, inciso f); 90, "
+        "numeral 1, fracción X, de la LFT"
+    ) == [("lft", "15", None), ("lft", "22", None), ("lft", "66", None), ("lft", "90", "X")]
+    assert _resumen(
+        "los artículos 18-D, fracciones III y IV, y 18-J, fracciones II, inciso b) y III del CFF"
+    ) == [
+        ("cff", "18-d", "III"),
+        ("cff", "18-d", "IV"),
+        ("cff", "18-j", "II"),
+        ("cff", "18-j", "III"),
+    ]
+    assert _resumen(
+        "los artículos 2, con una fracción X; 56, con un tercer párrafo, y 78 Bis de la LFT"
+    ) == [("lft", "2", "X"), ("lft", "56", None), ("lft", "78-bis", None)]
+    assert _resumen("los artículos 83 Ter, fracción II y 83 Quat, fracción II de la LFT") == [
+        ("lft", "83-ter", "II"),
+        ("lft", "83-quater", "II"),
+    ]
+
+
+def test_ley_que_sigue_a_al_o_lleva_una_o_en_el_nombre():
+    assert _resumen("se adiciona el artículo 28 Bis al Código Fiscal de la Federación") == [
+        ("cff", "28-bis", None)
+    ]
+    assert [
+        a
+        for _, a, _ in _resumen(
+            "los artículos 17 de la Ley del Impuesto sobre Tenencia o Uso de Vehículos o 19, "
+            "fracciones VIII y IX, de la Ley del Impuesto Especial sobre Producción y Servicios"
+        )
+    ] == ["17", "19", "19"]
