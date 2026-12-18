@@ -24,7 +24,7 @@
 finds every citation like `art. 17-A del CFF`, `artículos 14 y 16 constitucionales` or
 `fracción VIII del art. 14 de la LFDA`, resolves the abbreviation to the official name of the
 law, and checks the article against [leyes-mx](https://github.com/BEG-lag/leyes-mx), the git
-history of 36 federal laws, **on the date you choose** (today by default). For each citation it
+history of 318 federal laws, **on the date you choose** (today by default). For each citation it
 says whether the article exists and is in force, was amended after that date, was repealed, does
 not exist, or belongs to a law the corpus does not cover, and it shows the text of the article
 next to it.
@@ -136,7 +136,7 @@ Other options: `--ley LFT` resolves «esta Ley» and citations without a law; `-
 article text; `--estricto` exits with code 1 if any citation is repealed, amended or missing, so
 you can use it in CI for a repository of contracts or templates. Use `-` to read standard input.
 
-Manage the index with `verifica-citas datos descargar` (all 36 laws, about 25 MB),
+Manage the index with `verifica-citas datos descargar` (all 318 laws, about 53 MB),
 `verifica-citas datos construir --leyes-mx ../leyes-mx` (build it yourself from a clone or the
 git URL of leyes-mx) and `verifica-citas datos estado`.
 
@@ -182,7 +182,7 @@ Details and method on the [accuracy page](https://beg-lag.github.io/verifica-cit
 
 ## Broken cross-references in federal law
 
-Running the linter over every article of the 36 laws finds this
+Running the linter over every article of the 36 laws reviewed by hand finds this
 ([Markdown](informes/remisiones-rotas.md), [JSON](docs/data/remisiones.json)):
 
 <!-- remisiones:inicio -->
@@ -206,7 +206,7 @@ matched on 20,390 citations extracted from nine full codes.
 ```mermaid
 flowchart LR
     T["Your text<br/>.docx · .md · .txt · paste"] --> X["Extractor<br/>regular expressions on a folded copy<br/>(lowercase, no accents, same length)"]
-    N["Names and abbreviations<br/>36 laws in the corpus<br/>+ 85 known laws outside it"] --> X
+    N["Names and abbreviations<br/>318 laws in the corpus<br/>+ 19 known laws outside it"] --> X
     X --> C["Citations<br/>law · article · apartado · fracción · inciso"]
     L[("leyes-mx<br/>one git commit per reform,<br/>dated on its DOF publication")] -->|"indice.py: every version,<br/>split into articles"| I["Index per law (JSON)<br/>versions · spans of each article · distinct texts"]
     C --> V{"Verifier<br/>version in force on the date<br/>vs. latest version"}
@@ -217,7 +217,7 @@ flowchart LR
 - **Index.** `indice.py` walks the commits of each `leyes/<slug>.md` in leyes-mx (each one dated
   on the DOF publication of the reform it reflects), splits every version into articles using the
   same heading conventions as [mcp-leyes](https://github.com/BEG-lag/mcp-leyes), and stores for
-  each article the spans of versions in which it had each text. 36 laws, 375 versions, about 25 MB
+  each article the spans of versions in which it had each text. 318 laws, 661 versions, about 53 MB
   of JSON, one file per law.
 - **Extractor.** Searches a *folded* copy of the text (lowercase, no accents, same length) so
   that positions map back to the original; abbreviations are matched on the original because
@@ -236,9 +236,9 @@ flowchart LR
 
 ## Limits
 
-- **Coverage is leyes-mx's:** 36 federal laws and codes, with history only where the Internet
-  Archive kept copies. No regulations, NOMs, state laws or tax laws such as the LIVA or the LSS:
-  those citations are reported as *ley no cubierta*, never as valid. Tesis are recognized and
+- **Coverage is leyes-mx's:** 318 federal laws and codes. Only 27 have history, where the
+  Internet Archive kept copies; the rest have their current text only. No regulations, NOMs or state
+  laws: those citations are reported as *ley no cubierta*, never as valid. Tesis are recognized and
   linked to the SJF, but their content is not checked (see *SJF case law*).
 - **Dates are DOF publication dates.** When a decree defers its entry into force to a fixed date («el
   1 de enero de 2027»), the previous text is used until that day. Periods in days and exceptions in
