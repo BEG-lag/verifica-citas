@@ -114,9 +114,10 @@ async function abrirArchivo(e) {
 }
 
 async function cargarLeyes(slugs) {
-  const faltan = slugs.filter((s) => !leyes.has(s));
-  if (!faltan.length) return;
   const info = new Map(catalogo.leyes.map((l) => [l.slug, l]));
+  // Una ley puede tener nombre en nombres.json y no estar todavía en el índice.
+  const faltan = slugs.filter((s) => !leyes.has(s) && info.has(s));
+  if (!faltan.length) return;
   const mb = faltan.reduce((t, s) => t + (info.get(s)?.bytes || 0), 0) / 1e6;
   aviso(`Descargando el historial de ${faltan.map((s) => info.get(s)?.abreviatura || s).join(", ")} (${mb.toFixed(1)} MB sin comprimir)…`);
   await Promise.all(faltan.map(async (s) => leyes.set(s, await json(`data/leyes/${s}.json`))));

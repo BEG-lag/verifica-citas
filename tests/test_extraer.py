@@ -73,8 +73,8 @@ def test_referencias_hacia_atras():
 
 
 def test_leyes_fuera_y_desconocidas():
-    [c] = extraer("artículo 10 de la LIVA")
-    assert c.ley.tipo == "fuera"
+    [c] = extraer("artículo 10 de la Ley de Hidrocarburos")
+    assert c.ley.tipo == "fuera" and "Abrogada" in c.ley.ley.nota
     [c] = extraer("artículo 7 del Reglamento de la Ley Federal del Trabajo")
     assert (
         c.ley.tipo == "desconocida" and c.ley.escrito == "Reglamento de la Ley Federal del Trabajo"
@@ -231,3 +231,37 @@ def test_en_su_articulo_remite_a_la_ley_nombrada():
     # Si entre la ley y «en su» se abre otro sustantivo, «su» ya no es la ley.
     texto = "La LFT remite al Reglamento, que en su artículo 5"
     assert _resumen(texto, ley_por_omision="cff") == [("cff", "5", None)]
+
+
+def test_articulos_con_numero_despues_de_guion():
+    assert _resumen("artículo 58-1 de la LFPCA") == [("lfpca", "58-1", None)]
+    assert _resumen("artículos 58, 58-2 y 58-A de la LFPCA") == [
+        ("lfpca", "58", None),
+        ("lfpca", "58-2", None),
+        ("lfpca", "58-a", None),
+    ]
+    [c] = extraer("artículo 31-A-1 de la Ley Federal de Derechos")
+    assert (c.articulo, c.etiqueta) == ("31-a-1", "31-A-1")
+    [c] = extraer("artículo 270 Bis-1 de la Ley de Concursos Mercantiles")
+    assert (c.ley.slug, c.articulo, c.etiqueta) == ("lcm", "270-bis-1", "270 Bis 1")
+    assert _resumen("artículo 78 Novodecies de la Ley de Aviación Civil") == [
+        ("lac", "78-novodecies", None)
+    ]
+    # Dos números con guion en orden ascendente no son una etiqueta: se ignoran, como antes.
+    assert _resumen("artículos 14-16 de la LFT") == []
+
+
+def test_leyes_nuevas_por_nombre_y_abreviatura():
+    for texto, slug in (
+        ("artículo 10 de la LIVA", "liva"),
+        ("artículo 15 de la Ley del Seguro Social", "lss"),
+        ("artículo 3 de la Ley Fintech", "lritf"),
+        ("artículo 5 de la Ley de Planeación", "lplan"),
+        ("artículo 5 de la Ley de Planeación y Transición Energética", "lpte"),
+        ("artículo 17 de la Ley Federal de los Trabajadores al Servicio del Estado", "lftse"),
+        ("artículo 2 del Código de Justicia Militar", "cjm"),
+    ):
+        assert [c.ley.slug for c in extraer(texto)] == [slug], texto
+    # Una ley estatal con el mismo nombre no es la federal.
+    [c] = extraer("artículo 5 de la Ley de Planeación del Estado de Jalisco")
+    assert c.ley.slug is None

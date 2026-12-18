@@ -1,7 +1,7 @@
 // Corre el conjunto de prueba con la implementación del navegador (docs/verifica.js)
 // y compara cita por cita con la de Python (tests/js/python.json, que genera pytest).
 // Uso: node tests/js/evaluar.mjs [--escribir resultado.json]
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { configurar, crearCatalogo, extraer, verificar } from "../../docs/verifica.js";
@@ -14,7 +14,8 @@ const cat = crearCatalogo(leer(join(datosDir, "nombres.json")));
 const cache = new Map();
 const datos = {
   ley(slug) {
-    if (!cache.has(slug)) cache.set(slug, leer(join(datosDir, "leyes", `${slug}.json`)));
+    const ruta = join(datosDir, "leyes", `${slug}.json`);
+    if (!cache.has(slug)) cache.set(slug, existsSync(ruta) ? leer(ruta) : null);
     return cache.get(slug);
   },
 };

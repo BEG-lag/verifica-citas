@@ -34,20 +34,25 @@ def _emparejar(esperadas: list[dict], obtenidas: list[dict]) -> list[tuple[dict,
     return pares
 
 
-def obtener(caso: dict, datos: Datos) -> list[dict]:
+def obtener(caso: dict, datos: Datos, corpus: set[str] | None = None) -> list[dict]:
+    """Citas y estados del caso. Con ``corpus``, las demás leyes cuentan como no cubiertas."""
     citas = extraer(caso["texto"], ley_por_omision=caso.get("ley_por_omision"))
     salida = []
     for c in citas:
-        r = verificar(c, datos, caso.get("fecha"))
+        slug, estado = c.ley.slug, verificar(c, datos, caso.get("fecha")).estado
+        if slug and (slug not in corpus if corpus else not datos.tiene(slug)):
+            slug, estado = None, "no_cubierta"
         salida.append(
-            {"ley": c.ley.slug, "articulo": c.articulo, "fraccion": c.fraccion, "estado": r.estado}
+            {"ley": slug, "articulo": c.articulo, "fraccion": c.fraccion, "estado": estado}
         )
     return salida
 
 
 def evaluar(ruta: Path, datos: Datos, obtener_fn=None) -> dict:
-    casos = json.loads(Path(ruta).read_text("utf-8"))["casos"]
-    obtener_fn = obtener_fn or (lambda caso: obtener(caso, datos))
+    prueba = json.loads(Path(ruta).read_text("utf-8"))
+    casos = prueba["casos"]
+    corpus = set(prueba.get("corpus", []))
+    obtener_fn = obtener_fn or (lambda caso: obtener(caso, datos, corpus))
     cuentas = {
         "esperadas": 0,
         "obtenidas": 0,

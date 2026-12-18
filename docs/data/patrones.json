@@ -1,7 +1,8 @@
 {
  "regex": {
   "ANCLA": "(?<![a-zñ])(?:articulos?|arts?\\.?|numerales?|preceptos?)\\s*(?=\\d)",
-  "ETIQUETA": "(\\d{1,4})(?![\\d])(?![.,]\\d)(o\\.?(?![a-zñ]))?(?:\\s?-\\s?([a-zñ])(?![a-zñ0-9]))?((?:\\s+(?:quinquies|septimus|decimus|octavus|quintus|septies|decies|nonies|novies|octies|quater|sexies|sextus|nonus|bis|ter)(?:\\s?\\d{1,2}(?!\\d))?(?![a-zñ]))*)(?!\\s*%|[a-zñ/])\\.?",
+  "ETIQUETA": "(\\d{1,4})(?![\\d])(?![.,]\\d)(o\\.?(?![a-zñ]))?(?:-(\\d{1,2})(?!\\d))?(?:\\s?-\\s?(ll|[a-zñ])(?![a-zñ0-9])(?:-(\\d{1,2})(?!\\d))?)?((?:\\s+(?:quinquiesdecies|septiesdecies|quaterdecies|sexiesdecies|novodecies|octodecies|quindecies|septdecies|duodecies|quinquies|sexdecies|terdecies|septimus|undecies|decimus|novenus|octavus|quintus|septies|decies|nonies|novies|octies|quater|sexies|sextus|vicies|nonus|bis|ter)(?:\\s?-?\\s?\\d{1,2}(?!\\d))?(?![a-zñ]))*)(?!\\s*%|[a-zñ/])\\.?",
+  "ETIQUETA_SIN_GUION": "(\\d{1,4})(?![\\d])(?![.,]\\d)(o\\.?(?![a-zñ]))?(?:-(\\d{1,2})(?!\\d)(?!))?(?:\\s?-\\s?(ll|[a-zñ])(?![a-zñ0-9])(?:-(\\d{1,2})(?!\\d))?)?((?:\\s+(?:quinquiesdecies|septiesdecies|quaterdecies|sexiesdecies|novodecies|octodecies|quindecies|septdecies|duodecies|quinquies|sexdecies|terdecies|septimus|undecies|decimus|novenus|octavus|quintus|septies|decies|nonies|novies|octies|quater|sexies|sextus|vicies|nonus|bis|ter)(?:\\s?-?\\s?\\d{1,2}(?!\\d))?(?![a-zñ]))*)(?!\\s*%|[a-zñ/])\\.?",
   "RANGO": "\\s+(?:a|al)\\s+(?=\\d)",
   "SEPARADOR": "\\s*[,;]\\s*(?:y\\s+|e\\s+)?(?:(?:el|los|del|al)\\s+)?(?:(?:articulos?|arts?\\.?|numerales?)\\s*)?(?=\\d)|\\s*,?\\s+(?:y|e)\\s+(?:(?:el|los|del|al)\\s+)?(?:(?:articulos?|arts?\\.?|numerales?)\\s*)?(?=\\d)",
   "CONTINUA": "\\s*[,;]?\\s*(?:y|e|asi\\s+como|o)?\\s*(?:(?:el|los|del|al|en\\s+el|en\\s+los)\\s+)?(?:(?:articulos?|arts?\\.?|numerales?)\\s*)?(?=\\d)",
@@ -50,8 +51,22 @@
   "nonus": "nonies",
   "nonies": "nonies",
   "novies": "nonies",
+  "novenus": "nonies",
   "decimus": "decies",
-  "decies": "decies"
+  "decies": "decies",
+  "undecies": "undecies",
+  "duodecies": "duodecies",
+  "terdecies": "terdecies",
+  "quaterdecies": "quaterdecies",
+  "quindecies": "quindecies",
+  "quinquiesdecies": "quindecies",
+  "sexdecies": "sexdecies",
+  "sexiesdecies": "sexdecies",
+  "septdecies": "septdecies",
+  "septiesdecies": "septdecies",
+  "octodecies": "octodecies",
+  "novodecies": "novodecies",
+  "vicies": "vicies"
  },
  "ordinales_fraccion": {
   "primera": 1,
