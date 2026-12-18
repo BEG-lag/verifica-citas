@@ -112,3 +112,89 @@ def test_ley_abrogada_y_fecha_propia():
     assert (c.ley.slug, c.fecha) == ("lft", "2012-11-30")
     [c] = extraer("el artículo 27 de la Ley Federal del Trabajo vigente en 2018")
     assert c.fecha == "2018-12-31"
+
+
+# Fallas de la tercera medición a ciegas, con frases nuevas (no las de la muestra).
+
+
+def test_listas_de_reforma_con_punto_y_coma_y_parrafos():
+    texto = (
+        "Se reforman los artículos 10; 12, primer y segundo párrafos; 15 y 20, fracción II; y "
+        "se adicionan los artículos 30, con un párrafo segundo; 31, con los párrafos segundo a "
+        "cuarto, y 33 de la Ley Federal del Trabajo."
+    )
+    assert _resumen(texto) == [
+        ("lft", "10", None),
+        ("lft", "12", None),
+        ("lft", "15", None),
+        ("lft", "20", "II"),
+        ("lft", "30", None),
+        ("lft", "31", None),
+        ("lft", "33", None),
+    ]
+
+
+def test_parrafo_seguido_de_otro_articulo():
+    # «y 7» es otro artículo, no un párrafo.
+    assert _resumen("el artículo 5, párrafo segundo y 7 de la LFT") == [
+        ("lft", "5", None),
+        ("lft", "7", None),
+    ]
+
+
+def test_con_las_fracciones():
+    texto = "Se adicionan los artículos 30 con un párrafo final y 31 con las fracciones IV a VI del CFF."
+    assert _resumen(texto) == [
+        ("cff", "30", None),
+        ("cff", "31", "IV"),
+        ("cff", "31", "V"),
+        ("cff", "31", "VI"),
+    ]
+
+
+def test_rango_con_letra():
+    assert _resumen("los artículos 17-H a 17-K del CFF") == [
+        ("cff", "17-h", None),
+        ("cff", "17-i", None),
+        ("cff", "17-j", None),
+        ("cff", "17-k", None),
+    ]
+    assert [c.articulo for c in extraer("artículos 353-M a 353-O de la LFT")] == [
+        "353-m",
+        "353-n",
+        "353-ñ",
+        "353-o",
+    ]
+
+
+def test_presente_decreto_no_es_la_ley_por_omision():
+    [c] = extraer("conforme al artículo 5 del presente Decreto", ley_por_omision="lft")
+    assert c.ley.slug is None and c.ley.tipo == "desconocida"
+
+
+def test_transitorio_con_ley():
+    [c] = extraer("el artículo 3 Transitorio de la Ley Federal del Trabajo")
+    assert (c.ley.slug, c.articulo, c.ley.tipo) == (None, "3", "desconocida")
+    assert "transitorio" in c.ley.motivo.lower()
+    assert extraer("el artículo 3 transitorio del decreto") == []
+
+
+def test_rotulo_de_articulo_de_decreto():
+    assert _resumen("**ARTICULO 5o.-** Se reforma el artículo 7 de la LFT.") == [("lft", "7", None)]
+    assert _resumen("Artículo 12.- El patrón deberá…", ley_por_omision="lft") == []
+    # Al inicio, pero como cita: «Artículo 1253, fracción VI: $5,545».
+    assert _resumen("Artículo 1253, fracción VI: $5,545.76", ley_por_omision="ccom") == [
+        ("ccom", "1253", "VI")
+    ]
+
+
+def test_ley_al_final_de_una_frase_de_reforma():
+    texto = "Las reformas a los artículos 2 y 4, así como al artículo 9 de la Ley de Amparo."
+    assert _resumen(texto, ley_por_omision="cff") == [
+        ("lamp", "2", None),
+        ("lamp", "4", None),
+        ("lamp", "9", None),
+    ]
+    # Fuera de una frase de reforma no se propaga.
+    texto = "Conforme al artículo 2 y en términos del artículo 9 de la Ley de Amparo."
+    assert _resumen(texto, ley_por_omision="cff")[0] == ("cff", "2", None)

@@ -180,7 +180,8 @@ def quitar_notas(texto: str) -> str:
 def esta_derogado(texto: str) -> bool:
     """``Se deroga.``, ``(Se deroga)``, ``Derogado.``, ``(Derogada)``."""
     t = doblar(quitar_notas(texto)).strip()
-    t = re.sub(r"^[a-z]{1,6}[.)]\s*|^[ivxlc]+\.\s*", "", t) if len(t) < 80 else t
+    # «XIII.- (Se deroga)»: el rótulo de la fracción puede llevar punto y guion.
+    t = re.sub(r"^(?:[a-z]{1,6}[.)]|[ivxlc]+\.)\s*(?:[-–]\s*)?", "", t) if len(t) < 80 else t
     return len(t) < 60 and t.lstrip("(").startswith(("se deroga", "derogad"))
 
 

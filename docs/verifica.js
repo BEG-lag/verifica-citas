@@ -68,7 +68,8 @@ export function quitarNotas(texto) {
 
 export function estaDerogado(texto) {
   let t = doblar(quitarNotas(texto)).trim();
-  if (t.length < 80) t = t.replace(/^[a-z]{1,6}[.)]\s*|^[ivxlc]+\.\s*/, "");
+  // «XIII.- (Se deroga)»: el rótulo de la fracción puede llevar punto y guion.
+  if (t.length < 80) t = t.replace(/^(?:[a-z]{1,6}[.)]|[ivxlc]+\.)\s*(?:[-–]\s*)?/u, "");
   if (t.length >= 60) return false;
   t = t.replace(/^\(+/, "");
   return t.startsWith("se deroga") || t.startsWith("derogad");
@@ -321,7 +322,10 @@ function leerLey(f, o, pos, cat) {
   if (!m) return null;
   const q = fin(m);
   let mm;
-  if ((mm = coincide("LEY_ESTA", f, q))) return [["esta", null, o.slice(q, fin(mm))], fin(mm)];
+  if ((mm = coincide("LEY_ESTA", f, q))) {
+    const tipo = f.slice(q, fin(mm)).endsWith("decreto") ? "decreto" : "esta";
+    return [[tipo, null, o.slice(q, fin(mm))], fin(mm)];
+  }
   let porNombre = cat.porNombre(f, q);
   if ((mm = coincide("LEY_ANTERIOR", f, q))) {
     let despues = null;
@@ -381,7 +385,9 @@ function leerGrupo(f, o, pos, cat) {
   const d = coincide("DEMAS", f, pos);
   if (d) pos = fin(d);
   if (coincide("NO_ES_LEY", f, pos)) return null;
-  const transitorio = Boolean(coincide("TRANSITORIO", f, pos));
+  const t = coincide("TRANSITORIO", f, pos);
+  const transitorio = Boolean(t);
+  if (t) pos = fin(t); // «artículo 14 Transitorio de la Ley ...»: la ley va después
   let ley = leerLey(f, o, pos, cat);
   let finGrupo = items[items.length - 1].fin;
   let fecha = null;
@@ -463,6 +469,9 @@ function crearContexto(omision, menciones) {
         if (omision) return ley(omision, escrito);
         return { tipo: "sin_ley", escrito, ley: null, motivo: `«${escrito}» depende del documento; indica la ley por omisión para verificarla.`, aviso: "" };
       }
+      if (tipo === "decreto") {
+        return { tipo: "desconocida", escrito, ley: null, motivo: "Se refiere al propio decreto, no a una ley del corpus.", aviso: "" };
+      }
       const r = { tipo: "desconocida", escrito, ley: null, motivo: MOTIVOS[tipo], aviso: "" };
       historia.push([finG, r]);
       return r;
@@ -502,6 +511,11 @@ export function extraer(texto, cat, { leyPorOmision = null } = {}) {
     let grupo = leerGrupo(f, texto, pos, cat);
     if (!grupo) continue;
     if (tipo === "bare" && !(grupo.ley && doblar(grupo.ley[2]).startsWith("constitucional"))) continue;
+    if (tipo === "ancla") {
+      // «**ARTICULO 2o.-**»: rótulo del propio artículo, no una cita
+      const ls = f.lastIndexOf("\n", inicio - 1) + 1;
+      if (coincide("ROTULO_ANTES", f.slice(ls, inicio), 0) && coincide("ROTULO_DESPUES", f, grupo.items[0].fin)) continue;
+    }
     const previos = detallesVacios();
     let inicioVisible = tipo === "ancla" ? inicio : grupo.inicio;
     if (tipo === "ancla") {
@@ -542,11 +556,30 @@ export function extraer(texto, cat, { leyPorOmision = null } = {}) {
     }
   }
 
+  // Frases de reforma: la ley explícita que cierra la lista vale para los grupos sin ley
+  // de la misma línea.
+  const NO_EXPLICITA = ["esta", "anterior", "definida", "decreto"];
+  grupos.forEach(([, actual], k) => {
+    if (actual.ley !== null || actual.transitorio) return;
+    const inicioLinea = f.lastIndexOf("\n", actual.inicio - 1) + 1;
+    P.REFORMA_g.lastIndex = 0;
+    if (!P.REFORMA_g.test(f.slice(inicioLinea, actual.inicio))) return;
+    for (const [, sig] of grupos.slice(k + 1)) {
+      if (f.slice(actual.fin, sig.inicio).includes("\n")) break;
+      if (sig.ley !== null) {
+        if (!NO_EXPLICITA.includes(sig.ley[0])) actual.ley = sig.ley;
+        break;
+      }
+    }
+  });
+
   const citas = [];
   for (const [inicioVisible, grupo, previos] of grupos) {
-    if (grupo.transitorio) continue;
+    if (grupo.transitorio && (grupo.ley === null || NO_EXPLICITA.includes(grupo.ley[0]))) continue;
     let ley;
-    if (grupo.abrogada) {
+    if (grupo.transitorio) {
+      ley = { tipo: "desconocida", escrito: `${grupo.ley[2]} (transitorio)`, ley: null, motivo: "Artículo transitorio: los transitorios no se verifican.", aviso: "" };
+    } else if (grupo.abrogada) {
       const escrito = grupo.ley ? grupo.ley[2] : "";
       ley = { tipo: "desconocida", escrito: `${escrito} (abrogada)`, ley: null, motivo: "Se refiere a la ley abrogada; el corpus sólo tiene la ley vigente del mismo nombre.", aviso: "" };
       ctx.historia.push([grupo.fin, ley]);
@@ -560,8 +593,15 @@ export function extraer(texto, cat, { leyPorOmision = null } = {}) {
       const etiquetas = [[item.etiqueta, false]];
       if (item.rango && i + 1 < grupo.items.length) {
         const a = item.etiqueta, b = grupo.items[i + 1].etiqueta;
+        const L = CONST.letras;
         if (!a.sufijo.length && !b.sufijo.length && b.numero - a.numero > 0 && b.numero - a.numero <= 30) {
           for (let n = a.numero + 1; n < b.numero; n++) etiquetas.push([{ numero: n, sufijo: [] }, true]);
+        } else if (a.numero === b.numero && a.sufijo.length === 1 && b.sufijo.length === 1
+          && L.includes(a.sufijo[0]) && L.includes(b.sufijo[0]) && L.indexOf(a.sufijo[0]) < L.indexOf(b.sufijo[0])) {
+          // «artículos 87-B a 87-Ñ»
+          for (const letra of L.slice(L.indexOf(a.sufijo[0]) + 1, L.indexOf(b.sufijo[0]))) {
+            etiquetas.push([{ numero: a.numero, sufijo: [letra] }, true]);
+          }
         }
       }
       for (const [et, enRango] of etiquetas) {

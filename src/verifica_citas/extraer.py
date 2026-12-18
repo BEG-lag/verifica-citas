@@ -50,6 +50,7 @@ _ORDINALES = (
     "primer|primero|segundo|tercer|tercero|cuarto|quinto|sexto|septimo|octavo|noveno|decimo"
     "|ultimo|penultimo"
 )
+_ORD_PARRAFO = rf"(?:{_ORDINALES}|final|\d+)"
 _ORD_FRACCION = (
     "primera|segunda|tercera|cuarta|quinta|sexta|septima|octava|novena|decima"
     "|undecima|duodecima|decimoprimera|decimosegunda|decimotercera|decimocuarta|decimoquinta"
@@ -59,13 +60,16 @@ _LISTA_ROMANOS = (
     r"(?:\s*(?:,|y|e|o|a\s+la|a|al)\s*(?:[ivxlc]+(?:\s+bis)?|" + _ORD_FRACCION + r")(?![a-zñ]))*"
 )
 _PARRAFO = (
-    rf"(?:(?:{_ORDINALES})a?\s+parrafo|parrafos?\s+(?:{_ORDINALES}|\d+)"
-    rf"(?:\s*(?:,|y|e)\s*(?:{_ORDINALES})(?![a-zñ]))*)"
+    rf"(?:(?:{_ORDINALES})a?(?:\s*(?:,|y|e)\s*(?:{_ORDINALES})a?)*\s+parrafos?"
+    rf"|(?:con\s+(?:un|el|los)\s+)?parrafos?\s+{_ORD_PARRAFO}"
+    rf"(?:\s*(?:,|y|e|a)\s*(?:{_ORDINALES}|final)(?![a-zñ]))*)"
 )
 DET_PARRAFO = re.compile(rf"\s*,?\s*{_PARRAFO}(?![a-zñ])")
 DET_APARTADO = re.compile(r"\s*,?\s*apartado\s+([a-z])\)?(?![a-zñ])")
 DET_FRACCION = re.compile(
-    r"\s*,?\s*(?:fracci(?:on|ones)|fracc?\.|frs?\.|bases?)\s*(" + _LISTA_ROMANOS + r")(?![a-zñ])"
+    r"\s*,?\s*(?:con\s+las?\s+)?(?:fracci(?:on|ones)|fracc?\.|frs?\.|bases?)\s*("
+    + _LISTA_ROMANOS
+    + r")(?![a-zñ])"
 )
 DET_INCISO = re.compile(r"\s*,?\s*incisos?\s+([a-z])\)?(?![a-zñ])")
 DEMAS = re.compile(
@@ -127,6 +131,14 @@ CALIFICA = re.compile(
     r"(?![\d])"
 )
 HUECO = re.compile(r"^\s*[,;]?\s*(?:(?:y|e|asi\s+como)\s+)?$")
+# Antes del ancla, en la misma línea, sólo marcas de formato; después de la etiqueta, «-» o «**».
+ROTULO_ANTES = re.compile(r"[\s*#>_]*$")
+ROTULO_DESPUES = re.compile(r"\s*(?:[-–]|\*\*)")
+# Frases de decretos de reforma: la ley nombrada al final vale para toda la lista.
+REFORMA = re.compile(
+    r"(?<![a-zñ])(?:se\s+(?:reforman?|adicionan?|derogan?|modifican?)"
+    r"|(?:las\s+)?(?:reformas|adiciones|derogaciones|modificaciones)\s+al?)(?![a-zñ])"
+)
 TRANSITORIO = re.compile(r"\s*,?\s*(?:transitorios?)(?![a-zñ])")
 
 BARE_CONSTITUCIONAL = re.compile(
@@ -315,7 +327,8 @@ def _leer_ley(
         return None
     q = m.end()
     if mm := LEY_ESTA.match(f, q):
-        return ("esta", None, o[q : mm.end()]), mm.end()
+        tipo = "decreto" if f[q : mm.end()].endswith("decreto") else "esta"
+        return (tipo, None, o[q : mm.end()]), mm.end()
     # Nombre conocido (el más largo) o abreviatura.
     por_nombre = cat.por_nombre(f, q)
     if mm := LEY_ANTERIOR.match(f, q):
@@ -404,7 +417,10 @@ def _leer_grupo(f: str, o: str, pos: int, cat: Catalogo) -> _Grupo | None:
         pos = d.end()
     if NO_ES_LEY.match(f, pos):
         return None
-    transitorio = bool(TRANSITORIO.match(f, pos))
+    transitorio = False
+    if t := TRANSITORIO.match(f, pos):
+        transitorio = True
+        pos = t.end()  # «artículo 14 Transitorio de la Ley ...»: la ley va después
     ley = _leer_ley(f, o, pos, cat)
     fin = items[-1].fin
     fecha = None
@@ -532,6 +548,12 @@ class _Contexto:
                 escrito=escrito,
                 motivo=f"«{escrito}» depende del documento; indica la ley por omisión para verificarla.",
             )
+        if tipo == "decreto":
+            return LeyCitada(
+                tipo="desconocida",
+                escrito=escrito,
+                motivo="Se refiere al propio decreto, no a una ley del corpus.",
+            )
         motivos = {
             "local": "Parece una ley o código local; el corpus sólo tiene leyes federales.",
             "reglamento": "Reglamentos y normas no están en el corpus, que sólo tiene leyes.",
@@ -559,6 +581,9 @@ def _menciones(f: str, o: str, cat: Catalogo) -> list[tuple[int, LeyCitada]]:
         if ley:
             salida.append((m.end(), LeyCitada(tipo=_tipo(ley), escrito=m[0], ley=ley)))
     return salida
+
+
+_LETRAS = "abcdefghijklmnñopqrstuvwxyz"
 
 
 def _tipo(ley: Ley) -> str:
@@ -597,6 +622,12 @@ def extraer(
             continue
         if tipo == "bare" and not (grupo.ley and doblar(grupo.ley[2]).startswith("constitucional")):
             continue
+        if (
+            tipo == "ancla"
+            and ROTULO_ANTES.match(f[f.rfind("\n", 0, inicio) + 1 : inicio])
+            and ROTULO_DESPUES.match(f, grupo.items[0].fin)
+        ):
+            continue  # «**ARTICULO 2o.-**»: rótulo del propio artículo, no una cita
         previos = _Detalles()
         inicio_visible = inicio if tipo == "ancla" else grupo.inicio
         if tipo == "ancla":
@@ -638,11 +669,36 @@ def extraer(
             if HUECO.match(hueco):
                 actual.ley = siguiente[1].ley
 
+    # «Las reformas a los artículos 4; 7 y 95 Bis, … y al artículo 89 de la Ley …»: en una
+    # frase de reforma, la ley explícita que cierra la lista vale para los grupos sin ley de
+    # la misma línea.
+    for k, (_, actual, _, _) in enumerate(grupos):
+        if actual.ley is not None or actual.transitorio:
+            continue
+        inicio_linea = f.rfind("\n", 0, actual.inicio) + 1
+        if not REFORMA.search(f, inicio_linea, actual.inicio):
+            continue
+        for _, siguiente, _, _ in grupos[k + 1 :]:
+            if "\n" in f[actual.fin : siguiente.inicio]:
+                break
+            if siguiente.ley is not None:
+                if siguiente.ley[0] not in ("esta", "anterior", "definida", "decreto"):
+                    actual.ley = siguiente.ley
+                break
+
     citas: list[Cita] = []
     for inicio_visible, grupo, previos, _ in grupos:
-        if grupo.transitorio:
+        if grupo.transitorio and (
+            grupo.ley is None or grupo.ley[0] in ("esta", "anterior", "definida", "decreto")
+        ):
             continue
-        if grupo.abrogada:
+        if grupo.transitorio:
+            ley = LeyCitada(
+                tipo="desconocida",
+                escrito=f"{grupo.ley[2]} (transitorio)",
+                motivo="Artículo transitorio: los transitorios no se verifican.",
+            )
+        elif grupo.abrogada:
             escrito = grupo.ley[2] if grupo.ley else ""
             ley = LeyCitada(
                 tipo="desconocida",
@@ -668,6 +724,20 @@ def extraer(
                 a, b = item.etiqueta, sig
                 if not a.sufijo and not b.sufijo and 0 < b.numero - a.numero <= 30:
                     etiquetas += [(Etiqueta(numero=n), True) for n in range(a.numero + 1, b.numero)]
+                elif (
+                    a.numero == b.numero
+                    and len(a.sufijo) == 1
+                    and len(b.sufijo) == 1
+                    and a.sufijo[0] in _LETRAS
+                    and b.sufijo[0] in _LETRAS
+                    and _LETRAS.index(a.sufijo[0]) < _LETRAS.index(b.sufijo[0])
+                ):
+                    # «artículos 87-B a 87-Ñ»
+                    desde, hasta = _LETRAS.index(a.sufijo[0]), _LETRAS.index(b.sufijo[0])
+                    etiquetas += [
+                        (Etiqueta(numero=a.numero, sufijo=(letra,)), True)
+                        for letra in _LETRAS[desde + 1 : hasta]
+                    ]
             for etiqueta, en_rango in etiquetas:
                 for fr in detalles.fracciones or [None]:
                     citas.append(
@@ -720,6 +790,9 @@ def patrones() -> dict:
         "HUECO",
         "TRANSITORIO",
         "BARE_CONSTITUCIONAL",
+        "ROTULO_ANTES",
+        "ROTULO_DESPUES",
+        "REFORMA",
     ]
     from .leyes import _TOKEN_ABREV
     from .tesis import constantes_tesis, patrones_tesis
@@ -732,5 +805,6 @@ def patrones() -> dict:
         "sufijos": SUFIJOS,
         "ordinales_fraccion": _ORD_VALOR,
         "conectores": sorted(_CONECTORES),
+        "letras": _LETRAS,
         "tesis": constantes_tesis(),
     }

@@ -7,7 +7,7 @@ Generado con verifica-citas sobre leyes-mx (commit `f85ed2d`, 14-12-2026). **23 
 
 Columnas: *texto desde* es la versión desde la que el artículo que remite tiene su redacción actual; si es posterior a la derogación del destino (marca **⚠**), la remisión se escribió o se reiteró cuando el destino ya estaba derogado.
 
-Descartados: fracción dentro de un rango: 1; sin ley escrita en la cita: 61 (ver el método en `scripts/remisiones_rotas.py`).
+Descartados: fracción dentro de un rango: 10; sin ley escrita en la cita: 61 (ver el método en `scripts/remisiones_rotas.py`).
 
 
 ## CCF
