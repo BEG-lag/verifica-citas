@@ -131,6 +131,14 @@ CALIFICA = re.compile(
     r"(?![\d])"
 )
 HUECO = re.compile(r"^\s*[,;]?\s*(?:(?:y|e|asi\s+como)\s+)?$")
+# «La LFT, en su artículo 5», «la Ley de Amparo establece en sus artículos 1 y 2»: entre el
+# nombre de la ley y el ancla, a lo más dos palabras que no abren otro sustantivo.
+EN_SU = re.compile(
+    r"\s*,?\s*(?:(?:que|la\s+cual|el\s+cual)\s+)?"
+    r"(?:(?!(?:al|del|de|la|el|los|las|lo|un|una|y|e|o|u|que|a|con|por|para|en|sus?|ley|codigo"
+    r"|reglamento|decreto|acuerdo|norma)(?![a-zñ]))[a-zñ]+\s*,?\s*){0,2}"
+    r"en\s+sus?\s+$"
+)
 # Antes del ancla, en la misma línea, sólo marcas de formato; después de la etiqueta, «-» o «**».
 ROTULO_ANTES = re.compile(r"[\s*#>_]*$")
 ROTULO_DESPUES = re.compile(r"\s*(?:[-–]|\*\*)")
@@ -717,6 +725,17 @@ def extraer(
             ocupado_hasta = siguiente.fin
             grupo = siguiente
 
+    # «La LFT, en su artículo 5»: el posesivo remite a la ley nombrada justo antes.
+    for inicio_visible, grupo, _, _ in grupos:
+        if grupo.ley is not None or grupo.transitorio:
+            continue
+        antes = [(fin, cita) for fin, cita in ctx.historia if fin <= inicio_visible]
+        if not antes:
+            continue
+        fin, cita = max(antes, key=lambda par: par[0])
+        hueco = f[fin:inicio_visible]
+        if cita.ley and "\n" not in hueco and EN_SU.match(hueco):
+            grupo.ley = ("ley", cita.ley, cita.escrito)
     # "el párrafo quinto del artículo 25, los párrafos sexto y séptimo del artículo 27 y el
     # párrafo cuarto del artículo 28 de la Constitución": la ley del último grupo vale para
     # los anteriores si entre ellos sólo hay conectores.
@@ -847,6 +866,7 @@ def patrones() -> dict:
         "NO_ES_LEY",
         "CALIFICA",
         "HUECO",
+        "EN_SU",
         "TRANSITORIO",
         "BARE_CONSTITUCIONAL",
         "ROTULO_ANTES",

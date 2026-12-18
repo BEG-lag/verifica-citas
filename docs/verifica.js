@@ -589,6 +589,19 @@ export function extraer(texto, cat, { leyPorOmision = null } = {}) {
     }
   }
 
+  // «La LFT, en su artículo 5»: el posesivo remite a la ley nombrada justo antes.
+  for (const [inicioVisible, grupo] of grupos) {
+    if (grupo.ley !== null || grupo.transitorio) continue;
+    let mejor = null;
+    for (const [f2, c] of ctx.historia) {
+      if (f2 <= inicioVisible && (mejor === null || f2 > mejor[0])) mejor = [f2, c];
+    }
+    if (!mejor) continue;
+    const [f2, c] = mejor;
+    const hueco = f.slice(f2, inicioVisible);
+    if (c.ley && !hueco.includes("\n") && coincide("EN_SU", hueco, 0)) grupo.ley = ["ley", c.ley, c.escrito];
+  }
+
   for (let k = grupos.length - 2; k >= 0; k--) {
     const actual = grupos[k][1];
     const sig = grupos[k + 1];
