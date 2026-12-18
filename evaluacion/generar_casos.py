@@ -1649,6 +1649,49 @@ CASOS = [
 ]
 
 
+# Las leyes que tenía leyes-mx cuando se anotaron estos casos. Una cita a otra ley se anotó
+# como «no cubierta» y así se sigue evaluando aunque el corpus crezca: si no, las medidas a
+# ciegas ya publicadas cambiarían sin que cambie la herramienta.
+CORPUS_ANOTADO = [
+    "cpeum",
+    "cff",
+    "lisr",
+    "lft",
+    "ccf",
+    "ccom",
+    "cnpcf",
+    "cnpp",
+    "cpf",
+    "lagra",
+    "lamp",
+    "lan",
+    "lansi",
+    "lbio",
+    "lcne",
+    "lepecfe",
+    "lepepm",
+    "lfce",
+    "lfda",
+    "lfpa",
+    "lfpc",
+    "lfpdppp",
+    "lfppi",
+    "lgag",
+    "lgeepa",
+    "lgeo",
+    "lgra",
+    "lgsm",
+    "lgtoc",
+    "lie",
+    "lih",
+    "lmin",
+    "loapf",
+    "lpte",
+    "lse",
+    "lsh",
+]
+
+
 def main() -> None:
     destino = Path(__file__).with_name("casos.json")
     datos = {
@@ -1657,6 +1700,7 @@ def main() -> None:
             "metodología. Los estados se refieren al corpus de leyes-mx y a la fecha de cada caso "
             "(null = hoy)."
         ),
+        "corpus": CORPUS_ANOTADO,
         "casos": CASOS,
     }
     destino.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

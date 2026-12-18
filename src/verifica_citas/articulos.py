@@ -23,6 +23,7 @@ SUFIJOS = {
     "quinquies": "quinquies",
     "sextus": "sexies",
     "sexies": "sexies",
+    "sexties": "sexies",  # LGDNNA 135
     "septimus": "septies",
     "septies": "septies",
     "octavus": "octies",
@@ -30,12 +31,31 @@ SUFIJOS = {
     "nonus": "nonies",
     "nonies": "nonies",
     "novies": "nonies",
+    "novenus": "nonies",
     "decimus": "decies",
     "decies": "decies",
+    "undecies": "undecies",
+    "duodecies": "duodecies",
+    "terdecies": "terdecies",
+    "quaterdecies": "quaterdecies",
+    "quindecies": "quindecies",
+    "quinquiesdecies": "quindecies",
+    "sexdecies": "sexdecies",
+    "sexiesdecies": "sexdecies",
+    "septdecies": "septdecies",
+    "septiesdecies": "septdecies",
+    "octodecies": "octodecies",
+    "novodecies": "novodecies",
+    "vicies": "vicies",
 }
 
-_ETIQUETA = re.compile(r"^(?:art[ií]culos?|arts?)?\.?\s*(\d+)(.*)$", re.IGNORECASE | re.DOTALL)
-_ORDINAL = re.compile(r"^(?:[oº°ª]|\s+[º°ª])(?![A-Za-zÁÉÍÓÚáéíóúÑñ])\.?")
+# «1,000»: así numera la Ordenanza General de la Armada a partir del mil.
+_ETIQUETA = re.compile(
+    r"^(?:art[ií]culos?|arts?)?\.?\s*(\d{1,3},\d{3}(?!\d)|\d+)(.*)$", re.IGNORECASE | re.DOTALL
+)
+# «58-1» (LFPCA), no «133-135» escrito como rango: el segundo número siempre es menor.
+_NUMERO_GUION = re.compile(r"^-(\d{1,2})(?!\d)")
+_ORDINAL = re.compile(r"^(?:/?[oº°ª]|\s+[º°ª])(?![A-Za-zÁÉÍÓÚáéíóúÑñ])\.?")
 _RANGO = re.compile(r"^\s*\.?\s*(?:a|al|y)\s+(\d+)\s*(?:[oº°ª](?![A-Za-zñ]))?\.?", re.IGNORECASE)
 _SEPARA = re.compile(r"[\s.,;:\-–]+")
 
@@ -67,11 +87,16 @@ class Etiqueta:
     @property
     def texto(self) -> str:
         salida = str(self.numero)
+        previo = salida
         for s in self.sufijo:
-            if len(s) == 1 and s.isalpha():
+            if s == "ll" or (len(s) == 1 and s.isalpha()):
                 salida += "-" + s.upper()
+            elif s.isdigit():
+                # «58-1» y «31-A-1», pero «21 Bis 1».
+                salida += (" " if previo in SUFIJOS.values() else "-") + s
             else:
-                salida += " " + (s if s.isdigit() else s.capitalize())
+                salida += " " + s.capitalize()
+            previo = s
         return salida
 
 
@@ -80,7 +105,7 @@ def leer_etiqueta(texto: str) -> Etiqueta | None:
     m = _ETIQUETA.match(normalizar_espacios(texto))
     if not m:
         return None
-    numero = int(m[1])
+    numero = int(m[1].replace(",", ""))
     resto = m[2]
     if om := _ORDINAL.match(resto):
         resto = resto[om.end() :]
@@ -89,12 +114,17 @@ def leer_etiqueta(texto: str) -> Etiqueta | None:
         ultimo = int(rm[1])
         resto = resto[rm.end() :]
     sufijo: list[str] = []
+    if (nm := _NUMERO_GUION.match(resto)) and int(nm[1]) < numero:
+        sufijo.append(nm[1])
+        resto = resto[nm.end() :]
     for token in (t for t in _SEPARA.split(resto) if t):
         palabra = doblar(token)
         if palabra in SUFIJOS:
             sufijo.append(SUFIJOS[palabra])
-        elif (len(palabra) == 1 and palabra.isalpha()) or (
-            palabra.isdigit() and sufijo and sufijo[-1] in SUFIJOS.values()
+        elif (
+            (len(palabra) == 1 and palabra.isalpha())
+            or (palabra == "ll" and not sufijo)  # «26-LL» (LIEPS)
+            or (palabra.isdigit() and len(palabra) <= 2 and sufijo and not sufijo[-1].isdigit())
         ):
             sufijo.append(palabra)
         else:
@@ -141,12 +171,48 @@ _ERRATA_ROMANO = re.compile(
 _ROMANO = re.compile(r"^(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})$")
 
 
+# Ley Aduanera y LFT: «l.», «ll.» y «lll.» por «I.», «II.» y «III.». Después de un inciso
+# «k.», la «l.» sí es una letra.
+_ERRATA_MINUSCULAS = re.compile(r"^l{1,3}(?=\.\s+[A-ZÁÉÍÓÚÑ])", re.MULTILINE)
+_INCISO_K = re.compile(r"^k\s*[.)]", re.MULTILINE)
+# Lo que leyes-mx escribe donde el .doc trae una imagen. Las versiones anteriores a esa
+# marca no la tienen: no cuenta para decidir si un artículo cambió.
+_MARCA_IMAGEN = re.compile(r"\[Imagen en el documento original:[^\]]*\]|\[imagen\]")
+
+
+# Versiones anteriores traen, tras el último párrafo de algunos artículos, el encabezado de la
+# división siguiente («TITULO ONCE / Autoridades del Trabajo...») o los puntos del decreto
+# («ARTÍCULO SEGUNDO.- ……»). leyes-mx ya los lee como encabezados: el artículo no cambió.
+_ENCABEZADO_FINAL = re.compile(
+    r"\n\n(?:T[IÍ]TULO|CAP[IÍ]TULO|SECCI[OÓ]N)[ \t]+[^\n.;:]{1,40}(?:\n\n[^\n]{1,250}){0,3}\s*\Z",
+    re.IGNORECASE,
+)
+_PUNTOS_FINALES = re.compile(
+    r"(?:\n\nART[IÍ]CULOS?[ \t]+[^\n\d]{3,90}?[.…]{1,}[ \t.…]*)+\s*\Z", re.IGNORECASE
+)
+
+
+def _sin_encabezado_final(texto: str) -> str:
+    corte = _PUNTOS_FINALES.search(texto)
+    if corte and re.search(r"…|\.{4,}", corte[0]):
+        texto = texto[: corte.start()]
+    return _ENCABEZADO_FINAL.sub("", texto)
+
+
+def para_comparar(texto: str) -> str:
+    """El texto sin las marcas de imagen ni espacios de más, para saber si dos versiones dicen lo mismo."""
+    return normalizar_espacios(_MARCA_IMAGEN.sub("", _sin_encabezado_final(texto)))
+
+
 def corregir_romanos(texto: str) -> str:
     def corregir(m: re.Match) -> str:
         corregido = m[1].replace("l", "I")
         return corregido if _ROMANO.match(corregido) else m[1]
 
-    return _ERRATA_ROMANO.sub(corregir, texto)
+    texto = _ERRATA_ROMANO.sub(corregir, texto)
+    if _INCISO_K.search(texto):
+        return texto
+    return _ERRATA_MINUSCULAS.sub(lambda m: m[0].replace("l", "I"), texto)
 
 
 def articulos_de_ley(texto: str) -> tuple[dict, list[Articulo]]:

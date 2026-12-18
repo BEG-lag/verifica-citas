@@ -32,10 +32,21 @@ from .texto import doblar, entero_a_romano, romano_a_entero
 _SUF = "|".join(sorted(SUFIJOS, key=lambda s: (-len(s), s)))
 
 ANCLA = re.compile(r"(?<![a-zñ])(?:articulos?|arts?\.?|numerales?|preceptos?)\s*(?=\d)")
-ETIQUETA = re.compile(
-    r"(\d{1,4})(?![\d])(?![.,]\d)(o\.?(?![a-zñ]))?(?:\s?-\s?([a-zñ])(?![a-zñ0-9]))?"
-    rf"((?:\s+(?:{_SUF})(?:\s?\d{{1,2}}(?!\d))?(?![a-zñ]))*)(?!\s*%|[a-zñ/])\.?"
-)
+
+
+def _patron_etiqueta(numero_guion: str) -> re.Pattern:
+    return re.compile(
+        r"(\d{1,4})(?![\d])(?![.,]\d)(o\.?(?![a-zñ]))?"
+        + numero_guion
+        + r"(?:\s?-\s?(ll|[a-zñ])(?![a-zñ0-9])(?:-(\d{1,2})(?!\d))?)?"
+        rf"((?:\s+(?:{_SUF})(?:\s?-?\s?\d{{1,2}}(?!\d))?(?![a-zñ]))*)(?!\s*%|[a-zñ/])\.?"
+    )
+
+
+# «58-1» es un artículo de la LFPCA; «14-16» es un rango escrito con guion. El segundo
+# número de una etiqueta siempre es menor: si no lo es, se lee sin él (ETIQUETA_SIN_GUION).
+ETIQUETA = _patron_etiqueta(r"(?:-(\d{1,2})(?!\d))?")
+ETIQUETA_SIN_GUION = _patron_etiqueta(r"(?:-(\d{1,2})(?!\d)(?!))?")
 RANGO = re.compile(r"\s+(?:a|al)\s+(?=\d)")
 SEPARADOR = re.compile(
     r"\s*[,;]\s*(?:y\s+|e\s+)?(?:(?:el|los|del|al)\s+)?(?:(?:articulos?|arts?\.?|numerales?)\s*)?(?=\d)"
@@ -309,11 +320,16 @@ def _leer_detalles(f: str, o: str, pos: int) -> tuple[_Detalles, int]:
     return d, pos
 
 
+def _casar_etiqueta(f: str, pos: int) -> re.Match | None:
+    m = ETIQUETA.match(f, pos)
+    if m and m[3] and int(m[3]) >= int(m[1]):
+        m = ETIQUETA_SIN_GUION.match(f, pos)
+    return m
+
+
 def _etiqueta(m: re.Match) -> Etiqueta:
-    sufijo: list[str] = []
-    if m[3]:
-        sufijo.append(m[3])
-    for token in (m[4] or "").split():
+    sufijo: list[str] = [g for g in (m[3], m[4], m[5]) if g]
+    for token in (m[6] or "").replace("-", " ").split():
         if token.isdigit() and sufijo:
             sufijo.append(token)
         elif token in SUFIJOS:
@@ -400,7 +416,7 @@ def _leer_grupo(f: str, o: str, pos: int, cat: Catalogo) -> _Grupo | None:
     items: list[_Item] = []
     inicio = pos
     while True:
-        m = ETIQUETA.match(f, pos)
+        m = _casar_etiqueta(f, pos)
         if not m:
             break
         item = _Item(etiqueta=_etiqueta(m), inicio=m.start(), fin=m.end(), detalles=_Detalles())
@@ -846,6 +862,7 @@ def patrones() -> dict:
     nombres = [
         "ANCLA",
         "ETIQUETA",
+        "ETIQUETA_SIN_GUION",
         "RANGO",
         "SEPARADOR",
         "CONTINUA",

@@ -273,10 +273,15 @@ function leerDetalles(f, o, pos) {
   return [d, pos];
 }
 
+// «58-1» es una etiqueta; «14-16» es un rango escrito con guion (ver extraer.py).
+function casarEtiqueta(f, pos) {
+  const m = coincide("ETIQUETA", f, pos);
+  return m && m[3] && parseInt(m[3], 10) >= parseInt(m[1], 10) ? coincide("ETIQUETA_SIN_GUION", f, pos) : m;
+}
+
 function etiquetaDe(m) {
-  const sufijo = [];
-  if (m[3]) sufijo.push(m[3]);
-  for (const token of (m[4] || "").split(/\s+/).filter(Boolean)) {
+  const sufijo = [m[3], m[4], m[5]].filter(Boolean);
+  for (const token of (m[6] || "").replaceAll("-", " ").split(/\s+/).filter(Boolean)) {
     if (/^\d+$/.test(token) && sufijo.length) sufijo.push(token);
     else if (token in P.SUFIJOS) sufijo.push(P.SUFIJOS[token]);
     else {
@@ -290,9 +295,13 @@ function etiquetaDe(m) {
 const clave = (e) => [String(e.numero), ...e.sufijo].join("-");
 function textoEtiqueta(e) {
   let s = String(e.numero);
+  let previo = s;
+  const palabras = Object.values(P.SUFIJOS);
   for (const x of e.sufijo) {
-    if (x.length === 1 && /\p{L}/u.test(x)) s += "-" + x.toUpperCase();
-    else s += " " + (/^\d+$/.test(x) ? x : x[0].toUpperCase() + x.slice(1));
+    if (x === "ll" || (x.length === 1 && /\p{L}/u.test(x))) s += "-" + x.toUpperCase();
+    else if (/^\d+$/.test(x)) s += (palabras.includes(previo) ? " " : "-") + x;
+    else s += " " + x[0].toUpperCase() + x.slice(1);
+    previo = x;
   }
   return s;
 }
@@ -374,7 +383,7 @@ function leerGrupo(f, o, pos, cat) {
   const items = [];
   const inicio = pos;
   while (true) {
-    const m = coincide("ETIQUETA", f, pos);
+    const m = casarEtiqueta(f, pos);
     if (!m) break;
     const item = { etiqueta: etiquetaDe(m), inicio: m.index, fin: fin(m), detalles: detallesVacios(), rango: false };
     pos = fin(m);

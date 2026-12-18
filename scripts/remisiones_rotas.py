@@ -1,4 +1,4 @@
-"""Remisiones rotas en el texto vigente de las 36 leyes de leyes-mx.
+"""Remisiones rotas en el texto vigente de 36 leyes de leyes-mx (``LEYES_REVISADAS``).
 
     uv run python scripts/remisiones_rotas.py
 
@@ -33,6 +33,46 @@ from verifica_citas.extraer import extraer
 from verifica_citas.verificar import Datos, dof, verificar, version_en
 
 RAIZ = Path(__file__).resolve().parents[1]
+# El informe es público y cada remisión se revisa a mano antes de difundirla. Las leyes que
+# se agreguen a leyes-mx entran aquí cuando alguien haya revisado las suyas.
+LEYES_REVISADAS = [
+    "cpeum",
+    "cff",
+    "lisr",
+    "lft",
+    "ccf",
+    "ccom",
+    "cnpcf",
+    "cnpp",
+    "cpf",
+    "lagra",
+    "lamp",
+    "lan",
+    "lansi",
+    "lbio",
+    "lcne",
+    "lepecfe",
+    "lepepm",
+    "lfce",
+    "lfda",
+    "lfpa",
+    "lfpc",
+    "lfpdppp",
+    "lfppi",
+    "lgag",
+    "lgeepa",
+    "lgeo",
+    "lgra",
+    "lgsm",
+    "lgtoc",
+    "lie",
+    "lih",
+    "lmin",
+    "loapf",
+    "lpte",
+    "lse",
+    "lsh",
+]
 RANGO = re.compile(r"fracci(?:o|ó)n(?:es)?\s+([IVXLC]+)\s+a(?:\s+la)?\s+([IVXLC]+)", re.I)
 
 
@@ -70,8 +110,7 @@ def rotas(datos: Datos, fecha: str) -> tuple[dict[tuple, dict], Counter]:
     claves_excluidas = {(e["ley"], e["articulo"], e["destino"]) for e in excluidas["excluidas"]}
     filas: dict[tuple, dict] = {}
     descartes = Counter()
-    for info in datos.catalogo["leyes"]:
-        slug = info["slug"]
+    for slug in LEYES_REVISADAS:
         ley = datos.ley(slug)
         vi = version_en(ley["versiones"], fecha)
         for clave, art in ley["articulos"].items():
@@ -82,7 +121,7 @@ def rotas(datos: Datos, fecha: str) -> tuple[dict[tuple, dict], Counter]:
             if esta_derogado(texto):
                 continue
             for c in extraer(texto, ley_por_omision=slug):
-                if c.ley.tipo != "corpus":
+                if c.ley.tipo != "corpus" or c.ley.slug not in LEYES_REVISADAS:
                     continue
                 r = verificar(c, datos, fecha)
                 if r.estado not in ("derogado", "no_existe"):
@@ -132,8 +171,8 @@ def main() -> None:
     # Reformas ya publicadas que entran en vigor después: lo que romperán, con su fecha.
     futuras = {
         v["vigor"]
-        for info in datos.catalogo["leyes"]
-        for v in datos.ley(info["slug"])["versiones"]
+        for slug in LEYES_REVISADAS
+        for v in datos.ley(slug)["versiones"]
         if v.get("vigor", "") > hoy
     }
     for fecha in sorted(futuras):

@@ -301,3 +301,55 @@ def test_errata_de_romano_en_versiones_antiguas_no_es_reforma(tmp_path):
     d = _indice(tmp_path, (antes, "2020-01-01"), (antes.replace("lV.", "IV."), "2026-11-13"))
     for cita in ("artículo 539 de la LFT", "artículo 539, fracción IV, de la LFT"):
         assert _estado(d, cita, "2025-06-01").estado == "vigente"
+
+
+def test_articulo_con_guion_no_es_el_articulo_base(tmp_path):
+    # LFPCA: 58-1 (vía sumaria) no es el 58 (cumplimiento de sentencias).
+    ley = FRONT + "##### Artículo 58.\n\nSentencias.\n\n##### Artículo 58-1.\n\nVía sumaria.\n"
+    d = _indice(tmp_path, (ley, "2020-01-01"))
+    assert _estado(d, "artículo 58 de la LFT").texto_vigente == "Sentencias."
+    assert _estado(d, "artículo 58-1 de la LFT").texto_vigente == "Vía sumaria."
+    assert _estado(d, "artículo 58-2 de la LFT").estado == "no_existe"
+
+
+def test_marca_de_imagen_y_l_minuscula_no_son_reforma(tmp_path):
+    # LISR 96: leyes-mx empezó a marcar las tablas que son imagen; la ley no cambió.
+    marca = "[Imagen en el documento original: su contenido no se incluye en este texto]"
+    antes = FRONT + "##### Artículo 96.\n\nConforme a la tabla:\n\nl. Uno.\n"
+    despues = FRONT + f"##### Artículo 96.\n\nConforme a la tabla:\n\n{marca}\n\nI. Uno.\n"
+    d = _indice(tmp_path, (antes, "2020-01-01"), (despues, "2026-11-13"))
+    r = _estado(d, "artículo 96 de la LFT", "2025-06-01")
+    assert r.estado == "vigente" and marca in r.texto_vigente
+
+
+def test_etiquetas_de_todo_el_corpus_federal():
+    from verifica_citas.articulos import leer_etiqueta
+
+    for texto, clave, etiqueta in (
+        ("ARTÍCULO 58-15.", "58-15", "58-15"),
+        ("Artículo 195-Z-11 Bis.", "195-z-11-bis", "195-Z-11 Bis"),
+        ("Artículo 77 bis 35 A.", "77-bis-35-a", "77 Bis 35-A"),
+        ("Artículo 26-LL.", "26-ll", "26-LL"),
+        ("Artículo 135 Sexties.", "135-sexies", "135 Sexies"),
+        ("ARTICULO 1/o BIS.", "1-bis", "1 Bis"),
+        ("Artículo 1,000.", "1000", "1000"),
+        ("Artículo 78 Quinquiesdecies.", "78-quindecies", "78 Quindecies"),
+    ):
+        e = leer_etiqueta(texto)
+        assert (e.clave, e.texto) == (clave, etiqueta)
+
+
+def test_una_ley_con_nombre_pero_sin_indice_no_truena(datos):
+    r = _estado(datos, "artículo 10 de la LIVA")
+    assert r.estado == "no_cubierta" and "índice" in r.motivo
+
+
+def test_encabezado_que_quedaba_en_el_articulo_no_es_reforma(tmp_path):
+    # LFT 522 («TITULO ONCE») y LFCE 145 («ARTÍCULO SEGUNDO.- ……»).
+    base = FRONT + "##### Artículo 1o.\n\nUno.\n\n##### Artículo 2o.\n\nDos."
+    antes = base.replace("Uno.", "Uno.\n\nTITULO ONCE\n\nAutoridades del Trabajo") + (
+        "\n\nARTÍCULO SEGUNDO.- ……….\n"
+    )
+    d = _indice(tmp_path, (antes, "2020-01-01"), (base + "\n", "2026-11-13"))
+    for n in ("1o", "2o"):
+        assert _estado(d, f"artículo {n}. de la LFT", "2025-06-01").estado == "vigente"
