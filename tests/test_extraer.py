@@ -265,3 +265,8 @@ def test_leyes_nuevas_por_nombre_y_abreviatura():
     # Una ley estatal con el mismo nombre no es la federal.
     [c] = extraer("artículo 5 de la Ley de Planeación del Estado de Jalisco")
     assert c.ley.slug is None
+
+
+def test_sexties():
+    texto = "artículo 135 Sexties de la Ley General de los Derechos de Niñas, Niños y Adolescentes"
+    assert _resumen(texto) == [("lgdnna", "135-sexies", None)]

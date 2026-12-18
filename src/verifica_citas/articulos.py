@@ -23,6 +23,7 @@ SUFIJOS = {
     "quinquies": "quinquies",
     "sextus": "sexies",
     "sexies": "sexies",
+    "sexties": "sexies",  # LGDNNA 135
     "septimus": "septies",
     "septies": "septies",
     "octavus": "octies",
@@ -179,9 +180,28 @@ _INCISO_K = re.compile(r"^k\s*[.)]", re.MULTILINE)
 _MARCA_IMAGEN = re.compile(r"\[Imagen en el documento original:[^\]]*\]|\[imagen\]")
 
 
+# Versiones anteriores traen, tras el último párrafo de algunos artículos, el encabezado de la
+# división siguiente («TITULO ONCE / Autoridades del Trabajo...») o los puntos del decreto
+# («ARTÍCULO SEGUNDO.- ……»). leyes-mx ya los lee como encabezados: el artículo no cambió.
+_ENCABEZADO_FINAL = re.compile(
+    r"\n\n(?:T[IÍ]TULO|CAP[IÍ]TULO|SECCI[OÓ]N)[ \t]+[^\n.;:]{1,40}(?:\n\n[^\n]{1,250}){0,3}\s*\Z",
+    re.IGNORECASE,
+)
+_PUNTOS_FINALES = re.compile(
+    r"(?:\n\nART[IÍ]CULOS?[ \t]+[^\n\d]{3,90}?[.…]{1,}[ \t.…]*)+\s*\Z", re.IGNORECASE
+)
+
+
+def _sin_encabezado_final(texto: str) -> str:
+    corte = _PUNTOS_FINALES.search(texto)
+    if corte and re.search(r"…|\.{4,}", corte[0]):
+        texto = texto[: corte.start()]
+    return _ENCABEZADO_FINAL.sub("", texto)
+
+
 def para_comparar(texto: str) -> str:
     """El texto sin las marcas de imagen ni espacios de más, para saber si dos versiones dicen lo mismo."""
-    return normalizar_espacios(_MARCA_IMAGEN.sub("", texto))
+    return normalizar_espacios(_MARCA_IMAGEN.sub("", _sin_encabezado_final(texto)))
 
 
 def corregir_romanos(texto: str) -> str:
