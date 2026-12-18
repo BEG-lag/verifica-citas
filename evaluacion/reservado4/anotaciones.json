@@ -1,0 +1,2785 @@
+{
+ "res4a-01": [
+  {
+   "ley": "lagra",
+   "articulo": "56",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-02": [
+  {
+   "ley": "ccf",
+   "articulo": "732",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-03": [
+  {
+   "ley": "lft",
+   "articulo": "176",
+   "fraccion": "II",
+   "estado": "vigente"
+  }
+ ],
+ "res4a-04": [
+  {
+   "ley": "cpeum",
+   "articulo": "122",
+   "fraccion": "II",
+   "estado": "vigente"
+  }
+ ],
+ "res4a-05": [
+  {
+   "ley": "cpeum",
+   "articulo": "89",
+   "fraccion": "I",
+   "estado": "vigente"
+  }
+ ],
+ "res4a-06": [
+  {
+   "ley": "ccf",
+   "articulo": "2478",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "ccf",
+   "articulo": "2479",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-07": [
+  {
+   "ley": "cpeum",
+   "articulo": "89",
+   "fraccion": "I",
+   "estado": "vigente"
+  }
+ ],
+ "res4a-08": [
+  {
+   "ley": "cpeum",
+   "articulo": "107",
+   "fraccion": "V",
+   "estado": "vigente"
+  },
+  {
+   "ley": "cpeum",
+   "articulo": "123",
+   "fraccion": "XVIII",
+   "estado": "vigente"
+  },
+  {
+   "ley": "cpeum",
+   "articulo": "123",
+   "fraccion": "XIX",
+   "estado": "vigente"
+  },
+  {
+   "ley": "cpeum",
+   "articulo": "123",
+   "fraccion": "XX",
+   "estado": "vigente"
+  },
+  {
+   "ley": "cpeum",
+   "articulo": "123",
+   "fraccion": "XXI",
+   "estado": "vigente"
+  },
+  {
+   "ley": "cpeum",
+   "articulo": "123",
+   "fraccion": "XXVII",
+   "estado": "vigente"
+  },
+  {
+   "ley": "cpeum",
+   "articulo": "123",
+   "fraccion": "XXII Bis",
+   "estado": "vigente"
+  },
+  {
+   "ley": "cpeum",
+   "articulo": "123",
+   "fraccion": "XXXI",
+   "estado": "vigente"
+  }
+ ],
+ "res4a-09": [
+  {
+   "ley": "lfda",
+   "articulo": "148",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfda",
+   "articulo": "151",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-10": [
+  {
+   "ley": "cpeum",
+   "articulo": "89",
+   "fraccion": "I",
+   "estado": "vigente"
+  }
+ ],
+ "res4a-11": [
+  {
+   "ley": "lfpc",
+   "articulo": "7-bis",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "13",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "17",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "18-bis",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "33",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "34",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "35",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "36",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "37",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "38",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "39",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "40",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "41",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "42",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "43",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "45",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "47",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "48",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "49",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "50",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "52",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "53",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "54",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "55",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "57",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "58",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "59",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "60",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "61",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "62",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "67",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "68",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "69",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "70",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "72",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "75",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "77",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "78",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "79",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "81",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "82",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "85",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "86-quater",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "87-bis",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "90",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "91",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "93",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "95",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfpc",
+   "articulo": "113",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-12": [
+  {
+   "ley": "lisr",
+   "articulo": "22",
+   "fraccion": null,
+   "estado": "reformado"
+  }
+ ],
+ "res4a-13": [
+  {
+   "ley": "cff",
+   "articulo": "82-g",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-14": [
+  {
+   "ley": "cpeum",
+   "articulo": "3",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-15": [
+  {
+   "ley": "lagra",
+   "articulo": "80",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-16": [
+  {
+   "ley": "lfpc",
+   "articulo": "128-bis",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-17": [
+  {
+   "ley": "lan",
+   "articulo": "9",
+   "fraccion": "IX",
+   "estado": "vigente"
+  }
+ ],
+ "res4a-18": [
+  {
+   "ley": "lisr",
+   "articulo": "106",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lisr",
+   "articulo": "116",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-19": [
+  {
+   "ley": "cnpp",
+   "articulo": "176",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cnpp",
+   "articulo": "177",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cnpp",
+   "articulo": "178",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cnpp",
+   "articulo": "179",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cnpp",
+   "articulo": "180",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cnpp",
+   "articulo": "181",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cnpp",
+   "articulo": "182",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-20": [
+  {
+   "ley": "lse",
+   "articulo": "49",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-21": [
+  {
+   "ley": "lft",
+   "articulo": "291-m",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-22": [
+  {
+   "ley": "ccf",
+   "articulo": "959",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "ccf",
+   "articulo": "960",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-23": [
+  {
+   "ley": "lisr",
+   "articulo": "76",
+   "fraccion": "IX",
+   "estado": "vigente"
+  },
+  {
+   "ley": "lisr",
+   "articulo": "76",
+   "fraccion": "XII",
+   "estado": "vigente"
+  },
+  {
+   "ley": "lisr",
+   "articulo": "90",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lisr",
+   "articulo": "110",
+   "fraccion": "XI",
+   "estado": "vigente"
+  },
+  {
+   "ley": "lisr",
+   "articulo": "179",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lisr",
+   "articulo": "180",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-24": [
+  {
+   "ley": "cpeum",
+   "articulo": "54",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-25": [
+  {
+   "ley": "cpeum",
+   "articulo": "89",
+   "fraccion": "I",
+   "estado": "vigente"
+  }
+ ],
+ "res4a-26": [
+  {
+   "ley": "cff",
+   "articulo": "82",
+   "fraccion": "I",
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "82",
+   "fraccion": "V",
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "84",
+   "fraccion": "VIII",
+   "estado": "vigente"
+  }
+ ],
+ "res4a-27": [
+  {
+   "ley": "cpeum",
+   "articulo": "134",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-28": [
+  {
+   "ley": null,
+   "articulo": "9",
+   "fraccion": "V",
+   "estado": "no_cubierta"
+  }
+ ],
+ "res4a-29": [
+  {
+   "ley": "cpeum",
+   "articulo": "29",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-30": [
+  {
+   "ley": "lfpc",
+   "articulo": "128",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-31": [
+  {
+   "ley": null,
+   "articulo": "23",
+   "fraccion": null,
+   "estado": "no_cubierta"
+  },
+  {
+   "ley": "lisr",
+   "articulo": "111",
+   "fraccion": null,
+   "estado": "reformado"
+  }
+ ],
+ "res4a-32": [
+  {
+   "ley": "lgtaip",
+   "articulo": "25",
+   "fraccion": "XV",
+   "estado": "vigente"
+  }
+ ],
+ "res4a-33": [
+  {
+   "ley": "lgeepa",
+   "articulo": "7",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lgeepa",
+   "articulo": "8",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lgeepa",
+   "articulo": "9",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-34": [
+  {
+   "ley": "cpf",
+   "articulo": "123",
+   "fraccion": "VI",
+   "estado": "vigente"
+  },
+  {
+   "ley": "cpf",
+   "articulo": "123",
+   "fraccion": "VII",
+   "estado": "vigente"
+  }
+ ],
+ "res4a-35": [
+  {
+   "ley": "cpeum",
+   "articulo": "89",
+   "fraccion": "I",
+   "estado": "vigente"
+  }
+ ],
+ "res4a-36": [
+  {
+   "ley": "cff",
+   "articulo": "20",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-37": [
+  {
+   "ley": "lft",
+   "articulo": "153-i",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lft",
+   "articulo": "153-j",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lft",
+   "articulo": "153-k",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lft",
+   "articulo": "153-l",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lft",
+   "articulo": "153-n",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-38": [
+  {
+   "ley": "cpeum",
+   "articulo": "89",
+   "fraccion": "I",
+   "estado": "vigente"
+  }
+ ],
+ "res4a-39": [
+  {
+   "ley": "cff",
+   "articulo": "28",
+   "fraccion": "I",
+   "estado": "vigente"
+  }
+ ],
+ "res4a-40": [
+  {
+   "ley": "ccf",
+   "articulo": "2910",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-41": [
+  {
+   "ley": "lamp",
+   "articulo": "66",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lamp",
+   "articulo": "67",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-42": [
+  {
+   "ley": "lgeepa",
+   "articulo": "87-bis-2",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-43": [
+  {
+   "ley": "lft",
+   "articulo": "23",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-44": [
+  {
+   "ley": null,
+   "articulo": "131",
+   "fraccion": null,
+   "estado": "no_cubierta"
+  }
+ ],
+ "res4a-45": [
+  {
+   "ley": "lisr",
+   "articulo": "78",
+   "fraccion": null,
+   "estado": "reformado"
+  }
+ ],
+ "res4a-46": [
+  {
+   "ley": "lmv",
+   "articulo": "111",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-47": [
+  {
+   "ley": "cpf",
+   "articulo": "73",
+   "fraccion": "II",
+   "estado": "vigente"
+  }
+ ],
+ "res4a-48": [
+  {
+   "ley": "lisr",
+   "articulo": "96",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-49": [
+  {
+   "ley": "cpf",
+   "articulo": "13",
+   "fraccion": "VI",
+   "estado": "vigente"
+  },
+  {
+   "ley": "cpf",
+   "articulo": "13",
+   "fraccion": "VII",
+   "estado": "vigente"
+  },
+  {
+   "ley": "cpf",
+   "articulo": "13",
+   "fraccion": "VIII",
+   "estado": "vigente"
+  }
+ ],
+ "res4a-50": [
+  {
+   "ley": "lgeepa",
+   "articulo": "79",
+   "fraccion": "I",
+   "estado": "vigente"
+  },
+  {
+   "ley": "lgeepa",
+   "articulo": "80",
+   "fraccion": "IV",
+   "estado": "vigente"
+  },
+  {
+   "ley": "lgeepa",
+   "articulo": "85",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-51": [
+  {
+   "ley": "cff",
+   "articulo": "80",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "82",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "84",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "84-b",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "84-d",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "84-f",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "84-h",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "84-j",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "84-l",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "86",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "86-b",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "86-f",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "86-h",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "86-j",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "88",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "90",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "91",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "102",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "104",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "108",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "112",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "115",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cff",
+   "articulo": "150",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-52": [
+  {
+   "ley": null,
+   "articulo": "41",
+   "fraccion": null,
+   "estado": "no_cubierta"
+  }
+ ],
+ "res4a-53": [
+  {
+   "ley": "cpf",
+   "articulo": "199-octies",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cpf",
+   "articulo": "199-nonies",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cpf",
+   "articulo": "199-decies",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-54": [
+  {
+   "ley": "ccf",
+   "articulo": "58",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-55": [
+  {
+   "ley": "cpf",
+   "articulo": "201-bis-1",
+   "fraccion": null,
+   "estado": "derogado"
+  },
+  {
+   "ley": "cpf",
+   "articulo": "201-bis-2",
+   "fraccion": null,
+   "estado": "derogado"
+  },
+  {
+   "ley": "cpf",
+   "articulo": "201-bis-3",
+   "fraccion": null,
+   "estado": "derogado"
+  }
+ ],
+ "res4a-56": [
+  {
+   "ley": "cff",
+   "articulo": "17-a",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-57": [
+  {
+   "ley": null,
+   "articulo": "70-a",
+   "fraccion": null,
+   "estado": "no_cubierta"
+  }
+ ],
+ "res4a-58": [
+  {
+   "ley": "lft",
+   "articulo": "154",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-59": [
+  {
+   "ley": "lisr",
+   "articulo": "25",
+   "fraccion": null,
+   "estado": "reformado"
+  }
+ ],
+ "res4a-60": [],
+ "res4a-61": [
+  {
+   "ley": "ccf",
+   "articulo": "1555",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-62": [
+  {
+   "ley": "lisr",
+   "articulo": "25",
+   "fraccion": "II",
+   "estado": "vigente"
+  }
+ ],
+ "res4a-63": [
+  {
+   "ley": null,
+   "articulo": "17",
+   "fraccion": null,
+   "estado": "no_cubierta"
+  },
+  {
+   "ley": "lieps",
+   "articulo": "19",
+   "fraccion": "VIII",
+   "estado": "vigente"
+  },
+  {
+   "ley": "lieps",
+   "articulo": "19",
+   "fraccion": "IX",
+   "estado": "vigente"
+  },
+  {
+   "ley": "lieps",
+   "articulo": "19",
+   "fraccion": "XII",
+   "estado": "vigente"
+  }
+ ],
+ "res4a-64": [
+  {
+   "ley": "lfce",
+   "articulo": "31",
+   "fraccion": "VII",
+   "estado": "vigente"
+  }
+ ],
+ "res4a-65": [
+  {
+   "ley": "lisr",
+   "articulo": "5",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-66": [
+  {
+   "ley": "lisr",
+   "articulo": "5",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-67": [
+  {
+   "ley": "lft",
+   "articulo": "283-quater",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-68": [
+  {
+   "ley": "ccf",
+   "articulo": "1078",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-69": [
+  {
+   "ley": "lisr",
+   "articulo": "94",
+   "fraccion": "VII",
+   "estado": "vigente"
+  }
+ ],
+ "res4a-70": [
+  {
+   "ley": "cpeum",
+   "articulo": "26",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-71": [
+  {
+   "ley": "lfppi",
+   "articulo": "12",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfppi",
+   "articulo": "173",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-72": [
+  {
+   "ley": "lgsm",
+   "articulo": "129",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-73": [
+  {
+   "ley": "ccom",
+   "articulo": "1340",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4a-74": [
+  {
+   "ley": null,
+   "articulo": "72",
+   "fraccion": "II",
+   "estado": "no_cubierta"
+  },
+  {
+   "ley": null,
+   "articulo": "72",
+   "fraccion": "V",
+   "estado": "no_cubierta"
+  }
+ ],
+ "res4a-75": [
+  {
+   "ley": null,
+   "articulo": "64",
+   "fraccion": null,
+   "estado": "no_cubierta"
+  }
+ ],
+ "res4b-01": [
+  {
+   "ley": "cpeum",
+   "articulo": "89",
+   "fraccion": "I",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-02": [
+  {
+   "ley": "cpeum",
+   "articulo": "89",
+   "fraccion": "I",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-03": [
+  {
+   "ley": "lss",
+   "articulo": "8",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-04": [
+  {
+   "ley": "lcpaf",
+   "articulo": "4",
+   "fraccion": "II",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-05": [
+  {
+   "ley": "lgs",
+   "articulo": "444",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-06": [
+  {
+   "ley": "cpeum",
+   "articulo": "89",
+   "fraccion": "I",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-07": [
+  {
+   "ley": "cpeum",
+   "articulo": "89",
+   "fraccion": "I",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-08": [
+  {
+   "ley": "lmv",
+   "articulo": "87",
+   "fraccion": "II",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-09": [
+  {
+   "ley": "ldfefm",
+   "articulo": "28",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-10": [
+  {
+   "ley": "lsnieg",
+   "articulo": "59",
+   "fraccion": "III",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-11": [
+  {
+   "ley": "lisf",
+   "articulo": "247",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lisf",
+   "articulo": "248",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lisf",
+   "articulo": "249",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lisf",
+   "articulo": "250",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lisf",
+   "articulo": "251",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lisf",
+   "articulo": "252",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lisf",
+   "articulo": "253",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lisf",
+   "articulo": "254",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lisf",
+   "articulo": "255",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-12": [
+  {
+   "ley": "lgs",
+   "articulo": "13",
+   "fraccion": "II",
+   "estado": "vigente"
+  },
+  {
+   "ley": "lgs",
+   "articulo": "3",
+   "fraccion": "XVII Bis",
+   "estado": "no_existe"
+  },
+  {
+   "ley": "lgs",
+   "articulo": "157-bis",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-13": [
+  {
+   "ley": "lritf",
+   "articulo": "58",
+   "fraccion": "I",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-14": [
+  {
+   "ley": "lic",
+   "articulo": "117",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-15": [
+  {
+   "ley": "lgs",
+   "articulo": "33",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-16": [
+  {
+   "ley": "lsn",
+   "articulo": "1",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-17": [
+  {
+   "ley": "cfpc",
+   "articulo": "569",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cfpc",
+   "articulo": "570",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cfpc",
+   "articulo": "571",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-18": [
+  {
+   "ley": "lisf",
+   "articulo": "248",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-19": [
+  {
+   "ley": "lrascap",
+   "articulo": "27",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-20": [
+  {
+   "ley": "lfprh",
+   "articulo": "41",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-21": [
+  {
+   "ley": "cpeum",
+   "articulo": "71",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-22": [
+  {
+   "ley": "lgpsedmtp",
+   "articulo": "11",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-23": [
+  {
+   "ley": "lfd",
+   "articulo": "83-b",
+   "fraccion": null,
+   "estado": "derogado"
+  }
+ ],
+ "res4b-24": [
+  {
+   "ley": "lfisan",
+   "articulo": "13",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-25": [
+  {
+   "ley": "locg",
+   "articulo": "15",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "locg",
+   "articulo": "22",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "locg",
+   "articulo": "23",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "locg",
+   "articulo": "62",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "locg",
+   "articulo": "66",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "locg",
+   "articulo": "67",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "locg",
+   "articulo": "90",
+   "fraccion": "X",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-26": [
+  {
+   "ley": "lfaebsp",
+   "articulo": "1",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-27": [
+  {
+   "ley": "lvgc",
+   "articulo": "3",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "4",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "5",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "10",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "12",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "13",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "14",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "15",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "16",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "17",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "18",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "19",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "20",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "29",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "30",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "31",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "32",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "33",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "34",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "35",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "36",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "37",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "38",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "40",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "41",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "42",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "43",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "44",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "45",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "46",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "47",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "48",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "49",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "50",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "51",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "52",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "53",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "54",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "55",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "56",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "57",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "58",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "59",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "60",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "61",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "62",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "63",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "64",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "65",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "66",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "67",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "68",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "69",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "70",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "71",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "72",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "73",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "74",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "75",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "76",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "77",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "78",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "79",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "80",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "81",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "82",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "83",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "84",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "86",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "89",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "92",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "93",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "94",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "95",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "96",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "99",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "110",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "116",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "117",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "118",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "119",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "120",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "121",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "122",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "123",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "124",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "126",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "127",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "523",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "524",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "525",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "526",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "527",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "528",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "529",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "530",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "531",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "532",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "535",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lvgc",
+   "articulo": "541",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-28": [
+  {
+   "ley": "cmpp",
+   "articulo": "275-bis",
+   "fraccion": null,
+   "estado": "no_existe"
+  },
+  {
+   "ley": "cmpp",
+   "articulo": "275-ter",
+   "fraccion": null,
+   "estado": "no_existe"
+  }
+ ],
+ "res4b-29": [
+  {
+   "ley": "lbm",
+   "articulo": "51",
+   "fraccion": "II",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-30": [
+  {
+   "ley": "lieps",
+   "articulo": "5",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-31": [
+  {
+   "ley": "lfd",
+   "articulo": "29-d",
+   "fraccion": "VIII",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-32": [
+  {
+   "ley": "ldfefm",
+   "articulo": "23",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-33": [
+  {
+   "ley": "lss",
+   "articulo": "136",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-34": [
+  {
+   "ley": "lfvv",
+   "articulo": "16",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-35": [
+  {
+   "ley": "cnpp",
+   "articulo": "135",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-36": [
+  {
+   "ley": "lins",
+   "articulo": "77-bis-9",
+   "fraccion": null,
+   "estado": "no_existe"
+  }
+ ],
+ "res4b-37": [
+  {
+   "ley": "cpeum",
+   "articulo": "89",
+   "fraccion": "I",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-38": [
+  {
+   "ley": "lisf",
+   "articulo": "464",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-39": [
+  {
+   "ley": "cpeum",
+   "articulo": "89",
+   "fraccion": "I",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-40": [
+  {
+   "ley": "lacp",
+   "articulo": "9",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lacp",
+   "articulo": "10",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-41": [
+  {
+   "ley": "lebhn",
+   "articulo": "39-bis",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-42": [
+  {
+   "ley": "lgec",
+   "articulo": "6",
+   "fraccion": "III",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-43": [
+  {
+   "ley": "lopsrm",
+   "articulo": "42",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lopsrm",
+   "articulo": "43",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-44": [
+  {
+   "ley": "lmv",
+   "articulo": "383",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-45": [
+  {
+   "ley": "lcpaf",
+   "articulo": "5",
+   "fraccion": "IV",
+   "estado": "vigente"
+  },
+  {
+   "ley": "lcpaf",
+   "articulo": "5",
+   "fraccion": "VII",
+   "estado": "derogado"
+  }
+ ],
+ "res4b-46": [
+  {
+   "ley": "lcf",
+   "articulo": "51",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-47": [
+  {
+   "ley": "cpeum",
+   "articulo": "89",
+   "fraccion": "I",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-48": [
+  {
+   "ley": "lfaar",
+   "articulo": "19",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-49": [
+  {
+   "ley": "loam",
+   "articulo": "93",
+   "fraccion": "III",
+   "estado": "vigente"
+  },
+  {
+   "ley": "loam",
+   "articulo": "93",
+   "fraccion": "V",
+   "estado": "vigente"
+  },
+  {
+   "ley": "loam",
+   "articulo": "93",
+   "fraccion": "VI",
+   "estado": "vigente"
+  },
+  {
+   "ley": "loam",
+   "articulo": "93",
+   "fraccion": "VIII",
+   "estado": "vigente"
+  },
+  {
+   "ley": "loam",
+   "articulo": "93",
+   "fraccion": "IX",
+   "estado": "vigente"
+  },
+  {
+   "ley": "loam",
+   "articulo": "93",
+   "fraccion": "X",
+   "estado": "vigente"
+  },
+  {
+   "ley": "loam",
+   "articulo": "93",
+   "fraccion": "XII",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-50": [
+  {
+   "ley": "lisf",
+   "articulo": "56",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-51": [
+  {
+   "ley": "cpeum",
+   "articulo": "6",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cpeum",
+   "articulo": "7",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cpeum",
+   "articulo": "27",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cpeum",
+   "articulo": "28",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cpeum",
+   "articulo": "73",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cpeum",
+   "articulo": "78",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cpeum",
+   "articulo": "94",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cpeum",
+   "articulo": "105",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-52": [
+  {
+   "ley": "lgs",
+   "articulo": "100",
+   "fraccion": "V",
+   "estado": "vigente"
+  },
+  {
+   "ley": "lgs",
+   "articulo": "461",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lgs",
+   "articulo": "317-bis",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lgs",
+   "articulo": "317-bis-1",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-53": [
+  {
+   "ley": "lfprh",
+   "articulo": "24",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfprh",
+   "articulo": "25",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-54": [
+  {
+   "ley": "lraf",
+   "articulo": "118",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-55": [
+  {
+   "ley": "cpeum",
+   "articulo": "103",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "cpeum",
+   "articulo": "107",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-56": [
+  {
+   "ley": "lgoaac",
+   "articulo": "87",
+   "fraccion": "I",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-57": [
+  {
+   "ley": "liva",
+   "articulo": "18-b",
+   "fraccion": "I",
+   "estado": "vigente"
+  },
+  {
+   "ley": "liva",
+   "articulo": "18-b",
+   "fraccion": "II",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-58": [
+  {
+   "ley": "lgaas",
+   "articulo": "61",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-59": [
+  {
+   "ley": "lfcpq",
+   "articulo": "7",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfcpq",
+   "articulo": "9",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-60": [
+  {
+   "ley": "lfd",
+   "articulo": "223",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-61": [
+  {
+   "ley": "lisf",
+   "articulo": "41",
+   "fraccion": "II",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-62": [
+  {
+   "ley": "lmv",
+   "articulo": "47",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lmv",
+   "articulo": "41",
+   "fraccion": "VII",
+   "estado": "no_existe"
+  },
+  {
+   "ley": "lmv",
+   "articulo": "41",
+   "fraccion": "VIII",
+   "estado": "no_existe"
+  },
+  {
+   "ley": "lic",
+   "articulo": "4",
+   "fraccion": "XV",
+   "estado": "no_existe"
+  },
+  {
+   "ley": "lic",
+   "articulo": "4",
+   "fraccion": "XVII",
+   "estado": "no_existe"
+  }
+ ],
+ "res4b-63": [
+  {
+   "ley": "lsnieg",
+   "articulo": "71",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-64": [
+  {
+   "ley": "cpeum",
+   "articulo": "89",
+   "fraccion": "I",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-65": [
+  {
+   "ley": "cpeum",
+   "articulo": "26",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-66": [
+  {
+   "ley": "cpeum",
+   "articulo": "89",
+   "fraccion": "I",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-67": [
+  {
+   "ley": "lfd",
+   "articulo": "282-a",
+   "fraccion": null,
+   "estado": "derogado"
+  }
+ ],
+ "res4b-68": [
+  {
+   "ley": "cpeum",
+   "articulo": "89",
+   "fraccion": "I",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-69": [
+  {
+   "ley": "lfisan",
+   "articulo": "8",
+   "fraccion": "II",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-70": [
+  {
+   "ley": "lcf",
+   "articulo": "32",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-71": [
+  {
+   "ley": "lacp",
+   "articulo": "10",
+   "fraccion": "II",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-72": [
+  {
+   "ley": "lfafe",
+   "articulo": "81",
+   "fraccion": null,
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfafe",
+   "articulo": "83-ter",
+   "fraccion": "II",
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfafe",
+   "articulo": "83-quater",
+   "fraccion": "II",
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfafe",
+   "articulo": "83-quinquies",
+   "fraccion": "II",
+   "estado": "vigente"
+  },
+  {
+   "ley": "lfafe",
+   "articulo": "92",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ],
+ "res4b-73": [
+  {
+   "ley": "cpeum",
+   "articulo": "89",
+   "fraccion": "I",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-74": [
+  {
+   "ley": "lcnbv",
+   "articulo": "4",
+   "fraccion": "II",
+   "estado": "vigente"
+  }
+ ],
+ "res4b-75": [
+  {
+   "ley": "lrsic",
+   "articulo": "44",
+   "fraccion": null,
+   "estado": "vigente"
+  }
+ ]
+}

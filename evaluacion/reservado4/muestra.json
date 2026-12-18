@@ -1,0 +1,910 @@
+{
+ "commit_leyes_mx": "f3172421c5d81c1a797a5754640a03912ac3c2b0",
+ "semilla": 20261218,
+ "candidatas": {
+  "A": 6762,
+  "B": 16849
+ },
+ "frases": [
+  {
+   "id": "res4a-01",
+   "grupo": "A",
+   "ley": "lagra",
+   "texto": "Los planos y delimitación de las tierras a que se refiere el artículo 56 de esta ley;"
+  },
+  {
+   "id": "res4a-02",
+   "grupo": "A",
+   "ley": "ccf",
+   "texto": "Aprobada la constitución del patrimonio, se cumplirá lo que dispone la parte final del artículo 732."
+  },
+  {
+   "id": "res4a-03",
+   "grupo": "A",
+   "ley": "lft",
+   "texto": "**Artículo Único.-** Se reforma el artículo 176, fracción II, numeral 8 de la Ley Federal del Trabajo, para quedar como sigue:"
+  },
+  {
+   "id": "res4a-04",
+   "grupo": "A",
+   "ley": "cpeum",
+   "texto": "**Artículo Único.** Se reforma la fracción II, de la Base Cuarta del Apartado C del artículo 122 de la Constitución Política de los Estados Unidos Mexicanos, para quedar como sigue:"
+  },
+  {
+   "id": "res4a-05",
+   "grupo": "A",
+   "ley": "cpeum",
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos, y para su debida publicación y observancia, expido el presente Decreto en la Residencia del Poder Ejecutivo Federal, en la Ciudad de México, Distrito Federal, a siete de febrero de dos mil catorce.- Enrique Peña Nieto.- Rúbrica.- El Secretario de Gobernación, Miguel Ángel Osorio Chong.- Rúbrica."
+  },
+  {
+   "id": "res4a-06",
+   "grupo": "A",
+   "ley": "ccf",
+   "texto": "Si no se ha señalado tiempo, se observará lo que disponen los artículos 2478 y 2479."
+  },
+  {
+   "id": "res4a-07",
+   "grupo": "A",
+   "ley": "loapf",
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos, y para su debida publicación y observancia, expido el presente Decreto en la residencia del Poder Ejecutivo Federal, en la Ciudad de México, Distrito Federal, a los quince días del mes de diciembre de mil novecientos noventa y tres.- Carlos Salinas de Gortari.- Rúbrica.- El Secretario de Gobernación, José Patrocinio González Blanco Garrido.- Rúbrica."
+  },
+  {
+   "id": "res4a-08",
+   "grupo": "A",
+   "ley": "cpeum",
+   "texto": "**Artículo Único.-** Se reforman el inciso d) de la fracción V del artículo 107; las fracciones XVIII, XIX, XX, XXI y el inciso b) de la fracción XXVII del artículo 123; se adicionan la fracción XXII Bis y el inciso c) a la fracción XXXI del Apartado A del artículo 123, y se elimina el último párrafo de la fracción XXXI del Apartado A del artículo 123 de la Constitución Política de los Estados Unidos Mexicanos, para quedar como sigue:"
+  },
+  {
+   "id": "res4a-09",
+   "grupo": "A",
+   "ley": "lfda",
+   "texto": "Los titulares de los derechos patrimoniales de autor y de los derechos conexos podrán exigir una remuneración compensatoria por la realización de cualquier copia o reproducción hecha sin su autorización y sin estar amparada por alguna de las limitaciones previstas en los artículos 148 y 151 de la presente Ley."
+  },
+  {
+   "id": "res4a-10",
+   "grupo": "A",
+   "ley": "lie",
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos, y para su debida publicación y observancia, expido el presente Decreto en la residencia del Poder Ejecutivo Federal, en la Ciudad de México, Distrito Federal, a los seis días del mes de junio de mil novecientos noventa y cinco.- Ernesto Zedillo Ponce de León.- Rúbrica.- El Secretario de Gobernación, Esteban Moctezuma Barragán.- Rúbrica."
+  },
+  {
+   "id": "res4a-11",
+   "grupo": "A",
+   "ley": "lfpc",
+   "texto": "Las infracciones a lo dispuesto por los artículos 7 BIS, 13, 17, 18 BIS, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 45, 47, 48, 49, 50, 52, 53, 54, 55, 57, 58, 59, 60, 61, 62, 67, 68, 69, 70, 72, 75, 77, 78, 79, 81, 82, 85, 86 QUATER, 87 BIS, 90, 91, 93, 95 y 113 serán sancionadas con multa de \\$760.89 a \\$2,434,847.42."
+  },
+  {
+   "id": "res4a-12",
+   "grupo": "A",
+   "ley": "lisr",
+   "texto": "a) Tratándose de acciones que se coloquen entre el gran público inversionista, la pérdida se determinará efectuando los ajustes a que se refiere el artículo 22 de esta Ley y considerando lo siguiente:"
+  },
+  {
+   "id": "res4a-13",
+   "grupo": "A",
+   "ley": "cff",
+   "texto": "A quien cometa las infracciones a que se refiere el artículo 82-G de este Código, se le impondrán las siguientes sanciones:"
+  },
+  {
+   "id": "res4a-14",
+   "grupo": "A",
+   "ley": "cpeum",
+   "texto": "**ARTICULO PRIMERO:** Se adiciona el artículo 3o. constitucional para quedar como sigue:"
+  },
+  {
+   "id": "res4a-15",
+   "grupo": "A",
+   "ley": "lagra",
+   "texto": "**Artículo Único.-** Se reforma el inciso b) del artículo 80 de la Ley Agraria, para quedar como sigue:"
+  },
+  {
+   "id": "res4a-16",
+   "grupo": "A",
+   "ley": "lfpc",
+   "texto": "**SEPTIMO.-** El monto de la multa prevista en el artículo 128 bis de la Ley Federal de Protección al Consumidor, se actualiza para quedar en un mínimo de \\$128,643.37 y en un máximo de \\$3,602,014.24."
+  },
+  {
+   "id": "res4a-17",
+   "grupo": "A",
+   "ley": "lan",
+   "texto": "Las concesiones y asignaciones expedidas por \"la Autoridad del Agua\", en los casos referidos en el Fracción IX del Artículo 9 de la presente Ley, señalarán expresamente las condiciones de variabilidad de la fuente de agua de la cual se realizará la extracción respectiva, y las condiciones a las cuales estará sujeta la extracción de volúmenes ante sequías y otros fenómenos."
+  },
+  {
+   "id": "res4a-18",
+   "grupo": "A",
+   "ley": "lisr",
+   "texto": "Las referencias que otras disposiciones, ordenamientos, reglamentos o acuerdos hagan al artículo 106, último párrafo de la Ley del Impuesto sobre la Renta, se entenderán referidas al artículo 106, penúltimo párrafo, del mismo ordenamiento; en tanto que las que se hagan al artículo 116, último párrafo, de la Ley del Impuesto sobre la Renta, se entenderán referidas al artículo 116, penúltimo párrafo, del mismo ordenamiento."
+  },
+  {
+   "id": "res4a-19",
+   "grupo": "A",
+   "ley": "cff",
+   "texto": "En caso de sustituir la medida cautelar, aplicará en lo conducente la vigilancia de la misma en términos de los artículos 176 a 182 del citado Código."
+  },
+  {
+   "id": "res4a-20",
+   "grupo": "A",
+   "ley": "lse",
+   "texto": "Proponer a la CNE los criterios a que se refiere el tercer párrafo del artículo 49 de esta Ley;"
+  },
+  {
+   "id": "res4a-21",
+   "grupo": "A",
+   "ley": "lft",
+   "texto": "Establecer restricciones de conexión a las personas trabajadoras en plataformas digitales, salvo en los casos que establece el artículo 291-M de esta Ley;"
+  },
+  {
+   "id": "res4a-22",
+   "grupo": "A",
+   "ley": "ccf",
+   "texto": "En el segundo, además de esta obligación queda sujeto a las que le imponen los artículos 959 y 960."
+  },
+  {
+   "id": "res4a-23",
+   "grupo": "A",
+   "ley": "cff",
+   "texto": "Contribuyentes respecto de los cuales la autoridad fiscal o aduanera solicite información a autoridades fiscales o aduaneras de otro país o esté ejerciendo sus facultades para verificar el cumplimiento de las obligaciones establecidas en los artículos 76, fracciones IX y XII, 90, penúltimo párrafo, 110, fracción XI, 179 y 180 de la Ley del Impuesto sobre la Renta o cuando la autoridad aduanera esté llevando a cabo la verificación de origen a exportadores o productores de otros países de conformidad con los tratados internacionales celebrados por México."
+  },
+  {
+   "id": "res4a-24",
+   "grupo": "A",
+   "ley": "cpeum",
+   "texto": "b) A los partidos políticos las diputaciones restantes, conforme las reglas previstas en el artículo 54 de la Constitución y en la Ley General de Instituciones y Procedimientos Electorales que resulten aplicables y en lo que no se oponga al presente Decreto."
+  },
+  {
+   "id": "res4a-25",
+   "grupo": "A",
+   "ley": "cpeum",
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos, y para su debida publicación y observancia, expido el presente Decreto en la Residencia del Poder Ejecutivo Federal, en la Ciudad de México, a 30 de septiembre de 2024.- Andrés Manuel López Obrador.- Rúbrica.- La Secretaria de Gobernación, Luisa María Alcalde Luján.- Rúbrica."
+  },
+  {
+   "id": "res4a-26",
+   "grupo": "A",
+   "ley": "cff",
+   "texto": "Las cantidades que se contienen en el inciso c) de la fracción I y en la fracción V del artículo 82 y la fracción VIII del artículo 84, del Código Fiscal de la Federación, se entienden actualizadas al mes de enero de 1996 debiéndose efectuar las posteriores actualizaciones en el mes de julio de dicho año."
+  },
+  {
+   "id": "res4a-27",
+   "grupo": "A",
+   "ley": "cpeum",
+   "texto": "Respecto a lo dispuesto en el párrafo tercero del artículo 134 Constitucional del presente Decreto, las adecuaciones legislativas que se realicen deberán considerar la eliminación de los organismos, unidades administrativas o estructuras que representen duplicidad de funciones, así como la integración de los órganos desconcentrados y descentralizados o unidades administrativas en las dependencias de la administración pública centralizada que puedan asumir su competencia."
+  },
+  {
+   "id": "res4a-28",
+   "grupo": "A",
+   "ley": "lamp",
+   "texto": "**DÉCIMO SEXTO.** La Secretaría de Comunicaciones y Transportes deberá establecer los mecanismos para llevar a cabo la coordinación prevista en el artículo 9, fracción V de la Ley Federal de Telecomunicaciones y Radiodifusión, dentro de los ciento ochenta días naturales siguientes a la entrada en vigor del presente Decreto."
+  },
+  {
+   "id": "res4a-29",
+   "grupo": "A",
+   "ley": "cpeum",
+   "texto": "**ARTÍCULO PRIMERO.-** Se reforma el artículo 29 de la Constitución Política de los Estados Unidos Mexicanos, para quedar como sigue:"
+  },
+  {
+   "id": "res4a-30",
+   "grupo": "A",
+   "ley": "lfpc",
+   "texto": "La Procuraduría podrá sancionar a los especialistas o auditores externos que no cumplan con las obligaciones que les fije el reglamento, conforme a lo dispuesto en el artículo 128 de esta ley, sin perjuicio de las demás acciones legales que correspondan."
+  },
+  {
+   "id": "res4a-31",
+   "grupo": "A",
+   "ley": "lisr",
+   "texto": "Los contribuyentes que al 31 de agosto de 2021 se encuentren tributando en el Título IV, Capítulo II, Sección II de la Ley del Impuesto sobre la Renta, podrán continuar aplicando el esquema de estímulos en materia del impuesto al valor agregado y del impuesto especial sobre producción y servicios previsto en el artículo 23 de la Ley de Ingresos de la Federación para el Ejercicio Fiscal de 2021, publicada en el Diario Oficial de la Federación el 25 de noviembre de 2020, durante el plazo de permanencia a que se refiere el párrafo decimoquinto del artículo 111 de la Ley del Impuesto sobre la Renta vigente hasta 2021, cumpliendo los requisitos para tributar en dicho régimen."
+  },
+  {
+   "id": "res4a-32",
+   "grupo": "A",
+   "ley": "loapf",
+   "texto": "**Décimo Séptimo.-** La persona titular de la Secretaría Ejecutiva del Consejo del Sistema Nacional de Acceso a la Información Pública propondrá las reglas de operación y funcionamiento que se señalan en el artículo 25, fracción XV, de la Ley General de Transparencia y Acceso a la Información Pública, para que sean aprobadas en la instalación de dicho Consejo."
+  },
+  {
+   "id": "res4a-33",
+   "grupo": "A",
+   "ley": "lgeepa",
+   "texto": "En materia de prevención y control de la contaminación atmosférica, los gobiernos de las entidades federativas, los Municipios y las demarcaciones territoriales de la Ciudad de México, de conformidad con la distribución de atribuciones establecida en los artículos 7o., 8o. y 9o. de esta Ley, así como con la legislación local en la materia:"
+  },
+  {
+   "id": "res4a-34",
+   "grupo": "A",
+   "ley": "cpf",
+   "texto": "Se aplicarán las mismas penas a los extranjeros que intervengan en la comisión de los delitos a que se refiere este Capítulo, con excepción de los previstos en las fracciones VI y VII del artículo 123."
+  },
+  {
+   "id": "res4a-35",
+   "grupo": "A",
+   "ley": "cff",
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos, y para su debida publicación y observancia, expido el presente Decreto en la Residencia del Poder Ejecutivo Federal, en la Ciudad de México, a 13 de noviembre de 2025.- Claudia Sheinbaum Pardo, Presidenta de los Estados Unidos Mexicanos.- Rúbrica.- Lcda."
+  },
+  {
+   "id": "res4a-36",
+   "grupo": "A",
+   "ley": "cff",
+   "texto": "Para efectuar el pago de las cantidades que resulten en los términos de este artículo, las mismas se ajustarán de conformidad con el décimo párrafo del artículo 20 de este Código."
+  },
+  {
+   "id": "res4a-37",
+   "grupo": "A",
+   "ley": "lft",
+   "texto": "Será aplicable a las Comisiones Estatales de Concertación y Productividad, en el ámbito de las entidades federativas, lo establecido en los artículos 153-I, 153-J, 153-K, 153-L, 153-N y demás relativos."
+  },
+  {
+   "id": "res4a-38",
+   "grupo": "A",
+   "ley": "lgeepa",
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos, y para su debida publicación y observancia, expido el presente Decreto en la Residencia del Poder Ejecutivo Federal, en la Ciudad de México, Distrito Federal, a diecisiete de mayo de dos mil trece.- Enrique Peña Nieto.- Rúbrica.- El Secretario de Gobernación, Miguel Ángel Osorio Chong.- Rúbrica."
+  },
+  {
+   "id": "res4a-39",
+   "grupo": "A",
+   "ley": "cff",
+   "texto": "h) No generar o conservar los reportes de información a que se refiere el artículo 28, fracción I, apartado B de este Código."
+  },
+  {
+   "id": "res4a-40",
+   "grupo": "A",
+   "ley": "ccf",
+   "texto": "Cuando se expropie por causa de utilidad pública el bien hipotecado, observándose lo dispuesto en el artículo 2910;"
+  },
+  {
+   "id": "res4a-41",
+   "grupo": "A",
+   "ley": "lamp",
+   "texto": "El cumplimiento sustituto se tramitará incidentalmente en los términos de los artículos 66 y 67 de esta Ley."
+  },
+  {
+   "id": "res4a-42",
+   "grupo": "A",
+   "ley": "lgeepa",
+   "texto": "**Artículo Único.** Se adicionan los párrafos quinto, sexto y séptimo al artículo 87 BIS 2 de la Ley General del Equilibrio Ecológico y la Protección al Ambiente, para quedar como sigue:"
+  },
+  {
+   "id": "res4a-43",
+   "grupo": "A",
+   "ley": "lft",
+   "texto": "Al patrón que infrinja lo dispuesto en el artículo 23, primer párrafo de esta Ley, se le castigará con prisión de 1 a 4 años y multa de 250 a 5000 veces la Unidad de Medida y Actualización."
+  },
+  {
+   "id": "res4a-44",
+   "grupo": "A",
+   "ley": "lamp",
+   "texto": "Para efectos de lo dispuesto en el inciso b) del artículo 131 de la Ley Federal de Telecomunicaciones y Radiodifusión, y hasta en tanto los concesionarios a que se refiere ese inciso no acuerden las tarifas de interconexión correspondientes o, en su caso, el Instituto no resuelva cualquier disputa respecto de dichas tarifas, seguirán en vigor las que actualmente aplican, salvo tratándose del agente económico al que se refiere le párrafo segundo del artículo 131 de la Ley en cita, al que le será aplicable el inciso a) del mismo artículo."
+  },
+  {
+   "id": "res4a-45",
+   "grupo": "A",
+   "ley": "lisr",
+   "texto": "Tratándose de reducción de capital de personas morales, el cálculo de la utilidad distribuida por acción determinada conforme al artículo 78 de esta Ley, se efectuará disminuyendo de dicha utilidad los saldos de las cuentas de utilidad fiscal neta."
+  },
+  {
+   "id": "res4a-46",
+   "grupo": "A",
+   "ley": "lisr",
+   "texto": "Cuando la persona o grupo de personas, que directa o indirectamente tengan 10% o más de las acciones representativas del capital social de la sociedad emisora, a que se refiere el artículo 111 de la Ley del Mercado de Valores, en un periodo de veinticuatro meses, enajene el 10% o más de las acciones pagadas de la sociedad de que se trate, mediante una o varias operaciones simultáneas o sucesivas, incluyendo aquéllas que se realicen mediante operaciones financieras derivadas o de cualquier otra naturaleza análoga o similar."
+  },
+  {
+   "id": "res4a-47",
+   "grupo": "A",
+   "ley": "cpf",
+   "texto": "La elección de los integrantes del Comité Técnico a que se refiere la fracción II del artículo 73 de esta Ley, se hará por única ocasión, atendiendo a la gradualidad siguiente:"
+  },
+  {
+   "id": "res4a-48",
+   "grupo": "A",
+   "ley": "lisr",
+   "texto": "La tarifa aplicable para el cálculo de los pagos provisionales que se deban efectuar en los términos de este artículo, se determinará tomando como base la tarifa del artículo 96 de esta Ley, sumando las cantidades correspondientes a las columnas relativas al límite inferior, límite superior y cuota fija, que en los términos de dicho artículo resulten para cada uno de los meses del año en que se efectúe la enajenación y que correspondan al mismo renglón identificado por el por ciento para aplicarse sobre el excedente del límite inferior."
+  },
+  {
+   "id": "res4a-49",
+   "grupo": "A",
+   "ley": "cpf",
+   "texto": "En los casos previstos por las fracciones VI, VII y VIII del artículo 13, se impondrá como pena hasta las tres cuartas partes de la correspondiente al delito de que se trate y, en su caso, de acuerdo con la modalidad respectiva."
+  },
+  {
+   "id": "res4a-50",
+   "grupo": "A",
+   "ley": "lgeepa",
+   "texto": "**ARTÍCULO PRIMERO.-** Se reforma la fracción I del artículo 79; se reforma la fracción IV del artículo 80, y se reforma el artículo 85, todos de la Ley General del Equilibrio Ecológico y la Protección al Ambiente, para quedar como sigue:"
+  },
+  {
+   "id": "res4a-51",
+   "grupo": "A",
+   "ley": "cff",
+   "texto": "> Nota: Se compilan diversas cantidades establecidas en los artículos 80, 82, 84, 84-B, 84-D, 84-F, 84-H, 84-J, 84-L, 86, 86-B, 86-F, 86-H, 86-J, 88, 90, 91, 102, 104, 108, 112, 115 y 150 del Código Fiscal de la Federación."
+  },
+  {
+   "id": "res4a-52",
+   "grupo": "A",
+   "ley": "loapf",
+   "texto": "**SEGUNDO.** Se derogan el artículo 41 de la Ley del Servicio de Tesorería de la Federación y las demás disposiciones que se opongan a lo previsto en el presente Decreto."
+  },
+  {
+   "id": "res4a-53",
+   "grupo": "A",
+   "ley": "cpf",
+   "texto": "**Artículo Segundo.-** Se adiciona un Capítulo II denominado \"Violación a la Intimidad Sexual\" al Título Séptimo Bis denominado \"Delitos contra la Indemnidad de la Privacidad de la Información Sexual\", compuesto por los artículos 199 Octies, 199 Nonies y 199 Decies al Código Penal Federal, para quedar como sigue:"
+  },
+  {
+   "id": "res4a-54",
+   "grupo": "A",
+   "ley": "ccf",
+   "texto": "**Artículo Único.-** Se adiciona un cuarto párrafo al artículo 58 del Código Civil Federal, para quedar como sigue:"
+  },
+  {
+   "id": "res4a-55",
+   "grupo": "A",
+   "ley": "cpf",
+   "texto": "Se derogan los artículos 201 BIS 1, 201 BIS 2 y 201 BIS 3, todos del Código Penal Federal, para quedar como sigue:"
+  },
+  {
+   "id": "res4a-56",
+   "grupo": "A",
+   "ley": "cff",
+   "texto": "Cuando las multas no se paguen en la fecha establecida en las disposiciones fiscales, el monto de las mismas se actualizará desde el mes en que debió hacerse el pago y hasta que el mismo se efectúe, en los términos del Artículo 17-A de este Código."
+  },
+  {
+   "id": "res4a-57",
+   "grupo": "A",
+   "ley": "lisr",
+   "texto": "d) Las sociedades que al 31 de diciembre de 2013 hubieren tenido el carácter de controladoras y que a esa fecha se encuentren sujetas al esquema de pagos contenido en la fracción VI del Artículo Cuarto de las Disposiciones Transitorias de la Ley del Impuesto sobre la Renta, publicadas en el Diario Oficial de la Federación el 7 de diciembre de 2009, o en el artículo 70-A de la Ley del Impuesto sobre la Renta que se abroga, deberán continuar enterando el impuesto que hubieren diferido con motivo de la consolidación fiscal en los ejercicios de 2007 y anteriores conforme a las disposiciones citadas, hasta concluir su pago conforme al esquema señalado."
+  },
+  {
+   "id": "res4a-58",
+   "grupo": "A",
+   "ley": "lft",
+   "texto": "De no existir contrato colectivo o no contener el celebrado la cláusula de admisión, serán aplicables las disposiciones contenidas en el primer párrafo del artículo 154, a los trabajadores que habitualmente, sin tener el carácter de trabajadores de planta, prestan servicios en una empresa o establecimiento, supliendo las vacantes transitorias o temporales y a los que desempeñen trabajos extraordinarios o para obra determinada, que no constituyan una actividad normal o permanente de la empresa."
+  },
+  {
+   "id": "res4a-59",
+   "grupo": "A",
+   "ley": "cff",
+   "texto": "En el caso de las devoluciones, descuentos o bonificaciones a que se refiere el artículo 25 de la Ley del Impuesto sobre la Renta, se deberán expedir comprobantes fiscales digitales por Internet."
+  },
+  {
+   "id": "res4a-60",
+   "grupo": "A",
+   "ley": "lft",
+   "texto": "**Artículo 3º.-** Los contratos de trabajo individuales o colectivos que establezcan derechos, beneficios o prerrogativas en favor de los trabajadores, inferiores a los que les concede esta Ley, no producirán en lo sucesivo efecto legal, entendiéndose substituidas las cláusulas respectivas por las que establece esta Ley."
+  },
+  {
+   "id": "res4a-61",
+   "grupo": "A",
+   "ley": "ccf",
+   "texto": "El original dentro de un sobre cerrado y lacrado, será depositado en el Archivo General de Notarías, y el duplicado también cerrado en un sobre lacrado y con la nota en la cubierta a que se refiere el artículo 1555, será devuelto al testador."
+  },
+  {
+   "id": "res4a-62",
+   "grupo": "A",
+   "ley": "lisr",
+   "texto": "Dichos anticipos tampoco formarán parte del costo de lo vendido a que se refiere la fracción II del artículo 25 de esta Ley."
+  },
+  {
+   "id": "res4a-63",
+   "grupo": "A",
+   "ley": "cff",
+   "texto": "No presentar la información a que se refieren los artículos 17 de la Ley del Impuesto sobre Tenencia o Uso de Vehículos o 19, fracciones VIII, IX y XII, de la Ley del Impuesto Especial sobre Producción y Servicios, dentro del plazo previsto en dichos preceptos, o no presentarla conforme lo establecen los mismos."
+  },
+  {
+   "id": "res4a-64",
+   "grupo": "A",
+   "ley": "lfce",
+   "texto": "**Tercero.** Para el caso de la designación del primer titular como Autoridad Investigadora, por cuanto hace al requisito establecido en la fracción VII del artículo 31 de esta Ley, deberá atenderse en el sentido de que durante los tres años previos a su nombramiento, no haya ocupado ningún empleo, cargo o función directiva o haber representado de cualquier forma los intereses de algún Agente Económico que haya estado sujeto a alguno de los procedimientos, previstos en la Ley Federal de Competencia Económica publicada en el Diario Oficial de la Federación el 24 de diciembre de 1992, vigente hasta antes de la entrada en vigor del presente Decreto."
+  },
+  {
+   "id": "res4a-65",
+   "grupo": "A",
+   "ley": "lisr",
+   "texto": "En estos casos será aplicable en lo conducente el artículo 5 de esta Ley."
+  },
+  {
+   "id": "res4a-66",
+   "grupo": "A",
+   "ley": "lisr",
+   "texto": "AC: Impuestos acreditables conforme al primer, segundo y cuarto párrafos del artículo 5 de esta Ley que correspondan al ingreso que se acumuló tanto por el dividendo percibido como por sus montos proporcionales."
+  },
+  {
+   "id": "res4a-67",
+   "grupo": "A",
+   "ley": "lft",
+   "texto": "**Segundo.** La Secretaría del Trabajo y Previsión Social en un plazo de 30 días contados a partir de la entrada en vigor del presente Decreto, expedirá las disposiciones de carácter general que determinen los procedimientos relativos al certificado a que se refiere el artículo 283 Quáter de la Ley Federal del Trabajo."
+  },
+  {
+   "id": "res4a-68",
+   "grupo": "A",
+   "ley": "ccf",
+   "texto": "En el caso del artículo 1078, si fuere necesario hacer pasar el acueducto por un camino, río o torrente públicos, deberá indispensablemente y previamente obtener el permiso de la autoridad bajo cuya inspección estén el camino, río o torrente."
+  },
+  {
+   "id": "res4a-69",
+   "grupo": "A",
+   "ley": "lisr",
+   "texto": "Presentar, ante las oficinas autorizadas a más tardar el 15 de febrero de cada año, declaración proporcionando información sobre las personas que hayan ejercido la opción a que se refiere la fracción VII del artículo 94 de esta Ley, en el año de calendario anterior, conforme a las reglas generales que al efecto expida el Servicio de Administración Tributaria."
+  },
+  {
+   "id": "res4a-70",
+   "grupo": "A",
+   "ley": "cpeum",
+   "texto": "**VIGÉSIMO.-** La reforma al artículo 26 de esta Constitución entrará en vigor al día siguiente de la publicación del presente Decreto."
+  },
+  {
+   "id": "res4a-71",
+   "grupo": "A",
+   "ley": "lfppi",
+   "texto": "Recibida la solicitud, el Instituto procederá a su publicación en la Gaceta, a más tardar en los diez días siguientes a su recepción y otorgará un plazo improrrogable de un mes, contado a partir de la fecha en que surta efectos dicha publicación, para que cualquier persona que tenga interés, se oponga a la solicitud de registro o publicación por considerar que ésta incurre en los supuestos previstos en los artículos 12 y 173 de esta Ley."
+  },
+  {
+   "id": "res4a-72",
+   "grupo": "A",
+   "ley": "lgsm",
+   "texto": "III.- Las transmisiones que se realicen en los términos que prescribe el artículo 129;"
+  },
+  {
+   "id": "res4a-73",
+   "grupo": "A",
+   "ley": "ccom",
+   "texto": "d) Artículo 1340: \\$816,439.97 (Ochocientos dieciséis mil cuatrocientos treinta y nueve pesos 97/100 M.N.)"
+  },
+  {
+   "id": "res4a-74",
+   "grupo": "A",
+   "ley": "loapf",
+   "texto": "Para efectos del párrafo anterior, la Comisión Federal de Competencia Económica y el Instituto Federal de Telecomunicaciones deberán poner a disposición del público y actualizar la información a que se refiere el artículo 72, fracciones II y V, respectivamente, de la Ley Federal de Transparencia y Acceso a la Información Pública que se abroga por virtud del presente Decreto."
+  },
+  {
+   "id": "res4a-75",
+   "grupo": "A",
+   "ley": "lisr",
+   "texto": "Los contribuyentes que al 31 de diciembre de 2013 contaban con autorización para determinar su resultado fiscal consolidado en los términos del Capítulo VI del Título II de la Ley del Impuesto sobre la Renta que se abroga y hubieren cumplido con el plazo de cinco ejercicios previsto en el tercer párrafo del artículo 64 de la citada Ley, estarán a lo siguiente:"
+  },
+  {
+   "id": "res4b-01",
+   "grupo": "B",
+   "ley": "lfpsdmh",
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos, y para su debida publicación y observancia, expido el presente Decreto en la Residencia del Poder Ejecutivo Federal, en la Ciudad de México, a 10 de noviembre de 2021.- Andrés Manuel López Obrador.- Rúbrica.- El Secretario de Gobernación, Lic."
+  },
+  {
+   "id": "res4b-02",
+   "grupo": "B",
+   "ley": "lgs",
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos, y para su debida publicación y observancia, expido el presente Decreto en la Residencia del Poder Ejecutivo Federal, en la Ciudad de México, a nueve de mayo de dos mil dieciocho.- Enrique Peña Nieto.- Rúbrica.- El Secretario de Gobernación, Dr."
+  },
+  {
+   "id": "res4b-03",
+   "grupo": "B",
+   "ley": "lss",
+   "texto": "**Tercero.** El Instituto expedirá a los derechohabientes, el documento de identificación a que se refiere el artículo 8 de este Decreto, dentro del plazo de tres años a partir de la entrada en vigor del mismo."
+  },
+  {
+   "id": "res4b-04",
+   "grupo": "B",
+   "ley": "lcpaf",
+   "texto": "**Artículo Sexagésimo Quinto.-** Se reforma la fracción II del artículo 4o. de la Ley de Caminos, Puentes y Autotransporte Federal, para quedar como sigue:"
+  },
+  {
+   "id": "res4b-05",
+   "grupo": "B",
+   "ley": "lgs",
+   "texto": "En la tramitación del recurso sólo se admitirán las pruebas que se ofrezcan en los términos del artículo 444 de esta Ley, sin que en ningún caso sea admisible la confesional."
+  },
+  {
+   "id": "res4b-06",
+   "grupo": "B",
+   "ley": "egdf",
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos, y para su debida publicación y observancia, expido el presente Decreto en la residencia del Poder Ejecutivo Federal, en la Ciudad de México, Distrito Federal, a los diecinueve días del mes de noviembre de mil novecientos noventa y seis.- Ernesto Zedillo Ponce de León.- Rúbrica.- El Secretario de Gobernación, Emilio Chuayffet Chemor.- Rúbrica."
+  },
+  {
+   "id": "res4b-07",
+   "grupo": "B",
+   "ley": "lffaosc",
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos, y para su debida publicación y observancia, expido el presente Decreto en la Residencia del Poder Ejecutivo Federal, en la Ciudad de México, a 26 de marzo de 2024.- Andrés Manuel López Obrador.- Rúbrica.- La Secretaria de Gobernación, Luisa María Alcalde Luján.- Rúbrica."
+  },
+  {
+   "id": "res4b-08",
+   "grupo": "B",
+   "ley": "lmv",
+   "texto": "Opinión legal emitida por licenciado en derecho externo independiente, que verse sobre los asuntos a que se refiere el artículo 87, fracción II de esta Ley."
+  },
+  {
+   "id": "res4b-09",
+   "grupo": "B",
+   "ley": "lcf",
+   "texto": "**DÉCIMO SEGUNDO.-** La Comisión Nacional Bancaria y de Valores publicará las disposiciones a las que hace referencia el artículo 28 de la Ley de Disciplina Financiera de las Entidades Federativas y los Municipios, a más tardar a los 180 días naturales siguientes a la entrada en vigor del presente Decreto."
+  },
+  {
+   "id": "res4b-10",
+   "grupo": "B",
+   "ley": "lsnieg",
+   "texto": "A partir de la publicación del presente Decreto, y hasta el día anterior a la entrada en vigor de la fracción III del artículo 59, el Banco de México continuará publicando los índices a que se refiere el párrafo anterior, con la participación creciente del Instituto."
+  },
+  {
+   "id": "res4b-11",
+   "grupo": "B",
+   "ley": "lisf",
+   "texto": "Los recursos que cubran la Base de Inversión, los Fondos Propios Admisibles que cubran el requerimiento de capital de solvencia, así como los demás recursos que con motivo de sus operaciones mantengan las Instituciones de Seguros, deberán invertirse conforme a lo dispuesto por los artículos 247 a 255 de esta Ley."
+  },
+  {
+   "id": "res4b-12",
+   "grupo": "B",
+   "ley": "lgs",
+   "texto": "**Artículo Único.** Se reforma la fracción II del Apartado A del artículo 13, y se adicionan una fracción XVII Bis al artículo 3o. y un artículo 157 Bis a la Ley General de Salud, para quedar como sigue:"
+  },
+  {
+   "id": "res4b-13",
+   "grupo": "B",
+   "ley": "lritf",
+   "texto": "Omitir presentar el documento en el que se establezcan las medidas y procedimientos, en términos del artículo 58, fracción I de esta Ley;"
+  },
+  {
+   "id": "res4b-14",
+   "grupo": "B",
+   "ley": "lisf",
+   "texto": "El liquidador administrativo podrá entregar información relacionada con las operaciones antes mencionadas a las personas con las que se negocie la substitución antes referida, sin que resulte aplicable lo previsto por el artículo 117 de la Ley de Instituciones de Crédito."
+  },
+  {
+   "id": "res4b-15",
+   "grupo": "B",
+   "ley": "lgs",
+   "texto": "Un Comité de Bioética para la Atención de la Salud, el cual le corresponde la resolución de los problemas derivados de la atención médica a que se refiere el artículo 33 de esta Ley, así como el análisis, discusión y apoyo en la toma de decisiones respecto de los problemas bioéticos que se presenten en la práctica clínica o en la docencia que se imparte en el área de salud y la promoción para elaborar lineamientos y guías éticas institucionales para la atención y la docencia médica."
+  },
+  {
+   "id": "res4b-16",
+   "grupo": "B",
+   "ley": "lsint",
+   "texto": "El compromiso de contribuir a la atención de la amenaza y, en su caso, de restablecer la colaboración a que se refiere el segundo párrafo del artículo 1 de la Ley de Seguridad Nacional, en los términos que establezca la Declaratoria de Protección a la Seguridad Interior, y"
+  },
+  {
+   "id": "res4b-17",
+   "grupo": "B",
+   "ley": "cfpc",
+   "texto": "**ARTICULO SEGUNDO.-** Se reforman los artículos 569, primer y último párrafos; 570; y 571, primer párrafo, del Código Federal de Procedimientos Civiles, para quedar en los siguientes términos:"
+  },
+  {
+   "id": "res4b-18",
+   "grupo": "B",
+   "ley": "lisf",
+   "texto": "d) A las Instituciones cuyos comités de inversiones no cumplan con las funciones señaladas en el artículo 248 de esta Ley y en las disposiciones administrativas aplicables;"
+  },
+  {
+   "id": "res4b-19",
+   "grupo": "B",
+   "ley": "lrascap",
+   "texto": "Dichos requerimientos contemplarán el tratamiento relativo a las inversiones en inmuebles y otros activos que corresponda a las actividades a que se refiere el Artículo 27 de la presente Ley que, en su caso, deban restarse del capital neto en función de su grado de liquidez u otros conceptos de riesgo asociados."
+  },
+  {
+   "id": "res4b-20",
+   "grupo": "B",
+   "ley": "lapp",
+   "texto": "Para efectos del artículo 41 de la Ley Federal de Presupuesto y Responsabilidad Hacendaria, el proyecto de Presupuesto de Egresos de la Federación para el ejercicio fiscal correspondiente además de contener lo previsto en dicho artículo, incluirá los proyectos de asociaciones público-privadas autorizados por la Comisión Intersecretarial de Gasto Público, Financiamiento y Desincorporación en los términos del quinto párrafo de este artículo, así como la estimación del monto máximo anual del gasto programable para los proyectos de asociaciones público-privadas a que se refiere el párrafo anterior."
+  },
+  {
+   "id": "res4b-21",
+   "grupo": "B",
+   "ley": "reg_senado",
+   "texto": "Iniciativa preferente: Es la que presenta el Ejecutivo Federal en términos de lo señalado por el tercer párrafo del artículo 71 de la Constitución Política de los Estados Unidos Mexicanos;"
+  },
+  {
+   "id": "res4b-22",
+   "grupo": "B",
+   "ley": "lgpsedmtp",
+   "texto": "La esclavitud, de conformidad con el artículo 11 de la presente Ley;"
+  },
+  {
+   "id": "res4b-23",
+   "grupo": "B",
+   "ley": "lfd",
+   "texto": "V.- Para los efectos del artículo 83-B de la Ley Federal de Derechos durante 1991 los usuarios de los Distritos de Riego con superficie regable mayor de 50,000 hectáreas en los que la tenencia media de la tierra por usuario sea mayor de 5 hectáreas, así como los usuarios de Distritos de Riego con superficie regable menor de 50,000 hectáreas, en las que la parcela media por usuario sea mayor de 6 hectáreas, deberán cubrir, mediante el pago de cuotas por el servicio de riego y drenaje, el 100% de sus necesidades presupuestales para la realización de programas normales de operación y mantenimiento de sus obras de infraestructura."
+  },
+  {
+   "id": "res4b-24",
+   "grupo": "B",
+   "ley": "lcf",
+   "texto": "a) Se considerará como base la información mensual que presentan los fabricantes, ensambladores y distribuidores de automóviles nuevos conforme a lo dispuesto por el artículo 13 de la Ley de la materia."
+  },
+  {
+   "id": "res4b-25",
+   "grupo": "B",
+   "ley": "locg",
+   "texto": "**Artículo Único.-** Se reforman los artículos 15, numeral 9; 22, numeral 2; 23, numeral 3; 62, numeral 3; 66, numeral 1, inciso f); 67, numeral 1, inciso f); 90, numeral 1, fracción X, de la Ley Orgánica del Congreso General de los Estados Unidos Mexicanos, para quedar como sigue:"
+  },
+  {
+   "id": "res4b-26",
+   "grupo": "B",
+   "ley": "lfaebsp",
+   "texto": "X.- Rendir los informes a la Junta de Gobierno relacionados con la administración y manejo de los bienes; respecto de la administración, enajenación o destino, así como del desempeño de los depositarios, liquidadores, interventores o administradores designados y de los terceros a que se refiere el artículo 1 de esta Ley;"
+  },
+  {
+   "id": "res4b-27",
+   "grupo": "B",
+   "ley": "lcpaf",
+   "texto": "A partir de la entrada en vigor de la presente Ley, se dejan sin efecto únicamente por lo que se refiere a las materias reguladas en la misma, los artículos 3o. a 5o.; 10; 12 a 20; 29 a 38; 40 a 84; 86; 89; 92 a 96; 99; 110; 116 a 124; 126; 127; 523 a 532; 535 y 541 de la Ley de Vías Generales de Comunicación."
+  },
+  {
+   "id": "res4b-28",
+   "grupo": "B",
+   "ley": "cmpp",
+   "texto": "Traición a las Fuerzas Armadas Mexicanas previsto en los artículos 275 bis y 275 ter."
+  },
+  {
+   "id": "res4b-29",
+   "grupo": "B",
+   "ley": "lbm",
+   "texto": "Respecto del primer ejercicio de la Institución, el Banco no estará obligado a entregar el informe a que se refiere la fracción II del artículo 51."
+  },
+  {
+   "id": "res4b-30",
+   "grupo": "B",
+   "ley": "lieps",
+   "texto": "El impuesto se pagará de conformidad con el artículo 5o. de esta Ley."
+  },
+  {
+   "id": "res4b-31",
+   "grupo": "B",
+   "ley": "lfd",
+   "texto": "Por lo que se refiere a las sociedades comprendidas en la fracción VIII del artículo 29-D de esta Ley, la cuota se determinará utilizando la información más reciente con que cuente la Comisión Nacional Bancaria y de Valores al 31 de agosto del ejercicio fiscal inmediato anterior a aquél en que se realice el cálculo."
+  },
+  {
+   "id": "res4b-32",
+   "grupo": "B",
+   "ley": "ldfefm",
+   "texto": "En el caso de operaciones de Reestructuración que cumplan lo señalado en el artículo 23, segundo párrafo de esta Ley, no se requerirá realizar el proceso competitivo."
+  },
+  {
+   "id": "res4b-33",
+   "grupo": "B",
+   "ley": "lss",
+   "texto": "Los hijos mayores de dieciséis años de los pensionados por invalidez, cesantía en edad avanzada y vejez, que se encuentren disfrutando de asignaciones familiares, así como los de los pensionados por incapacidad permanente, en los mismos casos y condiciones establecidos en el artículo 136;"
+  },
+  {
+   "id": "res4b-34",
+   "grupo": "B",
+   "ley": "lfvv",
+   "texto": "I.- Cuando durante dos años no se cubran los derechos a que se refiere el artículo 16 de esta ley;"
+  },
+  {
+   "id": "res4b-35",
+   "grupo": "B",
+   "ley": "lopjf",
+   "texto": "La omisión a que se refiere el artículo 135 del Código Nacional de Procedimientos Penales;"
+  },
+  {
+   "id": "res4b-36",
+   "grupo": "B",
+   "ley": "lins",
+   "texto": "**Noveno.** Para efectos de lo previsto en el artículo 77 bis 9 de este Decreto, los dictámenes de acreditación de la calidad expedidos antes de su entrada en vigor, permanecerán vigentes hasta la fecha establecida en los mismos."
+  },
+  {
+   "id": "res4b-37",
+   "grupo": "B",
+   "ley": "lgds",
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos, y para su debida publicación y observancia, expido el presente Decreto en la Residencia del Poder Ejecutivo Federal, en la Ciudad de México, Distrito Federal, a treinta y uno de mayo de dos mil doce.- Felipe de Jesús Calderón Hinojosa.- Rúbrica.- El Secretario de Gobernación, Alejandro Alfonso Poiré Romero.- Rúbrica."
+  },
+  {
+   "id": "res4b-38",
+   "grupo": "B",
+   "ley": "lisf",
+   "texto": "c) En cualquier lugar en el que se encuentre el interesado o su representante, en los supuestos establecidos en el artículo 464 de esta Ley;"
+  },
+  {
+   "id": "res4b-39",
+   "grupo": "B",
+   "ley": "loefam",
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos, y para su debida publicación y observancia, expido el presente Decreto en la Residencia del Poder Ejecutivo Federal, en la Ciudad de México, a 3 de mayo de 2023.- Andrés Manuel López Obrador.- Rúbrica.- El Secretario de Gobernación, Lic."
+  },
+  {
+   "id": "res4b-40",
+   "grupo": "B",
+   "ley": "lacp",
+   "texto": "La citada solicitud de autorización deberá presentarse a la Comisión en los mismos términos que establece el Artículo 9 de la presente Ley, y acompañarse de la información y documentación a que se refiere el Artículo 10 de esta Ley."
+  },
+  {
+   "id": "res4b-41",
+   "grupo": "B",
+   "ley": "lebhn",
+   "texto": "**ARTÍCULO ÚNICO.-** Se adiciona un artículo 39 bis a la Ley sobre el Escudo, la Bandera y el Himno Nacionales, para quedar como sigue:"
+  },
+  {
+   "id": "res4b-42",
+   "grupo": "B",
+   "ley": "lgec",
+   "texto": "Para la implementación de esta disposición transitoria debe seguirse lo establecido en la fracción III del artículo 6 de esta Ley."
+  },
+  {
+   "id": "res4b-43",
+   "grupo": "B",
+   "ley": "lopsrm",
+   "texto": "Previo al inicio del procedimiento de adjudicación directa, bajo alguno de los supuestos a que se refieren los artículos 42 y 43 de esta Ley, en la solicitud de la cotización se deberá establecer el plazo que tendrá el cotizante para proporcionar la respuesta correspondiente, así como el plazo por el que debe sostener su cotización."
+  },
+  {
+   "id": "res4b-44",
+   "grupo": "B",
+   "ley": "lmv",
+   "texto": "Para el ejercicio de la acción penal relacionada con el delito previsto en el artículo 383, cuando se trate de operaciones relacionadas con emisoras simplificadas, la fiscalía podrá solicitar a la Secretaría una opinión técnica con el propósito de valorar si los elementos incorporados a la carpeta de investigación correspondiente, acreditan o no el tipo penal indicado."
+  },
+  {
+   "id": "res4b-45",
+   "grupo": "B",
+   "ley": "lcpaf",
+   "texto": "**ARTÍCULO QUINTO.-** SE REFORMA LA FRACCIÓN IV Y SE DEROGA LA FRACCIÓN VII DEL ARTICULO 5 DE LA LEY DE CAMINOS, PUENTES Y AUTOTRANSPORTE FEDERAL, PARA QUEDAR COMO SIGUE:"
+  },
+  {
+   "id": "res4b-46",
+   "grupo": "B",
+   "ley": "lcf",
+   "texto": "Lo anterior, siempre y cuando las entidades a las que pertenezcan los municipios o demarcaciones territoriales contemplen en su legislación local el destino y afectación de los recursos del Fondo de Aportaciones para el Fortalecimiento de los Municipios y de las Demarcaciones Territoriales del Distrito Federal, para el pago de dichos derechos o aprovechamientos, en términos de lo previsto en el artículo 51 de la Ley de Coordinación Fiscal."
+  },
+  {
+   "id": "res4b-47",
+   "grupo": "B",
+   "ley": "lffmaa",
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos, y para su debida publicación y observancia, expido el presente Decreto en la Residencia del Poder Ejecutivo Federal, en la Ciudad de México, Distrito Federal, a treinta de marzo de dos mil doce.- Felipe de Jesús Calderón Hinojosa.- Rúbrica.- El Secretario de Gobernación, Alejandro Alfonso Poiré Romero.- Rúbrica."
+  },
+  {
+   "id": "res4b-48",
+   "grupo": "B",
+   "ley": "lfaar",
+   "texto": "No tener alguno de los impedimentos que para ser Consejero señala el artículo 19, y"
+  },
+  {
+   "id": "res4b-49",
+   "grupo": "B",
+   "ley": "loam",
+   "texto": "La baja del servicio activo de la Armada de México por alguno de los supuestos establecidos en las fracciones III, V, VI, VIII, IX, X y XII, previstas en el artículo 93 de la presente Ley, implica que el tiempo de servicios se pierda totalmente."
+  },
+  {
+   "id": "res4b-50",
+   "grupo": "B",
+   "ley": "lisf",
+   "texto": "Los supuestos previstos en el artículo 56 de la presente ley, le serán aplicables a los consejeros de las Filiales."
+  },
+  {
+   "id": "res4b-51",
+   "grupo": "B",
+   "ley": "lsprem",
+   "texto": "**DÉCIMO OCTAVO.** El Instituto Federal de Telecomunicaciones deberá emitir dentro de los ciento ochenta días siguientes a la entrada en vigor de la Ley Federal de Telecomunicaciones y Radiodifusión, el programa de trabajo para reorganizar el espectro radioeléctrico a estaciones de radio y televisión a que se refiere el inciso b) de la fracción V del artículo Décimo Séptimo transitorio del Decreto por el que se reforman y adicionan diversas disposiciones de los artículos 6o., 7o., 27, 28, 73, 78, 94 y 105 de la Constitución Política de los Estados Unidos Mexicanos, en materia de telecomunicaciones, publicado en el Diario Oficial de la Federación el 11 de junio de 2013."
+  },
+  {
+   "id": "res4b-52",
+   "grupo": "B",
+   "ley": "lgs",
+   "texto": "**Artículo Único.** Se reforma la fracción V del artículo 100 y el artículo 461, y se adicionan los artículos 317 Bis y 317 Bis 1, todos de la Ley General de Salud, para quedar como sigue:"
+  },
+  {
+   "id": "res4b-53",
+   "grupo": "B",
+   "ley": "ldrs",
+   "texto": "Para los efectos del artículo anterior, y de acuerdo a lo dispuesto por los artículos 24 y 25 de la Ley Federal de Presupuesto y Responsabilidad Hacendaria, las previsiones presupuestales podrán comprender los siguientes rubros:"
+  },
+  {
+   "id": "res4b-54",
+   "grupo": "B",
+   "ley": "lraf",
+   "texto": "La adopción de cualquiera de las medidas correctivas que imponga la Comisión Supervisora, con base en este precepto y en el artículo 118 de esta Ley, así como en las disposiciones que deriven de ellos, y, en su caso, las sanciones o procedimientos de revocación que deriven de su incumplimiento, se considerarán de orden público e interés social, por lo que no procederá en su contra medida suspensional alguna, ello en protección de los intereses del público."
+  },
+  {
+   "id": "res4b-55",
+   "grupo": "B",
+   "ley": "lopjf",
+   "texto": "Cualquiera de las y los Magistrados integrantes de los Tribunales Colegiados de Circuito podrá denunciar las contradicciones de criterios ante el Pleno de la Suprema Corte de Justicia de la Nación, así como ante los Plenos Regionales conforme a lo dispuesto en la Ley de Amparo, Reglamentaria de los artículos 103 y 107 de la Constitución Política de los Estados Unidos Mexicanos."
+  },
+  {
+   "id": "res4b-56",
+   "grupo": "B",
+   "ley": "lgoaac",
+   "texto": "En los casos de revocación a que se refiere la fracción I del artículo 87 de esta Ley se hará efectivo el depósito de garantía, aplicándose al fisco federal el importe original de depósito mencionado en el párrafo anterior."
+  },
+  {
+   "id": "res4b-57",
+   "grupo": "B",
+   "ley": "lieps",
+   "texto": "También quedan comprendidos en este inciso, los juegos con apuestas y sorteos que se realicen a través de Internet o medios electrónicos por residentes en el extranjero sin establecimiento en México en términos del artículo 18-B, primer párrafo, fracciones I y II de la Ley del Impuesto al Valor Agregado."
+  },
+  {
+   "id": "res4b-58",
+   "grupo": "B",
+   "ley": "lgds",
+   "texto": "**Décimo Segundo.-** El Instituto Nacional de Estadística y Geografía no formará parte del Consejo Intersectorial a que se refiere el artículo 61 de la Ley General de la Alimentación Adecuada y Sostenible."
+  },
+  {
+   "id": "res4b-59",
+   "grupo": "B",
+   "ley": "lfcpq",
+   "texto": "Los informes anuales a que se refieren los artículos 7 y 9 de esta Ley deben presentarse dentro de los sesenta días naturales siguientes a aquél en el que concluya el año de que se trate, en los formatos que las Secretarías de Salud, de Infraestructura, Comunicaciones y Transportes, y de Marina determinen mediante acuerdo publicado en el Diario Oficial de la Federación."
+  },
+  {
+   "id": "res4b-60",
+   "grupo": "B",
+   "ley": "lfd",
+   "texto": "Por la explotación, uso o aprovechamiento de aguas nacionales superficiales que se extraigan y utilicen en los Municipios de Coatzacoalcos y Minatitlán del Estado de Veracruz, se cobrará la cuota que corresponda a la zona de disponibilidad 7 a que se refiere el artículo 223 de la Ley Federal de Derechos."
+  },
+  {
+   "id": "res4b-61",
+   "grupo": "B",
+   "ley": "lisf",
+   "texto": "Tratándose de actuarios independientes que dictaminen sobre la situación y suficiencia de las reservas técnicas que las Instituciones y Sociedades Mutualistas deben constituir, deberán: contar con cédula profesional; contar con certificación vigente emitida por el colegio profesional de la especialidad, o bien acreditar ante la Comisión que tienen los conocimientos requeridos para este efecto en la forma y términos que la misma determine mediante disposiciones de carácter general; contar con honorabilidad en términos del artículo 41, fracción II, inciso d), de esta Ley, y reunir los requisitos personales y profesionales que establezca la Comisión mediante disposiciones de carácter general."
+  },
+  {
+   "id": "res4b-62",
+   "grupo": "B",
+   "ley": "lic",
+   "texto": "Las referencias previstas en el artículo 47 de la Ley del Mercado de Valores a las fracciones VII y VIII del artículo 41 del mismo ordenamiento, se entenderán hechas a las fracciones XV y XVII del artículo 4 de la presente Ley, respectivamente."
+  },
+  {
+   "id": "res4b-63",
+   "grupo": "B",
+   "ley": "lsnieg",
+   "texto": "Las ausencias temporales del Presidente del Instituto serán suplidas en los términos señalados por el segundo párrafo del artículo 71 de esta Ley."
+  },
+  {
+   "id": "res4b-64",
+   "grupo": "B",
+   "ley": "lsat",
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos, y para su debida publicación y observancia, expido el presente Decreto en la Residencia del Poder Ejecutivo Federal, en la Ciudad de México, Distrito Federal, a los diez días del mes de junio de dos mil tres.- Vicente Fox Quesada.- Rúbrica.- El Secretario de Gobernación, Santiago Creel Miranda.- Rúbrica."
+  },
+  {
+   "id": "res4b-65",
+   "grupo": "B",
+   "ley": "lrart27_mn",
+   "texto": "En su caso, la autorización no podrá exceder, anualmente, al 5 por ciento de las reservas probadas que el país habrá de requerir, conforme al programa que se formule de acuerdo al Plan Nacional de Desarrollo previsto en el Artículo 26 Constitucional."
+  },
+  {
+   "id": "res4b-66",
+   "grupo": "B",
+   "ley": "lfra",
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos, y para su debida publicación y observancia, expido el presente Decreto en la Residencia del Poder Ejecutivo Federal, en la Ciudad de México, a 13 de noviembre de 2025.- Claudia Sheinbaum Pardo, Presidenta de los Estados Unidos Mexicanos.- Rúbrica.- Lcda."
+  },
+  {
+   "id": "res4b-67",
+   "grupo": "B",
+   "ley": "lfd",
+   "texto": "Para los efectos de lo dispuesto en el artículo 282-A de la Ley Federal de Derechos, la fecha límite en que los contribuyentes deberán presentar a la Comisión Nacional del Agua, su programa de acciones para no rebasar los límites máximos permisibles señalado en el Capítulo XIV del Título II de esta Ley, y la fecha límite para el cumplimiento del mismo, serán conforme a la siguiente tabla:"
+  },
+  {
+   "id": "res4b-68",
+   "grupo": "B",
+   "ley": "lieps",
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos, y para su debida publicación y observancia, expido el presente Decreto en la residencia del Poder Ejecutivo Federal, en la Ciudad de México, Distrito Federal, a los dieciocho días del mes de diciembre de mil novecientos noventa y seis.- Ernesto Zedillo Ponce de León.- Rúbrica.- El Secretario de Gobernación, Emilio Chuayffet Chemor.- Rúbrica."
+  },
+  {
+   "id": "res4b-69",
+   "grupo": "B",
+   "ley": "lfisan",
+   "texto": "**Artículo 8o.** fracción II segundo párrafo: \\$229,359.26 y hasta \\$290,521.73"
+  },
+  {
+   "id": "res4b-70",
+   "grupo": "B",
+   "ley": "lcf",
+   "texto": "Las entidades deberán entregar a sus respectivos municipios y demarcaciones territoriales, los recursos que les corresponden conforme al calendario de enteros en que la Federación lo haga a las entidades, en los términos del último párrafo del artículo 32 de la presente Ley."
+  },
+  {
+   "id": "res4b-71",
+   "grupo": "B",
+   "ley": "lacp",
+   "texto": "En estos casos, las personas que pretendan realizar la adquisición o afectación mencionada deberán acreditar que cumplen con los requisitos establecidos en la fracción II del Artículo 10 de esta Ley, así como proporcionar a la propia Comisión la información que, para tal efecto y previo acuerdo de su Junta de Gobierno, establezca mediante disposiciones de carácter general."
+  },
+  {
+   "id": "res4b-72",
+   "grupo": "B",
+   "ley": "lfafe",
+   "texto": "**Artículo Quinto.-** Se reforman los artículos 81, primer párrafo; 83 Ter, fracción II; 83 Quat, fracción II y 83 Quintus, fracción II, y se adiciona un artículo 92, de la Ley Federal de Armas de Fuego y Explosivos, para quedar como sigue:"
+  },
+  {
+   "id": "res4b-73",
+   "grupo": "B",
+   "ley": "lsat",
+   "texto": "En cumplimiento de lo dispuesto por la fracción I del Artículo 89 de la Constitución Política de los Estados Unidos Mexicanos, y para su debida publicación y observancia, expido el presente Decreto en la Residencia del Poder Ejecutivo Federal, en la Ciudad de México, Distrito Federal, a treinta de marzo de dos mil doce.- Felipe de Jesús Calderón Hinojosa.- Rúbrica.- El Secretario de Gobernación, Alejandro Alfonso Poiré Romero.- Rúbrica."
+  },
+  {
+   "id": "res4b-74",
+   "grupo": "B",
+   "ley": "lcnbv",
+   "texto": "Para los efectos de la fracción II del artículo 4 la Comisión, de conformidad con lo que establezcan las leyes relativas al sistema financiero, emitirá normas de carácter prudencial orientadas a preservar la liquidez, solvencia y estabilidad de las entidades financieras."
+  },
+  {
+   "id": "res4b-75",
+   "grupo": "B",
+   "ley": "lrsic",
+   "texto": "Los Usuarios de que se trate deberán responder por escrito a la reclamación presentada por el Cliente, dentro del plazo previsto en el artículo 44 de esta ley."
+  }
+ ]
+}

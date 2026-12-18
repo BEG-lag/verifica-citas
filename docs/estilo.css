@@ -101,6 +101,7 @@ textarea:focus, select:focus, input:focus, button:focus-visible { outline: 2px s
 .textos.dos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 @media (max-width: 640px) { .textos.dos { grid-template-columns: minmax(0, 1fr); } }
 .cita details, .cita-ref { color: var(--paper); }
+.cifras-titulo { font: 600 17px/1.3 var(--sans, inherit); margin: 26px 0 10px; }
 .textos h3 { font: 600 11.5px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
 .articulo { position: relative; color: var(--paper); white-space: pre-wrap; font: 13.5px/1.6 var(--serif); background: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; max-height: 360px; overflow: auto; margin: 0; }
 .articulo .nota-ed { color: var(--muted); font-style: italic; }

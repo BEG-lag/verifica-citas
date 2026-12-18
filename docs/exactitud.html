@@ -17,20 +17,29 @@
     <div class="kicker"><a href="./" style="text-decoration:none"><b>verifica-citas</b></a><a class="pvk" href="https://pivotek.mx" title="PIVOTEK"><img class="pvk-logo" src="assets/pivotek-logotipo-naranja.svg" alt="PIVOTEK" width="90" height="34"><img class="pvk-iso" src="assets/pivotek-isotipo-naranja.svg" alt="PIVOTEK" width="21" height="24"></a><span class="kicker-txt">· exactitud</span></div>
     <h1 style="font-size:clamp(30px,6vw,56px)">qué tan <span>exacto</span> es</h1>
     <p class="tag">Medido, no prometido.</p>
-    <p class="lede">verifica-citas se equivoca, y aquí dice cuánto. Las cifras de abajo vienen de una muestra de frases que el código nunca había visto, con el método escrito y guardado en git antes de ver las frases, anotada a mano y medida una sola vez. Se publican aunque no salgan bien.</p>
+    <p class="lede">verifica-citas se equivoca, y aquí dice cuánto. Las cifras de abajo vienen de una muestra de frases que el código nunca había visto, con el método escrito y guardado en git antes de ver las frases, anotada antes de correr la herramienta y medida una sola vez. Se publican aunque no salgan bien.</p>
   </div>
 </header>
 <main class="wrap">
   <section>
-    <h2>La cifra de referencia</h2>
+    <h2>Las cifras de referencia</h2>
 <!-- exactitud:inicio -->
+<h3 class="cifras-titulo">Las 36 leyes de siempre</h3>
 <div class="cifras">
-  <div class="cifra"><span class="valor">84.2%</span><span class="etiqueta">de las citas detectadas</span><span class="detalle">139 de 165 · IC 95% 77.9 a 89.0</span></div>
-  <div class="cifra"><span class="valor">95.9%</span><span class="etiqueta">de precisión</span><span class="detalle">139 de 145 marcas eran citas reales</span></div>
-  <div class="cifra"><span class="valor">78.8%</span><span class="etiqueta">con ley y estado correctos</span><span class="detalle">130 de 165 · IC 95% 71.9 a 84.3</span></div>
-  <div class="cifra"><span class="valor">65 de 73</span><span class="etiqueta">frases con todas sus citas bien</span><span class="detalle">las citas se concentran en pocas frases</span></div>
+  <div class="cifra"><span class="valor">94.7%</span><span class="etiqueta">de las citas detectadas</span><span class="detalle">180 de 190 · IC 95% 90.6 a 97.1</span></div>
+  <div class="cifra"><span class="valor">97.3%</span><span class="etiqueta">de precisión</span><span class="detalle">180 de 185 marcas eran citas reales</span></div>
+  <div class="cifra"><span class="valor">88.9%</span><span class="etiqueta">con ley y estado correctos</span><span class="detalle">169 de 190 · IC 95% 83.7 a 92.7</span></div>
+  <div class="cifra"><span class="valor">65 de 75</span><span class="etiqueta">frases sin ningún error</span><span class="detalle">las citas se concentran en pocas frases</span></div>
 </div>
-<p class="nota">Tercera medición a ciegas: 75 frases al azar y 165 citas, medidas una sola vez el 17-12-2026. Después de medir aparecieron cinco errores de anotación: corregirlos le suma dos aciertos a la herramienta y le quita tres, y ley y estado correctos queda en 78.2% (129 de 165). La cifra oficial es la medida.</p>
+<p class="nota">Cuarta medición a ciegas, 18-12-2026: 75 frases al azar. Es la cifra comparable con la tercera, que dio 84.2% de detección y 78.8% con ley y estado. Son frases distintas, así que parte de la diferencia puede ser del sorteo.</p>
+<h3 class="cifras-titulo">Las 282 leyes que se agregaron el 18-12-2026</h3>
+<div class="cifras">
+  <div class="cifra"><span class="valor">72.3%</span><span class="etiqueta">de las citas detectadas</span><span class="detalle">162 de 224 · IC 95% 66.1 a 77.8</span></div>
+  <div class="cifra"><span class="valor">97.6%</span><span class="etiqueta">de precisión</span><span class="detalle">162 de 166 marcas eran citas reales</span></div>
+  <div class="cifra"><span class="valor">71.0%</span><span class="etiqueta">con ley y estado correctos</span><span class="detalle">159 de 224 · IC 95% 64.7 a 76.5</span></div>
+  <div class="cifra"><span class="valor">64 de 75</span><span class="etiqueta">frases sin ningún error</span><span class="detalle">las citas se concentran en pocas frases</span></div>
+</div>
+<p class="nota">Otras 75 frases al azar. Una sola frase trae 100 de las 224 citas y pesa mucho en el resultado; sin ella serían 105 de 124 (84.7%). La cifra oficial es la de arriba, con esa frase incluida. El intervalo supone citas independientes, así que aquí se queda corto.</p>
 <h2>Todos los conjuntos</h2>
 <div class="tabla"><table>
 <thead><tr><th>Conjunto</th><th>Uso</th><th>Casos</th><th>Citas</th><th>Detectadas</th><th>Ley y estado</th></tr></thead><tbody>
@@ -42,7 +51,20 @@
 <tr class=""><td><b>Negativos</b><br><small>Números y cláusulas, sin citas</small></td><td>desarrollo</td><td>3</td><td>0</td><td>0 (n/a)</td><td>0 (n/a)</td></tr>
 </tbody></table></div>
 <p class="nota">En total, 190 casos y 347 citas: detección 96.8%, precisión 98.5%, ley y estado correctos 95.7%. Las cifras de los conjuntos de desarrollo son optimistas: el extractor se ajustó con ellos. Las de los conjuntos a ciegas son las que valen para texto nuevo. Los conjuntos a ciegas incluyen las dos correcciones de anotación.</p>
-<h2>Dónde falló la tercera medición</h2>
+<h2>Dónde falló la cuarta medición</h2>
+<p class="nota">Ninguna corrección cambia la cifra publicada: la muestra ya se usó, y medir la mejora requiere frases nuevas.</p>
+<ul class="fallas">
+<li><b>Rangos de más de 30 artículos</b> <span class='chip reformado'>43</span> <span class='chip vigente'>corregido</span> «los artículos … 40 a 84 …» de la Ley de Vías Generales de Comunicación: sólo se revisaban los dos extremos. Es una sola frase y explica la mayor parte de lo que se pierde en las leyes nuevas. <small>(res4b-27)</small></li>
+<li><b>La fracción va antes del artículo</b> <span class='chip reformado'>22</span> <span class='chip no_cubierta'>pendiente</span> «las fracciones III, V y VI, previstas en el artículo 93» o «la fracción II del Apartado A del artículo 13»: se reconoce el artículo, pero no todas sus fracciones. <small>(res4a-08, res4a-04, res4a-26, res4b-49, res4b-12, res4b-52, res4b-45)</small></li>
+<li><b>Listas con numerales o con una ley ajena en medio</b> <span class='chip reformado'>12</span> <span class='chip no_cubierta'>pendiente</span> «15, numeral 9; 22, numeral 2», «17 de la Ley … o 19, fracciones …» y «83 Quat»: la lista se corta antes de terminar. <small>(res4b-25, res4a-63, res4b-72)</small></li>
+<li><b>Ley equivocada</b> <span class='chip reformado'>13</span> <span class='chip no_cubierta'>pendiente</span> «el citado Código» que se nombró en otra frase, una ley abrogada con el mismo nombre que la vigente, «la Ley de la materia» y «este Decreto». <small>(res4a-19, res4a-74, res4a-75, res4b-24, res4b-03, res4b-36)</small></li>
+<li><b>Artículo «vigente hasta 2021»</b> <span class='chip reformado'>1</span> <span class='chip no_cubierta'>pendiente</span> Se marca derogado, aunque la frase lo cita como estaba antes de derogarse. <small>(res4a-31)</small></li>
+<li><b>Rótulo que sí era una cita</b> <span class='chip reformado'>1</span> <span class='chip no_cubierta'>pendiente</span> «Artículo 8o. fracción II segundo párrafo: $229,359.26» en una lista de montos. <small>(res4b-69)</small></li>
+<li><b>Citas repetidas</b> <span class='chip reformado'>3</span> <span class='chip no_cubierta'>no es falla</span> La anotación cuenta una sola vez un artículo citado dos veces en la frase; el linter lo reporta cada vez. <small>(res4a-18, res4a-44)</small></li>
+</ul>
+<p class="nota">95 fallos en total. Lista completa en <a href="https://github.com/BEG-lag/verifica-citas/blob/main/evaluacion/reservado4/medicion.json">reservado4/medicion.json</a>.</p>
+<h2>La tercera medición</h2>
+<p class="nota">75 frases y 165 citas, medidas una sola vez el 17-12-2026: 84.2% detectadas (139), 95.9% de precisión y 78.8% con ley y estado correctos (130). Después aparecieron cinco errores de anotación; corregidos, ley y estado queda en 78.2%.</p>
 <p class="nota">Las fallas se corrigieron después de medir, salvo las que se indican. La cifra oficial no cambia: la muestra ya se usó, y medir la mejora requiere frases nuevas. La fila «Reservados 3» de la tabla sí refleja el código actual.</p>
 <ul class="fallas">
 <li><b>Rangos con letra</b> <span class='chip reformado'>12</span> <span class='chip vigente'>corregido</span> «los artículos 87-B a 87-Ñ» no se expande a los artículos intermedios. <small>(res3-34)</small></li>
@@ -65,17 +87,17 @@
       <div><dt>Detección</dt><dd>De las citas a artículos que hay en el texto, cuántas reconoce. Una cita no detectada es una cita que el linter no revisa.</dd></div>
       <div><dt>Precisión</dt><dd>De lo que el linter marca como cita, cuánto lo es de verdad. Una precisión alta quiere decir pocas falsas citas.</dd></div>
       <div><dt>Ley y estado correctos</dt><dd>De todas las citas del texto, cuántas reconoce con la ley correcta y con el estado correcto (vigente, derogada, inexistente, ley fuera del corpus). Es la cifra más exigente.</dd></div>
-      <div><dt>Intervalo de confianza</dt><dd>El rango donde probablemente está la cifra real, dado el tamaño de la muestra (método de Wilson, 95%). Con 165 citas el margen es de unos 11 puntos.</dd></div>
+      <div><dt>Intervalo de confianza</dt><dd>El rango donde probablemente está la cifra real, dado el tamaño de la muestra (método de Wilson, 95%). Supone que las citas son independientes; como varias vienen de la misma frase, el margen real es algo mayor.</dd></div>
     </dl>
   </section>
 
   <section class="ayuda">
     <h2>Cómo se midió</h2>
     <ol class="pasos">
-      <li><b>Protocolo antes de ver las frases.</b> Versiones congeladas del código y de <a href="https://github.com/BEG-lag/leyes-mx">leyes-mx</a>, semilla del sorteo, tamaño, filtro de frases y reglas de anotación, guardados en git: <a href="https://github.com/BEG-lag/verifica-citas/commit/d1c6676">d1c6676</a> (<a href="https://github.com/BEG-lag/verifica-citas/blob/main/evaluacion/reservado3/PROTOCOLO.md">protocolo</a>).</li>
-      <li><b>Sorteo.</b> 75 frases al azar de 6,858 candidatas de las 36 leyes, sin anotar: <a href="https://github.com/BEG-lag/verifica-citas/commit/a9938d9">a9938d9</a>.</li>
-      <li><b>Anotación a mano, antes de correr el linter.</b> 165 citas con su ley y su estado; los estados se comprobaron con un script que no usa el código del linter y se releyeron en la ley donde no coincidían: <a href="https://github.com/BEG-lag/verifica-citas/commit/886ff5d">886ff5d</a>.</li>
-      <li><b>Una sola medición</b>, sin tocar el código, guardada con fecha y versiones: <a href="https://github.com/BEG-lag/verifica-citas/commit/8102508">8102508</a> (<a href="https://github.com/BEG-lag/verifica-citas/blob/main/evaluacion/medicion_ciega_reservado3.json">resultado</a>).</li>
+      <li><b>Protocolo antes de ver las frases.</b> Versiones congeladas del código y de <a href="https://github.com/BEG-lag/leyes-mx">leyes-mx</a>, semilla, tamaño, filtro y reglas de anotación, guardados en git: <a href="https://github.com/BEG-lag/verifica-citas/commit/922fb1e">922fb1e</a> (<a href="https://github.com/BEG-lag/verifica-citas/blob/main/evaluacion/reservado4/PROTOCOLO.md">protocolo</a>).</li>
+      <li><b>Sorteo.</b> 75 frases de 6,762 candidatas de las 36 leyes de siempre y 75 de 16,849 candidatas de las 282 nuevas: <a href="https://github.com/BEG-lag/verifica-citas/commit/9fdb3f9">9fdb3f9</a>.</li>
+      <li><b>Anotación antes de correr el linter.</b> La hicieron dos agentes de IA por separado, sin ver el código ni el trabajo del otro, y coincidieron en las 414 citas. Son copias del mismo modelo y pueden compartir un error: ese acuerdo vale menos que el de dos personas. La tercera medición la anotó quien hizo el extractor. Los estados salen de un script que no usa el código del linter: <a href="https://github.com/BEG-lag/verifica-citas/commit/123dace">123dace</a>.</li>
+      <li><b>Una sola medición</b> por versión, sin tocar el código: <a href="https://github.com/BEG-lag/verifica-citas/commit/bfddd7b">bfddd7b</a> (<a href="https://github.com/BEG-lag/verifica-citas/blob/main/evaluacion/reservado4/medicion.json">resultado</a>).</li>
     </ol>
     <p class="nota">Sesgo declarado: la muestra sólo incluye frases con una palabra ancla junto al número («artículo 5», «arts. 14 y 16», «27 constitucional»). Las citas sin ancla no entran, así que en texto libre la detección puede ser algo menor.</p>
   </section>
@@ -83,10 +105,10 @@
   <section class="ayuda">
     <h2>Correcciones</h2>
     <ul>
-      <li>Después de medir aparecieron dos errores en la anotación, no en el linter: los artículos 366 y 390 del Código Penal Federal dicen «Derogado.» y se habían anotado vigentes. El linter tenía razón. La cifra oficial sigue siendo la medida; la corregida va al lado.</li>
+      <li>En la tercera medición aparecieron dos errores en la anotación, no en el linter: los artículos 366 y 390 del Código Penal Federal dicen «Derogado.» y se habían anotado vigentes. El linter tenía razón. La cifra oficial sigue siendo la medida; la corregida va al lado.</li>
       <li>El 18-12-2026 salieron tres errores de anotación más, esta vez en contra del linter: los artículos 77, 113-E y 206 de la LISR. Su reforma se publicó el 13-11-2026 pero entra en vigor el 01-01-2027, y tanto la anotación como el linter la daban por vigente. El linter ya respeta la entrada en vigor.</li>
       <li>Una falla es del corpus: leyes-mx escribe «lV.» (con L minúscula) en la fracción IV del artículo 539 de la LFT. Se corrige en leyes-mx.</li>
-      <li>Las fallas se corrigen después de publicarlas. Desde ese momento esta muestra cuenta como usada y la siguiente medición necesitará frases nuevas.</li>
+      <li>Las fallas se corrigen después de medir. Desde ese momento la muestra cuenta como usada y la siguiente medición necesitará frases nuevas.</li>
     </ul>
   </section>
 
@@ -104,7 +126,7 @@
     <ul>
       <li>Los párrafos: se muestran, pero no se verifican por separado.</li>
       <li>Los transitorios: sólo se toma en cuenta la entrada en vigor cuando el decreto la difiere a una fecha fija; los plazos en días y las excepciones, no.</li>
-      <li>Las leyes fuera de las 36 del corpus: salen como «ley no cubierta», nunca como válidas.</li>
+      <li>Las leyes fuera de las 318 del corpus: salen como «ley no cubierta», nunca como válidas.</li>
       <li>Texto de escritos reales de abogados: la muestra a ciegas sale de las propias leyes. Los conjuntos «redactados» imitan escritos, pero los escribió el autor.</li>
     </ul>
   </section>
@@ -115,7 +137,7 @@
 cd verifica-citas
 uv sync
 uv run verifica-citas evaluar --datos docs/data</pre>
-    <p class="nota">Para rehacer el sorteo y la comprobación de estados hace falta además una copia de <a href="https://github.com/BEG-lag/leyes-mx">leyes-mx</a> junto a esta carpeta: <code>uv run python evaluacion/reservado3/muestra_ciega.py</code> y <code>uv run python evaluacion/reservado3/comprobar_estados.py</code>. Las pruebas exigen que esta página coincida con la evaluación y con el registro de la medición.</p>
+    <p class="nota">Para rehacer el sorteo y la comprobación de estados hace falta además una copia de <a href="https://github.com/BEG-lag/leyes-mx">leyes-mx</a> junto a esta carpeta: <code>uv run python evaluacion/reservado4/muestra_ciega.py</code> y <code>uv run python evaluacion/reservado4/comprobar_estados.py</code>. Las pruebas exigen que esta página coincida con la evaluación y con el registro de la medición.</p>
     <p class="aviso"><b>Aviso.</b> No oficial. No constituye opinión legal ni asesoría de ningún tipo. Una cita marcada como vigente no garantiza que sea la aplicable al caso. Sólo el Diario Oficial de la Federación es fuente auténtica; valida cualquier conclusión contra la publicación oficial y con la autoridad competente.</p>
   </section>
 </main>

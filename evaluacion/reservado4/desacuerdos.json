@@ -1,0 +1,7 @@
+{
+ "anotadores": 2,
+ "citas_anotador_a": 414,
+ "citas_anotador_b": 414,
+ "frases_con_desacuerdo": 0,
+ "nota": "Dos agentes del mismo modelo, en carpetas separadas; se revisó que ninguno abriera la del otro ni el código. Un acuerdo perfecto entre copias del mismo modelo no equivale al de dos personas: pueden compartir el mismo error. 32 frases al azar (semilla 99) se releyeron después de anotar, sin cambios."
+}

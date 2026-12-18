@@ -270,3 +270,11 @@ def test_leyes_nuevas_por_nombre_y_abreviatura():
 def test_sexties():
     texto = "artículo 135 Sexties de la Ley General de los Derechos de Niñas, Niños y Adolescentes"
     assert _resumen(texto) == [("lgdnna", "135-sexies", None)]
+
+
+def test_rango_de_mas_de_treinta_articulos():
+    # De la cuarta medición a ciegas (res4b-27): «40 a 84» sólo revisaba los extremos.
+    articulos = [a for _, a, _ in _resumen("los artículos 29 a 38; 40 a 84; 86 de la LFT")]
+    assert articulos == [str(n) for n in (*range(29, 39), *range(40, 85), 86)]
+    # Un salto enorme no es un rango de artículos.
+    assert len(_resumen("los artículos 5 a 900 de la LFT")) == 2

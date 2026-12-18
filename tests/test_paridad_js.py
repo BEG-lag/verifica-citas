@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from verifica_citas.extraer import extraer, patrones
+from verifica_citas.extraer import RANGO_MAXIMO, extraer, patrones
 from verifica_citas.verificar import Datos, verificar
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -54,3 +54,8 @@ def test_mismo_resultado_que_python(tmp_path):
                 }
             )
         assert js[caso["id"]] == py, caso["id"]
+
+
+def test_mismo_tope_de_rango_que_python():
+    js = (RAIZ / "docs" / "verifica.js").read_text("utf-8")
+    assert f"b.numero - a.numero <= {RANGO_MAXIMO})" in js
