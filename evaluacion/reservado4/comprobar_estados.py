@@ -27,6 +27,17 @@ ENCABEZADO = re.compile(r"^#{1,6}\s+(.*)$")
 TRANSITORIOS = re.compile(r"^#{1,6}\s+(?:art[ií]culos?\s+)?transitorios?\b", re.IGNORECASE)
 # «(Se deroga).» o «Derogado.»; la segunda forma se agregó después de la medición ciega.
 DEROGA = re.compile(r"^\(?\s*(?:se\s+deroga|derogad[oa])", re.IGNORECASE)
+# Sufijos latinos que las leyes usan indistintamente; misma convención que casos.json.
+SINONIMOS = {
+    "quintus": "quinquies",
+    "sextus": "sexies",
+    "sexties": "sexies",
+    "septimus": "septies",
+    "octavus": "octies",
+    "nonus": "nonies",
+    "novies": "nonies",
+    "decimus": "decies",
+}
 REPO = Path()
 
 
@@ -43,6 +54,7 @@ def clave(encabezado: str) -> str | None:
     if not m:
         return None
     resto = re.sub(r"[^a-z0-9ñ]+", " ", m.group(2)).split()
+    resto = [SINONIMOS.get(r, r) for r in resto]
     return "-".join([m.group(1).replace(",", ""), *resto])
 
 

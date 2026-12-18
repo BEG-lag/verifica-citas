@@ -1,4 +1,33 @@
 {
  "nota": "Estados corregidos leyendo el texto de la ley, cuando comprobar_estados.py no basta. Cada uno lleva su motivo.",
- "citas": []
+ "citas": [
+  {
+   "id": "res4a-12",
+   "articulo": "22",
+   "fraccion": null,
+   "estado": "reformado",
+   "motivo": "El decreto del DOF 13-11-2026 cambia su texto y entra en vigor el 01-01-2027; leyes-mx conserva la versión anterior."
+  },
+  {
+   "id": "res4a-45",
+   "articulo": "78",
+   "fraccion": null,
+   "estado": "reformado",
+   "motivo": "El decreto del DOF 13-11-2026 cambia su texto y entra en vigor el 01-01-2027; leyes-mx conserva la versión anterior."
+  },
+  {
+   "id": "res4a-59",
+   "articulo": "25",
+   "fraccion": null,
+   "estado": "reformado",
+   "motivo": "El decreto del DOF 13-11-2026 cambia su texto y entra en vigor el 01-01-2027; leyes-mx conserva la versión anterior."
+  },
+  {
+   "id": "res4a-31",
+   "articulo": "111",
+   "fraccion": null,
+   "estado": "reformado",
+   "motivo": "La frase lo cita «vigente hasta 2021»: en esa fecha existía y se derogó después (DOF 12-11-2021)."
+  }
+ ]
 }

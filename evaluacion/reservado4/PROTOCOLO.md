@@ -84,3 +84,21 @@ cita a una ley nueva se anota para ella como `no_cubierta`.
 4. Detección, precisión, y ley y estado correctos, con intervalo de Wilson al 95 %.
 5. Los fallos se listan para corregirlos después. Desde ese momento la muestra cuenta
    como usada.
+
+## Precisiones (escritas al anotar, antes de medir)
+
+1. **Acuerdo.** Los dos anotadores coincidieron en las 414 citas. Son copias del mismo
+   modelo: pueden compartir un error, así que este acuerdo vale menos que el de dos
+   personas. Se releyeron 32 frases al azar (semilla 99), sin cambios.
+2. **Sufijos.** Se escriben como en `casos.json`: sin acento y con una sola forma para los
+   sinónimos («Quintus» y «Quinquies»). El comprobador usa la misma tabla.
+3. **«83 Quat».** Una frase de la Ley Federal de Armas de Fuego abrevia así «83 Quáter»;
+   se anota `83-quater`.
+4. **Transitorios de otros decretos.** Por la regla de ley por omisión, cinco citas quedan
+   con una ley que no es la suya (res4a-47, res4b-28 y res4b-36 hablan de otras leyes).
+   Igual que en `reservado3`, favorece un poco a la herramienta.
+5. **Reformas que aún no rigen.** Se buscaron en las leyes citadas los decretos con entrada
+   en vigor el 01-01-2027: LISR 22, 25 y 78 se anotan `reformado`. La fracción II del 25 no
+   cambió y queda `vigente`.
+
+Resultado de la anotación: 150 frases, 414 citas (190 en el grupo A y 224 en el B).
