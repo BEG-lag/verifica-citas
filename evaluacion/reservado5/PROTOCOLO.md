@@ -45,3 +45,19 @@ se corre verifica-citas para decidir una anotación. Los estados los pone
 3. **Frases sin ningún error**, para que una frase con cien citas no decida el resultado.
 4. Además del intervalo de Wilson, uno que remuestrea frases completas: es el que vale
    cuando varias citas vienen de la misma frase.
+
+## Precisiones (escritas al anotar, antes de medir)
+
+1. **Acuerdo.** Opus y Sonnet coincidieron en las 322 citas. Son modelos distintos, pero de
+   la misma empresa: pueden compartir errores, y no equivale al acuerdo de dos personas.
+   Se releyeron 24 frases, sin cambios.
+2. **Nombres de leyes y decretos.** Los artículos que aparecen dentro del nombre de una ley
+   («Reglamentaria de la fracción XXI del artículo 73…») se anotan como cita.
+3. **«La Ley Reglamentaria»** en sentencias de acción de inconstitucionalidad es
+   `lrfiyii_art105`; «el citado artículo 302» de res5-094 es de la Ley del Seguro Social,
+   por el párrafo anterior del archivo.
+4. **Sufijos** sin acento, como en `reservado4`.
+5. **Reformas que aún no rigen.** Aduanera, Derechos, LISR y LFT tienen disposiciones que
+   entran en vigor el 01-01-2027; ninguna toca los artículos citados.
+
+Resultado: 150 frases, 322 citas; 145 frases tienen al menos una. La frase más larga trae 49.
