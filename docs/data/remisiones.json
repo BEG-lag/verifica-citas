@@ -1,8 +1,8 @@
 {
- "fecha": "2026-12-17",
+ "fecha": "2026-12-18",
  "leyes_mx": {
-  "commit": "bfd066f28661d760d02c5978df4606e132f3024a",
-  "fecha": "2026-12-17"
+  "commit": "2a378a8d541cd45a9461be4ea7fea8f309f14052",
+  "fecha": "2026-12-18"
  },
  "total": 17,
  "articulos": 15,
@@ -44,7 +44,7 @@
    "fragmento": "artículos 41, fracciones I y III, 78, 79 y 81, fracciones I, II y VI de este Código",
    "contexto": "…fiscales dentro de un plazo de seis días siguientes a aquél en que haya surtido efectos la notificación de las resoluciones a que se refieren los artículos 41, fracciones I y III, 78, 79 y 81, fracciones I, II y VI de este Código, así como en los casos en que la autoridad fiscal determine…",
    "estado": "no_existe",
-   "motivo": "El artículo 41 del CFF no tiene fracción III el 17-12-2026 (tiene fracciones I a II).",
+   "motivo": "El artículo 41 del CFF no tiene fracción III el 18-12-2026 (tiene fracciones I a II).",
    "derogado_desde": null,
    "rota_desde": null,
    "enlace": "https://github.com/BEG-lag/leyes-mx/blob/92e85cca4ce0d48126f5ef07c9fec3e058a67521/leyes/cff.md#artículo-41",
@@ -82,7 +82,7 @@
    "fragmento": "artículos 32, fracción V, 32-B Bis, 32-B Ter, 32-B Quáter y 32-B Quinquies de este Código",
    "contexto": "…proporcionen los datos, otros documentos o informes que se les requieran, a efecto de llevar a cabo su revisión para verificar el cumplimiento de los artículos 32, fracción V, 32-B Bis, 32-B Ter, 32-B Quáter y 32-B Quinquies de este Código. El ejercicio de la facultad a que se refiere esta fracción…",
    "estado": "no_existe",
-   "motivo": "El artículo 32 del CFF no tiene fracción V el 17-12-2026 (tiene fracciones I a IV).",
+   "motivo": "El artículo 32 del CFF no tiene fracción V el 18-12-2026 (tiene fracciones I a IV).",
    "derogado_desde": null,
    "rota_desde": null,
    "enlace": "https://github.com/BEG-lag/leyes-mx/blob/92e85cca4ce0d48126f5ef07c9fec3e058a67521/leyes/cff.md#artículo-32",
@@ -405,7 +405,7 @@
    "fragmento": "la fracción I del artículo 90 de esta Ley",
    "contexto": "…existir un acuerdo entre las partes, transcurridos treinta días naturales, contados a partir de la fecha de recepción del escrito referido en la fracción I del artículo 90 de esta Ley, la Empresa Pública del Estado o el interesado puede: I. Promover…",
    "estado": "no_existe",
-   "motivo": "El artículo 90 de la LSE no tiene fracción I el 17-12-2026 (no está dividido en fracciones).",
+   "motivo": "El artículo 90 de la LSE no tiene fracción I el 18-12-2026 (no está dividido en fracciones).",
    "derogado_desde": null,
    "rota_desde": null,
    "enlace": "https://github.com/BEG-lag/leyes-mx/blob/1009a02cc0e34a283c79bc73285713c03d974b5e/leyes/lse.md#artículo-90",

@@ -132,6 +132,23 @@ class Articulo:
     texto: str  # cuerpo sin el encabezado
 
 
+# «lV.» por «IV.»: L minúscula tecleada como número romano en el .doc de la Cámara. leyes-mx
+# la corrige en el texto vigente (misma regla que su parse.py); las versiones anteriores la
+# conservan, y sin esto el artículo 539 de la LFT parecería reformado.
+_ERRATA_ROMANO = re.compile(
+    r"^(?=[IVXLl]*l)(?=[IVXLl]*[IVX])([IVXLl]{1,7})(?=\s*(?:\.|[-–]|\)))", re.MULTILINE
+)
+_ROMANO = re.compile(r"^(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})$")
+
+
+def corregir_romanos(texto: str) -> str:
+    def corregir(m: re.Match) -> str:
+        corregido = m[1].replace("l", "I")
+        return corregido if _ROMANO.match(corregido) else m[1]
+
+    return _ERRATA_ROMANO.sub(corregir, texto)
+
+
 def articulos_de_ley(texto: str) -> tuple[dict, list[Articulo]]:
     """Artículos del cuerpo de la ley (sin transitorios), en orden."""
     front, lineas, inicio = separar_front_matter(texto)
@@ -161,7 +178,7 @@ def articulos_de_ley(texto: str) -> tuple[dict, list[Articulo]]:
             if SECCION_TRANSITORIA.match(ln.strip()):
                 bloque = bloque[:k]
                 break
-        cuerpo_txt = "\n".join(bloque).strip()
+        cuerpo_txt = corregir_romanos("\n".join(bloque).strip())
         claves = [etiqueta.clave]
         if etiqueta.ultimo and not etiqueta.sufijo and etiqueta.ultimo - etiqueta.numero < 50:
             # "Artículos 133 a 135. (Se derogan)": cada número del rango.
