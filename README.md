@@ -107,13 +107,13 @@ uvx --from git+https://github.com/BEG-lag/verifica-citas verifica-citas revisar 
 ```console
 $ verifica-citas revisar escrito.md --fecha 2025-06-01
 escrito.md:1:23  OK     art. 14 · CPEUM
-    Existe y vigente. Existe el 01-06-2025 (versión DOF 15-04-2025) y su texto no ha cambiado hasta la versión vigente (DOF 07-10-2026).
+    Existe y vigente. Existe el 01-06-2025 (versión DOF 15-04-2025) y su texto no ha cambiado hasta la versión más reciente (DOF 07-10-2026).
 escrito.md:1:23  OK     art. 16 · CPEUM
-    Existe y vigente. Existe el 01-06-2025 (versión DOF 15-04-2025) y su texto no ha cambiado hasta la versión vigente (DOF 07-10-2026).
+    Existe y vigente. Existe el 01-06-2025 (versión DOF 15-04-2025) y su texto no ha cambiado hasta la versión más reciente (DOF 07-10-2026).
 escrito.md:1:71  OK     art. 17-A · CFF
-    Existe y vigente. Existe el 01-06-2025 (versión DOF 29-12-2023) y su texto no ha cambiado hasta la versión vigente (DOF 09-04-2026).
+    Existe y vigente. Existe el 01-06-2025 (versión DOF 29-12-2023) y su texto no ha cambiado hasta la versión más reciente (DOF 09-04-2026).
 escrito.md:1:176  DER    art. 15-A · LFT
-    Derogado. El artículo 15-A de la LFT está derogado (dice «Se deroga») desde la versión DOF 31-07-2021.
+    Derogado. El artículo 15-A de la LFT está derogado (dice «Se deroga») desde el DOF 23-04-2021.
 escrito.md:3:23  REF    art. 123, apartado A, fr. IV · CPEUM
     Reformado después de la fecha. Vigente el 01-06-2025, pero la fracción IV cambió en la versión DOF 03-03-2026.
 escrito.md:3:113  NOEX   art. 1011 · LFT
@@ -164,35 +164,37 @@ with a fixed seed. CI recomputes these numbers on every push and fails if this t
 <!-- evaluacion:inicio -->
 | Set | Cases | Expected citations | Detected | Right law and status |
 | --- | ---: | ---: | ---: | ---: |
-| Real: sentences from federal laws that cite another law | 32 | 54 | 54 (100.0%) | 54 (100.0%) |
+| Real: sentences from federal laws that cite another law | 34 | 57 | 57 (100.0%) | 57 (100.0%) |
 | Drafted: brief, opinion and contract style, with dates | 34 | 57 | 55 (96.5%) | 55 (96.5%) |
 | Held out 1: random sentences, used later to fix bugs | 24 | 41 | 38 (92.7%) | 35 (85.4%) |
 | Held out 2: random sentences, measured blind once | 20 | 27 | 21 (77.8%) | 20 (74.1%) |
-| Held out 3: random sentences, measured blind once, then used to fix bugs | 75 | 165 | 165 (100.0%) | 164 (99.4%) |
+| Held out 3: random sentences, measured blind once, then used to fix bugs | 75 | 165 | 165 (100.0%) | 165 (100.0%) |
 | Negative: numbers and contract clauses, no citations | 3 | 0 | 0 (n/a) | 0 (n/a) |
 
-**Overall, 188 cases and 344 citations:** detection (recall) **96.8%**, precision **98.5%**, right law and status **95.3%** of all expected citations. Of the 25 citations that are wrong (repealed, amended after the date or nonexistent), **100.0%** are flagged with the right status; false alarms on correct citations: **0.4%** (1 of 269).
+**Overall, 190 cases and 347 citations:** detection (recall) **96.8%**, precision **98.5%**, right law and status **95.7%** of all expected citations. Of the 31 citations that are wrong (repealed, amended after the date or nonexistent), **100.0%** are flagged with the right status; false alarms on correct citations: **0.0%** (0 of 266).
 
 **Blind measurement.** The second held-out set was drawn at random after the last change to the extractor and measured once without touching the code: 21 of 27 citations detected (77.8%) and 19 with the right law and status (70.4%), with one false alarm (an *apartado* inside a *fracción*, CFF art. 28, fr. I, apartado B) that was fixed afterwards. Most misses come from lists whose law is only named in a heading outside the sentence.
 
-**Third blind measurement (the reference figure).** 75 random sentences and 165 citations, with the protocol, seed and frozen commits written down before seeing the sentences ([`evaluacion/reservado3/PROTOCOLO.md`](evaluacion/reservado3/PROTOCOLO.md)), annotated by hand before running the tool and measured once: **139 of 165 detected (84.2%, 95% CI 77.9 to 89.0)**, precision 95.9%, and **130 with the right law and status (78.8%, 95% CI 71.9 to 84.3)**. After measuring, two annotation errors were found, both in favor of the tool (two CPF articles that read «Derogado.»); with them fixed, 132 (80.0%). The official figure is the measured one. Misses: lists separated by semicolons in amending decrees, letter ranges («87-B a 87-Ñ»), «381 con las fracciones XI a XV», citations to «el presente Decreto» or to another law named only at the end of a list, and decree article labels («ARTICULO 2o.-») taken as citations. They were fixed after measuring; the table row shows the current code, the blind figure stays as measured.
+**Third blind measurement (the reference figure).** 75 random sentences and 165 citations, with the protocol, seed and frozen commits written down before seeing the sentences ([`evaluacion/reservado3/PROTOCOLO.md`](evaluacion/reservado3/PROTOCOLO.md)), annotated by hand before running the tool and measured once: **139 of 165 detected (84.2%, 95% CI 77.9 to 89.0)**, precision 95.9%, and **130 with the right law and status (78.8%, 95% CI 71.9 to 84.3)**. After measuring, five annotation errors were found: two CPF articles that read «Derogado.» (the tool was right) and three LISR articles whose amendment was published but not yet in force (the tool was wrong too); with them fixed, 129 (78.2%). The official figure is the measured one. Misses: lists separated by semicolons in amending decrees, letter ranges («87-B a 87-Ñ»), «381 con las fracciones XI a XV», citations to «el presente Decreto» or to another law named only at the end of a list, and decree article labels («ARTICULO 2o.-») taken as citations. They were fixed after measuring; the table row shows the current code, the blind figure stays as measured.
 <!-- evaluacion:fin -->
 
 Details and method on the [accuracy page](https://beg-lag.github.io/verifica-citas/exactitud.html) (Spanish).
 
 ## Broken cross-references in federal law
 
-Running the linter over every article in force of the 36 laws finds
-**[23 broken cross-references](https://beg-lag.github.io/verifica-citas/remisiones.html)** in
-8 laws: articles that cite, by name of the law, an article, *fracción* or *inciso* that is
-repealed or does not exist today ([Markdown](informes/remisiones-rotas.md),
-[JSON](docs/data/remisiones.json)). For example, the *Código Fiscal de la Federación* still cites
-articles 59, 63, 66 and 68 of the *Ley del Impuesto sobre la Renta* (the optional regime for
-groups of companies, repealed on 13-11-2026) and article 84 (repealed in 2020); in four cases the
-citing article was written or amended *after* its target was repealed. Each one was checked
-against the source text. Citations whose law is only implied (61) are left out to avoid false
-positives. The report says what cites what and what the target says today; what such a
-reference means is a question of interpretation, not something this tool answers.
+Running the linter over every article of the 36 laws finds this
+([Markdown](informes/remisiones-rotas.md), [JSON](docs/data/remisiones.json)):
+
+<!-- remisiones:inicio -->
+**[15 articles in force, in 7 laws](https://beg-lag.github.io/verifica-citas/remisiones.html)** cite, by name of the law, an article, *fracción* or *inciso* that is repealed or does not exist today (17 references). Another 4 will break when amendments already published enter into force.
+<!-- remisiones:fin -->
+
+For example, article 23 of the *Código Civil Federal* has cited article 435 since 27-03-2020, after it
+was repealed on 03-06-2019; and article 1004-B of the *Ley Federal del Trabajo* fines breaches of
+article 15-B, repealed in 2021. Each one was read against the Chamber of Deputies' current text on
+18-12-2026. Citations whose law is only implied are left out to avoid false positives. The report
+says what cites what and what the target says today; what such a reference means is a question of
+interpretation, not something this tool answers.
 `scripts/remisiones_rotas.py` regenerates it, and the weekly workflow keeps it current.
 
 The same suite runs against the browser implementation, which must return exactly the same
@@ -238,8 +240,9 @@ flowchart LR
   Archive kept copies. No regulations, NOMs, state laws or tax laws such as the LIVA or the LSS:
   those citations are reported as *ley no cubierta*, never as valid. Tesis are recognized and
   linked to the SJF, but their content is not checked (see *SJF case law*).
-- **Dates are DOF publication dates**, not entry into force; *vacatio legis* and transitory
-  articles are not evaluated. Between two archived versions there may be reforms without their
+- **Dates are DOF publication dates.** When a decree defers its entry into force to a fixed date («el
+  1 de enero de 2027»), the previous text is used until that day. Periods in days and exceptions in
+  the transitory articles are not computed. Between two archived versions there may be reforms without their
   own copy; the tool says so.
 - **Paragraphs are not checked separately**; *fracciones*, *incisos* and *apartados* are.
 - **Word comments** are anchored in the body of the document; citations in footnotes are listed

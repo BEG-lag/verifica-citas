@@ -79,13 +79,13 @@ Se entiende por relación de trabajo...
 )
 
 
-def _commit(repo: Path, texto: str, fecha: str) -> None:
+def _commit(repo: Path, texto: str, fecha: str, autor: str = "Diario Oficial") -> None:
     (repo / "leyes" / "lft.md").write_text(texto, encoding="utf-8")
     env = {
         **os.environ,
         "GIT_AUTHOR_DATE": f"{fecha}T12:00:00-06:00",
         "GIT_COMMITTER_DATE": f"{fecha}T12:00:00-06:00",
-        "GIT_AUTHOR_NAME": "Diario Oficial",
+        "GIT_AUTHOR_NAME": autor,
         "GIT_AUTHOR_EMAIL": "dof@example.com",
         "GIT_COMMITTER_NAME": "Diario Oficial",
         "GIT_COMMITTER_EMAIL": "dof@example.com",
@@ -181,3 +181,113 @@ def test_fraccion_derogada_con_punto_y_guion():
     assert esta_derogado("XIII.- (Se deroga)")
     assert esta_derogado("VI.- (Se deroga)")
     assert not esta_derogado("XIV.- Cuando se trate de expedientes")
+
+
+# ------------------------------------------------- entrada en vigor y correcciones
+
+DECRETO = """## TRANSITORIOS
+
+**Único.** Vigencia.
+
+## ARTÍCULOS TRANSITORIOS DE DECRETOS DE REFORMA
+
+### DECRETO por el que se derogan diversas disposiciones.
+
+*Publicado en el Diario Oficial de la Federación el 13 de noviembre de 2026*
+
+**Único.** El presente Decreto entrará en vigor el 1 de enero de 2027{salvo}.
+"""
+W1 = FRONT + "##### Artículo 1o.\n\nLa ley rige.\n\n##### Artículo 59.\n\nEl grupo optará.\n\n"
+W1_CORREGIDA = W1.replace("La ley rige.", "La Ley rige.")
+W2 = (
+    FRONT
+    + "##### Artículo 1o.\n\nLa Ley rige.\n\n"
+    + "##### Artículo 59.\n\nDerogado.\n\n*Artículo derogado DOF 13-11-2026*\n\n"
+    + "##### Artículo 60.\n\nNuevo.\n\n"
+)
+
+
+def _indice(tmp_path, *commits, reformas=("2026-11-13",)) -> Datos:
+    repo = tmp_path / "leyes-mx"
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    (repo / "leyes").mkdir()
+    (repo / "data" / "reformas").mkdir(parents=True)
+    (repo / "catalog.yml").write_text("laws:\n  - {key: lft, slug: lft, group: general}\n")
+    decretos = {"decrees": [{"dof_date": d} for d in reformas]}
+    (repo / "data" / "reformas" / "lft.json").write_text(json.dumps(decretos))
+    for c in commits:
+        _commit(repo, *c)
+    construir(repo, tmp_path / "datos")
+    return Datos(tmp_path / "datos")
+
+
+def test_reforma_publicada_que_no_esta_en_vigor(tmp_path):
+    d = _indice(tmp_path, (W1, "2020-01-01"), (W2 + DECRETO.format(salvo=""), "2026-11-13"))
+    assert d.ley("lft")["versiones"][1]["vigor"] == "2027-01-01"
+    r = _estado(d, "artículo 59 de la LFT", "2026-12-18")
+    assert r.estado == "reformado"
+    assert "DOF 13-11-2026 (en vigor desde el 01-01-2027)" in r.motivo
+    assert r.texto_fecha == "El grupo optará." and r.avisos == []
+    r = _estado(d, "artículo 60 de la LFT", "2026-12-18")
+    assert r.estado == "no_existe" and "en vigor desde el 01-01-2027" in r.motivo
+    r = _estado(d, "artículo 59 de la LFT", "2027-01-01")
+    assert (r.estado, r.derogado_desde) == ("derogado", "2026-11-13")
+
+
+def test_entrada_en_vigor_con_excepciones_avisa(tmp_path):
+    con = DECRETO.format(salvo=", salvo lo dispuesto en el artículo 60")
+    d = _indice(tmp_path, (W1, "2020-01-01"), (W2 + con, "2026-11-13"))
+    r = _estado(d, "artículo 59 de la LFT", "2026-12-18")
+    assert r.estado == "reformado" and any("excepciones" in a for a in r.avisos)
+    assert _estado(d, "artículo 59 de la LFT", "2027-01-02").avisos == []
+
+
+def test_version_con_varios_decretos_no_se_difiere_completa(tmp_path):
+    d = _indice(
+        tmp_path,
+        (W1, "2020-01-01"),
+        (W2 + DECRETO.format(salvo=""), "2026-11-13"),
+        reformas=("2024-05-05", "2026-11-13"),
+    )
+    v = d.ley("lft")["versiones"][1]
+    assert "vigor" not in v and v["diferidos"] == [{"dof": "2026-11-13", "vigor": "2027-01-01"}]
+    r = _estado(d, "artículo 59 de la LFT", "2026-12-18")
+    assert r.estado == "derogado" and any("no estaban en vigor" in a for a in r.avisos)
+
+
+def test_una_correccion_de_la_copia_no_es_una_version(tmp_path):
+    d = _indice(tmp_path, (W1, "2020-01-01"), (W1_CORREGIDA, "2026-12-17", "Benjamín Esponda"))
+    assert [v["dof"] for v in d.ley("lft")["versiones"]] == ["2020-01-01"]
+    r = _estado(d, "artículo 1o. de la LFT", "2026-12-18")
+    assert r.estado == "vigente" and r.texto_vigente == "La Ley rige."
+
+
+def test_la_fecha_de_derogacion_es_la_del_decreto(datos):
+    r = _estado(datos, "artículo 15-A de la LFT")
+    assert r.derogado_desde == "2021-04-23" and r.derogado_version == "2021-07-31"
+    assert "desde el DOF 23-04-2021" in r.motivo
+
+
+def test_transitorio_pegado_al_ultimo_articulo():
+    from verifica_citas.articulos import articulos_de_ley
+
+    texto = (
+        "##### Artículo 64.\n\nPagará el impuesto.\n\nARTÍCULO SEGUNDO. Se establecen las siguientes "
+        "disposiciones transitorias de la Ley de Ingresos sobre Hidrocarburos:\n\nI. Vigencia.\n"
+    )
+    [a] = articulos_de_ley(texto)[1]
+    assert a.texto == "Pagará el impuesto."
+
+
+def test_remisiones_publicadas_coinciden_con_la_revision():
+    raiz = Path(__file__).resolve().parents[1]
+    d = json.loads((raiz / "docs" / "data" / "remisiones.json").read_text("utf-8"))
+    actuales = [r for r in d["remisiones"] if not r["rota_desde"]]
+    assert d["total"] == len(actuales)
+    assert d["articulos"] == len({(r["ley"], r["articulo"]) for r in actuales})
+    assert all(r["ley"] != "lih" for r in d["remisiones"])
+    for nombre in ("README.md", "README.es.md"):
+        bloque = (raiz / nombre).read_text("utf-8").split("<!-- remisiones:inicio -->")[1]
+        assert (
+            bloque.split("<!-- remisiones:fin -->")[0].strip().startswith(f"**[{d['articulos']} ")
+        )

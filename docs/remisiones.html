@@ -27,16 +27,18 @@
     <label>Ley que remite
       <select id="filtro-ley"><option value="">Todas</option></select>
     </label>
-    <label class="casilla"><input type="checkbox" id="solo-posteriores"> Sólo las escritas o reformadas después de la derogación (⚠)</label>
+    <label class="casilla"><input type="checkbox" id="solo-posteriores"> Sólo las escritas después de la derogación (⚠)</label>
   </div>
   <p id="cuenta" class="nota"></p>
   <ol id="remisiones" class="lista"></ol>
   <section class="ayuda">
     <h2>Cómo se hizo</h2>
     <ul>
-      <li>Se revisó el cuerpo de cada artículo no derogado en la versión más reciente de las 36 leyes de <a href="https://github.com/BEG-lag/leyes-mx">leyes-mx</a> con el mismo extractor del <a href="./">linter</a>.</li>
+      <li>Se revisó el cuerpo de cada artículo no derogado en la versión que hoy rige de las 36 leyes de <a href="https://github.com/BEG-lag/leyes-mx">leyes-mx</a> con el mismo extractor del <a href="./">linter</a>.</li>
       <li>Sólo cuentan las citas que dicen su ley en la propia frase («de esta Ley», «del Código Fiscal de la Federación»). Las que no la dicen suelen ser listas cuya ley está en un encabezado y darían falsos positivos; quedan fuera, igual que una fracción derogada que sólo cae dentro de un rango («fracciones I a V»).</li>
-      <li>Cada remisión se revisó contra el texto fuente. «Texto desde» es la versión del archivo desde la que el artículo que remite tiene su redacción actual; las fechas son de versiones del archivo, que pueden agrupar varios decretos.</li>
+      <li>El 18-12-2026 se leyó cada remisión contra el texto vigente de la Cámara de Diputados. «Contiene esta remisión desde» es la versión del archivo en la que aparece con esas palabras, y puede agrupar varios decretos; la fecha de derogación es la del decreto.</li>
+      <li>Una reforma publicada que todavía no entra en vigor no cuenta: lo que romperá aparece con su fecha.</li>
+      <li><b>Corrección del 18-12-2026.</b> Esta página decía 23. Cuatro remisiones del CFF a la LISR se contaron antes de tiempo (la derogación entra en vigor el 01-01-2027) y dos eran de un transitorio que el archivo había pegado al artículo 64 de la LIH.</li>
       <li>Se regenera con <code>scripts/remisiones_rotas.py</code>; también hay versión en <a href="https://github.com/BEG-lag/verifica-citas/blob/main/informes/remisiones-rotas.md">Markdown</a> y <a href="data/remisiones.json">JSON</a>.</li>
     </ul>
   </section>

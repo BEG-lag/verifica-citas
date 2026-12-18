@@ -75,6 +75,12 @@ export function estaDerogado(texto) {
   return t.startsWith("se deroga") || t.startsWith("derogad");
 }
 
+// Fecha del decreto que derogó, según la nota de la Cámara («Derogado DOF 01-05-2019»).
+function derogadoDof(texto) {
+  const fechas = [...texto.matchAll(/derogad[oa]s?\s+DOF\s+(\d{2})-(\d{2})-(\d{4})/giu)].map((m) => `${m[3]}-${m[2]}-${m[1]}`);
+  return fechas.length ? fechas.sort()[fechas.length - 1] : null;
+}
+
 const FRACCION = /^([IVXLC]+)(\s+(?:[Bb]is|BIS|[Tt]er|TER|[Qq]u[aá]ter|QU[AÁ]TER))?\s*\.(?:-)?\s*(.*)$/;
 const INCISO = /^(?:[IVXLC]+\.\s+)?([a-zñ])[.)](?:\.?-)?\s+(.*)$/;
 const APARTADO = /^([A-Z])[.)]\s+(.*)$/;
@@ -776,6 +782,14 @@ function rangoFracciones(texto) {
 }
 
 // datos: { ley(slug) -> índice ya cargado }
+// Índice de la versión que regía en `fecha`: cuenta la entrada en vigor cuando los
+// transitorios la difieren a una fecha fija.
+export function versionEn(versiones, fecha) {
+  let vi = 0;
+  versiones.forEach((v, i) => { if (v.dof <= fecha && (v.vigor ?? "") <= fecha) vi = i; });
+  return vi;
+}
+
 export function verificar(cita, datos, fecha) {
   const r = verificarSinLimpiar(cita, datos, fecha);
   // El aviso de reformas sin versión propia sobra si versiones posteriores ya
@@ -788,7 +802,7 @@ export function verificar(cita, datos, fecha) {
 
 function verificarSinLimpiar(cita, datos, fecha) {
   const f = cita.fecha || fecha || hoyMx();
-  const r = { cita, estado: "no_cubierta", motivo: "", avisos: [], fecha: f, versionFecha: null, versionVigente: null, textoFecha: null, textoVigente: null, etiquetaLey: null, enlace: null, sugerencias: [] };
+  const r = { cita, estado: "no_cubierta", motivo: "", avisos: [], fecha: f, versionFecha: null, versionVigente: null, vigorVigente: null, derogadoDesde: null, derogadoVersion: null, textoFecha: null, textoVigente: null, etiquetaLey: null, enlace: null, sugerencias: [] };
   const tipo = cita.ley.tipo;
   if (tipo === "sin_ley") { r.estado = "sin_ley"; r.motivo = cita.ley.motivo; return r; }
   if (tipo === "fuera") {
@@ -804,6 +818,17 @@ function verificarSinLimpiar(cita, datos, fecha) {
   const versiones = ley.versiones.map((v) => v.dof);
   const ultima = versiones.length - 1;
   r.versionVigente = versiones[ultima];
+  if ((ley.versiones[ultima].vigor ?? "") > hoyMx()) r.vigorVigente = ley.versiones[ultima].vigor;
+  const vdof = (i) => dof(versiones[i]) + (ley.versiones[i].vigor ? ` (en vigor desde el ${dof(ley.versiones[i].vigor)})` : "");
+  // Fecha del decreto, si la nota de la Cámara la da y cae en esa versión.
+  const desdeCuando = (i, derogado) => {
+    let real = derogadoDof(derogado);
+    if (real && (real > versiones[i] || (i > 0 && real <= versiones[i - 1]))) real = null;
+    r.derogadoVersion = versiones[i];
+    r.derogadoDesde = real || (i > 0 ? versiones[i] : null);
+    if (real && real !== versiones[i]) return `el DOF ${dof(real)}`;
+    return (real ? "el DOF " : "la versión DOF ") + vdof(i);
+  };
   const abrev = ley.abreviatura;
   const masculino = ley.titulo.startsWith("Código");
   const deLey = (masculino ? "del " : "de la ") + abrev;
@@ -818,14 +843,20 @@ function verificarSinLimpiar(cita, datos, fecha) {
     if (cita.ley.ley.antes) r.motivo += " " + cita.ley.ley.antes;
     return r;
   }
-  let vi = 0;
-  versiones.forEach((d, i) => { if (d <= f) vi = i; });
+  let publicada = 0;
+  versiones.forEach((d, i) => { if (d <= f) publicada = i; });
+  const vi = versionEn(ley.versiones, f);
   r.versionFecha = versiones[vi];
-  const pendientes = ley.decretos.filter((d) => versiones[vi] < d && d <= f);
+  const diferidos = ley.versiones.slice(0, vi + 1)
+    .flatMap((v) => [...(v.diferidos ?? []), ...(v.vigor ? [v] : [])])
+    .filter((d) => d.vigor > f);
+  if (diferidos.length) r.avisos.push(`El texto usado ya incluye reformas que el ${dof(f)} no estaban en vigor: ${diferidos.map((d) => `DOF ${dof(d.dof)} (en vigor desde el ${dof(d.vigor)})`).join(", ")}.`);
+  if (ley.versiones.slice(vi + 1, publicada + 1).some((v) => v.excepciones)) r.avisos.push(`La reforma publicada en el DOF ${dof(versiones[publicada])} difiere su entrada en vigor con excepciones; revisa sus transitorios.`);
+  const pendientes = ley.decretos.filter((d) => versiones[publicada] < d && d <= f);
   if (pendientes.length) {
     const lista = pendientes.map(dof).join(", ");
-    if (vi === ultima) r.avisos.push(`Hay reformas publicadas después de la versión más reciente del archivo (DOF ${dof(versiones[ultima])}) que aún no están consolidadas: DOF ${lista}. El texto mostrado no las refleja.`);
-    else r.avisos.push(`Entre la versión DOF ${dof(versiones[vi])} y el ${dof(f)} se publicaron reformas sin versión propia en el archivo (DOF ${lista}). El texto en la fecha puede no reflejarlas.`);
+    if (publicada === ultima) r.avisos.push(`Hay reformas publicadas después de la versión más reciente del archivo (DOF ${dof(versiones[ultima])}) que aún no están consolidadas: DOF ${lista}. El texto mostrado no las refleja.`);
+    else r.avisos.push(`Entre la versión DOF ${dof(versiones[publicada])} y el ${dof(f)} se publicaron reformas sin versión propia en el archivo (DOF ${lista}). El texto en la fecha puede no reflejarlas.`);
   }
   if (cita.fecha) r.avisos.push(`Se verificó al ${dof(f)} porque la cita indica la ley vigente en esa fecha, no en la fecha del documento.`);
   if (cita.parrafo) r.avisos.push(`El ${cita.parrafo} no se verifica por separado; revisa el texto.`);
@@ -851,7 +882,7 @@ function verificarSinLimpiar(cita, datos, fecha) {
     const despues = art.t.filter(([d]) => d > vi).map(([d]) => d);
     if (despues.length) {
       r.estado = "no_existe";
-      r.motivo = `El ${dof(f)} ${laLey} no tenía artículo ${cita.etiqueta}: aparece a partir de la versión DOF ${dof(versiones[despues[0]])}.`;
+      r.motivo = `El ${dof(f)} ${laLey} no tenía artículo ${cita.etiqueta}: aparece a partir de la versión DOF ${vdof(despues[0])}.`;
     } else {
       const finT = Math.max(...art.t.map(([, h]) => h));
       r.estado = "derogado";
@@ -869,9 +900,10 @@ function verificarSinLimpiar(cita, datos, fecha) {
       desde--;
     }
     r.estado = "derogado";
+    const cuando = desdeCuando(desde, ley.textos[textoEn(art, desde)]);
     r.motivo = desde === 0
       ? `El artículo ${cita.etiqueta} ${deLey} ya aparecía derogado en la versión más antigua del archivo (DOF ${dof(versiones[0])}).`
-      : `El artículo ${cita.etiqueta} ${deLey} está derogado (dice «Se deroga») desde la versión DOF ${dof(versiones[desde])}.`;
+      : `El artículo ${cita.etiqueta} ${deLey} está derogado (dice «Se deroga») desde ${cuando}.`;
     return r;
   }
   const [unidad, falta] = unidadDe(texto, cita);
@@ -896,9 +928,10 @@ function verificarSinLimpiar(cita, datos, fecha) {
     r.estado = "derogado";
     const genero = cita.inciso && !cita.fraccion ? "derogado" : "derogada";
     const Que = que(cita)[0].toUpperCase() + que(cita).slice(1);
+    const cuando = desdeCuando(desde, unidadDe(ley.textos[textoEn(art, desde)], cita)[0]);
     r.motivo = desde === 0
       ? `${Que} del artículo ${cita.etiqueta} ${deLey} ya aparecía ${genero} en la versión más antigua del archivo (DOF ${dof(versiones[0])}).`
-      : `${Que} del artículo ${cita.etiqueta} ${deLey} está ${genero} desde la versión DOF ${dof(versiones[desde])}.`;
+      : `${Que} del artículo ${cita.etiqueta} ${deLey} está ${genero} desde ${cuando}.`;
     return r;
   }
   const base = quitarNotas(unidad);
@@ -907,25 +940,25 @@ function verificarSinLimpiar(cita, datos, fecha) {
     const [nueva] = unidadDe(ley.textos[tj], cita);
     if (nueva === null || estaDerogado(nueva) || estaDerogado(ley.textos[tj])) {
       r.estado = "reformado";
-      r.motivo = `Vigente el ${dof(f)}, pero ${que(cita)} se derogó o dejó de aparecer en la versión DOF ${dof(versiones[desde])}.`;
+      r.motivo = `Vigente el ${dof(f)}, pero ${que(cita)} se derogó o dejó de aparecer en la versión DOF ${vdof(desde)}.`;
       return r;
     }
     if (quitarNotas(nueva) !== base) {
       r.estado = "reformado";
-      r.motivo = `Vigente el ${dof(f)}, pero ${que(cita)} cambió en la versión DOF ${dof(versiones[desde])}.`;
+      r.motivo = `Vigente el ${dof(f)}, pero ${que(cita)} cambió en la versión DOF ${vdof(desde)}.`;
       return r;
     }
   }
   const ultimoTramo = Math.max(...art.t.map(([, h]) => h));
   if (ultimoTramo < ultima) {
     r.estado = "reformado";
-    r.motivo = `Vigente el ${dof(f)}, pero el artículo dejó de aparecer en la versión DOF ${dof(versiones[ultimoTramo + 1])}.`;
+    r.motivo = `Vigente el ${dof(f)}, pero el artículo dejó de aparecer en la versión DOF ${vdof(ultimoTramo + 1)}.`;
     return r;
   }
   r.estado = "vigente";
   r.motivo = vi === ultima
     ? `Existe en la versión vigente del archivo (DOF ${dof(versiones[ultima])}).`
-    : `Existe el ${dof(f)} (versión DOF ${dof(versiones[vi])}) y su texto no ha cambiado hasta la versión vigente (DOF ${dof(versiones[ultima])}).`;
+    : `Existe el ${dof(f)} (versión DOF ${dof(versiones[vi])}) y su texto no ha cambiado hasta la versión más reciente (DOF ${dof(versiones[ultima])}).`;
   return r;
 }
 

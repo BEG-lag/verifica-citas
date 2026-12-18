@@ -107,13 +107,13 @@ uvx --from git+https://github.com/BEG-lag/verifica-citas verifica-citas revisar 
 ```console
 $ verifica-citas revisar escrito.md --fecha 2025-06-01
 escrito.md:1:23  OK     art. 14 · CPEUM
-    Existe y vigente. Existe el 01-06-2025 (versión DOF 15-04-2025) y su texto no ha cambiado hasta la versión vigente (DOF 07-10-2026).
+    Existe y vigente. Existe el 01-06-2025 (versión DOF 15-04-2025) y su texto no ha cambiado hasta la versión más reciente (DOF 07-10-2026).
 escrito.md:1:23  OK     art. 16 · CPEUM
-    Existe y vigente. Existe el 01-06-2025 (versión DOF 15-04-2025) y su texto no ha cambiado hasta la versión vigente (DOF 07-10-2026).
+    Existe y vigente. Existe el 01-06-2025 (versión DOF 15-04-2025) y su texto no ha cambiado hasta la versión más reciente (DOF 07-10-2026).
 escrito.md:1:71  OK     art. 17-A · CFF
-    Existe y vigente. Existe el 01-06-2025 (versión DOF 29-12-2023) y su texto no ha cambiado hasta la versión vigente (DOF 09-04-2026).
+    Existe y vigente. Existe el 01-06-2025 (versión DOF 29-12-2023) y su texto no ha cambiado hasta la versión más reciente (DOF 09-04-2026).
 escrito.md:1:176  DER    art. 15-A · LFT
-    Derogado. El artículo 15-A de la LFT está derogado (dice «Se deroga») desde la versión DOF 31-07-2021.
+    Derogado. El artículo 15-A de la LFT está derogado (dice «Se deroga») desde el DOF 23-04-2021.
 escrito.md:3:23  REF    art. 123, apartado A, fr. IV · CPEUM
     Reformado después de la fecha. Vigente el 01-06-2025, pero la fracción IV cambió en la versión DOF 03-03-2026.
 escrito.md:3:113  NOEX   art. 1011 · LFT
@@ -165,35 +165,37 @@ El CI recalcula estas cifras en cada cambio y falla si esta tabla quedó vieja.
 <!-- evaluacion:inicio -->
 | Conjunto | Casos | Citas esperadas | Detectadas | Ley y estado correctos |
 | --- | ---: | ---: | ---: | ---: |
-| Reales: frases de leyes federales que citan otra ley | 32 | 54 | 54 (100.0%) | 54 (100.0%) |
+| Reales: frases de leyes federales que citan otra ley | 34 | 57 | 57 (100.0%) | 57 (100.0%) |
 | Redactados: estilo demanda, dictamen y contrato, con fechas | 34 | 57 | 55 (96.5%) | 55 (96.5%) |
 | Reservados 1: frases al azar, usadas después para corregir fallas | 24 | 41 | 38 (92.7%) | 35 (85.4%) |
 | Reservados 2: frases al azar, medidas a ciegas una vez | 20 | 27 | 21 (77.8%) | 20 (74.1%) |
-| Reservados 3: frases al azar, medidas a ciegas una vez y usadas después para corregir fallas | 75 | 165 | 165 (100.0%) | 164 (99.4%) |
+| Reservados 3: frases al azar, medidas a ciegas una vez y usadas después para corregir fallas | 75 | 165 | 165 (100.0%) | 165 (100.0%) |
 | Negativos: números y cláusulas, sin citas | 3 | 0 | 0 (n/a) | 0 (n/a) |
 
-**En total, 188 casos y 344 citas:** detección (recall) **96.8%**, precisión **98.5%**, ley y estado correctos en **95.3%** de las citas esperadas. De las 25 citas erróneas (derogadas, reformadas después de la fecha o inexistentes), **100.0%** se marcan con el estado correcto; falsas alarmas sobre citas correctas: **0.4%** (1 de 269).
+**En total, 190 casos y 347 citas:** detección (recall) **96.8%**, precisión **98.5%**, ley y estado correctos en **95.7%** de las citas esperadas. De las 31 citas erróneas (derogadas, reformadas después de la fecha o inexistentes), **100.0%** se marcan con el estado correcto; falsas alarmas sobre citas correctas: **0.0%** (0 de 266).
 
 **Medición a ciegas.** El segundo conjunto reservado se sacó al azar después del último cambio al extractor y se midió una sola vez sin tocar el código: 21 de 27 citas detectadas (77.8%) y 19 con ley y estado correctos (70.4%), con una falsa alarma (un apartado dentro de una fracción, CFF art. 28, fr. I, apartado B) que se corrigió después. La mayoría de las fallas son listas cuya ley sólo se nombra en un encabezado fuera de la frase.
 
-**Tercera medición a ciegas (la cifra de referencia).** 75 frases al azar y 165 citas, con el protocolo, la semilla y los commits congelados escritos antes de ver las frases ([`evaluacion/reservado3/PROTOCOLO.md`](evaluacion/reservado3/PROTOCOLO.md)), anotadas a mano antes de correr la herramienta y medidas una sola vez: **139 de 165 detectadas (84.2%, IC 95% 77.9 a 89.0)**, precisión 95.9%, y **130 con ley y estado correctos (78.8%, IC 95% 71.9 a 84.3)**. Después de medir aparecieron dos errores de anotación, ambos a favor de la herramienta (dos artículos del CPF que dicen «Derogado.»); corregidos, 132 (80.0%). La cifra oficial es la medida. Fallas: listas separadas por punto y coma en decretos de reforma, rangos con letra («87-B a 87-Ñ»), «381 con las fracciones XI a XV», citas a «el presente Decreto» o a otra ley que sólo se nombra al final de la lista, y rótulos de artículos de decretos («ARTICULO 2o.-») tomados como citas. Se corrigieron después de medir; la fila de la tabla muestra el código actual y la cifra a ciegas queda como se midió.
+**Tercera medición a ciegas (la cifra de referencia).** 75 frases al azar y 165 citas, con el protocolo, la semilla y los commits congelados escritos antes de ver las frases ([`evaluacion/reservado3/PROTOCOLO.md`](evaluacion/reservado3/PROTOCOLO.md)), anotadas a mano antes de correr la herramienta y medidas una sola vez: **139 de 165 detectadas (84.2%, IC 95% 77.9 a 89.0)**, precisión 95.9%, y **130 con ley y estado correctos (78.8%, IC 95% 71.9 a 84.3)**. Después de medir aparecieron cinco errores de anotación: dos artículos del CPF que dicen «Derogado.» (la herramienta tenía razón) y tres de la LISR cuya reforma ya se publicó pero no está en vigor (la herramienta también se equivocaba); corregidos, 129 (78.2%). La cifra oficial es la medida. Fallas: listas separadas por punto y coma en decretos de reforma, rangos con letra («87-B a 87-Ñ»), «381 con las fracciones XI a XV», citas a «el presente Decreto» o a otra ley que sólo se nombra al final de la lista, y rótulos de artículos de decretos («ARTICULO 2o.-») tomados como citas. Se corrigieron después de medir; la fila de la tabla muestra el código actual y la cifra a ciegas queda como se midió.
 <!-- evaluacion:fin -->
 
 Detalle y método en la [página de exactitud](https://beg-lag.github.io/verifica-citas/exactitud.html).
 
 ## Remisiones rotas en la ley federal
 
-Al correr el linter sobre cada artículo vigente de las 36 leyes aparecen
-**[23 remisiones rotas](https://beg-lag.github.io/verifica-citas/remisiones.html)** en 8 leyes:
-artículos que citan, con el nombre de la ley, un artículo, fracción o inciso que hoy está
-derogado o no existe ([Markdown](informes/remisiones-rotas.md),
-[JSON](docs/data/remisiones.json)). Por ejemplo, el *Código Fiscal de la Federación* todavía cita
-los artículos 59, 63, 66 y 68 de la *Ley del Impuesto sobre la Renta* (régimen opcional para
-grupos de sociedades, derogado el 13-11-2026) y el 84 (derogado en 2020); en cuatro casos el
-artículo que remite se escribió o se reformó *después* de que se derogara su destino. Cada una
-se revisó contra el texto fuente. Las citas cuya ley sólo se sobrentiende (61) quedan fuera para
-no dar falsos positivos. El reporte dice qué remite a qué y qué dice hoy el destino; qué alcance
-tiene esa remisión es cuestión de interpretación que esta herramienta no responde.
+Al correr el linter sobre cada artículo de las 36 leyes aparece esto
+([Markdown](informes/remisiones-rotas.md), [JSON](docs/data/remisiones.json)):
+
+<!-- remisiones:inicio -->
+**[15 artículos vigentes, en 7 leyes](https://beg-lag.github.io/verifica-citas/remisiones.html)** citan, con el nombre de la ley, un artículo, fracción o inciso que hoy está derogado o no existe (17 remisiones). Otras 4 se rompen cuando entren en vigor reformas ya publicadas.
+<!-- remisiones:fin -->
+
+Por ejemplo, el artículo 23 del *Código Civil Federal* remite, desde el 27-03-2020, al 435, derogado
+el 03-06-2019; y el 1004-B de la *Ley Federal del Trabajo* multa por incumplir el 15-B, derogado en
+2021. El 18-12-2026 se leyó cada una contra el texto vigente de la Cámara de Diputados. Las citas
+cuya ley sólo se sobrentiende quedan fuera para no dar falsos positivos. El reporte dice qué remite
+a qué y qué dice hoy el destino; qué alcance tiene esa remisión es cuestión de interpretación que
+esta herramienta no responde.
 `scripts/remisiones_rotas.py` lo regenera y el flujo semanal lo mantiene al día.
 
 El mismo conjunto corre contra la versión del navegador, que debe devolver exactamente las
@@ -241,8 +243,9 @@ flowchart LR
   Internet Archive guardó copias. No incluye reglamentos, NOM, leyes estatales, leyes fiscales
   como la LIVA o la LSS: esas citas salen como *ley no cubierta*, nunca como válidas. Las tesis se
   reconocen y se enlazan al SJF, pero no se verifica su contenido (ver *Tesis del SJF*).
-- **Las fechas son de publicación en el DOF**, no de entrada en vigor; la *vacatio legis* y los
-  transitorios no se evalúan. Entre dos versiones archivadas puede haber reformas sin copia
+- **Las fechas son de publicación en el DOF.** Si un decreto difiere su entrada en vigor a una fecha
+  fija («el 1 de enero de 2027»), hasta ese día se verifica contra el texto anterior. Los plazos en
+  días y las excepciones de los transitorios no se calculan. Entre dos versiones archivadas puede haber reformas sin copia
   propia; la herramienta lo avisa.
 - **Los párrafos no se verifican por separado**; las fracciones, incisos y apartados sí.
 - **Los comentarios de Word** se anclan en el cuerpo del documento; las citas en notas al pie se

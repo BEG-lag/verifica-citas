@@ -30,18 +30,18 @@
   <div class="cifra"><span class="valor">78.8%</span><span class="etiqueta">con ley y estado correctos</span><span class="detalle">130 de 165 · IC 95% 71.9 a 84.3</span></div>
   <div class="cifra"><span class="valor">65 de 73</span><span class="etiqueta">frases con todas sus citas bien</span><span class="detalle">las citas se concentran en pocas frases</span></div>
 </div>
-<p class="nota">Tercera medición a ciegas: 75 frases al azar y 165 citas, medidas una sola vez el 17-12-2026. Después de medir aparecieron dos errores de anotación, ambos a favor de la herramienta; corregidos, ley y estado correctos sube a 80.0% (132 de 165). La cifra oficial es la medida.</p>
+<p class="nota">Tercera medición a ciegas: 75 frases al azar y 165 citas, medidas una sola vez el 17-12-2026. Después de medir aparecieron cinco errores de anotación: corregirlos le suma dos aciertos a la herramienta y le quita tres, y ley y estado correctos queda en 78.2% (129 de 165). La cifra oficial es la medida.</p>
 <h2>Todos los conjuntos</h2>
 <div class="tabla"><table>
 <thead><tr><th>Conjunto</th><th>Uso</th><th>Casos</th><th>Citas</th><th>Detectadas</th><th>Ley y estado</th></tr></thead><tbody>
-<tr class=""><td><b>Reales</b><br><small>Frases de leyes federales que citan otra ley</small></td><td>desarrollo</td><td>32</td><td>54</td><td>54 (100.0%)</td><td>54 (100.0%)</td></tr>
+<tr class=""><td><b>Reales</b><br><small>Frases de leyes federales que citan otra ley</small></td><td>desarrollo</td><td>34</td><td>57</td><td>57 (100.0%)</td><td>57 (100.0%)</td></tr>
 <tr class=""><td><b>Redactados</b><br><small>Estilo demanda, dictamen y contrato, con fechas</small></td><td>desarrollo</td><td>34</td><td>57</td><td>55 (96.5%)</td><td>55 (96.5%)</td></tr>
 <tr class=""><td><b>Reservados 1</b><br><small>Frases al azar, usadas después para corregir fallas</small></td><td>desarrollo</td><td>24</td><td>41</td><td>38 (92.7%)</td><td>35 (85.4%)</td></tr>
 <tr class="ciega"><td><b>Reservados 2</b><br><small>Frases al azar, medidas a ciegas una vez</small></td><td>a ciegas</td><td>20</td><td>27</td><td>21 (77.8%)</td><td>20 (74.1%)</td></tr>
-<tr class="ciega"><td><b>Reservados 3</b><br><small>Frases al azar, medidas a ciegas una vez; después se usaron para corregir fallas</small></td><td>a ciegas</td><td>75</td><td>165</td><td>165 (100.0%)</td><td>164 (99.4%)</td></tr>
+<tr class="ciega"><td><b>Reservados 3</b><br><small>Frases al azar, medidas a ciegas una vez; después se usaron para corregir fallas</small></td><td>a ciegas</td><td>75</td><td>165</td><td>165 (100.0%)</td><td>165 (100.0%)</td></tr>
 <tr class=""><td><b>Negativos</b><br><small>Números y cláusulas, sin citas</small></td><td>desarrollo</td><td>3</td><td>0</td><td>0 (n/a)</td><td>0 (n/a)</td></tr>
 </tbody></table></div>
-<p class="nota">En total, 188 casos y 344 citas: detección 96.8%, precisión 98.5%, ley y estado correctos 95.3%. Las cifras de los conjuntos de desarrollo son optimistas: el extractor se ajustó con ellos. Las de los conjuntos a ciegas son las que valen para texto nuevo. Los conjuntos a ciegas incluyen las dos correcciones de anotación.</p>
+<p class="nota">En total, 190 casos y 347 citas: detección 96.8%, precisión 98.5%, ley y estado correctos 95.7%. Las cifras de los conjuntos de desarrollo son optimistas: el extractor se ajustó con ellos. Las de los conjuntos a ciegas son las que valen para texto nuevo. Los conjuntos a ciegas incluyen las dos correcciones de anotación.</p>
 <h2>Dónde falló la tercera medición</h2>
 <p class="nota">Las fallas se corrigieron después de medir, salvo las que se indican. La cifra oficial no cambia: la muestra ya se usó, y medir la mejora requiere frases nuevas. La fila «Reservados 3» de la tabla sí refleja el código actual.</p>
 <ul class="fallas">
@@ -83,7 +83,8 @@
   <section class="ayuda">
     <h2>Correcciones</h2>
     <ul>
-      <li>Después de medir aparecieron dos errores en la anotación, no en el linter: los artículos 366 y 390 del Código Penal Federal dicen «Derogado.» y se habían anotado vigentes. El linter tenía razón. Se revisaron todas las anotaciones con la regla corregida y sólo salieron esos dos. La cifra oficial sigue siendo la medida; la corregida va al lado.</li>
+      <li>Después de medir aparecieron dos errores en la anotación, no en el linter: los artículos 366 y 390 del Código Penal Federal dicen «Derogado.» y se habían anotado vigentes. El linter tenía razón. La cifra oficial sigue siendo la medida; la corregida va al lado.</li>
+      <li>El 18-12-2026 salieron tres errores de anotación más, esta vez en contra del linter: los artículos 77, 113-E y 206 de la LISR. Su reforma se publicó el 13-11-2026 pero entra en vigor el 01-01-2027, y tanto la anotación como el linter la daban por vigente. El linter ya respeta la entrada en vigor.</li>
       <li>Una falla es del corpus: leyes-mx escribe «lV.» (con L minúscula) en la fracción IV del artículo 539 de la LFT. Se corrige en leyes-mx.</li>
       <li>Las fallas se corrigen después de publicarlas. Desde ese momento esta muestra cuenta como usada y la siguiente medición necesitará frases nuevas.</li>
     </ul>
@@ -102,7 +103,7 @@
     <h2>Lo que no se mide</h2>
     <ul>
       <li>Los párrafos: se muestran, pero no se verifican por separado.</li>
-      <li>La entrada en vigor y los transitorios: las fechas son de publicación en el DOF.</li>
+      <li>Los transitorios: sólo se toma en cuenta la entrada en vigor cuando el decreto la difiere a una fecha fija; los plazos en días y las excepciones, no.</li>
       <li>Las leyes fuera de las 36 del corpus: salen como «ley no cubierta», nunca como válidas.</li>
       <li>Texto de escritos reales de abogados: la muestra a ciegas sale de las propias leyes. Los conjuntos «redactados» imitan escritos, pero los escribió el autor.</li>
     </ul>

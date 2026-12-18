@@ -32,7 +32,7 @@
   "frases_con_todas_sus_citas_bien": "65 de 73 frases con citas (no estaba en el protocolo; se reporta por la concentración de citas en pocas frases)"
  },
  "correcciones_posteriores": {
-  "nota": "Después de medir se encontraron dos errores de anotación, ambos a favor de la herramienta: el comprobador no reconocía la forma «Derogado.» del CPF. Se revisaron TODAS las anotaciones con la regla corregida y sólo salieron esos dos. La cifra oficial es la medida; la corregida se reporta aparte.",
+  "nota": "Después de medir se encontraron dos errores de anotación, ambos a favor de la herramienta: el comprobador no reconocía la forma «Derogado.» del CPF. Se revisaron TODAS las anotaciones con la regla corregida y sólo salieron esos dos. La cifra oficial es la medida; la corregida se reporta aparte. El 18-12-2026 se encontraron tres más, que le quitan aciertos: la reforma a la LISR publicada el 13-11-2026 entra en vigor el 01-01-2027, así que al medir regía el texto anterior y lo correcto era «reformado después», no «vigente». La herramienta cometía el mismo error.",
   "cambios": [
    {
     "caso": "res3-36",
@@ -45,6 +45,24 @@
     "cita": "CPF 390",
     "antes": "vigente",
     "despues": "derogado"
+   },
+   {
+    "caso": "res3-25",
+    "cita": "LISR 77",
+    "antes": "vigente",
+    "despues": "reformado"
+   },
+   {
+    "caso": "res3-71",
+    "cita": "LISR 113-E",
+    "antes": "vigente",
+    "despues": "reformado"
+   },
+   {
+    "caso": "res3-71",
+    "cita": "LISR 206",
+    "antes": "vigente",
+    "despues": "reformado"
    }
   ],
   "reservado3_corregido": {
@@ -53,16 +71,16 @@
    "obtenidas": 145,
    "detectadas": 139,
    "ley_correcta": 133,
-   "estado_correcto": 132,
+   "estado_correcto": 129,
    "con_error": 8,
    "errores_marcados": 7,
-   "correctas_detectadas": 120,
+   "correctas_detectadas": 117,
    "falsas_alarmas": 1
   },
-  "ley_y_estado_corregido": 80.0,
+  "ley_y_estado_corregido": 78.2,
   "ley_y_estado_corregido_ic95_wilson": [
-   73.2,
-   85.4
+   71.3,
+   83.8
   ]
  },
  "errata_del_corpus": "LFT 539, fracción IV: leyes-mx la escribe «lV.» (L minúscula); la herramienta la da por inexistente. Es el único caso que sigue contando como falsa alarma y se corrige en leyes-mx, no en el extractor.",

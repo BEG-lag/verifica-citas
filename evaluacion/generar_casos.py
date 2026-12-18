@@ -6,8 +6,8 @@ fracción y el estado esperado en la fecha del caso.
 
 * ``real``: frases tomadas tal cual de leyes vigentes de leyes-mx que citan otra
   ley (se indica el archivo). Son citas que escribió el legislador, incluidos
-  sus errores: el CFF vigente todavía remite a artículos de la LISR que se
-  derogaron el 13-11-2026.
+  sus errores: el CFF remite a artículos de la LISR que dejan de regir el
+  01-01-2027.
 * ``escrito``: párrafos al estilo de demandas, dictámenes y contratos, con citas
   a artículos reales, correctas y erróneas, y con fechas distintas.
 * ``reservado``: 24 frases de leyes-mx elegidas al azar después de escribir el
@@ -249,17 +249,19 @@ CASOS = [
         "real-28",
         "real",
         "las que obliga la ley para la deducción en inversiones en activo fijo, y a las que se refiere el artículo 59 de la Ley del Impuesto sobre la Renta.",
-        [("lisr", "59", None, D)],
+        [("lisr", "59", None, R)],
+        fecha="2026-12-17",
         fuente="leyes/cff.md",
-        nota="Error real del legislador: el CFF remite al artículo 59 de la LISR, derogado el 13-11-2026.",
+        nota="Corregido el 18-12-2026: el decreto del DOF 13-11-2026 deroga el 59, pero entra en vigor el 01-01-2027.",
     ),
     caso(
         "real-29",
         "real",
         "No presentar los avisos de incorporación o desincorporación al régimen opcional para grupos de sociedades en términos de los artículos 66, cuarto párrafo y 68, quinto párrafo, de la Ley del Impuesto sobre la Renta o presentarlos en forma extemporánea.",
-        [("lisr", "66", None, D), ("lisr", "68", None, D)],
+        [("lisr", "66", None, R), ("lisr", "68", None, R)],
+        fecha="2026-12-17",
         fuente="leyes/cff.md",
-        nota="Error real: remite a artículos de la LISR derogados el 13-11-2026.",
+        nota="Corregido el 18-12-2026: el decreto del DOF 13-11-2026 los deroga, pero entra en vigor el 01-01-2027.",
     ),
     caso(
         "real-30",
@@ -287,6 +289,24 @@ CASOS = [
         "de la entrada en vigor del presente Decreto, el Pleno publicará las Disposiciones Regulatorias a que hace referencia el artículo 12, fracción XXII de la Ley Federal de Competencia Económica.",
         [("lfce", "12", "XXII", D)],
         fuente="leyes/cpf.md (transitorio de un decreto)",
+    ),
+    caso(
+        "real-33",
+        "real",
+        "las que obliga la ley para la deducción en inversiones en activo fijo, y a las que se refiere el artículo 59 de la Ley del Impuesto sobre la Renta.",
+        [("lisr", "59", None, D)],
+        fecha="2027-01-04",
+        fuente="leyes/cff.md",
+        nota="Misma frase que real-28, ya en vigor la derogación.",
+    ),
+    caso(
+        "real-34",
+        "real",
+        "No presentar los avisos de incorporación o desincorporación al régimen opcional para grupos de sociedades en términos de los artículos 66, cuarto párrafo y 68, quinto párrafo, de la Ley del Impuesto sobre la Renta o presentarlos en forma extemporánea.",
+        [("lisr", "66", None, D), ("lisr", "68", None, D)],
+        fecha="2027-01-04",
+        fuente="leyes/cff.md",
+        nota="Misma frase que real-29, ya en vigor la derogación.",
     ),
     # ---------------------------------------------------------------- escritos
     caso(
@@ -406,7 +426,7 @@ CASOS = [
         "El grupo de sociedades optó por el régimen del artículo 59 de la LISR.",
         [("lisr", "59", None, R)],
         fecha="2026-06-01",
-        nota="Vigente el 01-06-2026; derogado el 13-11-2026.",
+        nota="Vigente el 01-06-2026; derogado por el decreto del 13-11-2026, en vigor el 01-01-2027.",
     ),
     caso(
         "esc-18",
@@ -1103,9 +1123,11 @@ CASOS = [
         "res3-25",
         "reservado3",
         "El saldo de la cuenta prevista en este artículo se actualizará en los términos del artículo 77 de esta Ley.",
-        [("lisr", "77", None, V)],
+        [("lisr", "77", None, R)],
+        fecha="2026-12-17",
         fuente="leyes/lisr.md",
         ley="lisr",
+        nota="Corregido el 18-12-2026: la reforma del DOF 13-11-2026 entra en vigor el 01-01-2027; al medir (17-12-2026) regía el texto anterior.",
     ),
     caso(
         "res3-26",
@@ -1566,9 +1588,11 @@ CASOS = [
         "res3-71",
         "reservado3",
         "El Servicio de Administración Tributaria podrá emitir las reglas de carácter general necesarias para que las personas físicas y morales a que se refieren los artículos 113-E y 206 de la Ley del Impuesto sobre la Renta en vigor a partir de 2022, puedan cumplir sus obligaciones tributarias.",
-        [("lisr", "113-e", None, V), ("lisr", "206", None, V)],
+        [("lisr", "113-e", None, R), ("lisr", "206", None, R)],
+        fecha="2026-12-17",
         fuente="leyes/lisr.md",
         ley="lisr",
+        nota="Corregido el 18-12-2026: la reforma del DOF 13-11-2026 entra en vigor el 01-01-2027; al medir (17-12-2026) regía el texto anterior.",
     ),
     caso(
         "res3-72",

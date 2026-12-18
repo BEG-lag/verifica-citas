@@ -1,9 +1,9 @@
 {
  "formato": 1,
- "generado": "2026-12-14",
+ "generado": "2026-12-18",
  "leyes_mx": {
-  "commit": "f85ed2dfbdea6b7f34d8e930aa55f97f36e6efab",
-  "fecha": "2026-12-14"
+  "commit": "bfd066f28661d760d02c5978df4606e132f3024a",
+  "fecha": "2026-12-17"
  },
  "leyes": [
   {
@@ -114,7 +114,7 @@
    "ultima": "2025-12-28",
    "pendientes": [],
    "articulos": 64,
-   "bytes": 218381
+   "bytes": 205781
   },
   {
    "slug": "lansi",
@@ -191,7 +191,7 @@
    "ultima": "2026-02-18",
    "pendientes": [],
    "articulos": 1641,
-   "bytes": 1286145
+   "bytes": 1286285
   },
   {
    "slug": "lgsm",
@@ -202,7 +202,7 @@
    "ultima": "2025-12-26",
    "pendientes": [],
    "articulos": 277,
-   "bytes": 255018
+   "bytes": 255095
   },
   {
    "slug": "lgtoc",
@@ -246,7 +246,7 @@
    "ultima": "2025-12-23",
    "pendientes": [],
    "articulos": 190,
-   "bytes": 422556
+   "bytes": 422920
   },
   {
    "slug": "lfda",
@@ -290,7 +290,7 @@
    "ultima": "2026-05-14",
    "pendientes": [],
    "articulos": 1266,
-   "bytes": 2507826
+   "bytes": 2514448
   },
   {
    "slug": "ccf",
@@ -367,7 +367,7 @@
    "ultima": "2026-04-09",
    "pendientes": [],
    "articulos": 421,
-   "bytes": 3449786
+   "bytes": 3449945
   },
   {
    "slug": "lisr",
@@ -378,7 +378,7 @@
    "ultima": "2026-11-13",
    "pendientes": [],
    "articulos": 242,
-   "bytes": 2133834
+   "bytes": 2133995
   },
   {
    "slug": "cpf",
@@ -389,7 +389,7 @@
    "ultima": "2026-11-13",
    "pendientes": [],
    "articulos": 563,
-   "bytes": 1180853
+   "bytes": 1180895
   },
   {
    "slug": "cnpp",
@@ -400,7 +400,7 @@
    "ultima": "2025-11-28",
    "pendientes": [],
    "articulos": 490,
-   "bytes": 575714
+   "bytes": 575735
   }
  ]
 }

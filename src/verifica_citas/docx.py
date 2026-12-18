@@ -333,8 +333,13 @@ def notas_de_resultados(
             parrafos.append(r.motivo)
             parrafos += [f"Aviso: {a}" for a in r.avisos]
             if r.texto_vigente and r.estado in ("reformado", "derogado"):
+                cual = (
+                    f"Texto que entra en vigor el {dof(r.vigor_vigente)}"
+                    if r.vigor_vigente and r.texto_fecha != r.texto_vigente
+                    else "Texto vigente"
+                )
                 parrafos.append(
-                    f"Texto vigente (versión DOF {dof(r.version_vigente)}): {_recortar(r.texto_vigente)}"
+                    f"{cual} (versión DOF {dof(r.version_vigente)}): {_recortar(r.texto_vigente)}"
                 )
         parrafos.append(
             "verifica-citas con leyes-mx. No constituye opinión legal; sólo el DOF es fuente auténtica."
