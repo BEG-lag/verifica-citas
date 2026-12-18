@@ -10,6 +10,9 @@ Estados posibles:
 * ``no_existe``: la ley no tiene ese artículo (o esa fracción) en la fecha.
 * ``no_cubierta``: la ley no está en el corpus, o no hay versión para esa fecha.
 * ``sin_ley``: no se pudo saber de qué ley es la cita.
+
+Una reforma publicada que todavía no entra en vigor no cambia el resultado: se
+verifica contra el texto anterior y el motivo dice desde cuándo rige el nuevo.
 """
 
 from __future__ import annotations
@@ -21,7 +24,14 @@ from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from .articulos import apartado, esta_derogado, fracciones, incisos, quitar_notas
+from .articulos import (
+    apartado,
+    derogado_dof,
+    esta_derogado,
+    fracciones,
+    incisos,
+    quitar_notas,
+)
 from .extraer import Cita
 from .texto import romano_a_entero
 
@@ -79,7 +89,10 @@ class Resultado:
     avisos: list[str] = field(default_factory=list)
     fecha: str = ""  # fecha de la verificación (AAAA-MM-DD)
     version_fecha: str | None = None  # DOF de la versión aplicable en la fecha
-    version_vigente: str | None = None
+    version_vigente: str | None = None  # la más reciente del archivo
+    vigor_vigente: str | None = None  # si esa versión aún no rige hoy, desde cuándo
+    derogado_desde: str | None = None  # fecha DOF del decreto que derogó, o de la versión
+    derogado_version: str | None = None  # versión del archivo en la que aparece derogado
     texto_fecha: str | None = None  # texto del artículo en la fecha
     texto_vigente: str | None = None  # texto del artículo en la versión más reciente
     etiqueta_ley: str | None = None  # "Artículo 17-A."
@@ -113,6 +126,8 @@ class Resultado:
             "fecha": self.fecha,
             "version_fecha": self.version_fecha,
             "version_vigente": self.version_vigente,
+            "vigor_vigente": self.vigor_vigente,
+            "derogado_desde": self.derogado_desde,
             "texto_fecha": self.texto_fecha,
             "texto_vigente": self.texto_vigente,
             "enlace": self.enlace,
@@ -125,6 +140,14 @@ def _texto_en(art: dict, vi: int) -> int | None:
         if desde <= vi <= hasta:
             return ti
     return None
+
+
+def version_en(versiones: list[dict], fecha: str) -> int:
+    """Índice de la versión que regía en ``fecha`` (AAAA-MM-DD).
+
+    Cuenta la entrada en vigor cuando los transitorios la difieren a una fecha fija.
+    """
+    return max(i for i, v in enumerate(versiones) if max(v["dof"], v.get("vigor", "")) <= fecha)
 
 
 def _recortar(texto: str, cita: Cita, apartado_primero: bool) -> tuple[str | None, str | None]:
@@ -240,6 +263,24 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
     versiones = [v["dof"] for v in ley["versiones"]]
     ultima = len(versiones) - 1
     r.version_vigente = versiones[ultima]
+    if ley["versiones"][ultima].get("vigor", "") > hoy.isoformat():
+        r.vigor_vigente = ley["versiones"][ultima]["vigor"]
+
+    def vdof(i: int) -> str:
+        vigor = ley["versiones"][i].get("vigor")
+        return dof(versiones[i]) + (f" (en vigor desde el {dof(vigor)})" if vigor else "")
+
+    def desde_cuando(i: int, derogado: str) -> str:
+        """Fecha del decreto, si la nota de la Cámara la da y cae en esa versión."""
+        real = derogado_dof(derogado)
+        if real and (real > versiones[i] or (i > 0 and real <= versiones[i - 1])):
+            real = None
+        r.derogado_version = versiones[i]
+        r.derogado_desde = real or (versiones[i] if i > 0 else None)
+        if real and real != versiones[i]:
+            return f"el DOF {dof(real)}"
+        return ("el DOF " if real else "la versión DOF ") + vdof(i)
+
     abrev = ley["abreviatura"]
     masculino = ley["titulo"].startswith("Código")
     de_ley = ("del " if masculino else "de la ") + abrev
@@ -258,11 +299,29 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
         if cita.ley.ley.antes:
             r.motivo += " " + cita.ley.ley.antes
         return r
-    vi = max(i for i, d in enumerate(versiones) if d <= f)
+    publicada = max(i for i, d in enumerate(versiones) if d <= f)
+    vi = version_en(ley["versiones"], f)
     r.version_fecha = versiones[vi]
-    pendientes = [d for d in ley["decretos"] if versiones[vi] < d <= f]
+    diferidos = [
+        (d["dof"], d["vigor"])
+        for v in ley["versiones"][: vi + 1]
+        for d in [*v.get("diferidos", []), *([v] if v.get("vigor") else [])]
+        if d["vigor"] > f
+    ]
+    if diferidos:
+        r.avisos.append(
+            f"El texto usado ya incluye reformas que el {dof(f)} no estaban en vigor: "
+            + ", ".join(f"DOF {dof(d)} (en vigor desde el {dof(v)})" for d, v in diferidos)
+            + "."
+        )
+    if any(v.get("excepciones") for v in ley["versiones"][vi + 1 : publicada + 1]):
+        r.avisos.append(
+            f"La reforma publicada en el DOF {dof(versiones[publicada])} difiere su entrada en vigor "
+            "con excepciones; revisa sus transitorios."
+        )
+    pendientes = [d for d in ley["decretos"] if versiones[publicada] < d <= f]
     if pendientes:
-        if vi == ultima:
+        if publicada == ultima:
             r.avisos.append(
                 f"Hay reformas publicadas después de la versión más reciente del archivo "
                 f"(DOF {dof(versiones[ultima])}) que aún no están consolidadas: DOF "
@@ -271,7 +330,7 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
             )
         else:
             r.avisos.append(
-                f"Entre la versión DOF {dof(versiones[vi])} y el {dof(f)} se publicaron reformas "
+                f"Entre la versión DOF {dof(versiones[publicada])} y el {dof(f)} se publicaron reformas "
                 "sin versión propia en el archivo (DOF "
                 + ", ".join(dof(d) for d in pendientes)
                 + "). El texto en la fecha puede no reflejarlas."
@@ -313,7 +372,7 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
             r.estado = "no_existe"
             r.motivo = (
                 f"El {dof(f)} {la_ley} no tenía artículo {cita.etiqueta}: aparece a partir "
-                f"de la versión DOF {dof(versiones[despues[0]])}."
+                f"de la versión DOF {vdof(despues[0])}."
             )
         else:
             fin = max(h for _, h, _ in art["t"])
@@ -335,7 +394,7 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
         r.estado = "derogado"
         r.motivo = (
             f"El artículo {cita.etiqueta} {de_ley} está derogado (dice «Se deroga») "
-            f"desde la versión DOF {dof(versiones[desde])}."
+            f"desde {desde_cuando(desde, ley['textos'][_texto_en(art, desde)])}."
         )
         if desde == 0:
             r.motivo = (
@@ -364,7 +423,8 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
         genero = "derogado" if cita.inciso and not cita.fraccion else "derogada"
         r.motivo = (
             f"{_que(cita)[0].upper()}{_que(cita)[1:]} del artículo {cita.etiqueta} {de_ley} "
-            f"está {genero} desde la versión DOF {dof(versiones[desde])}."
+            f"está {genero} desde "
+            f"{desde_cuando(desde, _unidad(ley['textos'][_texto_en(art, desde)], cita)[0])}."
         )
         if desde == 0:
             r.motivo = (
@@ -384,14 +444,13 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
             r.estado = "reformado"
             r.motivo = (
                 f"Vigente el {dof(f)}, pero {_que(cita)} se derogó o dejó de aparecer en la "
-                f"versión DOF {dof(versiones[desde])}."
+                f"versión DOF {vdof(desde)}."
             )
             return r
         if quitar_notas(nueva) != base:
             r.estado = "reformado"
             r.motivo = (
-                f"Vigente el {dof(f)}, pero {_que(cita)} cambió en la versión "
-                f"DOF {dof(versiones[desde])}."
+                f"Vigente el {dof(f)}, pero {_que(cita)} cambió en la versión DOF {vdof(desde)}."
             )
             return r
     # ¿Desapareció después (hueco entre tramos)?
@@ -400,7 +459,7 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
         r.estado = "reformado"
         r.motivo = (
             f"Vigente el {dof(f)}, pero el artículo dejó de aparecer en la versión "
-            f"DOF {dof(versiones[ultimo_tramo + 1])}."
+            f"DOF {vdof(ultimo_tramo + 1)}."
         )
         return r
     r.estado = "vigente"
@@ -409,7 +468,7 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
     else:
         r.motivo = (
             f"Existe el {dof(f)} (versión DOF {dof(versiones[vi])}) y su texto no ha cambiado "
-            f"hasta la versión vigente (DOF {dof(versiones[ultima])})."
+            f"hasta la versión más reciente (DOF {dof(versiones[ultima])})."
         )
     return r
 

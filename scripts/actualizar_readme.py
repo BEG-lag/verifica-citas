@@ -86,8 +86,9 @@ def bloque(reporte: dict, ciega: dict, ciega3: dict, idioma: str) -> str:
             f"{t3['deteccion_ic95_wilson'][0]} to {t3['deteccion_ic95_wilson'][1]})**, "
             f"precision {t3['precision']}%, and **{r3['estado_correcto']} with the right law and "
             f"status ({t3['ley_y_estado_correctos']}%, 95% CI {t3['ley_y_estado_ic95_wilson'][0]} "
-            f"to {t3['ley_y_estado_ic95_wilson'][1]})**. After measuring, two annotation errors "
-            "were found, both in favor of the tool (two CPF articles that read «Derogado.»); "
+            f"to {t3['ley_y_estado_ic95_wilson'][1]})**. After measuring, five annotation errors "
+            "were found: two CPF articles that read «Derogado.» (the tool was right) and three LISR "
+            "articles whose amendment was published but not yet in force (the tool was wrong too); "
             f"with them fixed, {k3['reservado3_corregido']['estado_correcto']} "
             f"({k3['ley_y_estado_corregido']}%). The official figure is the measured one. "
             "Misses: lists separated by semicolons in amending decrees, letter ranges "
@@ -124,9 +125,10 @@ def bloque(reporte: dict, ciega: dict, ciega3: dict, idioma: str) -> str:
             f"{t3['deteccion_ic95_wilson'][0]} a {t3['deteccion_ic95_wilson'][1]})**, precisión "
             f"{t3['precision']}%, y **{r3['estado_correcto']} con ley y estado correctos "
             f"({t3['ley_y_estado_correctos']}%, IC 95% {t3['ley_y_estado_ic95_wilson'][0]} a "
-            f"{t3['ley_y_estado_ic95_wilson'][1]})**. Después de medir aparecieron dos errores "
-            "de anotación, ambos a favor de la herramienta (dos artículos del CPF que dicen "
-            f"«Derogado.»); corregidos, {k3['reservado3_corregido']['estado_correcto']} "
+            f"{t3['ley_y_estado_ic95_wilson'][1]})**. Después de medir aparecieron cinco "
+            "errores de anotación: dos artículos del CPF que dicen «Derogado.» (la herramienta tenía "
+            "razón) y tres de la LISR cuya reforma ya se publicó pero no está en vigor (la "
+            f"herramienta también se equivocaba); corregidos, {k3['reservado3_corregido']['estado_correcto']} "
             f"({k3['ley_y_estado_corregido']}%). La cifra oficial es la medida. Fallas: listas "
             "separadas por punto y coma en decretos de reforma, rangos con letra («87-B a "
             "87-Ñ»), «381 con las fracciones XI a XV», citas a «el presente Decreto» o a otra "
@@ -137,10 +139,32 @@ def bloque(reporte: dict, ciega: dict, ciega3: dict, idioma: str) -> str:
     return "\n".join(filas) + "\n\n" + "\n".join(resumen)
 
 
+def bloque_remisiones(d: dict, idioma: str) -> str:
+    futuras = [r for r in d["remisiones"] if r["rota_desde"]]
+    n, a, ley, f = d["total"], d["articulos"], d["leyes"], len(futuras)
+    url = "https://beg-lag.github.io/verifica-citas/remisiones.html"
+    if idioma == "en":
+        texto = (
+            f"**[{a} articles in force, in {ley} laws]({url})** cite, by name of the law, an article, "
+            f"*fracción* or *inciso* that is repealed or does not exist today ({n} references)."
+        )
+        if f:
+            texto += f" Another {f} will break when amendments already published enter into force."
+    else:
+        texto = (
+            f"**[{a} artículos vigentes, en {ley} leyes]({url})** citan, con el nombre de la ley, un "
+            f"artículo, fracción o inciso que hoy está derogado o no existe ({n} remisiones)."
+        )
+        if f:
+            texto += f" Otras {f} se rompen cuando entren en vigor reformas ya publicadas."
+    return texto
+
+
 def main() -> None:
     reporte = evaluar(RAIZ / "evaluacion" / "casos.json", Datos(RAIZ / "docs" / "data"))
     ciega = json.loads((RAIZ / "evaluacion" / "medicion_ciega_reservado2.json").read_text("utf-8"))
     ciega3 = json.loads((RAIZ / "evaluacion" / "medicion_ciega_reservado3.json").read_text("utf-8"))
+    remisiones = json.loads((RAIZ / "docs" / "data" / "remisiones.json").read_text("utf-8"))
     for nombre, idioma in (("README.md", "en"), ("README.es.md", "es")):
         ruta = RAIZ / nombre
         texto = ruta.read_text("utf-8")
@@ -148,6 +172,12 @@ def main() -> None:
             r"(<!-- evaluacion:inicio -->).*?(<!-- evaluacion:fin -->)",
             lambda m, i=idioma: m[1] + "\n" + bloque(reporte, ciega, ciega3, i) + "\n" + m[2],
             texto,
+            flags=re.S,
+        )
+        nuevo = re.sub(
+            r"(<!-- remisiones:inicio -->).*?(<!-- remisiones:fin -->)",
+            lambda m, i=idioma: m[1] + "\n" + bloque_remisiones(remisiones, i) + "\n" + m[2],
+            nuevo,
             flags=re.S,
         )
         ruta.write_text(nuevo, encoding="utf-8")

@@ -76,11 +76,13 @@ async function iniciar() {
 async function mostrarHallazgo() {
   try {
     const d = await json("data/remisiones.json");
-    const cffLisr = new Set(d.remisiones.filter((r) => r.ley === "cff" && r.destino_ley === "lisr").map((r) => r.cita.split(",")[0])).size;
-    const leyes = new Set(d.remisiones.map((r) => r.ley)).size;
-    const ejemplo = cffLisr ? ` Por ejemplo, el CFF vigente cita ${cffLisr} artículos derogados de la LISR.` : "";
+    const hoy = hoyMx();
+    const rotas = d.remisiones.filter((r) => !r.rota_desde || r.rota_desde <= hoy);
+    const articulos = new Set(rotas.map((r) => `${r.ley} ${r.articulo}`)).size;
+    const leyes = new Set(rotas.map((r) => r.ley)).size;
+    const ejemplo = rotas.some((r) => r.ley === "ccf" && r.articulo === "23") ? " Por ejemplo, el artículo 23 del CCF remite al 435, que ya estaba derogado cuando se escribió la remisión." : "";
     const p = $("hallazgo");
-    p.innerHTML = `<b>Hallazgo:</b> ${d.total} remisiones rotas en el texto vigente de ${leyes} leyes federales.${esc(ejemplo)} <a href="remisiones.html">Ver el reporte →</a>`;
+    p.innerHTML = `<b>Hallazgo:</b> ${articulos} artículos vigentes de ${leyes} leyes federales remiten a algo derogado o que no existe.${esc(ejemplo)} <a href="remisiones.html">Ver el reporte →</a>`;
     p.hidden = false;
   } catch {
     // Sin reporte no se muestra nada.
@@ -302,11 +304,13 @@ function tarjeta(r, i, fecha) {
   const distinto = r.textoFecha && r.textoVigente && r.textoFecha !== r.textoVigente;
   const columnas = [];
   if (distinto) columnas.push(`<div><h3>Al ${esc(dof(fecha))} · versión DOF ${esc(dof(r.versionFecha))}</h3><pre class="articulo">${lineasConFormato(r.textoFecha, c)}</pre></div>`);
-  if (r.textoVigente) columnas.push(`<div><h3>Texto vigente · versión DOF ${esc(dof(r.versionVigente))}</h3><pre class="articulo">${lineasConFormato(r.textoVigente, c)}</pre></div>`);
+  const futuro = r.vigorVigente && r.textoFecha !== r.textoVigente;
+  const cual = futuro ? `Texto que entra en vigor el ${dof(r.vigorVigente)}` : "Texto vigente";
+  if (r.textoVigente) columnas.push(`<div><h3>${esc(cual)} · versión DOF ${esc(dof(r.versionVigente))}</h3><pre class="articulo">${lineasConFormato(r.textoVigente, c)}</pre></div>`);
   else if (r.textoFecha) columnas.push(`<div><h3>Texto al ${esc(dof(fecha))} · versión DOF ${esc(dof(r.versionFecha))}</h3><pre class="articulo">${lineasConFormato(r.textoFecha, c)}</pre></div>`);
   if (columnas.length) {
     const abrir = r.estado === "reformado" ? " open" : "";
-    const titulo = distinto ? "Texto a la fecha y texto vigente" : "Texto vigente del artículo";
+    const titulo = distinto ? (futuro ? "Texto a la fecha y texto que entrará en vigor" : "Texto a la fecha y texto vigente") : futuro ? "Texto que entrará en vigor" : "Texto vigente del artículo";
     textos = `<details${abrir}><summary>${titulo}${r.etiquetaLey ? " · " + esc(r.etiquetaLey) : ""}</summary><div class="textos${columnas.length > 1 ? " dos" : ""}">${columnas.join("")}</div>${r.enlace ? `<a class="enlace" href="${esc(r.enlace)}" rel="noreferrer">Ver en leyes-mx ↗</a>` : ""}</details>`;
   }
   return `<li id="cita-${i}" class="cita ${r.estado}">

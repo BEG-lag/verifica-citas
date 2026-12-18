@@ -2,8 +2,8 @@
 
     uv run python scripts/remisiones_rotas.py
 
-Recorre cada artículo vigente (no derogado) de la versión más reciente de cada
-ley, extrae sus citas con verifica-citas y conserva las que apuntan, con la ley
+Recorre cada artículo vigente (no derogado) de la versión de cada ley que rige hoy,
+extrae sus citas con verifica-citas y conserva las que apuntan, con la ley
 escrita en la propia cita («de esta Ley», «del Código Fiscal de la Federación»),
 a un artículo, fracción o inciso que hoy está derogado o no existe.
 
@@ -14,6 +14,9 @@ informes/remisiones-rotas.md. Se descartan, y se cuentan aparte:
   darían falsos positivos;
 * fracciones derogadas que sólo caen dentro de un rango («fracciones I a V»);
 * las que se revisaron a mano y no son remisiones rotas (informes/excluidas.json).
+
+Las reformas publicadas que entran en vigor en una fecha futura no cuentan todavía:
+lo que romperán se enlista aparte, con su fecha (``rota_desde``).
 
 No es opinión legal: dice qué remite a qué y qué dice hoy el texto de destino.
 """
@@ -27,7 +30,7 @@ from pathlib import Path
 
 from verifica_citas.articulos import esta_derogado
 from verifica_citas.extraer import extraer
-from verifica_citas.verificar import Datos, dof, verificar
+from verifica_citas.verificar import Datos, dof, verificar, version_en
 
 RAIZ = Path(__file__).resolve().parents[1]
 RANGO = re.compile(r"fracci(?:o|ó)n(?:es)?\s+([IVXLC]+)\s+a(?:\s+la)?\s+([IVXLC]+)", re.I)
@@ -46,19 +49,33 @@ def _en_rango(texto: str, fraccion: str | None) -> bool:
     return False
 
 
-def main() -> None:
-    datos = Datos(RAIZ / "docs" / "data")
+def _normal(texto: str) -> str:
+    return " ".join(texto.replace("\\", "").replace("*", "").split())
+
+
+def _escrita_desde(ley: dict, art: dict, vi: int, fragmento: str) -> int:
+    """Primera versión desde la que el artículo contiene, sin interrupción, esta remisión."""
+    buscado = _normal(fragmento)
+    while vi > 0:
+        previo = next((t[2] for t in art["t"] if t[0] <= vi - 1 <= t[1]), None)
+        if previo is None or buscado not in _normal(ley["textos"][previo]):
+            break
+        vi -= 1
+    return vi
+
+
+def rotas(datos: Datos, fecha: str) -> tuple[dict[tuple, dict], Counter]:
+    """Remisiones rotas en el texto que rige en ``fecha``, por (ley, artículo, destino)."""
     excluidas = json.loads((RAIZ / "informes" / "excluidas.json").read_text("utf-8"))
     claves_excluidas = {(e["ley"], e["articulo"], e["destino"]) for e in excluidas["excluidas"]}
-    hoy = datos.catalogo["leyes_mx"]["fecha"]
-    filas: list[dict] = []
+    filas: dict[tuple, dict] = {}
     descartes = Counter()
     for info in datos.catalogo["leyes"]:
         slug = info["slug"]
         ley = datos.ley(slug)
-        ultima = len(ley["versiones"]) - 1
+        vi = version_en(ley["versiones"], fecha)
         for clave, art in ley["articulos"].items():
-            tramo = next((t for t in art["t"] if t[0] <= ultima <= t[1]), None)
+            tramo = next((t for t in art["t"] if t[0] <= vi <= t[1]), None)
             if tramo is None:
                 continue
             texto = ley["textos"][tramo[2]]
@@ -67,7 +84,7 @@ def main() -> None:
             for c in extraer(texto, ley_por_omision=slug):
                 if c.ley.tipo != "corpus":
                     continue
-                r = verificar(c, datos, hoy)
+                r = verificar(c, datos, fecha)
                 if r.estado not in ("derogado", "no_existe"):
                     continue
                 if not c.ley.escrito:
@@ -80,13 +97,16 @@ def main() -> None:
                 if (slug, clave, destino) in claves_excluidas:
                     descartes["revisada a mano: no es remisión rota"] += 1
                     continue
-                filas.append(
+                escrita = ley["versiones"][_escrita_desde(ley, art, vi, c.texto)]["dof"]
+                # La misma cita puede repetirse en un artículo: cuenta una vez.
+                filas.setdefault(
+                    (slug, clave, destino),
                     {
                         "ley": slug,
                         "abreviatura": ley["abreviatura"],
                         "articulo": clave,
                         "etiqueta": art["e"].rstrip("."),
-                        "texto_desde": ley["versiones"][tramo[0]]["dof"],
+                        "escrita_desde": escrita,
                         "destino": destino,
                         "destino_ley": c.ley.slug,
                         "destino_abreviatura": datos.ley(c.ley.slug)["abreviatura"],
@@ -95,30 +115,50 @@ def main() -> None:
                         "contexto": _contexto(texto, c.inicio, c.fin),
                         "estado": r.estado,
                         "motivo": r.motivo,
-                        "derogado_desde": _derogado_desde(r.motivo),
+                        "derogado_desde": r.derogado_desde,
+                        "rota_desde": None,
                         "enlace": r.enlace
                         or f"https://github.com/BEG-lag/leyes-mx/blob/main/leyes/{c.ley.slug}.md",
-                    }
+                        "posterior": bool(r.derogado_version and escrita > r.derogado_version),
+                    },
                 )
-    # Una fila por remisión distinta (la misma cita puede repetirse en un artículo).
-    unicas: dict[tuple, dict] = {}
-    for f in filas:
-        unicas.setdefault((f["ley"], f["articulo"], f["destino"]), f)
-    filas = sorted(unicas.values(), key=lambda f: (f["ley"], _orden(f["articulo"]), f["destino"]))
-    for f in filas:
-        f["posterior"] = bool(f["derogado_desde"] and f["texto_desde"] > f["derogado_desde"])
+    return filas, descartes
+
+
+def main() -> None:
+    datos = Datos(RAIZ / "docs" / "data")
+    hoy = datos.catalogo["leyes_mx"]["fecha"]
+    filas, descartes = rotas(datos, hoy)
+    # Reformas ya publicadas que entran en vigor después: lo que romperán, con su fecha.
+    futuras = {
+        v["vigor"]
+        for info in datos.catalogo["leyes"]
+        for v in datos.ley(info["slug"])["versiones"]
+        if v.get("vigor", "") > hoy
+    }
+    for fecha in sorted(futuras):
+        for clave, fila in rotas(datos, fecha)[0].items():
+            if clave not in filas:
+                filas[clave] = {**fila, "rota_desde": fecha}
+    lista = sorted(filas.values(), key=lambda f: (f["ley"], _orden(f["articulo"]), f["destino"]))
+    actuales = [f for f in lista if not f["rota_desde"]]
     salida = {
         "fecha": hoy,
         "leyes_mx": datos.catalogo["leyes_mx"],
-        "total": len(filas),
+        "total": len(actuales),
+        "articulos": len({(f["ley"], f["articulo"]) for f in actuales}),
+        "leyes": len({f["ley"] for f in actuales}),
         "descartes": dict(descartes),
-        "remisiones": filas,
+        "remisiones": lista,
     }
     (RAIZ / "docs" / "data" / "remisiones.json").write_text(
         json.dumps(salida, ensure_ascii=False, indent=1), encoding="utf-8"
     )
     (RAIZ / "informes" / "remisiones-rotas.md").write_text(_markdown(salida), encoding="utf-8")
-    print(f"{len(filas)} remisiones rotas; descartes: {dict(descartes)}")
+    print(
+        f"{salida['total']} remisiones rotas en {salida['articulos']} artículos; "
+        f"{len(lista) - len(actuales)} por romperse; descartes: {dict(descartes)}"
+    )
 
 
 def _contexto(texto: str, inicio: int, fin: int, margen: int = 140) -> str:
@@ -131,23 +171,45 @@ def _contexto(texto: str, inicio: int, fin: int, margen: int = 140) -> str:
     return ("…" if a > 0 else "") + frag + ("…" if b < len(texto) else "")
 
 
-def _derogado_desde(motivo: str) -> str | None:
-    m = re.search(r"desde la versión DOF (\d\d)-(\d\d)-(\d{4})", motivo)
-    return f"{m[3]}-{m[2]}-{m[1]}" if m else None
-
-
 def _orden(clave: str) -> tuple:
     partes = clave.split("-")
     return (int(partes[0]), partes[1:])
 
 
+def _tabla(filas: list[dict]) -> list[str]:
+    lineas: list[str] = []
+    actual = None
+    for f in filas:
+        if f["ley"] != actual:
+            actual = f["ley"]
+            lineas += [
+                "",
+                f"### {f['abreviatura']}",
+                "",
+                "| Artículo que remite | Escrita desde | Remite a | Estado del destino | Fragmento |",
+                "| --- | --- | --- | --- | --- |",
+            ]
+        marca = " ⚠" if f["posterior"] else ""
+        estado = "No existe" if f["estado"] == "no_existe" else "Derogado"
+        if f["derogado_desde"]:
+            estado += f" (DOF {dof(f['derogado_desde'])})"
+        frag = f["fragmento"].replace("|", "/")
+        lineas.append(
+            f"| {f['etiqueta']} | DOF {dof(f['escrita_desde'])}{marca} | "
+            f"[{f['cita']} {f['destino_abreviatura']}]({f['enlace']}) | {estado} | «{frag}» |"
+        )
+    return lineas
+
+
 def _markdown(s: dict) -> str:
+    actuales = [f for f in s["remisiones"] if not f["rota_desde"]]
     lineas = [
         "# Remisiones rotas en el texto vigente de las leyes federales",
         "",
         f"Generado con verifica-citas sobre leyes-mx (commit `{s['leyes_mx']['commit'][:7]}`, "
-        f"{dof(s['leyes_mx']['fecha'])}). **{s['total']} remisiones** de un artículo vigente a un "
-        "artículo, fracción o inciso que hoy está derogado o no existe. Se regenera con "
+        f"{dof(s['leyes_mx']['fecha'])}). **{s['total']} remisiones, en {s['articulos']} artículos "
+        f"de {s['leyes']} leyes,** de un artículo vigente a un artículo, fracción o inciso que hoy "
+        "está derogado o no existe. Se regenera con "
         "`uv run python scripts/remisiones_rotas.py`; versión navegable en "
         "<https://beg-lag.github.io/verifica-citas/remisiones.html>.",
         "",
@@ -158,35 +220,26 @@ def _markdown(s: dict) -> str:
         "cuestión de interpretación que debe validarse con la autoridad competente. Sólo el DOF "
         "es fuente auténtica.",
         "",
-        "Columnas: *texto desde* es la versión desde la que el artículo que remite tiene su "
-        "redacción actual; si es posterior a la derogación del destino (marca **⚠**), la "
-        "remisión se escribió o se reiteró cuando el destino ya estaba derogado.",
+        "Columnas: *escrita desde* es la versión del archivo desde la que el artículo contiene esa "
+        "remisión con esas palabras. La marca **⚠** indica que se escribió en una versión "
+        "posterior a la que derogó el destino. La fecha de derogación es la del decreto, según la "
+        "nota de la Cámara.",
         "",
         "Descartados: "
         + "; ".join(f"{k}: {v}" for k, v in s["descartes"].items())
         + " (ver el método en `scripts/remisiones_rotas.py`).",
         "",
+        "## Rotas hoy",
+        *_tabla(actuales),
     ]
-    actual = None
-    for f in s["remisiones"]:
-        if f["ley"] != actual:
-            actual = f["ley"]
-            lineas += [
-                "",
-                f"## {f['abreviatura']}",
-                "",
-                "| Artículo que remite | Texto desde | Remite a | Estado del destino | Fragmento |",
-                "| --- | --- | --- | --- | --- |",
-            ]
-        marca = " ⚠" if f["posterior"] else ""
-        estado = "No existe" if f["estado"] == "no_existe" else "Derogado"
-        if f["derogado_desde"]:
-            estado += f" (desde DOF {dof(f['derogado_desde'])})"
-        frag = f["fragmento"].replace("|", "/")
-        lineas.append(
-            f"| {f['etiqueta']} | DOF {dof(f['texto_desde'])}{marca} | "
-            f"[{f['cita']} {f['destino_abreviatura']}]({f['enlace']}) | {estado} | «{frag}» |"
-        )
+    for fecha in sorted({f["rota_desde"] for f in s["remisiones"] if f["rota_desde"]}):
+        lineas += [
+            "",
+            f"## Se rompen el {dof(fecha)}",
+            "",
+            "El decreto que deroga el destino ya se publicó, pero entra en vigor en esa fecha.",
+            *_tabla([f for f in s["remisiones"] if f["rota_desde"] == fecha]),
+        ]
     return "\n".join(lineas) + "\n"
 
 

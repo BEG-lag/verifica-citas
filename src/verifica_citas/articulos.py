@@ -47,8 +47,11 @@ ENCABEZADO_TRANSITORIOS = re.compile(
 NOTA = re.compile(r"^\*(?!\*)(.+?)\*$")
 SECCION_TRANSITORIA = re.compile(
     r"^(?:DISPOSICIONES\s+(?:TRANSITORIAS|DE\s+VIGENCIA\s+TEMPORAL)\b"
-    r"|(?:ART[IÍ]CULOS\s+)?TRANSITORIOS?\s*$)"
+    r"|(?:ART[IÍ]CULOS\s+)?TRANSITORIOS?\s*$"
+    # LIH, art. 64: «ARTÍCULO SEGUNDO. Se establecen las siguientes disposiciones transitorias…»
+    r"|ART[IÍ]CULO\s+[A-ZÁÉÍÓÚ]+\.\s+Se\s+establecen\s+las\s+siguientes\s+disposiciones\s+transitorias\b)"
 )
+DEROGADO_DOF = re.compile(r"derogad[oa]s?\s+DOF\s+(\d{2})-(\d{2})-(\d{4})", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -183,6 +186,12 @@ def esta_derogado(texto: str) -> bool:
     # «XIII.- (Se deroga)»: el rótulo de la fracción puede llevar punto y guion.
     t = re.sub(r"^(?:[a-z]{1,6}[.)]|[ivxlc]+\.)\s*(?:[-–]\s*)?", "", t) if len(t) < 80 else t
     return len(t) < 60 and t.lstrip("(").startswith(("se deroga", "derogad"))
+
+
+def derogado_dof(texto: str) -> str | None:
+    """Fecha del decreto que derogó, según la nota de la Cámara («Derogado DOF 01-05-2019»)."""
+    fechas = [f"{m[3]}-{m[2]}-{m[1]}" for m in DEROGADO_DOF.finditer(texto)]
+    return max(fechas) if fechas else None
 
 
 # ---------------------------------------------------------- fracciones e incisos

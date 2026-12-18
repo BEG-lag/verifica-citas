@@ -519,38 +519,38 @@
   {
    "id": "real-28",
    "categoria": "real",
-   "fecha": null,
+   "fecha": "2026-12-17",
    "texto": "las que obliga la ley para la deducción en inversiones en activo fijo, y a las que se refiere el artículo 59 de la Ley del Impuesto sobre la Renta.",
    "fuente": "leyes/cff.md",
-   "nota": "Error real del legislador: el CFF remite al artículo 59 de la LISR, derogado el 13-11-2026.",
+   "nota": "Corregido el 18-12-2026: el decreto del DOF 13-11-2026 deroga el 59, pero entra en vigor el 01-01-2027.",
    "esperado": [
     {
      "ley": "lisr",
      "articulo": "59",
      "fraccion": null,
-     "estado": "derogado"
+     "estado": "reformado"
     }
    ]
   },
   {
    "id": "real-29",
    "categoria": "real",
-   "fecha": null,
+   "fecha": "2026-12-17",
    "texto": "No presentar los avisos de incorporación o desincorporación al régimen opcional para grupos de sociedades en términos de los artículos 66, cuarto párrafo y 68, quinto párrafo, de la Ley del Impuesto sobre la Renta o presentarlos en forma extemporánea.",
    "fuente": "leyes/cff.md",
-   "nota": "Error real: remite a artículos de la LISR derogados el 13-11-2026.",
+   "nota": "Corregido el 18-12-2026: el decreto del DOF 13-11-2026 los deroga, pero entra en vigor el 01-01-2027.",
    "esperado": [
     {
      "ley": "lisr",
      "articulo": "66",
      "fraccion": null,
-     "estado": "derogado"
+     "estado": "reformado"
     },
     {
      "ley": "lisr",
      "articulo": "68",
      "fraccion": null,
-     "estado": "derogado"
+     "estado": "reformado"
     }
    ]
   },
@@ -614,6 +614,44 @@
      "ley": "lfce",
      "articulo": "12",
      "fraccion": "XXII",
+     "estado": "derogado"
+    }
+   ]
+  },
+  {
+   "id": "real-33",
+   "categoria": "real",
+   "fecha": "2027-01-04",
+   "texto": "las que obliga la ley para la deducción en inversiones en activo fijo, y a las que se refiere el artículo 59 de la Ley del Impuesto sobre la Renta.",
+   "fuente": "leyes/cff.md",
+   "nota": "Misma frase que real-28, ya en vigor la derogación.",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "59",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   ]
+  },
+  {
+   "id": "real-34",
+   "categoria": "real",
+   "fecha": "2027-01-04",
+   "texto": "No presentar los avisos de incorporación o desincorporación al régimen opcional para grupos de sociedades en términos de los artículos 66, cuarto párrafo y 68, quinto párrafo, de la Ley del Impuesto sobre la Renta o presentarlos en forma extemporánea.",
+   "fuente": "leyes/cff.md",
+   "nota": "Misma frase que real-29, ya en vigor la derogación.",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "66",
+     "fraccion": null,
+     "estado": "derogado"
+    },
+    {
+     "ley": "lisr",
+     "articulo": "68",
+     "fraccion": null,
      "estado": "derogado"
     }
    ]
@@ -926,7 +964,7 @@
    "categoria": "escrito",
    "fecha": "2026-06-01",
    "texto": "El grupo de sociedades optó por el régimen del artículo 59 de la LISR.",
-   "nota": "Vigente el 01-06-2026; derogado el 13-11-2026.",
+   "nota": "Vigente el 01-06-2026; derogado por el decreto del 13-11-2026, en vigor el 01-01-2027.",
    "esperado": [
     {
      "ley": "lisr",
@@ -2497,16 +2535,17 @@
   {
    "id": "res3-25",
    "categoria": "reservado3",
-   "fecha": null,
+   "fecha": "2026-12-17",
    "texto": "El saldo de la cuenta prevista en este artículo se actualizará en los términos del artículo 77 de esta Ley.",
    "fuente": "leyes/lisr.md",
    "ley_por_omision": "lisr",
+   "nota": "Corregido el 18-12-2026: la reforma del DOF 13-11-2026 entra en vigor el 01-01-2027; al medir (17-12-2026) regía el texto anterior.",
    "esperado": [
     {
      "ley": "lisr",
      "articulo": "77",
      "fraccion": null,
-     "estado": "vigente"
+     "estado": "reformado"
     }
    ]
   },
@@ -3760,22 +3799,23 @@
   {
    "id": "res3-71",
    "categoria": "reservado3",
-   "fecha": null,
+   "fecha": "2026-12-17",
    "texto": "El Servicio de Administración Tributaria podrá emitir las reglas de carácter general necesarias para que las personas físicas y morales a que se refieren los artículos 113-E y 206 de la Ley del Impuesto sobre la Renta en vigor a partir de 2022, puedan cumplir sus obligaciones tributarias.",
    "fuente": "leyes/lisr.md",
    "ley_por_omision": "lisr",
+   "nota": "Corregido el 18-12-2026: la reforma del DOF 13-11-2026 entra en vigor el 01-01-2027; al medir (17-12-2026) regía el texto anterior.",
    "esperado": [
     {
      "ley": "lisr",
      "articulo": "113-e",
      "fraccion": null,
-     "estado": "vigente"
+     "estado": "reformado"
     },
     {
      "ley": "lisr",
      "articulo": "206",
      "fraccion": null,
-     "estado": "vigente"
+     "estado": "reformado"
     }
    ]
   },

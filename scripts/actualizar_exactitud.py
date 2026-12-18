@@ -138,8 +138,8 @@ def bloque(reporte: dict, ciega3: dict) -> str:
         "</div>",
         f'<p class="nota">Tercera medición a ciegas: {r3["casos"]} frases al azar y '
         f"{r3['esperadas']} citas, medidas una sola vez el 17-12-2026. Después de medir "
-        "aparecieron dos errores de anotación, ambos a favor de la herramienta; corregidos, "
-        f"ley y estado correctos sube a {corr['ley_y_estado_corregido']}% "
+        "aparecieron cinco errores de anotación: corregirlos le suma dos aciertos a la herramienta "
+        f"y le quita tres, y ley y estado correctos queda en {corr['ley_y_estado_corregido']}% "
         f"({corr['reservado3_corregido']['estado_correcto']} de {r3['esperadas']}). La cifra "
         "oficial es la medida.</p>",
         "<h2>Todos los conjuntos</h2>",
