@@ -218,10 +218,11 @@ CASOS = [
         "real",
         "alguna omisión o irregularidad de cualquiera de los elementos de validez del acto administrativo establecidos en las fracciones I a X del artículo 3 de la Ley Federal de Procedimiento Administrativo;",
         [
-            ("lfpa", "3", r, V)
+            ("lfpa", "3", r, D if r == "VI" else V)
             for r in ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
         ],
         fuente="leyes/lmin.md",
+        nota="Corregido el 17-12-2026: la fracción VI dice «VI.- (Se deroga)». La anotación anterior la daba vigente por el mismo error que tenía el verificador con el rótulo «VI.-».",
     ),
     caso(
         "real-25",

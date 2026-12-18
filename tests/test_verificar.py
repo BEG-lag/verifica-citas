@@ -173,3 +173,11 @@ def test_indice_compacto(datos):
     assert [v["dof"] for v in ley["versiones"]] == ["2019-05-01", "2021-07-31"]
     # El artículo 1o. no cambió: un solo tramo que cubre las dos versiones.
     assert ley["articulos"]["1"]["t"] == [[0, 1, ley["articulos"]["1"]["t"][0][2]]]
+
+
+def test_fraccion_derogada_con_punto_y_guion():
+    from verifica_citas.articulos import esta_derogado
+
+    assert esta_derogado("XIII.- (Se deroga)")
+    assert esta_derogado("VI.- (Se deroga)")
+    assert not esta_derogado("XIV.- Cuando se trate de expedientes")

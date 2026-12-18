@@ -31,24 +31,27 @@ CONJUNTOS = {
     "reservado2": ("Reservados 2", "Frases al azar, medidas a ciegas una vez", "a ciegas"),
     "reservado3": (
         "Reservados 3",
-        "Frases al azar, protocolo previo, medidas a ciegas una vez",
+        "Frases al azar, medidas a ciegas una vez; después se usaron para corregir fallas",
         "a ciegas",
     ),
     "negativo": ("Negativos", "Números y cláusulas, sin citas", "desarrollo"),
 }
 
-# Fallos de la tercera medición agrupados por causa: (título, [(caso, tipo de fallo)], texto).
+# Fallos de la tercera medición agrupados por causa:
+# (título, [(caso, tipo de fallo)], texto, estado hoy).
 GRUPOS = [
     (
         "Rangos con letra",
         [("res3-34", "no detectada")],
         "«los artículos 87-B a 87-Ñ» no se expande a los artículos intermedios.",
+        "corregido",
     ),
     (
         "Listas de reforma separadas por punto y coma",
         [("res3-29", "no detectada")],
         "En «Se reforman los artículos 166; 170, primer y segundo párrafos; 178; …» sólo se "
         "reconocen los primeros.",
+        "corregido",
     ),
     (
         "Ley equivocada",
@@ -60,39 +63,47 @@ GRUPOS = [
         ],
         "Citas a «el presente Decreto», a otra ley que sólo se nombra al final de una lista "
         "larga, o a la Ley del Notariado citada dentro de una nota, se atribuyen a la ley del "
-        "archivo.",
+        "archivo. Las dos primeras ya se corrigen; «la presente Ley» dentro de una cita "
+        "textual de otra ley, todavía no.",
+        "corregido en parte",
     ),
     (
         "Fracciones que siguen a «con las»",
         [("res3-36", "no detectada")],
         "«381 con las fracciones XI a XV» no se reconoce como cita a esas fracciones.",
+        "corregido",
     ),
     (
         "Citas repetidas",
         [("res3-29", "de más"), ("res3-66", "de más")],
         "La anotación cuenta una sola vez un artículo citado dos veces en la frase; el linter lo "
         "reporta cada vez.",
+        "no es falla",
     ),
     (
         "«Artículo 14 Transitorio»",
         [("res3-10", "no detectada"), ("res3-43", "no detectada")],
         "Un artículo transitorio citado por número y la palabra «Transitorio» no se reconoce.",
+        "corregido",
     ),
     (
         "Rótulos de artículos de decretos",
         [("res3-01", "de más"), ("res3-52", "de más")],
         "«ARTICULO 2o.-» al inicio de un artículo transitorio se toma como cita.",
+        "corregido",
     ),
     (
         "Anotación equivocada (el linter tenía razón)",
         [("res3-36", "estado"), ("res3-66", "estado")],
         "CPF 366 y 390 dicen «Derogado.»; se habían anotado vigentes. Ver Correcciones.",
+        "no es falla",
     ),
     (
         "Errata del corpus",
         [("res3-20", "estado")],
         "leyes-mx escribe «lV.» en la fracción IV del artículo 539 de la LFT; el linter la da "
         "por inexistente. Se corrige en leyes-mx.",
+        "corregido en leyes-mx",
     ),
 ]
 
@@ -153,15 +164,20 @@ def bloque(reporte: dict, ciega3: dict) -> str:
         f"{t['estado_correcto']}%. Las cifras de los conjuntos de desarrollo son optimistas: "
         "el extractor se ajustó con ellos. Las de los conjuntos a ciegas son las que valen para "
         "texto nuevo. Los conjuntos a ciegas incluyen las dos correcciones de anotación.</p>",
-        "<h2>Dónde falla (tercera medición)</h2>",
+        "<h2>Dónde falló la tercera medición</h2>",
+        '<p class="nota">Las fallas se corrigieron después de medir, salvo las que se indican. '
+        "La cifra oficial no cambia: la muestra ya se usó, y medir la mejora requiere frases "
+        "nuevas. La fila «Reservados 3» de la tabla sí refleja el código actual.</p>",
         '<ul class="fallas">',
     ]
     fallos = ciega3["fallos"]
-    for titulo, claves, texto in GRUPOS:
+    for titulo, claves, texto, estado in GRUPOS:
         n = sum(1 for f in fallos if (f["caso"], f["tipo"]) in claves)
         ids = ", ".join(dict.fromkeys(c for c, _ in claves))
+        corregido = estado.startswith("corregido") and "parte" not in estado
         partes.append(
             f"<li><b>{e(titulo)}</b> <span class='chip reformado'>{n}</span> "
+            f"<span class='chip {'vigente' if corregido else 'no_cubierta'}'>{e(estado)}</span> "
             f"{e(texto)} <small>({ids})</small></li>"
         )
     total_grupos = sum(1 for f in fallos if any((f["caso"], f["tipo"]) in g[1] for g in GRUPOS))

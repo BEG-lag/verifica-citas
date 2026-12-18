@@ -24,7 +24,7 @@ NOMBRES = {
         "escrito": "Drafted: brief, opinion and contract style, with dates",
         "reservado": "Held out 1: random sentences, used later to fix bugs",
         "reservado2": "Held out 2: random sentences, measured blind once",
-        "reservado3": "Held out 3: random sentences, protocol fixed in advance, measured blind once",
+        "reservado3": "Held out 3: random sentences, measured blind once, then used to fix bugs",
         "negativo": "Negative: numbers and contract clauses, no citations",
     },
     "es": {
@@ -32,7 +32,7 @@ NOMBRES = {
         "escrito": "Redactados: estilo demanda, dictamen y contrato, con fechas",
         "reservado": "Reservados 1: frases al azar, usadas después para corregir fallas",
         "reservado2": "Reservados 2: frases al azar, medidas a ciegas una vez",
-        "reservado3": "Reservados 3: frases al azar, protocolo previo, medidas a ciegas una vez",
+        "reservado3": "Reservados 3: frases al azar, medidas a ciegas una vez y usadas después para corregir fallas",
         "negativo": "Negativos: números y cláusulas, sin citas",
     },
 }
@@ -93,7 +93,9 @@ def bloque(reporte: dict, ciega: dict, ciega3: dict, idioma: str) -> str:
             "Misses: lists separated by semicolons in amending decrees, letter ranges "
             "(«87-B a 87-Ñ»), «381 con las fracciones XI a XV», citations to «el presente "
             "Decreto» or to another law named only at the end of a list, and decree article "
-            "labels («ARTICULO 2o.-») taken as citations.",
+            "labels («ARTICULO 2o.-») taken as citations. They were fixed after measuring "
+            "(except «la presente Ley» inside a quotation of another law); the table row shows "
+            "the current code, the blind figure stays as measured.",
         ]
     else:
         resumen = [
@@ -130,7 +132,9 @@ def bloque(reporte: dict, ciega: dict, ciega3: dict, idioma: str) -> str:
             "separadas por punto y coma en decretos de reforma, rangos con letra («87-B a "
             "87-Ñ»), «381 con las fracciones XI a XV», citas a «el presente Decreto» o a otra "
             "ley que sólo se nombra al final de la lista, y rótulos de artículos de decretos "
-            "(«ARTICULO 2o.-») tomados como citas.",
+            "(«ARTICULO 2o.-») tomados como citas. Se corrigieron después de medir (salvo «la "
+            "presente Ley» dentro de una cita textual de otra ley); la fila de la tabla muestra "
+            "el código actual y la cifra a ciegas queda como se midió.",
         ]
     return "\n".join(filas) + "\n\n" + "\n".join(resumen)
 

@@ -395,6 +395,7 @@
    "fecha": null,
    "texto": "alguna omisión o irregularidad de cualquiera de los elementos de validez del acto administrativo establecidos en las fracciones I a X del artículo 3 de la Ley Federal de Procedimiento Administrativo;",
    "fuente": "leyes/lmin.md",
+   "nota": "Corregido el 17-12-2026: la fracción VI dice «VI.- (Se deroga)». La anotación anterior la daba vigente por el mismo error que tenía el verificador con el rótulo «VI.-».",
    "esperado": [
     {
      "ley": "lfpa",
@@ -430,7 +431,7 @@
      "ley": "lfpa",
      "articulo": "3",
      "fraccion": "VI",
-     "estado": "vigente"
+     "estado": "derogado"
     },
     {
      "ley": "lfpa",
