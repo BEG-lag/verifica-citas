@@ -42,7 +42,9 @@ def pct(a: int, b: int) -> str:
     return f"{round(100 * a / b, 1)}%" if b else "n/a"
 
 
-def bloque(reporte: dict, ciega: dict, ciega3: dict, ciega4: dict, idioma: str) -> str:
+def bloque(
+    reporte: dict, ciega: dict, ciega3: dict, ciega4: dict, ciega5: dict, idioma: str
+) -> str:
     t, c = reporte["tasas"], reporte["cuentas"]
     n = NOMBRES[idioma]
     if idioma == "en":
@@ -58,7 +60,8 @@ def bloque(reporte: dict, ciega: dict, ciega3: dict, ciega4: dict, idioma: str) 
         )
     r2 = ciega["reservado2"]
     r3, t3, k3 = ciega3["reservado3"], ciega3["tasas"], ciega3["correcciones_posteriores"]
-    a4, b4 = ciega4["actual-A"], ciega4["actual-B"]
+    a4, b4, m5 = ciega4["actual-A"], ciega4["actual-B"], ciega5["actual"]
+    antes5 = ciega5["anterior"]["tasas"]["deteccion"]
 
     def g4(m: dict) -> list:
         k, u = m["cuentas"], m["tasas"]
@@ -66,7 +69,7 @@ def bloque(reporte: dict, ciega: dict, ciega3: dict, ciega4: dict, idioma: str) 
             k["detectadas"],
             k["esperadas"],
             u["deteccion"],
-            *u["deteccion_ic95_wilson"],
+            *u.get("deteccion_ic95_por_frase", u["deteccion_ic95_wilson"]),
             k["estado_correcto"],
             u["ley_y_estado_correctos"],
             *u["ley_y_estado_ic95_wilson"],
@@ -79,15 +82,21 @@ def bloque(reporte: dict, ciega: dict, ciega3: dict, ciega4: dict, idioma: str) 
             "({}%, 95% CI {} to {})**, precision {}%"
         )
         cuarta = [
-            "**Fourth blind measurement (the reference figure).** 150 random sentences and "
+            "**Fourth and fifth blind measurements (the reference figures).** The fourth: 150 random sentences and "
             f"{a4['cuentas']['esperadas'] + b4['cuentas']['esperadas']} citations, protocol "
             "published before the draw "
             "([`evaluacion/reservado4/PROTOCOLO.md`](evaluacion/reservado4/PROTOCOLO.md)), measured "
             "once. Annotated separately by two AI agents that never saw the code; they are copies "
             "of one model, so their agreement is weaker evidence than that of two people.",
             "",
-            "- The original 36 laws: " + plantilla.format(*g4(a4)) + ".",
-            "- The 282 laws added on 2026-12-18: " + plantilla.format(*g4(b4)) + ". One sentence "
+            "- The original 36 laws (fourth): " + plantilla.format(*g4(a4)) + ".",
+            "- The 282 laws added on 2026-12-18 (fifth, 150 new sentences, two different models "
+            "annotating, "
+            "[`evaluacion/reservado5/PROTOCOLO.md`](evaluacion/reservado5/PROTOCOLO.md)): "
+            + plantilla.format(*g4(m5))
+            + f". {m5['tasas']['frases_sin_error']} of 150 sentences had no error. The previous "
+            f"version scores {antes5}% on the same sentences.",
+            "- The same 282 laws in the fourth: " + plantilla.format(*g4(b4)) + ". One sentence "
             "holds 100 of the 224 citations, and 43 of the 62 misses come from its range "
             "«40 a 84», fixed afterwards.",
             "",
@@ -136,15 +145,21 @@ def bloque(reporte: dict, ciega: dict, ciega3: dict, ciega4: dict, idioma: str) 
             "({}%, IC 95% {} a {})**, precisión {}%"
         )
         cuarta = [
-            "**Cuarta medición a ciegas (la cifra de referencia).** 150 frases al azar y "
+            "**Cuarta y quinta mediciones a ciegas (las cifras de referencia).** La cuarta: 150 frases al azar y "
             f"{a4['cuentas']['esperadas'] + b4['cuentas']['esperadas']} citas, con el protocolo "
             "publicado antes del sorteo "
             "([`evaluacion/reservado4/PROTOCOLO.md`](evaluacion/reservado4/PROTOCOLO.md)) y medidas "
             "una sola vez. Las anotaron por separado dos agentes de IA que no vieron el código; son "
             "copias del mismo modelo, así que su acuerdo vale menos que el de dos personas.",
             "",
-            "- Las 36 leyes de siempre: " + plantilla.format(*g4(a4)) + ".",
-            "- Las 282 leyes agregadas el 18-12-2026: " + plantilla.format(*g4(b4)) + ". Una sola "
+            "- Las 36 leyes de siempre (cuarta): " + plantilla.format(*g4(a4)) + ".",
+            "- Las 282 leyes agregadas el 18-12-2026 (quinta, 150 frases nuevas anotadas por dos "
+            "modelos distintos, "
+            "[`evaluacion/reservado5/PROTOCOLO.md`](evaluacion/reservado5/PROTOCOLO.md)): "
+            + plantilla.format(*g4(m5))
+            + f". {m5['tasas']['frases_sin_error']} de 150 frases salieron sin ningún error. La "
+            f"versión anterior da {antes5}% en las mismas frases.",
+            "- Las mismas 282 leyes en la cuarta: " + plantilla.format(*g4(b4)) + ". Una sola "
             "frase trae 100 de las 224 citas, y 43 de las 62 no detectadas son de su rango "
             "«40 a 84», corregido después.",
             "",
@@ -216,6 +231,7 @@ def main() -> None:
     ciega = json.loads((RAIZ / "evaluacion" / "medicion_ciega_reservado2.json").read_text("utf-8"))
     ciega3 = json.loads((RAIZ / "evaluacion" / "medicion_ciega_reservado3.json").read_text("utf-8"))
     ciega4 = json.loads((RAIZ / "evaluacion" / "reservado4" / "medicion.json").read_text("utf-8"))
+    ciega5 = json.loads((RAIZ / "evaluacion" / "reservado5" / "medicion.json").read_text("utf-8"))
     remisiones = json.loads((RAIZ / "docs" / "data" / "remisiones.json").read_text("utf-8"))
     for nombre, idioma in (("README.md", "en"), ("README.es.md", "es")):
         ruta = RAIZ / nombre
@@ -223,7 +239,7 @@ def main() -> None:
         nuevo = re.sub(
             r"(<!-- evaluacion:inicio -->).*?(<!-- evaluacion:fin -->)",
             lambda m, i=idioma: (
-                m[1] + "\n" + bloque(reporte, ciega, ciega3, ciega4, i) + "\n" + m[2]
+                m[1] + "\n" + bloque(reporte, ciega, ciega3, ciega4, ciega5, i) + "\n" + m[2]
             ),
             texto,
             flags=re.S,

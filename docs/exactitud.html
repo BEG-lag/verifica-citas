@@ -34,12 +34,12 @@
 <p class="nota">Cuarta medición a ciegas, 18-12-2026: 75 frases al azar. Es la cifra comparable con la tercera, que dio 84.2% de detección y 78.8% con ley y estado. Son frases distintas, así que parte de la diferencia puede ser del sorteo.</p>
 <h3 class="cifras-titulo">Las 282 leyes que se agregaron el 18-12-2026</h3>
 <div class="cifras">
-  <div class="cifra"><span class="valor">72.3%</span><span class="etiqueta">de las citas detectadas</span><span class="detalle">162 de 224 · IC 95% 66.1 a 77.8</span></div>
-  <div class="cifra"><span class="valor">97.6%</span><span class="etiqueta">de precisión</span><span class="detalle">162 de 166 marcas eran citas reales</span></div>
-  <div class="cifra"><span class="valor">71.0%</span><span class="etiqueta">con ley y estado correctos</span><span class="detalle">159 de 224 · IC 95% 64.7 a 76.5</span></div>
-  <div class="cifra"><span class="valor">64 de 75</span><span class="etiqueta">frases sin ningún error</span><span class="detalle">las citas se concentran en pocas frases</span></div>
+  <div class="cifra"><span class="valor">84.2%</span><span class="etiqueta">de las citas detectadas</span><span class="detalle">271 de 322 · IC 95% 76.2 a 93.3</span></div>
+  <div class="cifra"><span class="valor">97.1%</span><span class="etiqueta">de precisión</span><span class="detalle">271 de 279 marcas eran citas reales</span></div>
+  <div class="cifra"><span class="valor">79.8%</span><span class="etiqueta">con ley y estado correctos</span><span class="detalle">257 de 322 · IC 95% 75.1 a 83.8</span></div>
+  <div class="cifra"><span class="valor">122 de 150</span><span class="etiqueta">frases sin ningún error</span><span class="detalle">las citas se concentran en pocas frases</span></div>
 </div>
-<p class="nota">Otras 75 frases al azar. Una sola frase trae 100 de las 224 citas y pesa mucho en el resultado; sin ella serían 105 de 124 (84.7%). La cifra oficial es la de arriba, con esa frase incluida. El intervalo supone citas independientes, así que aquí se queda corto.</p>
+<p class="nota">Quinta medición a ciegas, 18-12-2026: 150 frases al azar que no se miraron al corregir. La cuarta había dado 72.3% con 75 frases, y una sola traía 100 de las 224 citas (sin ella, 105 de 124, 84.7%). Esa misma versión da 81.4% en las frases de la quinta: de la subida, la mayor parte es del sorteo y unos 2.8 puntos son de los arreglos. El intervalo de la detección remuestrea frases completas.</p>
 <h2>Todos los conjuntos</h2>
 <div class="tabla"><table>
 <thead><tr><th>Conjunto</th><th>Uso</th><th>Casos</th><th>Citas</th><th>Detectadas</th><th>Ley y estado</th></tr></thead><tbody>
@@ -51,6 +51,18 @@
 <tr class=""><td><b>Negativos</b><br><small>Números y cláusulas, sin citas</small></td><td>desarrollo</td><td>3</td><td>0</td><td>0 (n/a)</td><td>0 (n/a)</td></tr>
 </tbody></table></div>
 <p class="nota">En total, 190 casos y 347 citas: detección 97.7%, precisión 98.5%, ley y estado correctos 96.0%. Las cifras de los conjuntos de desarrollo son optimistas: el extractor se ajustó con ellos. Las de los conjuntos a ciegas son las que valen para texto nuevo. Los conjuntos a ciegas incluyen las dos correcciones de anotación.</p>
+<h2>Dónde falló la quinta medición</h2>
+<ul class="fallas">
+<li><b>Artículos «del Capítulo…»</b> <span class='chip reformado'>17</span> <span class='chip no_cubierta'>pendiente</span> «los artículos 24 a 38, del Capítulo II Bis…»: al no seguir el nombre de una ley, se descarta la cita completa. <small>(res5-023)</small></li>
+<li><b>Rangos que terminan en letra o en Bis</b> <span class='chip reformado'>10</span> <span class='chip no_cubierta'>pendiente</span> «63 a 70-C» y «22 Bis 6 al 22 Bis 8»: sólo se revisan los extremos. <small>(res5-078, res5-059)</small></li>
+<li><b>Listas de fracciones o incisos con otra puntuación</b> <span class='chip reformado'>24</span> <span class='chip no_cubierta'>pendiente</span> «las fracciones: III, IV…», «fracciones I, incisos g), j) y p); II…», «19, Apartados A… y B; 20», «párrafo primero y fracción V; 12» y «32 o 33». <small>(res5-052, res5-026, res5-118, res5-088, res5-130, res5-044)</small></li>
+<li><b>Fracción del mismo artículo nombrada aparte, o Base que no es fracción</b> <span class='chip reformado'>3</span> <span class='chip no_cubierta'>pendiente</span> «la fracción II de ese mismo artículo» y «la Base V del artículo 41 de la Constitución». <small>(res5-082, res5-049)</small></li>
+<li><b>Artículos dentro del nombre de una ley</b> <span class='chip reformado'>3</span> <span class='chip no_cubierta'>pendiente</span> «Ley…, Reglamentaria de la fracción XXI del artículo 73 de la Constitución»: se reconoce la ley, pero no el artículo constitucional de su nombre. <small>(res5-001, res5-140, res5-029)</small></li>
+<li><b>Ley no reconocida o equivocada</b> <span class='chip reformado'>11</span> <span class='chip no_cubierta'>pendiente</span> Nombres anteriores, «la Ley Reglamentaria» a secas, «la presente Ley para…» y leyes que se nombran en otra frase. <small>(res5-101, res5-113, res5-102, res5-138, res5-009, res5-094, res5-109, res5-139, res5-079)</small></li>
+<li><b>Inciso que sí existe o artículo «vigente hasta 1996»</b> <span class='chip reformado'>4</span> <span class='chip no_cubierta'>pendiente</span> Incisos en mayúscula de la LIEPS y de la ley de símbolos patrios que se dan por inexistentes, y un artículo derogado después de la fecha citada. <small>(res5-015, res5-137, res5-017, res5-108)</small></li>
+<li><b>Citas repetidas</b> <span class='chip reformado'>1</span> <span class='chip no_cubierta'>no es falla</span> La anotación cuenta una sola vez un artículo citado dos veces en la frase. <small>(res5-090)</small></li>
+</ul>
+<p class="nota">73 fallos en total. Lista completa en <a href="https://github.com/BEG-lag/verifica-citas/blob/main/evaluacion/reservado5/medicion.json">reservado5/medicion.json</a>.</p>
 <h2>Dónde falló la cuarta medición</h2>
 <p class="nota">Ninguna corrección cambia la cifra publicada: la muestra ya se usó, y medir la mejora requiere frases nuevas.</p>
 <ul class="fallas">
@@ -99,6 +111,7 @@
       <li><b>Anotación antes de correr el linter.</b> La hicieron dos agentes de IA por separado, sin ver el código ni el trabajo del otro, y coincidieron en las 414 citas. Son copias del mismo modelo y pueden compartir un error: ese acuerdo vale menos que el de dos personas. La tercera medición la anotó quien hizo el extractor. Los estados salen de un script que no usa el código del linter: <a href="https://github.com/BEG-lag/verifica-citas/commit/123dace">123dace</a>.</li>
       <li><b>Una sola medición</b> por versión, sin tocar el código: <a href="https://github.com/BEG-lag/verifica-citas/commit/bfddd7b">bfddd7b</a> (<a href="https://github.com/BEG-lag/verifica-citas/blob/main/evaluacion/reservado4/medicion.json">resultado</a>).</li>
     </ol>
+    <p class="nota"><b>La quinta medición</b> siguió los mismos pasos: <a href="https://github.com/BEG-lag/verifica-citas/commit/ff69d08">protocolo</a>, <a href="https://github.com/BEG-lag/verifica-citas/commit/e2d813f">sorteo</a> de 150 frases entre 8,169, <a href="https://github.com/BEG-lag/verifica-citas/commit/bb02b5f">anotación</a> y <a href="https://github.com/BEG-lag/verifica-citas/commit/8af94c7">medición</a>. Cambió que la muestra sale de una mitad del texto que no se miró al corregir, y que anotaron dos modelos distintos (Opus y Sonnet), que coincidieron en las 322 citas. Son de la misma empresa: tampoco equivale al acuerdo de dos personas.</p>
     <p class="nota">Sesgo declarado: la muestra sólo incluye frases con una palabra ancla junto al número («artículo 5», «arts. 14 y 16», «27 constitucional»). Las citas sin ancla no entran, así que en texto libre la detección puede ser algo menor.</p>
   </section>
 

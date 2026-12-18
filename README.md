@@ -171,10 +171,11 @@ with a fixed seed. CI recomputes these numbers on every push and fails if this t
 | Held out 3: random sentences, measured blind once, then used to fix bugs | 75 | 165 | 165 (100.0%) | 165 (100.0%) |
 | Negative: numbers and contract clauses, no citations | 3 | 0 | 0 (n/a) | 0 (n/a) |
 
-**Fourth blind measurement (the reference figure).** 150 random sentences and 414 citations, protocol published before the draw ([`evaluacion/reservado4/PROTOCOLO.md`](evaluacion/reservado4/PROTOCOLO.md)), measured once. Annotated separately by two AI agents that never saw the code; they are copies of one model, so their agreement is weaker evidence than that of two people.
+**Fourth and fifth blind measurements (the reference figures).** The fourth: 150 random sentences and 414 citations, protocol published before the draw ([`evaluacion/reservado4/PROTOCOLO.md`](evaluacion/reservado4/PROTOCOLO.md)), measured once. Annotated separately by two AI agents that never saw the code; they are copies of one model, so their agreement is weaker evidence than that of two people.
 
-- The original 36 laws: **180 of 190 detected (94.7%, 95% CI 90.6 to 97.1)**, **169 with the right law and status (88.9%, 95% CI 83.7 to 92.7)**, precision 97.3%.
-- The 282 laws added on 2026-12-18: **162 of 224 detected (72.3%, 95% CI 66.1 to 77.8)**, **159 with the right law and status (71.0%, 95% CI 64.7 to 76.5)**, precision 97.6%. One sentence holds 100 of the 224 citations, and 43 of the 62 misses come from its range «40 a 84», fixed afterwards.
+- The original 36 laws (fourth): **180 of 190 detected (94.7%, 95% CI 90.6 to 97.1)**, **169 with the right law and status (88.9%, 95% CI 83.7 to 92.7)**, precision 97.3%.
+- The 282 laws added on 2026-12-18 (fifth, 150 new sentences, two different models annotating, [`evaluacion/reservado5/PROTOCOLO.md`](evaluacion/reservado5/PROTOCOLO.md)): **271 of 322 detected (84.2%, 95% CI 76.2 to 93.3)**, **257 with the right law and status (79.8%, 95% CI 75.1 to 83.8)**, precision 97.1%. 122 of 150 sentences had no error. The previous version scores 81.4% on the same sentences.
+- The same 282 laws in the fourth: **162 of 224 detected (72.3%, 95% CI 66.1 to 77.8)**, **159 with the right law and status (71.0%, 95% CI 64.7 to 76.5)**, precision 97.6%. One sentence holds 100 of the 224 citations, and 43 of the 62 misses come from its range «40 a 84», fixed afterwards.
 
 **Overall, 190 cases and 347 citations:** detection (recall) **97.7%**, precision **98.5%**, right law and status **96.0%** of all expected citations. Of the 31 citations that are wrong (repealed, amended after the date or nonexistent), **100.0%** are flagged with the right status; false alarms on correct citations: **0.4%** (1 of 269).
 

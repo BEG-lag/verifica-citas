@@ -172,10 +172,11 @@ El CI recalcula estas cifras en cada cambio y falla si esta tabla quedó vieja.
 | Reservados 3: frases al azar, medidas a ciegas una vez y usadas después para corregir fallas | 75 | 165 | 165 (100.0%) | 165 (100.0%) |
 | Negativos: números y cláusulas, sin citas | 3 | 0 | 0 (n/a) | 0 (n/a) |
 
-**Cuarta medición a ciegas (la cifra de referencia).** 150 frases al azar y 414 citas, con el protocolo publicado antes del sorteo ([`evaluacion/reservado4/PROTOCOLO.md`](evaluacion/reservado4/PROTOCOLO.md)) y medidas una sola vez. Las anotaron por separado dos agentes de IA que no vieron el código; son copias del mismo modelo, así que su acuerdo vale menos que el de dos personas.
+**Cuarta y quinta mediciones a ciegas (las cifras de referencia).** La cuarta: 150 frases al azar y 414 citas, con el protocolo publicado antes del sorteo ([`evaluacion/reservado4/PROTOCOLO.md`](evaluacion/reservado4/PROTOCOLO.md)) y medidas una sola vez. Las anotaron por separado dos agentes de IA que no vieron el código; son copias del mismo modelo, así que su acuerdo vale menos que el de dos personas.
 
-- Las 36 leyes de siempre: **180 de 190 detectadas (94.7%, IC 95% 90.6 a 97.1)**, **169 con ley y estado correctos (88.9%, IC 95% 83.7 a 92.7)**, precisión 97.3%.
-- Las 282 leyes agregadas el 18-12-2026: **162 de 224 detectadas (72.3%, IC 95% 66.1 a 77.8)**, **159 con ley y estado correctos (71.0%, IC 95% 64.7 a 76.5)**, precisión 97.6%. Una sola frase trae 100 de las 224 citas, y 43 de las 62 no detectadas son de su rango «40 a 84», corregido después.
+- Las 36 leyes de siempre (cuarta): **180 de 190 detectadas (94.7%, IC 95% 90.6 a 97.1)**, **169 con ley y estado correctos (88.9%, IC 95% 83.7 a 92.7)**, precisión 97.3%.
+- Las 282 leyes agregadas el 18-12-2026 (quinta, 150 frases nuevas anotadas por dos modelos distintos, [`evaluacion/reservado5/PROTOCOLO.md`](evaluacion/reservado5/PROTOCOLO.md)): **271 de 322 detectadas (84.2%, IC 95% 76.2 a 93.3)**, **257 con ley y estado correctos (79.8%, IC 95% 75.1 a 83.8)**, precisión 97.1%. 122 de 150 frases salieron sin ningún error. La versión anterior da 81.4% en las mismas frases.
+- Las mismas 282 leyes en la cuarta: **162 de 224 detectadas (72.3%, IC 95% 66.1 a 77.8)**, **159 con ley y estado correctos (71.0%, IC 95% 64.7 a 76.5)**, precisión 97.6%. Una sola frase trae 100 de las 224 citas, y 43 de las 62 no detectadas son de su rango «40 a 84», corregido después.
 
 **En total, 190 casos y 347 citas:** detección (recall) **97.7%**, precisión **98.5%**, ley y estado correctos en **96.0%** de las citas esperadas. De las 31 citas erróneas (derogadas, reformadas después de la fecha o inexistentes), **100.0%** se marcan con el estado correcto; falsas alarmas sobre citas correctas: **0.4%** (1 de 269).
 
