@@ -291,3 +291,13 @@ def test_remisiones_publicadas_coinciden_con_la_revision():
         assert (
             bloque.split("<!-- remisiones:fin -->")[0].strip().startswith(f"**[{d['articulos']} ")
         )
+
+
+def test_errata_de_romano_en_versiones_antiguas_no_es_reforma(tmp_path):
+    antes = (
+        FRONT
+        + "##### Artículo 539.\n\nAtribuciones:\n\nI. Uno;\n\nII. Dos;\n\nIII. Tres;\n\nlV. Cuatro.\n"
+    )
+    d = _indice(tmp_path, (antes, "2020-01-01"), (antes.replace("lV.", "IV."), "2026-11-13"))
+    for cita in ("artículo 539 de la LFT", "artículo 539, fracción IV, de la LFT"):
+        assert _estado(d, cita, "2025-06-01").estado == "vigente"

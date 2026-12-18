@@ -2,8 +2,8 @@
  "formato": 1,
  "generado": "2026-12-18",
  "leyes_mx": {
-  "commit": "bfd066f28661d760d02c5978df4606e132f3024a",
-  "fecha": "2026-12-17"
+  "commit": "2a378a8d541cd45a9461be4ea7fea8f309f14052",
+  "fecha": "2026-12-18"
  },
  "leyes": [
   {
@@ -290,7 +290,7 @@
    "ultima": "2026-05-14",
    "pendientes": [],
    "articulos": 1266,
-   "bytes": 2514448
+   "bytes": 2507826
   },
   {
    "slug": "ccf",
