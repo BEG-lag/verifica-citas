@@ -42,7 +42,7 @@ def pct(a: int, b: int) -> str:
     return f"{round(100 * a / b, 1)}%" if b else "n/a"
 
 
-def bloque(reporte: dict, ciega: dict, ciega3: dict, idioma: str) -> str:
+def bloque(reporte: dict, ciega: dict, ciega3: dict, ciega4: dict, idioma: str) -> str:
     t, c = reporte["tasas"], reporte["cuentas"]
     n = NOMBRES[idioma]
     if idioma == "en":
@@ -58,7 +58,40 @@ def bloque(reporte: dict, ciega: dict, ciega3: dict, idioma: str) -> str:
         )
     r2 = ciega["reservado2"]
     r3, t3, k3 = ciega3["reservado3"], ciega3["tasas"], ciega3["correcciones_posteriores"]
+    a4, b4 = ciega4["actual-A"], ciega4["actual-B"]
+
+    def g4(m: dict) -> list:
+        k, u = m["cuentas"], m["tasas"]
+        return [
+            k["detectadas"],
+            k["esperadas"],
+            u["deteccion"],
+            *u["deteccion_ic95_wilson"],
+            k["estado_correcto"],
+            u["ley_y_estado_correctos"],
+            *u["ley_y_estado_ic95_wilson"],
+            u["precision"],
+        ]
+
     if idioma == "en":
+        plantilla = (
+            "**{} of {} detected ({}%, 95% CI {} to {})**, **{} with the right law and status "
+            "({}%, 95% CI {} to {})**, precision {}%"
+        )
+        cuarta = [
+            "**Fourth blind measurement (the reference figure).** 150 random sentences and "
+            f"{a4['cuentas']['esperadas'] + b4['cuentas']['esperadas']} citations, protocol "
+            "published before the draw "
+            "([`evaluacion/reservado4/PROTOCOLO.md`](evaluacion/reservado4/PROTOCOLO.md)), measured "
+            "once. Annotated separately by two AI agents that never saw the code; they are copies "
+            "of one model, so their agreement is weaker evidence than that of two people.",
+            "",
+            "- The original 36 laws: " + plantilla.format(*g4(a4)) + ".",
+            "- The 282 laws added on 2026-12-18: " + plantilla.format(*g4(b4)) + ". One sentence "
+            "holds 100 of the 224 citations, and 43 of the 62 misses come from its range "
+            "«40 a 84», fixed afterwards.",
+            "",
+        ]
         resumen = [
             f"**Overall, {reporte['casos']} cases and {c['esperadas']} citations:** detection "
             f"(recall) **{t['deteccion']}%**, precision **{t['precision']}%**, right law and "
@@ -77,7 +110,7 @@ def bloque(reporte: dict, ciega: dict, ciega3: dict, idioma: str) -> str:
             "that was fixed afterwards. Most misses come from lists whose law is only named in a "
             "heading outside the sentence.",
             "",
-            f"**Third blind measurement (the reference figure).** {r3['casos']} random sentences "
+            f"**Third blind measurement.** {r3['casos']} random sentences "
             f"and {r3['esperadas']} citations, with the protocol, seed and frozen commits written "
             "down before seeing the sentences "
             "([`evaluacion/reservado3/PROTOCOLO.md`](evaluacion/reservado3/PROTOCOLO.md)), "
@@ -98,6 +131,24 @@ def bloque(reporte: dict, ciega: dict, ciega3: dict, idioma: str) -> str:
             "table row shows the current code, the blind figure stays as measured.",
         ]
     else:
+        plantilla = (
+            "**{} de {} detectadas ({}%, IC 95% {} a {})**, **{} con ley y estado correctos "
+            "({}%, IC 95% {} a {})**, precisión {}%"
+        )
+        cuarta = [
+            "**Cuarta medición a ciegas (la cifra de referencia).** 150 frases al azar y "
+            f"{a4['cuentas']['esperadas'] + b4['cuentas']['esperadas']} citas, con el protocolo "
+            "publicado antes del sorteo "
+            "([`evaluacion/reservado4/PROTOCOLO.md`](evaluacion/reservado4/PROTOCOLO.md)) y medidas "
+            "una sola vez. Las anotaron por separado dos agentes de IA que no vieron el código; son "
+            "copias del mismo modelo, así que su acuerdo vale menos que el de dos personas.",
+            "",
+            "- Las 36 leyes de siempre: " + plantilla.format(*g4(a4)) + ".",
+            "- Las 282 leyes agregadas el 18-12-2026: " + plantilla.format(*g4(b4)) + ". Una sola "
+            "frase trae 100 de las 224 citas, y 43 de las 62 no detectadas son de su rango "
+            "«40 a 84», corregido después.",
+            "",
+        ]
         resumen = [
             f"**En total, {reporte['casos']} casos y {c['esperadas']} citas:** detección "
             f"(recall) **{t['deteccion']}%**, precisión **{t['precision']}%**, ley y estado "
@@ -116,7 +167,7 @@ def bloque(reporte: dict, ciega: dict, ciega3: dict, idioma: str) -> str:
             "se corrigió después. La mayoría de las fallas son listas cuya ley sólo se nombra en "
             "un encabezado fuera de la frase.",
             "",
-            f"**Tercera medición a ciegas (la cifra de referencia).** {r3['casos']} frases al azar "
+            f"**Tercera medición a ciegas.** {r3['casos']} frases al azar "
             f"y {r3['esperadas']} citas, con el protocolo, la semilla y los commits congelados "
             "escritos antes de ver las frases "
             "([`evaluacion/reservado3/PROTOCOLO.md`](evaluacion/reservado3/PROTOCOLO.md)), "
@@ -136,7 +187,7 @@ def bloque(reporte: dict, ciega: dict, ciega3: dict, idioma: str) -> str:
             "(«ARTICULO 2o.-») tomados como citas. Se corrigieron después de medir; la fila de "
             "la tabla muestra el código actual y la cifra a ciegas queda como se midió.",
         ]
-    return "\n".join(filas) + "\n\n" + "\n".join(resumen)
+    return "\n".join(filas) + "\n\n" + "\n".join(cuarta + resumen)
 
 
 def bloque_remisiones(d: dict, idioma: str) -> str:
@@ -164,13 +215,16 @@ def main() -> None:
     reporte = evaluar(RAIZ / "evaluacion" / "casos.json", Datos(RAIZ / "docs" / "data"))
     ciega = json.loads((RAIZ / "evaluacion" / "medicion_ciega_reservado2.json").read_text("utf-8"))
     ciega3 = json.loads((RAIZ / "evaluacion" / "medicion_ciega_reservado3.json").read_text("utf-8"))
+    ciega4 = json.loads((RAIZ / "evaluacion" / "reservado4" / "medicion.json").read_text("utf-8"))
     remisiones = json.loads((RAIZ / "docs" / "data" / "remisiones.json").read_text("utf-8"))
     for nombre, idioma in (("README.md", "en"), ("README.es.md", "es")):
         ruta = RAIZ / nombre
         texto = ruta.read_text("utf-8")
         nuevo = re.sub(
             r"(<!-- evaluacion:inicio -->).*?(<!-- evaluacion:fin -->)",
-            lambda m, i=idioma: m[1] + "\n" + bloque(reporte, ciega, ciega3, i) + "\n" + m[2],
+            lambda m, i=idioma: (
+                m[1] + "\n" + bloque(reporte, ciega, ciega3, ciega4, i) + "\n" + m[2]
+            ),
             texto,
             flags=re.S,
         )

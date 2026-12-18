@@ -66,11 +66,21 @@ def test_evaluacion_y_readme(datos, tmp_path):
         readme = (RAIZ / nombre).read_text("utf-8")
         assert f"{ciega3['tasas']['deteccion']}%" in readme, nombre
         assert f"{ciega3['tasas']['ley_y_estado_correctos']}%" in readme, nombre
+    ciega4 = json.loads((RAIZ / "evaluacion" / "reservado4" / "medicion.json").read_text("utf-8"))
+    cifras4 = [
+        f"{ciega4[k]['tasas'][x]}%"
+        for k in ("actual-A", "actual-B")
+        for x in ("deteccion", "precision", "ley_y_estado_correctos")
+    ]
+    for nombre in ("README.md", "README.es.md"):
+        readme = (RAIZ / nombre).read_text("utf-8")
+        assert all(v in readme for v in cifras4), nombre
     # La página de exactitud del sitio también.
     pagina = (RAIZ / "docs" / "exactitud.html").read_text("utf-8")
     bloque = re.search(r"<!-- exactitud:inicio -->(.*?)<!-- exactitud:fin -->", pagina, re.S)
     assert bloque, "docs/exactitud.html sin marcas: corre scripts/actualizar_exactitud.py"
     for valor in (
+        *cifras4,
         f"{ciega3['tasas']['deteccion']}%",
         f"{ciega3['tasas']['precision']}%",
         f"{ciega3['tasas']['ley_y_estado_correctos']}%",

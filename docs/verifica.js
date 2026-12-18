@@ -665,7 +665,7 @@ export function extraer(texto, cat, { leyPorOmision = null } = {}) {
       if (item.rango && i + 1 < grupo.items.length) {
         const a = item.etiqueta, b = grupo.items[i + 1].etiqueta;
         const L = CONST.letras;
-        if (!a.sufijo.length && !b.sufijo.length && b.numero - a.numero > 0 && b.numero - a.numero <= 30) {
+        if (!a.sufijo.length && !b.sufijo.length && b.numero - a.numero > 0 && b.numero - a.numero <= 150) {
           for (let n = a.numero + 1; n < b.numero; n++) etiquetas.push([{ numero: n, sufijo: [] }, true]);
         } else if (a.numero === b.numero && a.sufijo.length === 1 && b.sufijo.length === 1
           && L.includes(a.sufijo[0]) && L.includes(b.sufijo[0]) && L.indexOf(a.sufijo[0]) < L.indexOf(b.sufijo[0])) {

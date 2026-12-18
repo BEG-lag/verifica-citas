@@ -244,6 +244,9 @@ class _Grupo:
     abrogada: bool = False  # "de la Ley ... que se abroga"
 
 
+# «artículos 40 a 84» se expande; un salto mayor suele ser otra cosa (un año, un monto).
+RANGO_MAXIMO = 150
+
 _ORD_VALOR = {
     "primera": 1,
     "segunda": 2,
@@ -816,7 +819,7 @@ def extraer(
             if item.rango_al_siguiente and i + 1 < len(grupo.items):
                 sig = grupo.items[i + 1].etiqueta
                 a, b = item.etiqueta, sig
-                if not a.sufijo and not b.sufijo and 0 < b.numero - a.numero <= 30:
+                if not a.sufijo and not b.sufijo and 0 < b.numero - a.numero <= RANGO_MAXIMO:
                     etiquetas += [(Etiqueta(numero=n), True) for n in range(a.numero + 1, b.numero)]
                 elif (
                     a.numero == b.numero
