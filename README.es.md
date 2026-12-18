@@ -167,17 +167,18 @@ El CI recalcula estas cifras en cada cambio y falla si esta tabla quedó vieja.
 | --- | ---: | ---: | ---: | ---: |
 | Reales: frases de leyes federales que citan otra ley | 34 | 57 | 57 (100.0%) | 57 (100.0%) |
 | Redactados: estilo demanda, dictamen y contrato, con fechas | 34 | 57 | 55 (96.5%) | 55 (96.5%) |
-| Reservados 1: frases al azar, usadas después para corregir fallas | 24 | 41 | 38 (92.7%) | 35 (85.4%) |
+| Reservados 1: frases al azar, usadas después para corregir fallas | 24 | 41 | 41 (100.0%) | 36 (87.8%) |
 | Reservados 2: frases al azar, medidas a ciegas una vez | 20 | 27 | 21 (77.8%) | 20 (74.1%) |
 | Reservados 3: frases al azar, medidas a ciegas una vez y usadas después para corregir fallas | 75 | 165 | 165 (100.0%) | 165 (100.0%) |
 | Negativos: números y cláusulas, sin citas | 3 | 0 | 0 (n/a) | 0 (n/a) |
 
-**Cuarta medición a ciegas (la cifra de referencia).** 150 frases al azar y 414 citas, con el protocolo publicado antes del sorteo ([`evaluacion/reservado4/PROTOCOLO.md`](evaluacion/reservado4/PROTOCOLO.md)) y medidas una sola vez. Las anotaron por separado dos agentes de IA que no vieron el código; son copias del mismo modelo, así que su acuerdo vale menos que el de dos personas.
+**Cuarta y quinta mediciones a ciegas (las cifras de referencia).** La cuarta: 150 frases al azar y 414 citas, con el protocolo publicado antes del sorteo ([`evaluacion/reservado4/PROTOCOLO.md`](evaluacion/reservado4/PROTOCOLO.md)) y medidas una sola vez. Las anotaron por separado dos agentes de IA que no vieron el código; son copias del mismo modelo, así que su acuerdo vale menos que el de dos personas.
 
-- Las 36 leyes de siempre: **180 de 190 detectadas (94.7%, IC 95% 90.6 a 97.1)**, **169 con ley y estado correctos (88.9%, IC 95% 83.7 a 92.7)**, precisión 97.3%.
-- Las 282 leyes agregadas el 18-12-2026: **162 de 224 detectadas (72.3%, IC 95% 66.1 a 77.8)**, **159 con ley y estado correctos (71.0%, IC 95% 64.7 a 76.5)**, precisión 97.6%. Una sola frase trae 100 de las 224 citas, y 43 de las 62 no detectadas son de su rango «40 a 84», corregido después.
+- Las 36 leyes de siempre (cuarta): **180 de 190 detectadas (94.7%, IC 95% 90.6 a 97.1)**, **169 con ley y estado correctos (88.9%, IC 95% 83.7 a 92.7)**, precisión 97.3%.
+- Las 282 leyes agregadas el 18-12-2026 (quinta, 150 frases nuevas anotadas por dos modelos distintos, [`evaluacion/reservado5/PROTOCOLO.md`](evaluacion/reservado5/PROTOCOLO.md)): **271 de 322 detectadas (84.2%, IC 95% 76.2 a 93.3)**, **257 con ley y estado correctos (79.8%, IC 95% 75.1 a 83.8)**, precisión 97.1%. 122 de 150 frases salieron sin ningún error. La versión anterior da 81.4% en las mismas frases.
+- Las mismas 282 leyes en la cuarta: **162 de 224 detectadas (72.3%, IC 95% 66.1 a 77.8)**, **159 con ley y estado correctos (71.0%, IC 95% 64.7 a 76.5)**, precisión 97.6%. Una sola frase trae 100 de las 224 citas, y 43 de las 62 no detectadas son de su rango «40 a 84», corregido después.
 
-**En total, 190 casos y 347 citas:** detección (recall) **96.8%**, precisión **98.5%**, ley y estado correctos en **95.7%** de las citas esperadas. De las 31 citas erróneas (derogadas, reformadas después de la fecha o inexistentes), **100.0%** se marcan con el estado correcto; falsas alarmas sobre citas correctas: **0.0%** (0 de 266).
+**En total, 190 casos y 347 citas:** detección (recall) **97.7%**, precisión **98.5%**, ley y estado correctos en **96.0%** de las citas esperadas. De las 31 citas erróneas (derogadas, reformadas después de la fecha o inexistentes), **100.0%** se marcan con el estado correcto; falsas alarmas sobre citas correctas: **0.4%** (1 de 269).
 
 **Medición a ciegas.** El segundo conjunto reservado se sacó al azar después del último cambio al extractor y se midió una sola vez sin tocar el código: 21 de 27 citas detectadas (77.8%) y 19 con ley y estado correctos (70.4%), con una falsa alarma (un apartado dentro de una fracción, CFF art. 28, fr. I, apartado B) que se corrigió después. La mayoría de las fallas son listas cuya ley sólo se nombra en un encabezado fuera de la frase.
 
@@ -192,7 +193,7 @@ Al correr el linter sobre cada artículo de las 36 leyes que se han revisado a m
 ([Markdown](informes/remisiones-rotas.md), [JSON](docs/data/remisiones.json)):
 
 <!-- remisiones:inicio -->
-**[15 artículos vigentes, en 7 leyes](https://beg-lag.github.io/verifica-citas/remisiones.html)** citan, con el nombre de la ley, un artículo, fracción o inciso que hoy está derogado o no existe (17 remisiones). Otras 4 se rompen cuando entren en vigor reformas ya publicadas.
+**[17 artículos vigentes, en 7 leyes](https://beg-lag.github.io/verifica-citas/remisiones.html)** citan, con el nombre de la ley, un artículo, fracción o inciso que hoy está derogado o no existe (19 remisiones). Otras 4 se rompen cuando entren en vigor reformas ya publicadas.
 <!-- remisiones:fin -->
 
 Por ejemplo, el artículo 23 del *Código Civil Federal* remite, desde el 27-03-2020, al 435, derogado

@@ -123,15 +123,15 @@ GRUPOS4 = [
         "La fracción va antes del artículo",
         ["res4a-08", "res4a-04", "res4a-26", "res4b-49", "res4b-12", "res4b-52", "res4b-45"],
         "«las fracciones III, V y VI, previstas en el artículo 93» o «la fracción II del Apartado A "
-        "del artículo 13»: se reconoce el artículo, pero no todas sus fracciones.",
-        "pendiente",
+        "del artículo 13»: se reconocía el artículo, pero no todas sus fracciones.",
+        "corregido",
     ),
     (
         "Listas con numerales o con una ley ajena en medio",
         ["res4b-25", "res4a-63", "res4b-72"],
         "«15, numeral 9; 22, numeral 2», «17 de la Ley … o 19, fracciones …» y «83 Quat»: la "
-        "lista se corta antes de terminar.",
-        "pendiente",
+        "lista se cortaba antes de terminar.",
+        "corregido",
     ),
     (
         "Ley equivocada",
@@ -162,6 +162,74 @@ GRUPOS4 = [
 ]
 
 
+# Fallos de la quinta medición, sólo leyes nuevas: (título, frases, texto, estado hoy).
+GRUPOS5 = [
+    (
+        "Artículos «del Capítulo…»",
+        ["res5-023"],
+        "«los artículos 24 a 38, del Capítulo II Bis…»: al no seguir el nombre de una ley, se "
+        "descarta la cita completa.",
+        "pendiente",
+    ),
+    (
+        "Rangos que terminan en letra o en Bis",
+        ["res5-078", "res5-059"],
+        "«63 a 70-C» y «22 Bis 6 al 22 Bis 8»: sólo se revisan los extremos.",
+        "pendiente",
+    ),
+    (
+        "Listas de fracciones o incisos con otra puntuación",
+        ["res5-052", "res5-026", "res5-118", "res5-088", "res5-130", "res5-044"],
+        "«las fracciones: III, IV…», «fracciones I, incisos g), j) y p); II…», «19, Apartados A… y "
+        "B; 20», «párrafo primero y fracción V; 12» y «32 o 33».",
+        "pendiente",
+    ),
+    (
+        "Fracción del mismo artículo nombrada aparte, o Base que no es fracción",
+        ["res5-082", "res5-049"],
+        "«la fracción II de ese mismo artículo» y «la Base V del artículo 41 de la Constitución».",
+        "pendiente",
+    ),
+    (
+        "Artículos dentro del nombre de una ley",
+        ["res5-001", "res5-140", "res5-029"],
+        "«Ley…, Reglamentaria de la fracción XXI del artículo 73 de la Constitución»: se reconoce "
+        "la ley, pero no el artículo constitucional de su nombre.",
+        "pendiente",
+    ),
+    (
+        "Ley no reconocida o equivocada",
+        [
+            "res5-101",
+            "res5-113",
+            "res5-102",
+            "res5-138",
+            "res5-009",
+            "res5-094",
+            "res5-109",
+            "res5-139",
+            "res5-079",
+        ],
+        "Nombres anteriores, «la Ley Reglamentaria» a secas, «la presente Ley para…» y leyes que "
+        "se nombran en otra frase.",
+        "pendiente",
+    ),
+    (
+        "Inciso que sí existe o artículo «vigente hasta 1996»",
+        ["res5-015", "res5-137", "res5-017", "res5-108"],
+        "Incisos en mayúscula de la LIEPS y de la ley de símbolos patrios que se dan por "
+        "inexistentes, y un artículo derogado después de la fecha citada.",
+        "pendiente",
+    ),
+    (
+        "Citas repetidas",
+        ["res5-090"],
+        "La anotación cuenta una sola vez un artículo citado dos veces en la frase.",
+        "no es falla",
+    ),
+]
+
+
 def pct(a: int, b: int) -> str:
     return f"{round(100 * a / b, 1)}%" if b else "n/a"
 
@@ -172,7 +240,9 @@ def e(t: object) -> str:
 
 def cifras4(m: dict, titulo: str, nota: str) -> list[str]:
     c, t = m["cuentas"], m["tasas"]
-    ic_d, ic_e = t["deteccion_ic95_wilson"], t["ley_y_estado_ic95_wilson"]
+    # Desde la quinta, el intervalo remuestrea frases completas: es el que vale.
+    ic_d = t.get("deteccion_ic95_por_frase", t["deteccion_ic95_wilson"])
+    ic_e = t["ley_y_estado_ic95_wilson"]
     bien = c["frases"] - len({f["frase"] for f in m["fallos"]})
     return [
         f'<h3 class="cifras-titulo">{e(titulo)}</h3>',
@@ -194,6 +264,23 @@ def cifras4(m: dict, titulo: str, nota: str) -> list[str]:
     ]
 
 
+def lista(fallos: list[dict], grupos: list[tuple]) -> list[str]:
+    """Los fallos agrupados por causa; falla si alguno no tiene grupo."""
+    salida = []
+    for titulo, frases, texto, estado in grupos:
+        n = sum(1 for f in fallos if f["frase"] in frases)
+        clase = "vigente" if estado == "corregido" else "no_cubierta"
+        salida.append(
+            f"<li><b>{e(titulo)}</b> <span class='chip reformado'>{n}</span> "
+            f"<span class='chip {clase}'>{e(estado)}</span> {e(texto)} "
+            f"<small>({', '.join(frases)})</small></li>"
+        )
+    sueltos = {f["frase"] for f in fallos} - {x for g in grupos for x in g[1]}
+    if sueltos:
+        raise SystemExit(f"Hay fallos sin grupo: {sorted(sueltos)}")
+    return salida
+
+
 def sin_frase(m: dict, frase: str, anotadas: int) -> tuple[int, int]:
     """Detectadas y esperadas si se quita una frase."""
     perdidas = sum(1 for f in m["fallos"] if f["frase"] == frase and f["tipo"] == "no detectada")
@@ -201,10 +288,11 @@ def sin_frase(m: dict, frase: str, anotadas: int) -> tuple[int, int]:
     return c["detectadas"] - (anotadas - perdidas), c["esperadas"] - anotadas
 
 
-def bloque(reporte: dict, ciega3: dict, ciega4: dict, anotadas4: dict) -> str:
+def bloque(reporte: dict, ciega3: dict, ciega4: dict, anotadas4: dict, ciega5: dict) -> str:
     r3, t3 = ciega3["reservado3"], ciega3["tasas"]
     corr = ciega3["correcciones_posteriores"]
     a4, b4 = ciega4["actual-A"], ciega4["actual-B"]
+    m5, ant5 = ciega5["actual"], ciega5["anterior"]
     larga = len(anotadas4["res4b-27"])
     d, n = sin_frase(b4, "res4b-27", larga)
     partes = [
@@ -217,12 +305,15 @@ def bloque(reporte: dict, ciega3: dict, ciega4: dict, anotadas4: dict) -> str:
             "sorteo.",
         ),
         *cifras4(
-            b4,
+            m5,
             "Las 282 leyes que se agregaron el 18-12-2026",
-            f"Otras 75 frases al azar. Una sola frase trae {larga} de las {b4['cuentas']['esperadas']} "
-            f"citas y pesa mucho en el resultado; sin ella serían {d} de {n} ({pct(d, n)}). La cifra "
-            "oficial es la de arriba, con esa frase incluida. El intervalo supone citas "
-            "independientes, así que aquí se queda corto.",
+            "Quinta medición a ciegas, 18-12-2026: 150 frases al azar que no se miraron al corregir. "
+            f"La cuarta había dado {b4['tasas']['deteccion']}% con 75 frases, y una sola traía "
+            f"{larga} de las {b4['cuentas']['esperadas']} citas (sin ella, {d} de {n}, {pct(d, n)}). "
+            f"Esa misma versión da {ant5['tasas']['deteccion']}% en las frases de la quinta: de la "
+            "subida, la mayor parte es del sorteo y unos "
+            f"{round(m5['tasas']['deteccion'] - ant5['tasas']['deteccion'], 1)} puntos son de los "
+            "arreglos. El intervalo de la detección remuestrea frases completas.",
         ),
         "<h2>Todos los conjuntos</h2>",
         '<div class="tabla"><table>',
@@ -246,23 +337,22 @@ def bloque(reporte: dict, ciega3: dict, ciega4: dict, anotadas4: dict) -> str:
         f"{t['estado_correcto']}%. Las cifras de los conjuntos de desarrollo son optimistas: "
         "el extractor se ajustó con ellos. Las de los conjuntos a ciegas son las que valen para "
         "texto nuevo. Los conjuntos a ciegas incluyen las dos correcciones de anotación.</p>",
+        "<h2>Dónde falló la quinta medición</h2>",
+        '<ul class="fallas">',
+    ]
+    partes += lista(m5["fallos"], GRUPOS5)
+    partes += [
+        "</ul>",
+        f'<p class="nota">{len(m5["fallos"])} fallos en total. Lista completa en '
+        '<a href="https://github.com/BEG-lag/verifica-citas/blob/main/evaluacion/reservado5/'
+        'medicion.json">reservado5/medicion.json</a>.</p>',
         "<h2>Dónde falló la cuarta medición</h2>",
         '<p class="nota">Ninguna corrección cambia la cifra publicada: la muestra ya se usó, y '
         "medir la mejora requiere frases nuevas.</p>",
         '<ul class="fallas">',
     ]
     fallos4 = a4["fallos"] + b4["fallos"]
-    for titulo, frases, texto, estado in GRUPOS4:
-        n = sum(1 for f in fallos4 if f["frase"] in frases)
-        clase = "vigente" if estado == "corregido" else "no_cubierta"
-        partes.append(
-            f"<li><b>{e(titulo)}</b> <span class='chip reformado'>{n}</span> "
-            f"<span class='chip {clase}'>{e(estado)}</span> {e(texto)} "
-            f"<small>({', '.join(frases)})</small></li>"
-        )
-    sueltos = {f["frase"] for f in fallos4} - {x for g in GRUPOS4 for x in g[1]}
-    if sueltos:
-        raise SystemExit(f"Hay fallos de reservado4 sin grupo: {sorted(sueltos)}")
+    partes += lista(fallos4, GRUPOS4)
     partes += [
         "</ul>",
         f'<p class="nota">{len(fallos4)} fallos en total. Lista completa en '
@@ -308,12 +398,13 @@ def main() -> None:
     reporte = evaluar(RAIZ / "evaluacion" / "casos.json", Datos(RAIZ / "docs" / "data"))
     ciega3 = json.loads((RAIZ / "evaluacion" / "medicion_ciega_reservado3.json").read_text("utf-8"))
     r4 = RAIZ / "evaluacion" / "reservado4"
+    ciega5 = json.loads((RAIZ / "evaluacion" / "reservado5" / "medicion.json").read_text("utf-8"))
     ciega4 = json.loads((r4 / "medicion.json").read_text("utf-8"))
     anotadas4 = json.loads((r4 / "anotaciones.json").read_text("utf-8"))
     texto = PAGINA.read_text("utf-8")
     nuevo = re.sub(
         r"(<!-- exactitud:inicio -->).*?(<!-- exactitud:fin -->)",
-        lambda m: m[1] + "\n" + bloque(reporte, ciega3, ciega4, anotadas4) + "\n" + m[2],
+        lambda m: m[1] + "\n" + bloque(reporte, ciega3, ciega4, anotadas4, ciega5) + "\n" + m[2],
         texto,
         flags=re.S,
     )

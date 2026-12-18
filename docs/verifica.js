@@ -83,6 +83,7 @@ function derogadoDof(texto) {
 
 const FRACCION = /^([IVXLC]+)(\s+(?:[Bb]is|BIS|[Tt]er|TER|[Qq]u[aá]ter|QU[AÁ]TER))?\s*\.(?:-)?\s*(.*)$/;
 const INCISO = /^(?:[IVXLC]+\.\s+)?([a-zñ])[.)](?:\.?-)?\s+(.*)$/;
+const INCISO_MAYUSCULA = /^(?:[IVXLC]+\.\s+)?([A-ZÑ])\)(?:\.?-)?\s+(.*)$/;
 const APARTADO = /^([A-Z])[.)]\s+(.*)$/;
 const LETRAS = "abcdefghijklmnñopqrstuvwxyz";
 
@@ -127,20 +128,27 @@ export function fracciones(texto) {
   return out;
 }
 
+// Incisos a), b)... de la primera lista del texto, o A), B)... (LIEPS 2).
 export function incisos(texto) {
+  const minusculas = leerIncisos(texto, INCISO);
+  return minusculas.size ? minusculas : leerIncisos(texto, INCISO_MAYUSCULA);
+}
+
+function leerIncisos(texto, patron) {
   const salida = new Map();
   let actual = null;
   for (const ln of texto.split("\n")) {
-    const m = INCISO.exec(ln.trim());
+    const m = patron.exec(ln.trim());
     if (m) {
-      const pos = LETRAS.indexOf(m[1]);
+      const letra = m[1].toLowerCase();
+      const pos = LETRAS.indexOf(letra);
       const previo = actual ? LETRAS.indexOf(actual) : -1;
       if (pos === previo + 1 || (pos === previo + 2 && LETRAS[previo + 1] === "ñ")) {
-        actual = m[1];
+        actual = letra;
         salida.set(actual, [ln]);
         continue;
       }
-      if (m[1] === "a" && actual) break;
+      if (letra === "a" && actual) break;
     }
     if (actual !== null) salida.get(actual).push(ln);
   }
@@ -226,7 +234,8 @@ function romanos(texto) {
     if (parte === "a" || parte === "al" || parte.startsWith("a ")) { rango = true; continue; }
     if (!parte || [",", "y", "e", "o"].includes(parte)) continue;
     let bis = "";
-    if (parte.endsWith(" bis")) { parte = parte.slice(0, -4).trim(); bis = " Bis"; }
+    const sufijo = /\s+(bis|ter|quater)$/u.exec(parte);
+    if (sufijo) { parte = parte.slice(0, sufijo.index); bis = " " + sufijo[1][0].toUpperCase() + sufijo[1].slice(1); }
     const valor = valorOrdinal(parte);
     if (valor === null || valor === undefined) continue;
     if (rango && salida.length && !bis && !salida[salida.length - 1].includes(" ")) {
@@ -252,9 +261,12 @@ function mezclar(d, otro) {
 
 function leerDetalles(f, o, pos) {
   const d = detallesVacios();
+  let masFracciones = false;
   while (true) {
-    let m;
-    if ((m = coincide("DET_FRACCION", f, pos))) {
+    let m = coincide("DET_FRACCION", f, pos);
+    if (!m && (d.inciso || d.parrafo) && !d.fracciones.length) m = coincide("DET_DE_FRACCION", f, pos);
+    let mas = null;
+    if (m) {
       const rs = romanos(m[1]);
       if (!rs.length || d.fracciones.length) break;
       d.fracciones = rs;
@@ -262,15 +274,46 @@ function leerDetalles(f, o, pos) {
       if (d.apartado) break;
       d.apartado = m[1].toUpperCase();
     } else if ((m = coincide("DET_INCISO", f, pos))) {
-      if (d.inciso) break;
-      d.inciso = m[1];
+      if (d.inciso && !masFracciones) break;
+      if (!masFracciones) d.inciso = m[1];
+    } else if ((m = coincide("DET_NUMERAL", f, pos))) {
+      // «artículo 15, numeral 9»: parte del artículo; no se verifica
     } else if ((m = coincide("DET_PARRAFO", f, pos))) {
-      if (d.parrafo) break;
-      d.parrafo = o.slice(m.index, fin(m)).replace(/^[ ,]+|[ ,]+$/g, "");
+      d.parrafo = d.parrafo || o.slice(m.index, fin(m)).replace(/^[ ,]+|[ ,]+$/g, "");
+    } else if (
+      d.fracciones.length && (d.inciso || d.parrafo)
+      && (m = coincide("DET_MAS_FRACCIONES", f, pos)) && (mas = romanos(m[1])).length
+    ) {
+      // El inciso era sólo de la primera fracción: no se verifica para ninguna.
+      for (const x of mas) if (!d.fracciones.includes(x)) d.fracciones.push(x);
+      d.inciso = null;
+      masFracciones = true;
     } else break;
     pos = fin(m);
   }
   return [d, pos];
+}
+
+// Las otras partes del mismo artículo citadas justo antes de `pos` (ver extraer.py).
+function unidadesPrevias(f, pos, tope, apartado) {
+  const salida = [];
+  while (true) {
+    const base = Math.max(tope, pos - 160, pos > 0 ? f.lastIndexOf("\n", pos - 1) + 1 : 0);
+    const m = buscar(P.PREVIO_LISTA, f.slice(base, pos));
+    if (!m) break;
+    const inicio = base + m.index;
+    const fracciones = romanos(m.groups.fr);
+    P.CORTE_g.lastIndex = 0;
+    P.ES_DE_ANTES_g.lastIndex = 0;
+    if (
+      !fracciones.length
+      || (tope && !P.CORTE_g.test(f.slice(tope, inicio + 1)))
+      || P.ES_DE_ANTES_g.test(f.slice(Math.max(tope, inicio - 30), inicio))
+    ) break; // es parte de la cita anterior
+    salida.unshift({ fracciones, inciso: m.groups.inc || null, apartado: m.groups.ap ? m.groups.ap.toUpperCase() : apartado, parrafo: null });
+    pos = inicio;
+  }
+  return [salida, pos];
 }
 
 // «58-1» es una etiqueta; «14-16» es un rango escrito con guion (ver extraer.py).
@@ -385,7 +428,7 @@ function leerGrupo(f, o, pos, cat) {
   while (true) {
     const m = casarEtiqueta(f, pos);
     if (!m) break;
-    const item = { etiqueta: etiquetaDe(m), inicio: m.index, fin: fin(m), detalles: detallesVacios(), rango: false };
+    const item = { etiqueta: etiquetaDe(m), inicio: m.index, fin: fin(m), detalles: detallesVacios(), rango: false, extra: [] };
     pos = fin(m);
     [item.detalles, pos] = leerDetalles(f, o, pos);
     items.push(item);
@@ -589,6 +632,9 @@ export function extraer(texto, cat, { leyPorOmision = null } = {}) {
         }
         const resto = ventana.slice(mp.index);
         inicioVisible = base + mp.index + (resto.length - resto.trimStart().length);
+        if (mp.groups.fr || mp.groups.par) {
+          [grupo.items[0].extra, inicioVisible] = unidadesPrevias(f, inicioVisible, Math.max(ocupado, 0), previos.apartado);
+        }
       }
     }
     grupos.push([inicioVisible, grupo, previos]);
@@ -658,9 +704,13 @@ export function extraer(texto, cat, { leyPorOmision = null } = {}) {
       ley = ctx.resolver(grupo.ley, grupo.inicio, grupo.fin);
     }
     const fragmento = texto.slice(inicioVisible, grupo.fin);
+    // «la fracción V del artículo 100 y el artículo 461»: la fracción es del primero.
+    P.ANCLA_SINGULAR_g.lastIndex = 0;
+    const singular = P.ANCLA_SINGULAR_g.test(f.slice(Math.max(0, grupo.inicio - 16), grupo.inicio));
     grupo.items.forEach((item, i) => {
       const d = { fracciones: [...item.detalles.fracciones], inciso: item.detalles.inciso, apartado: item.detalles.apartado, parrafo: item.detalles.parrafo };
-      if (grupo.items.length === 1) mezclar(d, previos);
+      if (grupo.items.length === 1 || (i === 0 && singular)) mezclar(d, previos);
+      else item.extra = [];
       const etiquetas = [[item.etiqueta, false]];
       if (item.rango && i + 1 < grupo.items.length) {
         const a = item.etiqueta, b = grupo.items[i + 1].etiqueta;
@@ -675,15 +725,16 @@ export function extraer(texto, cat, { leyPorOmision = null } = {}) {
           }
         }
       }
-      for (const [et, enRango] of etiquetas) {
-        for (const fr of d.fracciones.length ? d.fracciones : [null]) {
+      const partes = [...item.extra.map((x) => [item.etiqueta, false, x]), ...etiquetas.map(([et, enRango]) => [et, enRango, d])];
+      for (const [et, enRango, det] of partes) {
+        for (const fr of det.fracciones.length ? det.fracciones : [null]) {
           citas.push({
             inicio: inicioVisible, fin: grupo.fin, texto: fragmento,
             articulo: clave(et), etiqueta: textoEtiqueta(et), ley,
             fraccion: fr,
-            inciso: enRango ? null : d.inciso,
-            apartado: enRango ? null : d.apartado,
-            parrafo: enRango ? null : d.parrafo,
+            inciso: enRango ? null : det.inciso,
+            apartado: enRango ? null : det.apartado,
+            parrafo: enRango ? null : det.parrafo,
             enRango,
             fecha: grupo.fecha,
           });
@@ -749,7 +800,7 @@ function recortar(texto, cita, apartadoPrimero) {
       unidad = seg;
     }
     if (paso === "fraccion" && cita.fraccion) {
-      const k = cita.fraccion.toLowerCase().replace(" bis", "-bis");
+      const k = cita.fraccion.toLowerCase().replace(" ", "-");
       const fr = fracciones(unidad);
       if (!fr.has(k)) return [null, `fracción ${cita.fraccion}`];
       unidad = fr.get(k);

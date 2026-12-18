@@ -160,7 +160,7 @@ def _recortar(texto: str, cita: Cita, apartado_primero: bool) -> tuple[str | Non
                 return None, f"apartado {cita.apartado}"
             unidad = seg
         if paso == "fraccion" and cita.fraccion:
-            clave = cita.fraccion.lower().replace(" bis", "-bis")
+            clave = cita.fraccion.lower().replace(" ", "-")
             fr = fracciones(unidad)
             if clave not in fr:
                 return None, f"fracción {cita.fraccion}"

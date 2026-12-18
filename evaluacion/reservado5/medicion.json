@@ -1,0 +1,1890 @@
+{
+ "anterior": {
+  "cuentas": {
+   "frases": 150,
+   "esperadas": 322,
+   "obtenidas": 276,
+   "detectadas": 262,
+   "ley_correcta": 250,
+   "estado_correcto": 246,
+   "con_error": 50,
+   "errores_marcados": 28,
+   "correctas_detectadas": 230,
+   "falsas_alarmas": 5
+  },
+  "tasas": {
+   "deteccion": 81.4,
+   "deteccion_ic95_wilson": [
+    76.8,
+    85.2
+   ],
+   "deteccion_ic95_por_frase": [
+    74.0,
+    90.5
+   ],
+   "frases_sin_error": 119,
+   "frases_sin_error_pct": 79.3,
+   "frases_sin_error_ic95_wilson": [
+    72.2,
+    85.0
+   ],
+   "ley_y_estado_correctos": 76.4,
+   "ley_y_estado_ic95_wilson": [
+    71.5,
+    80.7
+   ],
+   "precision": 94.9
+  },
+  "fallos": [
+   {
+    "frase": "res5-001",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "cpeum",
+     "articulo": "73",
+     "fraccion": "XXI",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-009",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "ltosf",
+     "articulo": "13",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": "lpdusf",
+     "articulo": "13",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-015",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "lieps",
+     "articulo": "2",
+     "fraccion": "I",
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": "lieps",
+     "articulo": "2",
+     "fraccion": "I",
+     "estado": "no_existe"
+    }
+   },
+   {
+    "frase": "res5-017",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "lebhn",
+     "articulo": "18",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": "lebhn",
+     "articulo": "18",
+     "fraccion": null,
+     "estado": "no_existe"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "24",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "25",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "26",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "27",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "28",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "29",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "30",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "31",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "32",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "33",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "34",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "35",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "36",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "37",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "38",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "de más",
+    "obtenida": {
+     "ley": "lgoaac",
+     "articulo": "48",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "de más",
+    "obtenida": {
+     "ley": "lgoaac",
+     "articulo": "45-ñ",
+     "fraccion": null,
+     "estado": "no_existe"
+    }
+   },
+   {
+    "frase": "res5-026",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "87-d",
+     "fraccion": "I",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-026",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "87-d",
+     "fraccion": "II",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-026",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "87-d",
+     "fraccion": "III",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-026",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "87-d",
+     "fraccion": "IV",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-026",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "87-d",
+     "fraccion": "V",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-026",
+    "tipo": "de más",
+    "obtenida": {
+     "ley": "lgoaac",
+     "articulo": "87-d",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-029",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "lftse",
+     "articulo": "10-bis",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": "cpeum",
+     "articulo": "10-bis",
+     "fraccion": null,
+     "estado": "no_existe"
+    }
+   },
+   {
+    "frase": "res5-044",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lsem",
+     "articulo": "33",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-046",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "lgpp",
+     "articulo": "23",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": "lfprh",
+     "articulo": "23",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-049",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "cpeum",
+     "articulo": "41",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-049",
+    "tipo": "de más",
+    "obtenida": {
+     "ley": "cpeum",
+     "articulo": "41",
+     "fraccion": "V",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-052",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgpas",
+     "articulo": "132",
+     "fraccion": "III",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-052",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgpas",
+     "articulo": "132",
+     "fraccion": "IV",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-052",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgpas",
+     "articulo": "132",
+     "fraccion": "X",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-052",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgpas",
+     "articulo": "132",
+     "fraccion": "XIII",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-052",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgpas",
+     "articulo": "132",
+     "fraccion": "XVI",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-052",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgpas",
+     "articulo": "132",
+     "fraccion": "XIX",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-052",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgpas",
+     "articulo": "132",
+     "fraccion": "XXIX",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-052",
+    "tipo": "de más",
+    "obtenida": {
+     "ley": "lgpas",
+     "articulo": "132",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-059",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "22-bis-7",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-078",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfd",
+     "articulo": "64",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-078",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfd",
+     "articulo": "65",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-078",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfd",
+     "articulo": "66",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-078",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfd",
+     "articulo": "67",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-078",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfd",
+     "articulo": "68",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-078",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfd",
+     "articulo": "69",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-078",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfd",
+     "articulo": "70",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-078",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfd",
+     "articulo": "70-a",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-078",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfd",
+     "articulo": "70-b",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-079",
+    "tipo": "de más",
+    "obtenida": {
+     "ley": null,
+     "articulo": "2-b",
+     "fraccion": "I",
+     "estado": "no_cubierta"
+    }
+   },
+   {
+    "frase": "res5-082",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "laat",
+     "articulo": "7",
+     "fraccion": "II",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-088",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfcdo",
+     "articulo": "2",
+     "fraccion": "V",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-088",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfcdo",
+     "articulo": "12",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-088",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfcdo",
+     "articulo": "15",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-088",
+    "tipo": "de más",
+    "obtenida": {
+     "ley": "lfcdo",
+     "articulo": "2",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-090",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgct",
+     "articulo": "6",
+     "fraccion": "X Bis",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-090",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgct",
+     "articulo": "6",
+     "fraccion": "X Ter",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-090",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgct",
+     "articulo": "6",
+     "fraccion": "X Quater",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-090",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgct",
+     "articulo": "12",
+     "fraccion": "VII",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-090",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgct",
+     "articulo": "12",
+     "fraccion": "VIII",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-090",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgct",
+     "articulo": "35",
+     "fraccion": "I",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-090",
+    "tipo": "de más",
+    "obtenida": {
+     "ley": "lgct",
+     "articulo": "12",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-090",
+    "tipo": "de más",
+    "obtenida": {
+     "ley": "lgct",
+     "articulo": "35",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-090",
+    "tipo": "de más",
+    "obtenida": {
+     "ley": "lgct",
+     "articulo": "6",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-090",
+    "tipo": "de más",
+    "obtenida": {
+     "ley": "lgct",
+     "articulo": "23",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-094",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "lss",
+     "articulo": "302",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": "lsar",
+     "articulo": "302",
+     "fraccion": null,
+     "estado": "no_existe"
+    }
+   },
+   {
+    "frase": "res5-098",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfcpq",
+     "articulo": "4",
+     "fraccion": "II",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-098",
+    "tipo": "de más",
+    "obtenida": {
+     "ley": "lfcpq",
+     "articulo": "4",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-101",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "larefam",
+     "articulo": "35",
+     "fraccion": "I",
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": null,
+     "articulo": "35",
+     "fraccion": "I",
+     "estado": "no_cubierta"
+    }
+   },
+   {
+    "frase": "res5-101",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "larefam",
+     "articulo": "60",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": null,
+     "articulo": "60",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    }
+   },
+   {
+    "frase": "res5-102",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "lrfiyii_art105",
+     "articulo": "45",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": null,
+     "articulo": "45",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    }
+   },
+   {
+    "frase": "res5-108",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "lfd",
+     "articulo": "282-a",
+     "fraccion": null,
+     "estado": "reformado"
+    },
+    "obtenida": {
+     "ley": "lfd",
+     "articulo": "282-a",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    }
+   },
+   {
+    "frase": "res5-109",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": null,
+     "articulo": "4",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    "obtenida": {
+     "ley": "lpf",
+     "articulo": "4",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-113",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "lrfiyii_art105",
+     "articulo": "41",
+     "fraccion": "IV",
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": null,
+     "articulo": "41",
+     "fraccion": "IV",
+     "estado": "no_cubierta"
+    }
+   },
+   {
+    "frase": "res5-113",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "lrfiyii_art105",
+     "articulo": "73",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": null,
+     "articulo": "73",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    }
+   },
+   {
+    "frase": "res5-118",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "larefam",
+     "articulo": "19",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-118",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "larefam",
+     "articulo": "20",
+     "fraccion": "I",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-118",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "larefam",
+     "articulo": "20",
+     "fraccion": "II",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-118",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "larefam",
+     "articulo": "34",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-120",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "liispcen",
+     "articulo": "11",
+     "fraccion": "XVI Bis",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-120",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "liispcen",
+     "articulo": "12",
+     "fraccion": "V Bis",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-120",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "liispcen",
+     "articulo": "12",
+     "fraccion": "V Ter",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-120",
+    "tipo": "de más",
+    "obtenida": {
+     "ley": "liispcen",
+     "articulo": "11",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-120",
+    "tipo": "de más",
+    "obtenida": {
+     "ley": "liispcen",
+     "articulo": "12",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-130",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lissste",
+     "articulo": "178",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-137",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "lieps",
+     "articulo": "2",
+     "fraccion": "I",
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": "lieps",
+     "articulo": "2",
+     "fraccion": "I",
+     "estado": "no_existe"
+    }
+   },
+   {
+    "frase": "res5-138",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "lrfiyii_art105",
+     "articulo": "45",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": "lgsmime",
+     "articulo": "45",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-139",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "lfremsp",
+     "articulo": "12",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": "pef_2027",
+     "articulo": "12",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-140",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "cpeum",
+     "articulo": "73",
+     "fraccion": "XXI",
+     "estado": "vigente"
+    }
+   }
+  ]
+ },
+ "actual": {
+  "cuentas": {
+   "frases": 150,
+   "esperadas": 322,
+   "obtenidas": 279,
+   "detectadas": 271,
+   "ley_correcta": 261,
+   "estado_correcto": 257,
+   "con_error": 50,
+   "errores_marcados": 28,
+   "correctas_detectadas": 239,
+   "falsas_alarmas": 4
+  },
+  "tasas": {
+   "deteccion": 84.2,
+   "deteccion_ic95_wilson": [
+    79.8,
+    87.7
+   ],
+   "deteccion_ic95_por_frase": [
+    76.2,
+    93.3
+   ],
+   "frases_sin_error": 122,
+   "frases_sin_error_pct": 81.3,
+   "frases_sin_error_ic95_wilson": [
+    74.3,
+    86.8
+   ],
+   "ley_y_estado_correctos": 79.8,
+   "ley_y_estado_ic95_wilson": [
+    75.1,
+    83.8
+   ],
+   "precision": 97.1
+  },
+  "fallos": [
+   {
+    "frase": "res5-001",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "cpeum",
+     "articulo": "73",
+     "fraccion": "XXI",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-009",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "ltosf",
+     "articulo": "13",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": "lpdusf",
+     "articulo": "13",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-015",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "lieps",
+     "articulo": "2",
+     "fraccion": "I",
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": "lieps",
+     "articulo": "2",
+     "fraccion": "I",
+     "estado": "no_existe"
+    }
+   },
+   {
+    "frase": "res5-017",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "lebhn",
+     "articulo": "18",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": "lebhn",
+     "articulo": "18",
+     "fraccion": null,
+     "estado": "no_existe"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "24",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "25",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "26",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "27",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "28",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "29",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "30",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "31",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "32",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "33",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "34",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "35",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "36",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "37",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "38",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "de más",
+    "obtenida": {
+     "ley": "lgoaac",
+     "articulo": "48",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-023",
+    "tipo": "de más",
+    "obtenida": {
+     "ley": "lgoaac",
+     "articulo": "45-ñ",
+     "fraccion": null,
+     "estado": "no_existe"
+    }
+   },
+   {
+    "frase": "res5-026",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "87-d",
+     "fraccion": "I",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-026",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "87-d",
+     "fraccion": "II",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-026",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "87-d",
+     "fraccion": "III",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-026",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "87-d",
+     "fraccion": "IV",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-026",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "87-d",
+     "fraccion": "V",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-026",
+    "tipo": "de más",
+    "obtenida": {
+     "ley": "lgoaac",
+     "articulo": "87-d",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-029",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "cpeum",
+     "articulo": "123",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-044",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lsem",
+     "articulo": "33",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-049",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "cpeum",
+     "articulo": "41",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-049",
+    "tipo": "de más",
+    "obtenida": {
+     "ley": "cpeum",
+     "articulo": "41",
+     "fraccion": "V",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-052",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgpas",
+     "articulo": "132",
+     "fraccion": "III",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-052",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgpas",
+     "articulo": "132",
+     "fraccion": "IV",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-052",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgpas",
+     "articulo": "132",
+     "fraccion": "X",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-052",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgpas",
+     "articulo": "132",
+     "fraccion": "XIII",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-052",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgpas",
+     "articulo": "132",
+     "fraccion": "XVI",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-052",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgpas",
+     "articulo": "132",
+     "fraccion": "XIX",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-052",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgpas",
+     "articulo": "132",
+     "fraccion": "XXIX",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-052",
+    "tipo": "de más",
+    "obtenida": {
+     "ley": "lgpas",
+     "articulo": "132",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-059",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lgoaac",
+     "articulo": "22-bis-7",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-078",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfd",
+     "articulo": "64",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-078",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfd",
+     "articulo": "65",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-078",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfd",
+     "articulo": "66",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-078",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfd",
+     "articulo": "67",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-078",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfd",
+     "articulo": "68",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-078",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfd",
+     "articulo": "69",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-078",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfd",
+     "articulo": "70",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-078",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfd",
+     "articulo": "70-a",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-078",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfd",
+     "articulo": "70-b",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-079",
+    "tipo": "de más",
+    "obtenida": {
+     "ley": null,
+     "articulo": "2-b",
+     "fraccion": "I",
+     "estado": "no_cubierta"
+    }
+   },
+   {
+    "frase": "res5-082",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "laat",
+     "articulo": "7",
+     "fraccion": "II",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-088",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfcdo",
+     "articulo": "2",
+     "fraccion": "V",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-088",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfcdo",
+     "articulo": "12",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-088",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lfcdo",
+     "articulo": "15",
+     "fraccion": null,
+     "estado": "derogado"
+    }
+   },
+   {
+    "frase": "res5-088",
+    "tipo": "de más",
+    "obtenida": {
+     "ley": "lfcdo",
+     "articulo": "2",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-090",
+    "tipo": "de más",
+    "obtenida": {
+     "ley": "lgct",
+     "articulo": "23",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-094",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "lss",
+     "articulo": "302",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": "lsar",
+     "articulo": "302",
+     "fraccion": null,
+     "estado": "no_existe"
+    }
+   },
+   {
+    "frase": "res5-101",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "larefam",
+     "articulo": "35",
+     "fraccion": "I",
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": null,
+     "articulo": "35",
+     "fraccion": "I",
+     "estado": "no_cubierta"
+    }
+   },
+   {
+    "frase": "res5-101",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "larefam",
+     "articulo": "60",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": null,
+     "articulo": "60",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    }
+   },
+   {
+    "frase": "res5-102",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "lrfiyii_art105",
+     "articulo": "45",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": null,
+     "articulo": "45",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    }
+   },
+   {
+    "frase": "res5-108",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "lfd",
+     "articulo": "282-a",
+     "fraccion": null,
+     "estado": "reformado"
+    },
+    "obtenida": {
+     "ley": "lfd",
+     "articulo": "282-a",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    }
+   },
+   {
+    "frase": "res5-109",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": null,
+     "articulo": "4",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    },
+    "obtenida": {
+     "ley": "lpf",
+     "articulo": "4",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-113",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "lrfiyii_art105",
+     "articulo": "41",
+     "fraccion": "IV",
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": null,
+     "articulo": "41",
+     "fraccion": "IV",
+     "estado": "no_cubierta"
+    }
+   },
+   {
+    "frase": "res5-113",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "lrfiyii_art105",
+     "articulo": "73",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": null,
+     "articulo": "73",
+     "fraccion": null,
+     "estado": "no_cubierta"
+    }
+   },
+   {
+    "frase": "res5-118",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "larefam",
+     "articulo": "19",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-118",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "larefam",
+     "articulo": "20",
+     "fraccion": "I",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-118",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "larefam",
+     "articulo": "20",
+     "fraccion": "II",
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-118",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "larefam",
+     "articulo": "34",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-130",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "lissste",
+     "articulo": "178",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-137",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "lieps",
+     "articulo": "2",
+     "fraccion": "I",
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": "lieps",
+     "articulo": "2",
+     "fraccion": "I",
+     "estado": "no_existe"
+    }
+   },
+   {
+    "frase": "res5-138",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "lrfiyii_art105",
+     "articulo": "45",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": "lgsmime",
+     "articulo": "45",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-139",
+    "tipo": "ley o estado",
+    "esperada": {
+     "ley": "lfremsp",
+     "articulo": "12",
+     "fraccion": null,
+     "estado": "vigente"
+    },
+    "obtenida": {
+     "ley": "pef_2027",
+     "articulo": "12",
+     "fraccion": null,
+     "estado": "vigente"
+    }
+   },
+   {
+    "frase": "res5-140",
+    "tipo": "no detectada",
+    "esperada": {
+     "ley": "cpeum",
+     "articulo": "73",
+     "fraccion": "XXI",
+     "estado": "vigente"
+    }
+   }
+  ]
+ }
+}

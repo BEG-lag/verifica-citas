@@ -1,0 +1,19 @@
+{
+ "nota": "Estados corregidos leyendo la ley, cuando comprobar_estados.py no basta. Cada uno lleva su motivo.",
+ "citas": [
+  {
+   "id": "res5-090",
+   "articulo": "6",
+   "fraccion": "X Quater",
+   "estado": "vigente",
+   "motivo": "La ley la escribe «X Quáter.», con acento; el comprobador no lo reconoce."
+  },
+  {
+   "id": "res5-108",
+   "articulo": "282-a",
+   "fraccion": null,
+   "estado": "reformado",
+   "motivo": "La frase lo cita «vigente hasta el 31 de diciembre de 1996»: existía y se derogó después. Mismo criterio que res4a-31."
+  }
+ ]
+}

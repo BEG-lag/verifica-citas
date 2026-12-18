@@ -166,17 +166,18 @@ with a fixed seed. CI recomputes these numbers on every push and fails if this t
 | --- | ---: | ---: | ---: | ---: |
 | Real: sentences from federal laws that cite another law | 34 | 57 | 57 (100.0%) | 57 (100.0%) |
 | Drafted: brief, opinion and contract style, with dates | 34 | 57 | 55 (96.5%) | 55 (96.5%) |
-| Held out 1: random sentences, used later to fix bugs | 24 | 41 | 38 (92.7%) | 35 (85.4%) |
+| Held out 1: random sentences, used later to fix bugs | 24 | 41 | 41 (100.0%) | 36 (87.8%) |
 | Held out 2: random sentences, measured blind once | 20 | 27 | 21 (77.8%) | 20 (74.1%) |
 | Held out 3: random sentences, measured blind once, then used to fix bugs | 75 | 165 | 165 (100.0%) | 165 (100.0%) |
 | Negative: numbers and contract clauses, no citations | 3 | 0 | 0 (n/a) | 0 (n/a) |
 
-**Fourth blind measurement (the reference figure).** 150 random sentences and 414 citations, protocol published before the draw ([`evaluacion/reservado4/PROTOCOLO.md`](evaluacion/reservado4/PROTOCOLO.md)), measured once. Annotated separately by two AI agents that never saw the code; they are copies of one model, so their agreement is weaker evidence than that of two people.
+**Fourth and fifth blind measurements (the reference figures).** The fourth: 150 random sentences and 414 citations, protocol published before the draw ([`evaluacion/reservado4/PROTOCOLO.md`](evaluacion/reservado4/PROTOCOLO.md)), measured once. Annotated separately by two AI agents that never saw the code; they are copies of one model, so their agreement is weaker evidence than that of two people.
 
-- The original 36 laws: **180 of 190 detected (94.7%, 95% CI 90.6 to 97.1)**, **169 with the right law and status (88.9%, 95% CI 83.7 to 92.7)**, precision 97.3%.
-- The 282 laws added on 2026-12-18: **162 of 224 detected (72.3%, 95% CI 66.1 to 77.8)**, **159 with the right law and status (71.0%, 95% CI 64.7 to 76.5)**, precision 97.6%. One sentence holds 100 of the 224 citations, and 43 of the 62 misses come from its range «40 a 84», fixed afterwards.
+- The original 36 laws (fourth): **180 of 190 detected (94.7%, 95% CI 90.6 to 97.1)**, **169 with the right law and status (88.9%, 95% CI 83.7 to 92.7)**, precision 97.3%.
+- The 282 laws added on 2026-12-18 (fifth, 150 new sentences, two different models annotating, [`evaluacion/reservado5/PROTOCOLO.md`](evaluacion/reservado5/PROTOCOLO.md)): **271 of 322 detected (84.2%, 95% CI 76.2 to 93.3)**, **257 with the right law and status (79.8%, 95% CI 75.1 to 83.8)**, precision 97.1%. 122 of 150 sentences had no error. The previous version scores 81.4% on the same sentences.
+- The same 282 laws in the fourth: **162 of 224 detected (72.3%, 95% CI 66.1 to 77.8)**, **159 with the right law and status (71.0%, 95% CI 64.7 to 76.5)**, precision 97.6%. One sentence holds 100 of the 224 citations, and 43 of the 62 misses come from its range «40 a 84», fixed afterwards.
 
-**Overall, 190 cases and 347 citations:** detection (recall) **96.8%**, precision **98.5%**, right law and status **95.7%** of all expected citations. Of the 31 citations that are wrong (repealed, amended after the date or nonexistent), **100.0%** are flagged with the right status; false alarms on correct citations: **0.0%** (0 of 266).
+**Overall, 190 cases and 347 citations:** detection (recall) **97.7%**, precision **98.5%**, right law and status **96.0%** of all expected citations. Of the 31 citations that are wrong (repealed, amended after the date or nonexistent), **100.0%** are flagged with the right status; false alarms on correct citations: **0.4%** (1 of 269).
 
 **Blind measurement.** The second held-out set was drawn at random after the last change to the extractor and measured once without touching the code: 21 of 27 citations detected (77.8%) and 19 with the right law and status (70.4%), with one false alarm (an *apartado* inside a *fracción*, CFF art. 28, fr. I, apartado B) that was fixed afterwards. Most misses come from lists whose law is only named in a heading outside the sentence.
 
@@ -191,7 +192,7 @@ Running the linter over every article of the 36 laws reviewed by hand finds this
 ([Markdown](informes/remisiones-rotas.md), [JSON](docs/data/remisiones.json)):
 
 <!-- remisiones:inicio -->
-**[15 articles in force, in 7 laws](https://beg-lag.github.io/verifica-citas/remisiones.html)** cite, by name of the law, an article, *fracción* or *inciso* that is repealed or does not exist today (17 references). Another 4 will break when amendments already published enter into force.
+**[17 articles in force, in 7 laws](https://beg-lag.github.io/verifica-citas/remisiones.html)** cite, by name of the law, an article, *fracción* or *inciso* that is repealed or does not exist today (19 references). Another 4 will break when amendments already published enter into force.
 <!-- remisiones:fin -->
 
 For example, article 23 of the *Código Civil Federal* has cited article 435 since 27-03-2020, after it

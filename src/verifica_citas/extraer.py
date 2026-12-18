@@ -34,6 +34,9 @@ _SUF = "|".join(sorted(SUFIJOS, key=lambda s: (-len(s), s)))
 ANCLA = re.compile(r"(?<![a-zñ])(?:articulos?|arts?\.?|numerales?|preceptos?)\s*(?=\d)")
 
 
+ANCLA_SINGULAR = re.compile(r"(?<![a-zñ])(?:articulo|art\.?|precepto)\s*$")
+
+
 def _patron_etiqueta(numero_guion: str) -> re.Pattern:
     return re.compile(
         r"(\d{1,4})(?![\d])(?![.,]\d)(o\.?(?![a-zñ]))?"
@@ -50,7 +53,7 @@ ETIQUETA_SIN_GUION = _patron_etiqueta(r"(?:-(\d{1,2})(?!\d)(?!))?")
 RANGO = re.compile(r"\s+(?:a|al)\s+(?=\d)")
 SEPARADOR = re.compile(
     r"\s*[,;]\s*(?:y\s+|e\s+)?(?:(?:el|los|del|al)\s+)?(?:(?:articulos?|arts?\.?|numerales?)\s*)?(?=\d)"
-    r"|\s*,?\s+(?:y|e)\s+(?:(?:el|los|del|al)\s+)?(?:(?:articulos?|arts?\.?|numerales?)\s*)?(?=\d)"
+    r"|\s*,?\s+(?:y|e)\s*,?\s+(?:(?:el|los|del|al)\s+)?(?:(?:articulos?|arts?\.?|numerales?)\s*)?(?=\d)"
 )
 CONTINUA = re.compile(
     r"\s*[,;]?\s*(?:y|e|asi\s+como|o)?\s*(?:(?:el|los|del|al|en\s+el|en\s+los)\s+)?"
@@ -66,42 +69,98 @@ _ORD_FRACCION = (
     "primera|segunda|tercera|cuarta|quinta|sexta|septima|octava|novena|decima"
     "|undecima|duodecima|decimoprimera|decimosegunda|decimotercera|decimocuarta|decimoquinta"
 )
+_ROMANO = rf"(?:[ivxlc]+(?:\s+(?:bis|ter|quater))?|{_ORD_FRACCION})"
 _LISTA_ROMANOS = (
-    r"(?:[ivxlc]+(?:\s+bis)?|" + _ORD_FRACCION + r")"
-    r"(?:\s*(?:,|y|e|o|a\s+la|a|al)\s*(?:[ivxlc]+(?:\s+bis)?|" + _ORD_FRACCION + r")(?![a-zñ]))*"
+    rf"{_ROMANO}(?:\s*(?:,\s*(?:y|e|o)(?![a-zñ])|,|y|e|o|a\s+la|a|al)\s*{_ROMANO}(?![a-zñ]))*"
 )
 _PARRAFO = (
     rf"(?:(?:{_ORDINALES})a?(?:\s*(?:,|y|e)\s*(?:{_ORDINALES})a?)*\s+parrafos?"
     rf"|(?:con\s+(?:un|el|los)\s+)?parrafos?\s+{_ORD_PARRAFO}"
     rf"(?:\s*(?:,|y|e|a)\s*(?:{_ORDINALES}|final)(?![a-zñ]))*)"
 )
-DET_PARRAFO = re.compile(rf"\s*,?\s*{_PARRAFO}(?![a-zñ])")
+# «primer párrafo», «y el último párrafo», «con un tercer párrafo»; con «y» sólo si el
+# párrafo no es de otro artículo («y el segundo párrafo del artículo 10»).
+DET_PARRAFO = re.compile(
+    rf"\s*,?\s*(?:con\s+(?:un|el|los)\s+)?{_PARRAFO}(?![a-zñ])"
+    rf"|\s*,?\s*(?:y|e)\s+(?:con\s+)?(?:(?:un|el|los)\s+)?{_PARRAFO}(?![a-zñ])"
+    r"(?!\s*,?\s*(?:del?|al?|en|de\s+los|a\s+los)\s+(?:(?:el|la|los|las)\s+)?"
+    r"(?:articulos?|arts?\.|fracci|frs?\.|incisos?|apartado))"
+)
 DET_APARTADO = re.compile(r"\s*,?\s*apartado\s+([a-z])\)?(?![a-zñ])")
 DET_FRACCION = re.compile(
-    r"\s*,?\s*(?:con\s+las?\s+)?(?:fracci(?:on|ones)|fracc?\.|frs?\.|bases?)\s*("
+    r"\s*,?\s*(?:con\s+(?:(?:las?|una)\s+)?)?(?:fracci(?:on|ones)|fracc?\.|frs?\.|bases?)\s*("
     + _LISTA_ROMANOS
     + r")(?![a-zñ])"
 )
-DET_INCISO = re.compile(r"\s*,?\s*incisos?\s+([a-z])\)?(?![a-zñ])")
+DET_INCISO = re.compile(
+    r"\s*,?\s*(?:con\s+(?:(?:el|un|los)\s+)?)?incisos?\s+([a-z])\)?(?![a-zñ])"
+    r"(?:\s*(?:,\s*(?:y|e|o)?|y|e|o|a|al)\s*[a-z]\))*"
+)
+# «106 con un inciso c) a la fracción XVII»: sólo después de un inciso o un párrafo.
+DET_DE_FRACCION = re.compile(
+    r"\s*,?\s*(?:de|a)\s+las?\s+(?:fracci(?:on|ones)|fracc?\.|frs?\.)\s*("
+    + _LISTA_ROMANOS
+    + r")(?![a-zñ])"
+)
+# «artículo 15, numeral 9»: el numeral es una parte del artículo, no otro artículo.
+DET_NUMERAL = re.compile(
+    r"\s*,?\s*(?:numeral\s+\d{1,2}(?!\d)"
+    r"|numerales\s+\d{1,2}(?:\s*,\s*\d{1,2})*\s*,?\s*(?:y|e|a|al)\s+\d{1,2}(?!\d))"
+)
+# «fracciones II, inciso a), y VII, inciso b)»: la lista de fracciones sigue tras el detalle.
+# Sólo números con I, V o X, y nunca «c)», que es un inciso.
+DET_MAS_FRACCIONES = re.compile(
+    r"\s*(?:,\s*(?:(?:y|e|o)\s+)?|(?:y|e|o)\s+)"
+    r"([ivx]+(?:\s+(?:bis|ter|quater))?(?:\s*(?:,\s*(?:y|e|o)(?![a-zñ])|,|y|e|o|a)\s*[ivx]+(?:\s+(?:bis|ter|quater))?(?![a-zñ)]))*)"
+    r"(?![a-zñ)])"
+)
 DEMAS = re.compile(
     r"\s*,?\s+(?:y|e)\s+(?:demas|otros|los\s+demas)\s+(?:aplicables|relativos|conducentes|correlativos)"
     r"|\s*,?\s+y\s+(?:relativos|correlativos|siguientes)(?![a-zñ])"
 )
 
+# Entre la fracción y el artículo: «del», «al», «previstas en el», «a que se refiere el».
+_ENLACE = (
+    r"(?:todas\s+)?"
+    r"(?:(?:(?:previst|establecid|contenid|senalad|contemplad|indicad|enunciad|referid|mencionad"
+    r"|descrit|enumerad|listad|comprendid|consignad|dispuest)[ao]s?\s+(?:en|por)"
+    r"|(?:a|en)\s+(?:que|las?\s+que)\s+(?:se\s+refieren?|aluden?|hacen?\s+referencia))\s+(?:el|los)"
+    r"|del|al|de\s+los|a\s+los|de\s+el|de\s+la|de)"
+    r"(?:\s+(?:citad|mencionad|referid|aludid|propi|mism|present)[oe]s?)?\s*"
+)
+
 PREVIO = re.compile(
     r"(?<![a-zñ])(?:(?:el|la|los|las)\s+)?"
     rf"(?:(?P<par>{_PARRAFO})\s*,?\s*(?:de\s+la\s+|del\s+)?)?"
-    r"(?:incisos?\s+(?P<inc>[a-z])\)?\s*,?\s*(?:de\s+la\s+)?)?"
+    r"(?:incisos?\s+(?P<inc>[a-z])\)?\s*,?\s*(?:(?:de|a)\s+la\s+)?)?"
     r"(?:(?:fracci(?:on|ones)|fracc?\.|frs?\.|bases?)\s*"
     r"(?P<fr>" + _LISTA_ROMANOS + r")\s*,?\s*"
-    r"(?:del\s+apartado\s+(?P<ap1>[a-z])\)?\s*,?\s*)?)?"
+    rf"(?:(?:de\s+la\s+)?base\s+(?:{_ORD_FRACCION})\s*,?\s*)?"
+    r"(?:del\s+apartado\s+(?P<ap1>[a-z])\)?\s*,?\s*)?"
+    rf"(?:del?\s+{_PARRAFO}\s*,?\s*)?)?"
     r"(?:o\s+apartado\s+[a-z]\)?\s*,?\s*)?"
-    r"(?:apartado\s+(?P<ap2>[a-z])\)?\s*,?\s*)?"
-    r"(?:del|de\s+los|de\s+el|de\s+la)\s*$"
+    r"(?:apartado\s+(?P<ap2>[a-z])\)?\s*,?\s*)?" + _ENLACE + r"$"
+)
+# Lo que va antes de otra unidad del mismo artículo: «la fracción I y [en la fracción V del
+# artículo 82]», «la fracción IV y se deroga [la fracción VII del artículo 5]». Se aplica
+# hacia atrás, una unidad a la vez, sobre el texto que termina donde empieza la siguiente.
+PREVIO_LISTA = re.compile(
+    r"(?<![a-zñ])(?:(?:el|la|los|las|un|una|unas)\s+)?"
+    rf"(?:{_PARRAFO}\s*,?\s*(?:de\s+la\s+|a\s+la\s+))?"
+    r"(?:incisos?\s+(?P<inc>[a-z])\)?\s*,?\s*(?:(?:de|a)\s+la\s+)?)?"
+    r"(?:fracci(?:on|ones)|fracc?\.|frs?\.)\s*"
+    r"(?P<fr>" + _LISTA_ROMANOS + r")(?![a-zñ])"
+    r"(?:\s*,?\s*del\s+apartado\s+(?P<ap>[a-z])\)?)?"
+    r"\s*(?:,\s*(?:(?:y|e|o|asi\s+como)\s+)?|(?:y|e|o|asi\s+como)\s+)"
+    r"(?:se\s+(?:reforman?|adicionan?|derogan?|modifican?)\s+)?"
+    r"(?:(?:en|de|por|con|a)\s+)?(?:(?:un|una|unas)\s+)?$"
 )
 
 LEY_CONSTITUCIONAL = re.compile(r"\s*,?\s*constitucional(?:es)?(?![a-zñ])")
-LEY_DE = re.compile(r"\s*,?\s*(?:de\s+la|del|de\s+los|de\s+las|de\s+el|de)\s+")
+LEY_DE = re.compile(
+    r"\s*,?\s*(?:(?:ambos|ambas|todos|todas)(?:\s+ell[oa]s)?\s+)?"
+    r"(?:de\s+la|del|de\s+los|de\s+las|de\s+el|de|a\s+la|al)\s+"
+)
 LEY_ESTA = re.compile(
     r"(?:esta|la\s+presente|el\s+presente|este|presente)\s+"
     r"(?:ley|codigo|constitucion|ordenamiento|decreto|reglamento)(?![a-zñ])"
@@ -121,7 +180,9 @@ LOCAL = re.compile(
 NOMBRE_GENERICO = re.compile(
     r"(?P<cab>Ley|LEY|Código|Codigo|CÓDIGO|Reglamento|REGLAMENTO|Constitución|Norma|NOM)"
     r"(?P<resto>(?:,?\s+(?:[A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÑáéíóúñ-]*|de|del|la|las|los|el|y|e|en|para|sobre"
-    r"|al|a|por|contra|con)(?![\wÁÉÍÓÚÑáéíóúñ]))*)"
+    r"|al|a|por|contra|con)(?![\wÁÉÍÓÚÑáéíóúñ])"
+    # «Tenencia o Uso de Vehículos», pero no «Ley X o Ley Y»
+    r"|,?\s+[ou](?=\s+(?!Ley|LEY|C[óo]digo|C[ÓO]DIGO|Reglamento|Constituci[óo]n)[A-ZÁÉÍÓÚÑ]))*)"
 )
 ABREV_DESCONOCIDA = re.compile(r"[LCR][A-Z][A-Za-z]{0,8}(?![A-Za-zÁÉÍÓÚÑáéíóúñ0-9])")
 NO_ES_LEY = re.compile(
@@ -231,6 +292,7 @@ class _Item:
     fin: int
     detalles: _Detalles
     rango_al_siguiente: bool = False
+    extra: list[_Detalles] = field(default_factory=list)  # otras partes citadas antes
 
 
 @dataclass
@@ -284,8 +346,8 @@ def _romanos(texto: str) -> list[str]:
         if not parte or parte in (",", "y", "e", "o"):
             continue
         bis = ""
-        if parte.endswith(" bis"):
-            parte, bis = parte[:-4].strip(), " Bis"
+        if m := re.search(r"\s+(bis|ter|quater)$", parte):
+            parte, bis = parte[: m.start()], " " + m[1].capitalize()
         valor = _valor(parte)
         if valor is None:
             continue
@@ -299,8 +361,12 @@ def _romanos(texto: str) -> list[str]:
 
 def _leer_detalles(f: str, o: str, pos: int) -> tuple[_Detalles, int]:
     d = _Detalles()
+    mas_fracciones = False
     while True:
-        if m := DET_FRACCION.match(f, pos):
+        m = DET_FRACCION.match(f, pos)
+        if not m and (d.inciso or d.parrafo) and not d.fracciones:
+            m = DET_DE_FRACCION.match(f, pos)
+        if m:
             romanos = _romanos(m[1])
             if not romanos or d.fracciones:
                 break
@@ -310,17 +376,72 @@ def _leer_detalles(f: str, o: str, pos: int) -> tuple[_Detalles, int]:
                 break
             d.apartado = m[1].upper()
         elif m := DET_INCISO.match(f, pos):
-            if d.inciso:
+            if d.inciso and not mas_fracciones:
                 break
-            d.inciso = m[1]
+            if not mas_fracciones:
+                d.inciso = m[1]
+        elif m := DET_NUMERAL.match(f, pos):
+            pass
         elif m := DET_PARRAFO.match(f, pos):
-            if d.parrafo:
-                break
-            d.parrafo = o[m.start() : m.end()].strip(" ,")
+            d.parrafo = d.parrafo or o[m.start() : m.end()].strip(" ,")
+        elif (
+            d.fracciones
+            and (d.inciso or d.parrafo)
+            and (m := DET_MAS_FRACCIONES.match(f, pos))
+            and (romanos := _romanos(m[1]))
+        ):
+            # El inciso era sólo de la primera fracción: no se verifica para ninguna.
+            d.fracciones += [r for r in romanos if r not in d.fracciones]
+            d.inciso, mas_fracciones = None, True
         else:
             break
         pos = m.end()
     return d, pos
+
+
+CORTE = re.compile(r"[;,.:]|(?<![a-zñ])(?:y|e|o|se)(?![a-zñ])")
+
+# «106 con un inciso c) a la fracción XVII, y …», «Apartado B, fracción V; y …»: la fracción
+# completa al artículo que va antes, no al que sigue.
+ES_DE_ANTES = re.compile(
+    r"(?:(?<![a-zñ])con(?:\s+(?:un|una|el|la|los|las))?|apartado\s+[a-z]\)?\s*,?|\d\s*(?:o\.?)?\s*,?)\s*$"
+)
+
+
+def _unidades_previas(
+    f: str, pos: int, tope: int, apartado: str | None
+) -> tuple[list[_Detalles], int]:
+    """Las otras partes del mismo artículo citadas justo antes de ``pos``.
+
+    «el inciso c) de la fracción I y en la fracción V del artículo 82»: la fracción V ya la
+    leyó PREVIO; ésta devuelve la fracción I, inciso c). No pasa de ``tope``, donde terminó
+    la cita anterior: lo que hay antes es de otro artículo.
+    """
+    salida: list[_Detalles] = []
+    while True:
+        # Se busca en el recorte, no con pos/endpos: así coincide con verifica.js.
+        base = max(tope, pos - 160, f.rfind("\n", 0, pos) + 1)
+        m = PREVIO_LISTA.search(f[base:pos])
+        if not m:
+            break
+        inicio = base + m.start()
+        fracciones = _romanos(m["fr"])
+        if (
+            not fracciones
+            or (tope and not CORTE.search(f[tope : inicio + 1]))
+            or ES_DE_ANTES.search(f[max(tope, inicio - 30) : inicio])
+        ):
+            break  # es parte de la cita anterior
+        salida.insert(
+            0,
+            _Detalles(
+                fracciones=fracciones,
+                inciso=m["inc"],
+                apartado=m["ap"].upper() if m["ap"] else apartado,
+            ),
+        )
+        pos = inicio
+    return salida, pos
 
 
 def _casar_etiqueta(f: str, pos: int) -> re.Match | None:
@@ -730,6 +851,11 @@ def extraer(
                     inicio_visible += len(ventana[mp.start() :]) - len(
                         ventana[mp.start() :].lstrip()
                     )
+                    if mp["fr"] or mp["par"]:
+                        extra, inicio_visible = _unidades_previas(
+                            f, inicio_visible, max(ocupado_hasta, 0), previos.apartado
+                        )
+                        grupo.items[0].extra = extra
         grupos.append((inicio_visible, grupo, previos, 0))
         ocupado_hasta = grupo.fin
         # Continuaciones: "artículos 5 de la LFT y 14 del CFF".
@@ -784,6 +910,8 @@ def extraer(
 
     citas: list[Cita] = []
     for inicio_visible, grupo, previos, _ in grupos:
+        # «la fracción V del artículo 100 y el artículo 461»: la fracción es del primero.
+        singular = bool(ANCLA_SINGULAR.search(f[max(0, grupo.inicio - 16) : grupo.inicio]))
         if grupo.transitorio and (
             grupo.ley is None or grupo.ley[0] in ("esta", "anterior", "definida", "decreto")
         ):
@@ -813,8 +941,10 @@ def extraer(
                 apartado=item.detalles.apartado,
                 parrafo=item.detalles.parrafo,
             )
-            if len(grupo.items) == 1:
+            if len(grupo.items) == 1 or (i == 0 and singular):
                 detalles.mezclar(previos)
+            else:
+                item.extra = []
             etiquetas = [(item.etiqueta, False)]
             if item.rango_al_siguiente and i + 1 < len(grupo.items):
                 sig = grupo.items[i + 1].etiqueta
@@ -835,8 +965,10 @@ def extraer(
                         (Etiqueta(numero=a.numero, sufijo=(letra,)), True)
                         for letra in _LETRAS[desde + 1 : hasta]
                     ]
-            for etiqueta, en_rango in etiquetas:
-                for fr in detalles.fracciones or [None]:
+            partes = [(etiqueta, en_rango, detalles) for etiqueta, en_rango in etiquetas]
+            partes = [(item.etiqueta, False, extra) for extra in item.extra] + partes
+            for etiqueta, en_rango, det in partes:
+                for fr in det.fracciones or [None]:
                     citas.append(
                         Cita(
                             inicio=inicio_visible,
@@ -846,9 +978,9 @@ def extraer(
                             etiqueta=etiqueta.texto,
                             ley=ley,
                             fraccion=fr,
-                            inciso=detalles.inciso if not en_rango else None,
-                            apartado=detalles.apartado if not en_rango else None,
-                            parrafo=detalles.parrafo if not en_rango else None,
+                            inciso=det.inciso if not en_rango else None,
+                            apartado=det.apartado if not en_rango else None,
+                            parrafo=det.parrafo if not en_rango else None,
                             en_rango=en_rango,
                             fecha=grupo.fecha,
                         )
@@ -864,6 +996,7 @@ def patrones() -> dict:
     """
     nombres = [
         "ANCLA",
+        "ANCLA_SINGULAR",
         "ETIQUETA",
         "ETIQUETA_SIN_GUION",
         "RANGO",
@@ -872,9 +1005,15 @@ def patrones() -> dict:
         "DET_PARRAFO",
         "DET_APARTADO",
         "DET_FRACCION",
+        "DET_DE_FRACCION",
         "DET_INCISO",
+        "DET_NUMERAL",
+        "DET_MAS_FRACCIONES",
         "DEMAS",
         "PREVIO",
+        "PREVIO_LISTA",
+        "CORTE",
+        "ES_DE_ANTES",
         "LEY_CONSTITUCIONAL",
         "LEY_DE",
         "LEY_ESTA",

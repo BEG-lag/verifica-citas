@@ -1,0 +1,10 @@
+{
+ "anotadores": [
+  "Claude Opus 5.5",
+  "Claude Sonnet 5.5"
+ ],
+ "citas_anotador_a": 322,
+ "citas_anotador_b": 322,
+ "frases_con_desacuerdo": 0,
+ "nota": "Modelos distintos de la misma empresa, en carpetas separadas; se revisó que ninguno abriera la del otro ni el código. Pueden compartir errores: no equivale al acuerdo de dos personas. Se releyeron 24 frases después de anotar, sin cambios."
+}

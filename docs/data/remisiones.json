@@ -4,12 +4,12 @@
   "commit": "f3172421c5d81c1a797a5754640a03912ac3c2b0",
   "fecha": "2026-12-18"
  },
- "total": 17,
- "articulos": 15,
+ "total": 19,
+ "articulos": 17,
  "leyes": 7,
  "descartes": {
   "fracción dentro de un rango": 10,
-  "sin ley escrita en la cita": 56
+  "sin ley escrita en la cita": 54
  },
  "remisiones": [
   {
@@ -30,6 +30,25 @@
    "rota_desde": null,
    "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/ccf.md#artículo-435",
    "posterior": true
+  },
+  {
+   "ley": "ccf",
+   "abreviatura": "CCF",
+   "articulo": "1916",
+   "etiqueta": "Artículo 1916",
+   "escrita_desde": "2004-12-31",
+   "destino": "ccf:art. 1927",
+   "destino_ley": "ccf",
+   "destino_abreviatura": "CCF",
+   "cita": "art. 1927",
+   "fragmento": "artículos 1927 y 1928, todos ellos del presente Código",
+   "contexto": "…tendrá quien incurra en responsabilidad objetiva conforme a los artículo 1913, así como el Estado y sus servidores públicos, conforme a los artículos 1927 y 1928, todos ellos del presente Código. La acción de reparación…",
+   "estado": "derogado",
+   "motivo": "El artículo 1927 del CCF ya aparecía derogado en la versión más antigua del archivo (DOF 31-12-2004).",
+   "derogado_desde": null,
+   "rota_desde": null,
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/ccf.md#artículo-1927",
+   "posterior": false
   },
   {
    "ley": "cff",
@@ -314,6 +333,25 @@
    "derogado_desde": "2019-05-01",
    "rota_desde": null,
    "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lft.md#artículo-884",
+   "posterior": false
+  },
+  {
+   "ley": "lft",
+   "abreviatura": "LFT",
+   "articulo": "897-f",
+   "etiqueta": "Artículo 897-F",
+   "escrita_desde": "2019-07-02",
+   "destino": "lft:art. 390 Bis, fr. II, inciso c)",
+   "destino_ley": "lft",
+   "destino_abreviatura": "LFT",
+   "cita": "art. 390 Bis, fr. II, inciso c)",
+   "fragmento": "artículo 390 Bis, fracción II, incisos c) a j), de la presente Ley",
+   "contexto": "…se desahogará el recuento de los trabajadores mediante voto personal, libre, directo y secreto, conforme al procedimiento establecido en el artículo 390 Bis, fracción II, incisos c) a j), de la presente Ley, con las modalidades contempladas en el presente artículo; en…",
+   "estado": "no_existe",
+   "motivo": "El artículo 390 Bis de la LFT no tiene inciso c) el 18-12-2026.",
+   "derogado_desde": null,
+   "rota_desde": null,
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lft.md#artículo-390-bis",
    "posterior": false
   },
   {
