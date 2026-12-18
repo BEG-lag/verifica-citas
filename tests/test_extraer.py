@@ -217,3 +217,17 @@ def test_presente_ley_dentro_de_comillas():
     assert _resumen("el artículo 3 de esta Ley", ley_por_omision="cff") == [("cff", "3", None)]
     texto = "La LFT dice «trabajador» y el artículo 3 de esta Ley lo repite."
     assert _resumen(texto, ley_por_omision="cff")[-1] == ("cff", "3", None)
+
+
+def test_en_su_articulo_remite_a_la_ley_nombrada():
+    assert _resumen("La LFT, en su artículo 5, dispone", ley_por_omision="cff") == [
+        ("lft", "5", None)
+    ]
+    texto = "La Ley Federal del Trabajo establece en sus artículos 1 y 2 que"
+    assert _resumen(texto, ley_por_omision="cff") == [("lft", "1", None), ("lft", "2", None)]
+    # La ley escrita después del artículo manda.
+    texto = "La LFT, en su artículo 5 de la Ley de Amparo"
+    assert _resumen(texto, ley_por_omision="cff") == [("lamp", "5", None)]
+    # Si entre la ley y «en su» se abre otro sustantivo, «su» ya no es la ley.
+    texto = "La LFT remite al Reglamento, que en su artículo 5"
+    assert _resumen(texto, ley_por_omision="cff") == [("cff", "5", None)]

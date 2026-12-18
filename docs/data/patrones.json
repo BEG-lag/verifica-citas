@@ -22,6 +22,7 @@
   "NO_ES_LEY": "\\s*,?\\s*(?:de\\s+(?:este|esta|la\\s+presente|el\\s+presente|dich[ao]|l[ao]s?|el)|del(?:\\s+presente)?)\\s+(?:contrato|convenio|instrumento|acuerdo|anexo|documento|escrito|demanda|contestacion|clausula|capitulo|acta|estatutos?|poder|testamento|escritura|dictamen|informe|oficio|resolucion|sentencia|tesis|jurisprudencia|codigo\\s+de\\s+etica|manual|politica|programa|proyecto|pliego|anexos|bases|lineamientos|reglas\\s+de\\s+operacion)(?![a-zñ])",
   "CALIFICA": "\\s*,?\\s*(?:(?<abroga>que\\s+se\\s+abroga|abrogad[ao]|que\\s+fue\\s+abrogad[ao])|(?:vigente|en\\s+vigor)\\s+(?:hasta\\s+(?:el\\s+)?|al\\s+|el\\s+|en\\s+(?:el\\s+)?(?:ano\\s+)?)(?:(?<dia>\\d{1,2})(?:o)?\\s+de\\s+(?<mes>enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)\\s+(?:de(?:l)?\\s+)?)?(?<anio>(?:19|20)\\d\\d))(?![\\d])",
   "HUECO": "^\\s*[,;]?\\s*(?:(?:y|e|asi\\s+como)\\s+)?$",
+  "EN_SU": "\\s*,?\\s*(?:(?:que|la\\s+cual|el\\s+cual)\\s+)?(?:(?!(?:al|del|de|la|el|los|las|lo|un|una|y|e|o|u|que|a|con|por|para|en|sus?|ley|codigo|reglamento|decreto|acuerdo|norma)(?![a-zñ]))[a-zñ]+\\s*,?\\s*){0,2}en\\s+sus?\\s+$",
   "TRANSITORIO": "\\s*,?\\s*(?:transitorios?)(?![a-zñ])",
   "BARE_CONSTITUCIONAL": "(?<![a-zñ0-9.,/$-])(?=\\d{1,3}(?:o\\.?)?(?:(?:\\s*,\\s*|\\s*,?\\s+[ye]\\s+)\\d{1,3}(?:o\\.?)?)*\\s+constitucional(?:es)?(?![a-zñ]))",
   "ROTULO_ANTES": "[\\s*#>_]*$",
