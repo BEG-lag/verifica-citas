@@ -492,12 +492,68 @@ def _encaja(sustantivo: str | None, cita: LeyCitada) -> bool:
     return nombre.startswith(sustantivo)
 
 
+_COMILLAS = {"“": "”", "«": "»"}
+
+
+def _comilla_abierta(f: str, pos: int) -> int | None:
+    """Dónde abre la cita textual que sigue abierta en la línea antes de ``pos``."""
+    inicio = f.rfind("\n", 0, pos) + 1
+    pila: list[int] = []
+    for i in range(inicio, pos):
+        c = f[i]
+        if c in _COMILLAS:
+            pila.append(i)
+        elif c in _COMILLAS.values():
+            if pila and _COMILLAS.get(f[pila[-1]]) == c:
+                pila.pop()
+        elif c == '"':
+            if pila and f[pila[-1]] == '"':
+                pila.pop()
+            else:
+                pila.append(i)
+    return pila[0] if pila else None
+
+
 class _Contexto:
     """Resuelve la ley de cada grupo; «del mismo ordenamiento» mira hacia atrás."""
 
-    def __init__(self, ley_por_omision: Ley | None, menciones: list[tuple[int, LeyCitada]]) -> None:
+    def __init__(
+        self,
+        ley_por_omision: Ley | None,
+        menciones: list[tuple[int, LeyCitada]],
+        texto: str = "",
+    ) -> None:
         self.por_omision = ley_por_omision
         self.historia = list(menciones)  # (posición final, ley), en cualquier orden
+        self.texto = texto  # doblado
+
+    def _citada(self, pos: int, escrito: str) -> LeyCitada | None:
+        """«la presente Ley» dentro de comillas es la ley de la que se copió el texto.
+
+        Si antes de abrir las comillas, en la misma línea, se nombra una sola ley, es esa;
+        si se nombran varias, no se sabe cuál es.
+        """
+        abre = _comilla_abierta(self.texto, pos)
+        if abre is None:
+            return None
+        inicio = self.texto.rfind("\n", 0, abre) + 1
+        vistas: dict[str, LeyCitada] = {}
+        for fin, cita in self.historia:
+            if inicio <= fin <= abre:
+                vistas.setdefault(doblar(cita.ley.nombre if cita.ley else cita.escrito), cita)
+        if len(vistas) == 1:
+            base = next(iter(vistas.values()))
+            return LeyCitada(
+                tipo=base.tipo, escrito=escrito, ley=base.ley, motivo=base.motivo, aviso=base.aviso
+            )
+        if len(vistas) > 1:
+            return LeyCitada(
+                tipo="desconocida",
+                escrito=escrito,
+                motivo=f"«{escrito}» está dentro de una cita textual y antes se nombran varias "
+                "leyes; no se sabe de cuál se copió.",
+            )
+        return None
 
     def _anterior(self, pos: int, sustantivo: str | None) -> LeyCitada | None:
         mejor: tuple[int, LeyCitada] | None = None
@@ -538,6 +594,8 @@ class _Contexto:
                 escrito=escrito,
                 motivo=f"«{escrito}» no tiene una ley anterior a la cual referirse.",
             )
+        if tipo == "esta" and (citada := self._citada(pos, escrito)):
+            return citada
         if tipo in ("esta", "definida"):
             if self.por_omision:
                 return LeyCitada(
@@ -603,7 +661,7 @@ def extraer(
     if ley_por_omision:
         omision = cat.por_slug.get(ley_por_omision.lower()) or cat.abreviaturas.get(ley_por_omision)
     f = doblar(texto)
-    ctx = _Contexto(omision, _menciones(f, texto, cat))
+    ctx = _Contexto(omision, _menciones(f, texto, cat), f)
     grupos: list[tuple[int, _Grupo, _Detalles, int]] = []  # (inicio visible, grupo, previos, ...)
     ocupado_hasta = -1
 
@@ -693,6 +751,7 @@ def extraer(
         ):
             continue
         if grupo.transitorio:
+            ctx.resolver(grupo.ley, grupo.inicio, grupo.fin)  # la ley queda en la historia
             ley = LeyCitada(
                 tipo="desconocida",
                 escrito=f"{grupo.ley[2]} (transitorio)",

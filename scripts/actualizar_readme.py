@@ -93,9 +93,8 @@ def bloque(reporte: dict, ciega: dict, ciega3: dict, idioma: str) -> str:
             "Misses: lists separated by semicolons in amending decrees, letter ranges "
             "(«87-B a 87-Ñ»), «381 con las fracciones XI a XV», citations to «el presente "
             "Decreto» or to another law named only at the end of a list, and decree article "
-            "labels («ARTICULO 2o.-») taken as citations. They were fixed after measuring "
-            "(except «la presente Ley» inside a quotation of another law); the table row shows "
-            "the current code, the blind figure stays as measured.",
+            "labels («ARTICULO 2o.-») taken as citations. They were fixed after measuring; the "
+            "table row shows the current code, the blind figure stays as measured.",
         ]
     else:
         resumen = [
@@ -132,9 +131,8 @@ def bloque(reporte: dict, ciega: dict, ciega3: dict, idioma: str) -> str:
             "separadas por punto y coma en decretos de reforma, rangos con letra («87-B a "
             "87-Ñ»), «381 con las fracciones XI a XV», citas a «el presente Decreto» o a otra "
             "ley que sólo se nombra al final de la lista, y rótulos de artículos de decretos "
-            "(«ARTICULO 2o.-») tomados como citas. Se corrigieron después de medir (salvo «la "
-            "presente Ley» dentro de una cita textual de otra ley); la fila de la tabla muestra "
-            "el código actual y la cifra a ciegas queda como se midió.",
+            "(«ARTICULO 2o.-») tomados como citas. Se corrigieron después de medir; la fila de "
+            "la tabla muestra el código actual y la cifra a ciegas queda como se midió.",
         ]
     return "\n".join(filas) + "\n\n" + "\n".join(resumen)
 
