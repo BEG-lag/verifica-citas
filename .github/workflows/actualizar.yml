@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # para lanzar el despliegue del sitio
 
 concurrency:
   group: actualizar
@@ -51,3 +52,10 @@ jobs:
           git add docs/data docs/exactitud.html informes README.md README.es.md
           git commit -m "chore(data): índice reconstruido desde leyes-mx $(git -C /tmp/leyes-mx rev-parse --short HEAD)"
           git push
+      # Lo que empuja GITHUB_TOKEN no dispara otros flujos: sin esto, el índice nuevo quedaba
+      # en main y el sitio seguía con el anterior hasta el siguiente cambio a mano.
+      - name: Desplegar el sitio
+        if: steps.cambio.outputs.hay == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

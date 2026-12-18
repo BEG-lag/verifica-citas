@@ -24,7 +24,7 @@
 cada cita del tipo `art. 17-A del CFF`, `artículos 14 y 16 constitucionales` o
 `fracción VIII del art. 14 de la LFDA`, resuelve la abreviatura al nombre oficial de la ley y
 compara el artículo contra [leyes-mx](https://github.com/BEG-lag/leyes-mx), el historial en git
-de 36 leyes federales, **en la fecha que indiques** (por omisión, hoy). Por cada cita dice si el
+de 318 leyes federales, **en la fecha que indiques** (por omisión, hoy). Por cada cita dice si el
 artículo existe y está vigente, si se reformó después de esa fecha, si está derogado, si no
 existe o si la ley no está en el corpus, y muestra el texto del artículo al lado.
 
@@ -137,7 +137,7 @@ imprime el texto del artículo; `--estricto` sale con código 1 si alguna cita e
 reformada o no existe, para usarlo en CI sobre un repositorio de contratos o formatos. Con `-`
 lee la entrada estándar.
 
-El índice se administra con `verifica-citas datos descargar` (las 36 leyes, unos 25 MB),
+El índice se administra con `verifica-citas datos descargar` (las 318 leyes, unos 53 MB),
 `verifica-citas datos construir --leyes-mx ../leyes-mx` (constrúyelo tú desde una copia o la URL
 git de leyes-mx) y `verifica-citas datos estado`.
 
@@ -183,7 +183,7 @@ Detalle y método en la [página de exactitud](https://beg-lag.github.io/verific
 
 ## Remisiones rotas en la ley federal
 
-Al correr el linter sobre cada artículo de las 36 leyes aparece esto
+Al correr el linter sobre cada artículo de las 36 leyes que se han revisado a mano aparece esto
 ([Markdown](informes/remisiones-rotas.md), [JSON](docs/data/remisiones.json)):
 
 <!-- remisiones:inicio -->
@@ -207,7 +207,7 @@ coincidió en 20,390 citas extraídas de nueve códigos completos.
 ```mermaid
 flowchart LR
     T["Tu texto<br/>.docx · .md · .txt · pegado"] --> X["Extractor<br/>expresiones regulares sobre una copia doblada<br/>(minúsculas, sin acentos, misma longitud)"]
-    N["Nombres y abreviaturas<br/>36 leyes del corpus<br/>+ 85 leyes conocidas fuera de él"] --> X
+    N["Nombres y abreviaturas<br/>318 leyes del corpus<br/>+ 19 leyes conocidas fuera de él"] --> X
     X --> C["Citas<br/>ley · artículo · apartado · fracción · inciso"]
     L[("leyes-mx<br/>un commit por reforma,<br/>fechado en su publicación en el DOF")] -->|"indice.py: cada versión,<br/>dividida en artículos"| I["Índice por ley (JSON)<br/>versiones · tramos de cada artículo · textos distintos"]
     C --> V{"Verificador<br/>versión aplicable en la fecha<br/>contra la versión más reciente"}
@@ -219,7 +219,7 @@ flowchart LR
   fechado en la publicación en el DOF de la reforma que refleja), divide cada versión en
   artículos con las mismas convenciones de encabezados que
   [mcp-leyes](https://github.com/BEG-lag/mcp-leyes) y guarda, por artículo, los tramos de
-  versiones en que tuvo cada texto. 36 leyes, 375 versiones, unos 25 MB de JSON, un archivo por
+  versiones en que tuvo cada texto. 318 leyes, 661 versiones, unos 53 MB de JSON, un archivo por
   ley.
 - **Extractor.** Busca sobre una copia *doblada* del texto (minúsculas, sin acentos, misma
   longitud) para que las posiciones correspondan al original; las abreviaturas se comparan
@@ -239,9 +239,9 @@ flowchart LR
 
 ## Límites
 
-- **La cobertura es la de leyes-mx:** 36 leyes y códigos federales, con historia sólo donde el
-  Internet Archive guardó copias. No incluye reglamentos, NOM, leyes estatales, leyes fiscales
-  como la LIVA o la LSS: esas citas salen como *ley no cubierta*, nunca como válidas. Las tesis se
+- **La cobertura es la de leyes-mx:** 318 leyes y códigos federales. Sólo 27 tienen historial, donde el
+  Internet Archive guardó copias; del resto hay únicamente el texto vigente. No incluye reglamentos,
+  NOM ni leyes estatales: esas citas salen como *ley no cubierta*, nunca como válidas. Las tesis se
   reconocen y se enlazan al SJF, pero no se verifica su contenido (ver *Tesis del SJF*).
 - **Las fechas son de publicación en el DOF.** Si un decreto difiere su entrada en vigor a una fecha
   fija («el 1 de enero de 2027»), hasta ese día se verifica contra el texto anterior. Los plazos en
