@@ -242,7 +242,7 @@ flowchart LR
 
 ## Limits
 
-- **Coverage is leyes-mx's:** 318 federal laws and codes. Only 27 have history, where the
+- **Coverage is leyes-mx's:** 318 federal laws and codes. 242 have history, where the
   Internet Archive kept copies; the rest have their current text only. No regulations, NOMs or state
   laws: those citations are reported as *ley no cubierta*, never as valid. Tesis are recognized and
   linked to the SJF, but their content is not checked (see *SJF case law*).

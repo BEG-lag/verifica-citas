@@ -109,7 +109,7 @@ def _versiones(repo: Path, slug: str) -> list[_Version]:
         "--no-abbrev",
         "--no-renames",
         "--date=short",
-        "--format=%x1e%H%x1f%ad%x1f%an",
+        "--format=%x1e%H%x1f%ad%x1f%an%x1f%s",
         "HEAD",
         "--",
         ruta,
@@ -120,7 +120,10 @@ def _versiones(repo: Path, slug: str) -> list[_Version]:
         if not registro:
             continue
         cabeza, _, crudo = registro.partition("\n")
-        commit, dof, autor = cabeza.split("\x1f")
+        commit, dof, autor, asunto = cabeza.split("\x1f", 3)
+        # Git no acepta fechas anteriores a 1970: la verdadera está en el asunto del commit.
+        if dof == "1970-01-01" and (m := re.search(r"DOF (\d\d)-(\d\d)-(\d{4})", asunto)):
+            dof = f"{m[3]}-{m[2]}-{m[1]}"
         blob = None
         for linea in crudo.splitlines():
             if linea.startswith(":") and linea.endswith(ruta):
