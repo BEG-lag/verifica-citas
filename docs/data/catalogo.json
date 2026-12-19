@@ -496,7 +496,7 @@
    "ultima": "2025-12-22",
    "pendientes": [],
    "articulos": 70,
-   "bytes": 914821
+   "bytes": 914836
   },
   {
    "slug": "ladua",
@@ -2764,7 +2764,7 @@
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 145,
-   "bytes": 108319
+   "bytes": 110022
   },
   {
    "slug": "lfca",
@@ -5492,7 +5492,7 @@
    "ultima": "2026-11-30",
    "pendientes": [],
    "articulos": 2988,
-   "bytes": 1006202
+   "bytes": 1008469
   },
   {
    "slug": "aguascalientes_codigo_de_procedimientos_civiles",
@@ -5544,7 +5544,7 @@
    "ultima": "2026-09-07",
    "pendientes": [],
    "articulos": 132,
-   "bytes": 244586
+   "bytes": 248676
   },
   {
    "slug": "aguascalientes_ley_de_hacienda",
@@ -5621,8 +5621,8 @@
    "primera": "2018-11-30",
    "ultima": "2018-11-30",
    "pendientes": [],
-   "articulos": 1010,
-   "bytes": 568625
+   "articulos": 1011,
+   "bytes": 568885
   },
   {
    "slug": "baja_california_codigo_fiscal",
@@ -5908,7 +5908,7 @@
    "ultima": "2026-07-22",
    "pendientes": [],
    "articulos": 2994,
-   "bytes": 922625
+   "bytes": 922803
   },
   {
    "slug": "campeche_codigo_de_procedimientos_civiles",
@@ -6063,8 +6063,8 @@
    "primera": "2026-07-28",
    "ultima": "2026-07-28",
    "pendientes": [],
-   "articulos": 3080,
-   "bytes": 972042
+   "articulos": 3084,
+   "bytes": 976051
   },
   {
    "slug": "chiapas_codigo_de_procedimientos_civiles",
@@ -6076,8 +6076,8 @@
    "primera": "2019-01-23",
    "ultima": "2019-01-23",
    "pendientes": [],
-   "articulos": 1030,
-   "bytes": 468499
+   "articulos": 1031,
+   "bytes": 469979
   },
   {
    "slug": "chiapas_codigo_fiscal",
@@ -6194,7 +6194,7 @@
    "ultima": "2024-08-24",
    "pendientes": [],
    "articulos": 3002,
-   "bytes": 1032031
+   "bytes": 1032696
   },
   {
    "slug": "chihuahua_codigo_de_procedimientos_civiles",
@@ -6310,8 +6310,8 @@
    "primera": "2026-08-20",
    "ultima": "2026-08-20",
    "pendientes": [],
-   "articulos": 3196,
-   "bytes": 1043249
+   "articulos": 3197,
+   "bytes": 1044808
   },
   {
    "slug": "cdmx_codigo_de_procedimientos_civiles",
@@ -6324,7 +6324,7 @@
    "ultima": "2026-07-06",
    "pendientes": [],
    "articulos": 1137,
-   "bytes": 715775
+   "bytes": 718442
   },
   {
    "slug": "cdmx_codigo_fiscal",
@@ -6440,8 +6440,8 @@
    "primera": "2019-10-18",
    "ultima": "2019-10-18",
    "pendientes": [],
-   "articulos": 1221,
-   "bytes": 938752
+   "articulos": 1222,
+   "bytes": 938811
   },
   {
    "slug": "coahuila_codigo_fiscal",
@@ -6571,7 +6571,7 @@
    "ultima": "2025-05-17",
    "pendientes": [],
    "articulos": 3063,
-   "bytes": 981727
+   "bytes": 981899
   },
   {
    "slug": "colima_codigo_de_procedimientos_civiles",
@@ -6584,7 +6584,7 @@
    "ultima": "2021-07-17",
    "pendientes": [],
    "articulos": 1121,
-   "bytes": 580843
+   "bytes": 581406
   },
   {
    "slug": "colima_codigo_fiscal",
@@ -6610,7 +6610,7 @@
    "ultima": "2026-10-10",
    "pendientes": [],
    "articulos": 342,
-   "bytes": 340660
+   "bytes": 340939
   },
   {
    "slug": "colima_constitucion",
@@ -6701,7 +6701,7 @@
    "ultima": "2026-11-15",
    "pendientes": [],
    "articulos": 2963,
-   "bytes": 938328
+   "bytes": 939292
   },
   {
    "slug": "durango_codigo_de_procedimientos_civiles",
@@ -6714,7 +6714,7 @@
    "ultima": "2018-05-31",
    "pendientes": [],
    "articulos": 1020,
-   "bytes": 453892
+   "bytes": 454807
   },
   {
    "slug": "durango_codigo_fiscal",
@@ -6739,8 +6739,8 @@
    "primera": "2026-06-07",
    "ultima": "2026-06-07",
    "pendientes": [],
-   "articulos": 491,
-   "bytes": 421776
+   "articulos": 493,
+   "bytes": 424467
   },
   {
    "slug": "durango_constitucion",
@@ -6869,8 +6869,8 @@
    "primera": "2021-05-14",
    "ultima": "2021-05-14",
    "pendientes": [],
-   "articulos": 1031,
-   "bytes": 412778
+   "articulos": 1066,
+   "bytes": 434873
   },
   {
    "slug": "edomex_codigo_financiero",
@@ -6895,8 +6895,8 @@
    "primera": "2026-11-24",
    "ultima": "2026-11-24",
    "pendientes": [],
-   "articulos": 441,
-   "bytes": 415674
+   "articulos": 442,
+   "bytes": 416547
   },
   {
    "slug": "edomex_constitucion",
@@ -7064,8 +7064,8 @@
    "primera": "2026-11-10",
    "ultima": "2026-11-10",
    "pendientes": [],
-   "articulos": 335,
-   "bytes": 299614
+   "articulos": 336,
+   "bytes": 300508
   },
   {
    "slug": "guanajuato_ley_de_transparencia",
@@ -7168,8 +7168,8 @@
    "primera": "2025-12-23",
    "ultima": "2025-12-23",
    "pendientes": [],
-   "articulos": 299,
-   "bytes": 257384
+   "articulos": 317,
+   "bytes": 273299
   },
   {
    "slug": "guerrero_ley_de_hacienda_municipal",
@@ -7260,7 +7260,7 @@
    "ultima": "2017-06-26",
    "pendientes": [],
    "articulos": 929,
-   "bytes": 408480
+   "bytes": 432598
   },
   {
    "slug": "hidalgo_codigo_fiscal",
@@ -7429,7 +7429,7 @@
    "ultima": "2023-09-05",
    "pendientes": [],
    "articulos": 1167,
-   "bytes": 621271
+   "bytes": 621534
   },
   {
    "slug": "jalisco_codigo_fiscal",
@@ -7753,8 +7753,8 @@
    "primera": "2026-11-18",
    "ultima": "2026-11-18",
    "pendientes": [],
-   "articulos": 418,
-   "bytes": 338771
+   "articulos": 420,
+   "bytes": 340255
   },
   {
    "slug": "morelos_constitucion",
@@ -8013,8 +8013,8 @@
    "primera": "2026-06-26",
    "ultima": "2026-06-26",
    "pendientes": [],
-   "articulos": 3043,
-   "bytes": 1004603
+   "articulos": 3094,
+   "bytes": 1035538
   },
   {
    "slug": "nl_codigo_de_procedimientos_civiles",
@@ -8026,8 +8026,8 @@
    "primera": "2022-06-10",
    "ultima": "2022-06-10",
    "pendientes": [],
-   "articulos": 1165,
-   "bytes": 527784
+   "articulos": 1203,
+   "bytes": 600202
   },
   {
    "slug": "nl_codigo_fiscal",
@@ -8052,8 +8052,8 @@
    "primera": "2026-12-09",
    "ultima": "2026-12-09",
    "pendientes": [],
-   "articulos": 591,
-   "bytes": 401828
+   "articulos": 593,
+   "bytes": 403544
   },
   {
    "slug": "nl_constitucion",
@@ -8143,8 +8143,8 @@
    "primera": "2025-11-07",
    "ultima": "2025-11-07",
    "pendientes": [],
-   "articulos": 238,
-   "bytes": 202049
+   "articulos": 243,
+   "bytes": 211235
   },
   {
    "slug": "oaxaca_codigo_civil",
@@ -8156,8 +8156,8 @@
    "primera": "2026-09-05",
    "ultima": "2026-09-05",
    "pendientes": [],
-   "articulos": 2977,
-   "bytes": 651750
+   "articulos": 2982,
+   "bytes": 652472
   },
   {
    "slug": "oaxaca_codigo_de_procedimientos_civiles",
@@ -8169,8 +8169,8 @@
    "primera": "2021-03-13",
    "ultima": "2021-03-13",
    "pendientes": [],
-   "articulos": 1013,
-   "bytes": 469111
+   "articulos": 1014,
+   "bytes": 469845
   },
   {
    "slug": "oaxaca_codigo_familiar",
@@ -8196,7 +8196,7 @@
    "ultima": "2025-12-10",
    "pendientes": [],
    "articulos": 299,
-   "bytes": 487258
+   "bytes": 488395
   },
   {
    "slug": "oaxaca_codigo_penal",
@@ -8312,8 +8312,8 @@
    "primera": "2026-10-17",
    "ultima": "2026-10-17",
    "pendientes": [],
-   "articulos": 215,
-   "bytes": 281243
+   "articulos": 216,
+   "bytes": 281553
   },
   {
    "slug": "puebla_codigo_civil",
@@ -8326,7 +8326,7 @@
    "ultima": "2026-07-28",
    "pendientes": [],
    "articulos": 3568,
-   "bytes": 1054497
+   "bytes": 1054830
   },
   {
    "slug": "puebla_codigo_de_procedimientos_civiles",
@@ -8364,8 +8364,8 @@
    "primera": "2026-07-28",
    "ultima": "2026-07-28",
    "pendientes": [],
-   "articulos": 637,
-   "bytes": 415265
+   "articulos": 638,
+   "bytes": 415834
   },
   {
    "slug": "puebla_constitucion",
@@ -8455,8 +8455,8 @@
    "primera": "2026-07-28",
    "ultima": "2026-07-28",
    "pendientes": [],
-   "articulos": 314,
-   "bytes": 256629
+   "articulos": 315,
+   "bytes": 257960
   },
   {
    "slug": "queretaro_codigo_civil",
@@ -8586,7 +8586,7 @@
    "ultima": "2026-12-08",
    "pendientes": [],
    "articulos": 3251,
-   "bytes": 1100783
+   "bytes": 1100986
   },
   {
    "slug": "quintana_roo_codigo_de_procedimientos_civiles",
@@ -8599,7 +8599,7 @@
    "ultima": "2026-05-28",
    "pendientes": [],
    "articulos": 1106,
-   "bytes": 527545
+   "bytes": 550214
   },
   {
    "slug": "quintana_roo_codigo_fiscal",
@@ -8612,7 +8612,7 @@
    "ultima": "2026-12-16",
    "pendientes": [],
    "articulos": 281,
-   "bytes": 497765
+   "bytes": 501291
   },
   {
    "slug": "quintana_roo_codigo_penal",
@@ -8625,7 +8625,7 @@
    "ultima": "2026-12-08",
    "pendientes": [],
    "articulos": 388,
-   "bytes": 345263
+   "bytes": 346502
   },
   {
    "slug": "quintana_roo_constitucion",
@@ -8663,8 +8663,8 @@
    "primera": "2025-12-16",
    "ultima": "2025-12-16",
    "pendientes": [],
-   "articulos": 118,
-   "bytes": 85729
+   "articulos": 119,
+   "bytes": 86252
   },
   {
    "slug": "quintana_roo_ley_de_hacienda_municipal",
@@ -8729,7 +8729,7 @@
    "ultima": "2026-11-19",
    "pendientes": [],
    "articulos": 2935,
-   "bytes": 704949
+   "bytes": 706389
   },
   {
    "slug": "san_luis_potosi_codigo_de_procedimientos_civiles",
@@ -8819,8 +8819,8 @@
    "primera": "2026-11-20",
    "ultima": "2026-11-20",
    "pendientes": [],
-   "articulos": 166,
-   "bytes": 176610
+   "articulos": 168,
+   "bytes": 177292
   },
   {
    "slug": "san_luis_potosi_ley_de_hacienda_municipal",
@@ -8885,7 +8885,7 @@
    "ultima": "2022-03-11",
    "pendientes": [],
    "articulos": 2956,
-   "bytes": 582688
+   "bytes": 583079
   },
   {
    "slug": "sinaloa_codigo_de_procedimientos_civiles",
@@ -8910,8 +8910,8 @@
    "primera": "2026-09-04",
    "ultima": "2026-09-04",
    "pendientes": [],
-   "articulos": 1212,
-   "bytes": 500754
+   "articulos": 1214,
+   "bytes": 504739
   },
   {
    "slug": "sinaloa_codigo_fiscal",
@@ -8924,7 +8924,7 @@
    "ultima": "2019-12-25",
    "pendientes": [],
    "articulos": 236,
-   "bytes": 236099
+   "bytes": 236323
   },
   {
    "slug": "sinaloa_codigo_penal",
@@ -8937,7 +8937,7 @@
    "ultima": "2026-11-30",
    "pendientes": [],
    "articulos": 465,
-   "bytes": 336291
+   "bytes": 336402
   },
   {
    "slug": "sinaloa_constitucion",
@@ -9041,7 +9041,7 @@
    "ultima": "2021-05-14",
    "pendientes": [],
    "articulos": 3534,
-   "bytes": 902161
+   "bytes": 902406
   },
   {
    "slug": "sonora_codigo_de_familia",
@@ -9257,12 +9257,12 @@
    "abreviatura": "Ley de Hacienda de Tabasco",
    "tipo": "estatal",
    "estado": "Tabasco",
-   "versiones": 1,
+   "versiones": 2,
    "primera": "2026-04-11",
-   "ultima": "2026-04-11",
+   "ultima": "2026-12-12",
    "pendientes": [],
-   "articulos": 181,
-   "bytes": 293941
+   "articulos": 188,
+   "bytes": 654327
   },
   {
    "slug": "tabasco_ley_de_hacienda_municipal",
@@ -9287,8 +9287,8 @@
    "primera": "2026-09-19",
    "ultima": "2026-09-19",
    "pendientes": [],
-   "articulos": 250,
-   "bytes": 261813
+   "articulos": 251,
+   "bytes": 262241
   },
   {
    "slug": "tabasco_ley_de_transparencia",
@@ -9339,8 +9339,8 @@
    "primera": "2017-12-18",
    "ultima": "2017-12-18",
    "pendientes": [],
-   "articulos": 976,
-   "bytes": 608306
+   "articulos": 980,
+   "bytes": 610727
   },
   {
    "slug": "tamaulipas_codigo_fiscal",
@@ -9417,8 +9417,8 @@
    "primera": "2026-08-18",
    "ultima": "2026-08-18",
    "pendientes": [],
-   "articulos": 171,
-   "bytes": 273672
+   "articulos": 185,
+   "bytes": 289344
   },
   {
    "slug": "tamaulipas_ley_de_movilidad",
@@ -9522,7 +9522,7 @@
    "ultima": "2026-09-01",
    "pendientes": [],
    "articulos": 140,
-   "bytes": 237574
+   "bytes": 237912
   },
   {
    "slug": "tlaxcala_ley_de_condominio",
@@ -9703,8 +9703,8 @@
    "primera": "2026-12-10",
    "ultima": "2026-12-10",
    "pendientes": [],
-   "articulos": 250,
-   "bytes": 271697
+   "articulos": 252,
+   "bytes": 272541
   },
   {
    "slug": "yucatan_codigo_civil",
@@ -9807,8 +9807,8 @@
    "primera": "2025-12-31",
    "ultima": "2025-12-31",
    "pendientes": [],
-   "articulos": 200,
-   "bytes": 203113
+   "articulos": 241,
+   "bytes": 260121
   },
   {
    "slug": "yucatan_ley_de_hacienda_municipal",
@@ -9834,7 +9834,7 @@
    "ultima": "2025-12-31",
    "pendientes": [],
    "articulos": 178,
-   "bytes": 108331
+   "bytes": 108578
   },
   {
    "slug": "yucatan_ley_de_transito",

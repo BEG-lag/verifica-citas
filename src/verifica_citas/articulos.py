@@ -10,7 +10,7 @@ etiquetas sigue la de mcp-leyes para que una cita se resuelva igual en ambos.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from .texto import doblar, normalizar_espacios, romano_a_entero
 
@@ -23,12 +23,19 @@ SUFIJOS = {
     "cuarter": "quater",
     "cuater": "quater",
     "quat": "quater",  # «83 Quat», así abrevia un decreto de la LFAFE
+    "quatter": "quater",
+    "cuar": "quater",  # Código Penal de Durango, 190
     "quintus": "quinquies",
     "quinquies": "quinquies",
     "quinque": "quinquies",
+    "quinques": "quinquies",
+    "quinter": "quinquies",  # Código Civil de Chiapas, 318
+    "quin": "quinquies",
+    "quitus": "quinquies",
     "sextus": "sexies",
     "sexies": "sexies",
     "sexties": "sexies",  # LGDNNA 135
+    "sexis": "sexies",
     "septimus": "septies",
     "septies": "septies",
     "octavus": "octies",
@@ -40,22 +47,45 @@ SUFIJOS = {
     "decimus": "decies",
     "decies": "decies",
     "undecies": "undecies",
+    "undecimus": "undecies",
     "duodecies": "duodecies",
+    "doudecies": "duodecies",
+    "duodecimo": "duodecies",  # Código Penal de Morelos, 148
     "terdecies": "terdecies",
     "quaterdecies": "quaterdecies",
     "quindecies": "quindecies",
     "quinquiesdecies": "quindecies",
+    "quinquiedecies": "quindecies",
     "sexdecies": "sexdecies",
     "sexiesdecies": "sexdecies",
+    "sedecies": "sexdecies",
     "septdecies": "septdecies",
     "septiesdecies": "septdecies",
+    "septiedecies": "septdecies",
+    "septendecies": "septdecies",
     "octodecies": "octodecies",
+    "octadecies": "octodecies",
     "novodecies": "novodecies",
     "vicies": "vicies",
     "unvicies": "unvicies",
     "duovicies": "duovicies",
     "tervicies": "tervicies",
+    "quatervicies": "quatervicies",
+    "quinvicies": "quinvicies",
+    "sexvicies": "sexvicies",
+    "septenvicies": "septvicies",
+    "septvicies": "septvicies",
+    "octovicies": "octovicies",
+    "novovicies": "novovicies",
+    "tricies": "tricies",
+    "untricies": "untricies",
+    "duotricies": "duotricies",
+    "tertricies": "tertricies",
+    "quatertricies": "quatertricies",
+    "quintricies": "quintricies",
+    "sextricies": "sextricies",
 }
+LATINOS = frozenset(SUFIJOS.values())
 
 # «1,000»: así numera la Ordenanza General de la Armada a partir del mil.
 _ETIQUETA = re.compile(
@@ -63,9 +93,18 @@ _ETIQUETA = re.compile(
 )
 # «58-1» (LFPCA), no «133-135» escrito como rango: el segundo número siempre es menor.
 _NUMERO_GUION = re.compile(r"^-(\d{1,2})(?!\d)")
-_PUNTO = re.compile(r"^\.(\d{1,4})(?!\d)")
-_ORDINAL = re.compile(r"^(?:/?[oº°ª]|\s+[º°ª])(?![A-Za-zÁÉÍÓÚáéíóúÑñ])\.?")
-_RANGO = re.compile(r"^\s*\.?\s*(?:a|al|y)\s+(\d+)\s*(?:[oº°ª](?![A-Za-zñ]))?\.?", re.IGNORECASE)
+# «2.325.1»: el Código de Procedimientos Civiles mexiquense agrega un tercer número.
+_PUNTO = re.compile(r"^\.(\d{1,4})(?:\.(\d{1,3}))?(?!\d)")
+# «1ro.», «2do.»
+_ORDINAL = re.compile(
+    r"^(?:/?[oº°ª]|\s+[º°ª]|(?:er|r?o|ero|do|to|mo|vo|no)(?=\.|\s|$))(?![A-Za-zÁÉÍÓÚáéíóúÑñ])\.?"
+)
+# «47-AA»: la Ley de Hacienda de Yucatán sigue con dos letras después de la Z.
+_DOS_LETRAS = re.compile(r"^\s?[-–]\s?([A-ZÑ]{2})(?![A-Za-zÁÉÍÓÚáéíóúÑñ])")
+_RANGO = re.compile(
+    r"^\s*\.?\s*(?:a|al|y)\s+(?:art[ií]culos?\s+)?(\d+)\s*(?:[oº°ª](?![A-Za-zñ]))?\.?",
+    re.IGNORECASE,
+)
 _SEPARA = re.compile(r"[\s.,;:\-–]+")
 
 ENCABEZADO = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
@@ -89,10 +128,12 @@ class Etiqueta:
     sufijo: tuple[str, ...] = ()
     ultimo: int | None = None  # "Artículos 133 a 135."
     punto: int | None = None  # «Artículo 7.32»: libro 7, artículo 32 (Código Civil mexiquense)
+    subpunto: int | None = None  # «Artículo 2.325.1»
 
     @property
     def cabeza(self) -> str:
-        return str(self.numero) if self.punto is None else f"{self.numero}.{self.punto}"
+        partes = (self.numero, self.punto, self.subpunto)
+        return ".".join(str(n) for n in partes if n is not None)
 
     @property
     def clave(self) -> str:
@@ -103,15 +144,22 @@ class Etiqueta:
         salida = self.cabeza
         previo = salida
         for s in self.sufijo:
-            if s == "ll" or (len(s) == 1 and s.isalpha()):
-                salida += "-" + s.upper()
+            if s.isalpha() and s not in LATINOS:
+                # «21 Bis II», pero «29 Bis-L» y «47-AA».
+                romano = previo in LATINOS and romano_a_entero(s)
+                salida += (" " if romano and set(s) <= set("ivx") else "-") + s.upper()
             elif s.isdigit():
                 # «58-1» y «31-A-1», pero «21 Bis 1».
-                salida += (" " if previo in SUFIJOS.values() else "-") + s
+                salida += (" " if previo in LATINOS else "-") + s
             else:
                 salida += " " + s.capitalize()
             previo = s
         return salida
+
+
+def es_romano_corto(palabra: str) -> bool:
+    """``ii``, ``xiv``: sólo con I, V y X, como numeran los «Bis» que ya no alcanzan."""
+    return bool(palabra) and set(palabra) <= set("ivx") and romano_a_entero(palabra) is not None
 
 
 def leer_etiqueta(texto: str) -> Etiqueta | None:
@@ -121,9 +169,10 @@ def leer_etiqueta(texto: str) -> Etiqueta | None:
         return None
     numero = int(m[1].replace(",", ""))
     resto = m[2]
-    punto = None
+    punto = subpunto = None
     if pm := _PUNTO.match(resto):
         punto = int(pm[1])
+        subpunto = int(pm[2]) if pm[2] else None
         resto = resto[pm.end() :]
     if om := _ORDINAL.match(resto):
         resto = resto[om.end() :]
@@ -135,6 +184,9 @@ def leer_etiqueta(texto: str) -> Etiqueta | None:
     if (nm := _NUMERO_GUION.match(resto)) and int(nm[1]) < numero:
         sufijo.append(nm[1])
         resto = resto[nm.end() :]
+    elif (lm := _DOS_LETRAS.match(resto)) and doblar(lm[1]) not in SUFIJOS:
+        sufijo.append(doblar(lm[1]))
+        resto = resto[lm.end() :]
     for token in (t for t in _SEPARA.split(resto) if t):
         palabra = doblar(token)
         if palabra in SUFIJOS:
@@ -143,11 +195,14 @@ def leer_etiqueta(texto: str) -> Etiqueta | None:
             (len(palabra) == 1 and palabra.isalpha())
             or (palabra == "ll" and not sufijo)  # «26-LL» (LIEPS)
             or (palabra.isdigit() and len(palabra) <= 2 and sufijo and not sufijo[-1].isdigit())
+            or (sufijo and sufijo[-1] in LATINOS and es_romano_corto(palabra))  # «21 Bis II»
         ):
             sufijo.append(palabra)
         else:
             break
-    return Etiqueta(numero=numero, sufijo=tuple(sufijo), ultimo=ultimo, punto=punto)
+    return Etiqueta(
+        numero=numero, sufijo=tuple(sufijo), ultimo=ultimo, punto=punto, subpunto=subpunto
+    )
 
 
 # «ARTICULO PRIMERO.»: así numeran su articulado unas pocas leyes (la de Neutralidad de 1939).
@@ -201,6 +256,9 @@ class Articulo:
     clave: str
     etiqueta: str  # como aparece: "Artículo 17-A."
     texto: str  # cuerpo sin el encabezado
+    # Otros textos con el mismo número: el original repite el número por error, o numera de
+    # nuevo desde el 1 un título especial (la justicia de paz, en varios códigos procesales).
+    repetidos: tuple[str, ...] = ()
 
 
 # «lV.» por «IV.»: L minúscula tecleada como número romano en el .doc de la Cámara. leyes-mx
@@ -270,6 +328,11 @@ def corregir_romanos(texto: str) -> str:
     return _ERRATA_MINUSCULAS.sub(lambda m: m[0].replace("l", "I"), texto)
 
 
+# «Artículo 2.48.» y, en la línea siguiente, «Sexdecies. Derogado.» (Código Administrativo
+# del Estado de México): el sufijo es de la etiqueta.
+_SUFIJO_ABAJO = re.compile(r"^([A-Za-zÁÉÍÓÚáéíóú]{3,15})\.(?:-)?(?=\s)")
+
+
 def articulos_de_ley(texto: str) -> tuple[dict, list[Articulo]]:
     """Artículos del cuerpo de la ley (sin transitorios), en orden."""
     front, lineas, inicio = separar_front_matter(texto)
@@ -292,7 +355,7 @@ def articulos_de_ley(texto: str) -> tuple[dict, list[Articulo]]:
             leer_etiqueta_con_palabras(txt) if nivel >= 2 else None for _, nivel, txt in cuerpo
         ]
     salida: list[Articulo] = []
-    vistos: set[str] = set()
+    vistos: dict[str, int] = {}
     for n, ((i, _, txt), etiqueta) in enumerate(zip(cuerpo, etiquetas, strict=True)):
         if etiqueta is None:
             continue
@@ -305,14 +368,22 @@ def articulos_de_ley(texto: str) -> tuple[dict, list[Articulo]]:
                 bloque = bloque[:k]
                 break
         cuerpo_txt = corregir_romanos("\n".join(bloque).strip())
+        if not etiqueta.sufijo and (sm := _SUFIJO_ABAJO.match(cuerpo_txt)):
+            if (latino := SUFIJOS.get(doblar(sm[1]))) and latino != "bis":
+                etiqueta = replace(etiqueta, sufijo=(latino,))
+                txt = f"{txt.rstrip('. ')} {sm[1]}."
+                cuerpo_txt = cuerpo_txt[sm.end() :].strip()
         claves = [etiqueta.clave]
         if etiqueta.ultimo and not etiqueta.sufijo and etiqueta.ultimo - etiqueta.numero < 50:
             # "Artículos 133 a 135. (Se derogan)": cada número del rango.
             claves = [str(k) for k in range(etiqueta.numero, etiqueta.ultimo + 1)]
         for clave in claves:
             if clave in vistos:
+                previo = salida[vistos[clave]]
+                if cuerpo_txt and cuerpo_txt not in (previo.texto, *previo.repetidos):
+                    previo.repetidos = (*previo.repetidos, cuerpo_txt)
                 continue
-            vistos.add(clave)
+            vistos[clave] = len(salida)
             salida.append(Articulo(clave=clave, etiqueta=txt, texto=cuerpo_txt))
     return front, salida
 

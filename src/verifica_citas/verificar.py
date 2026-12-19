@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -33,7 +33,7 @@ from .articulos import (
     quitar_notas,
 )
 from .extraer import Cita
-from .texto import romano_a_entero
+from .texto import doblar, romano_a_entero
 
 ESTADOS = {
     "vigente": "Existe y vigente",
@@ -137,6 +137,26 @@ class Resultado:
         }
 
 
+def base_etiqueta(cita: Cita) -> str:
+    """``123-A`` -> ``123``; ``21 Bis A`` -> ``21 Bis``."""
+    return re.sub(r"[\s-]\S+$", "", cita.etiqueta)
+
+
+def _elegir_repetido(ley: dict, art: dict, ti: int, vi: int, cita: Cita) -> tuple[int, dict, int]:
+    """El texto original trae dos artículos con el mismo número: el que tenga lo citado.
+
+    Se prefiere el primero; otro sólo si el primero está derogado o no tiene la fracción.
+    También dice cuántos no están derogados.
+    """
+    tramos = [t for t in art["r"] if t[0] <= vi <= t[1]]
+    vivos = [t for t in [ti, *(t[2] for t in tramos)] if not esta_derogado(ley["textos"][t])]
+    completos = [t for t in vivos if _unidad(ley["textos"][t], cita)[0] is not None]
+    elegido = (completos or vivos or [ti])[0]
+    if elegido == ti:
+        return ti, art, len(vivos)
+    return elegido, {"e": art["e"], "t": [t for t in tramos if t[2] == elegido]}, len(vivos)
+
+
 def _texto_en(art: dict, vi: int) -> int | None:
     for desde, hasta, ti in art["t"]:
         if desde <= vi <= hasta:
@@ -234,6 +254,13 @@ def verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Resu
     return r
 
 
+_FEMENINAS = ("Suprema", "Secretaría", "Consejería", "Gaceta", "Dirección", "Legislatura")
+
+
+def _con_articulo(publicador: str) -> str:
+    return ("la " if publicador.startswith(_FEMENINAS) else "el ") + publicador
+
+
 def _como_estatal(r: Resultado, fuente: dict, auditoria: dict) -> None:
     """Un texto estatal sale en el periódico oficial de su estado, no en el DOF, y no tiene
     historial. Se dice de dónde viene en cada cita."""
@@ -241,7 +268,7 @@ def _como_estatal(r: Resultado, fuente: dict, auditoria: dict) -> None:
     r.motivo = r.motivo.replace("versión DOF ", "versión del ").replace("(DOF ", "(")
     r.avisos = [a.replace("versión DOF ", "versión del ").replace("(DOF ", "(") for a in r.avisos]
     r.avisos.append(
-        f"Texto estatal consolidado por la {fuente['texto']}, con corte al "
+        f"Texto estatal consolidado por {_con_articulo(fuente['texto'])}, con corte al "
         f"{dof(fuente['consultada'])}. Confirma en el periódico oficial del estado que no haya "
         "reformas posteriores."
     )
@@ -250,7 +277,7 @@ def _como_estatal(r: Resultado, fuente: dict, auditoria: dict) -> None:
         r.estado = "derogado"
         r.motivo = "El ordenamiento completo está abrogado, según la Suprema Corte."
     # Un texto atrasado se comenta en Word aunque el artículo exista: pudo cambiar.
-    r.comentar = auditoria["estado"] == "atrasado"
+    r.comentar = r.comentar or auditoria["estado"] == "atrasado"
     r.estatal = True
 
 
@@ -270,6 +297,9 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
     if tipo == "sin_ley":
         r.estado, r.motivo = "sin_ley", cita.ley.motivo
         return r
+    if tipo == "fuera" and cita.ley.ley.ambigua:
+        r.estado, r.motivo = "sin_ley", f"«{cita.ley.escrito}»: {cita.ley.ley.nota}"
+        return r
     if tipo == "fuera":
         r.motivo = f"{cita.ley.ley.nombre}: no está en el corpus de leyes-mx."
         if cita.ley.ley.nota:
@@ -285,6 +315,14 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
     if cita.ley.aviso:
         r.avisos.append(cita.ley.aviso)
     ley = datos.ley(slug)
+    if "distrito federal" in doblar(cita.ley.escrito) and "distrito federal" not in doblar(
+        ley["titulo"]
+    ):
+        r.comentar = True
+        r.avisos.append(
+            "La cita dice «Distrito Federal» y el texto es el de la ley actual de la Ciudad de "
+            "México. Si se refiere a una ley anterior ya abrogada, el artículo puede ser otro."
+        )
     versiones = [v["dof"] for v in ley["versiones"]]
     ultima = len(versiones) - 1
     r.version_vigente = versiones[ultima]
@@ -371,6 +409,19 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
         r.avisos.append("Artículo incluido por un rango («artículos X a Y»).")
 
     art = ley["articulos"].get(cita.articulo)
+    if art is None and cita.alterna and (base := ley["articulos"].get(cita.alterna)):
+        # «artículo 123 A»: no hay un 123-A, pero el 123 tiene un apartado A.
+        letra = cita.articulo.rsplit("-", 1)[1].upper()
+        ti = _texto_en(base, vi)
+        if ti is not None and not cita.apartado and apartado(ley["textos"][ti], letra) is not None:
+            r.avisos.append(
+                f"No hay artículo {cita.etiqueta}; se leyó como el artículo {base_etiqueta(cita)}, "
+                f"apartado {letra}."
+            )
+            cita = replace(
+                cita, articulo=cita.alterna, etiqueta=base_etiqueta(cita), apartado=letra
+            )
+            r.cita, art = cita, base
     if art is None:
         r.estado = "no_existe"
         numero = cita.articulo.split("-")[0]
@@ -409,6 +460,18 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
                 f"DOF {dof(versiones[fin + 1])}."
             )
         return r
+    if any(t[0] <= vi <= t[1] for t in art.get("r", [])):
+        primero = ti
+        ti, art, vivos = _elegir_repetido(ley, art, ti, vi, cita)
+        if vivos > 1 or ti != primero:
+            r.comentar = True
+            r.avisos.append(
+                f"El texto del archivo trae más de un artículo con el número {cita.etiqueta}. "
+                "Confirma a cuál se refiere la cita."
+            )
+        if ti_vigente is not None:
+            otro = _texto_en(art, ultima)
+            r.texto_vigente = ley["textos"][ti_vigente if otro is None else otro]
     texto = ley["textos"][ti]
     r.texto_fecha = texto
     if esta_derogado(texto):
