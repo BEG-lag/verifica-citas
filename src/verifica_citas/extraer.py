@@ -188,10 +188,27 @@ LEY_ANTERIOR = re.compile(
     r"|(?:ley|codigo|ordenamiento)\s+(?:en\s+cita|citad[ao]|invocad[ao]|mencionad[ao]"
     r"|referid[ao]|de\s+la\s+materia))(?![a-zñ])"
 )
+# «Ley de Ingresos del Municipio de Guadalajara, para el ejercicio fiscal 2019»
+OTRO_ANIO = re.compile(
+    r"\s*,?\s*(?:para|correspondiente|por|del|en)\s[^.;\n]{0,30}?ejercicio(?:\s+fiscal)?[^.;\n\d]{0,20}(20\d\d)(?!\d)"
+)
 LEY_SOLA = re.compile(r"(?:ley|codigo)(?![a-zñ])")
 LOCAL = re.compile(
     r"\s*,?\s+(?:del\s+estado|de\s+la\s+ciudad\s+de\s+mexico|para\s+el\s+estado|para\s+la\s+ciudad"
-    r"|del\s+distrito\s+federal|para\s+el\s+distrito\s+federal|de\s+la\s+cdmx|para\s+la\s+cdmx)"
+    r"|del\s+distrito\s+federal|para\s+el\s+distrito\s+federal|de\s+la\s+cdmx|para\s+la\s+cdmx"
+    r"|(?:de|para)\s+(?:aguascalientes|baja\s+california|campeche|chiapas|chihuahua|coahuila|colima"
+    r"|durango|guanajuato|guerrero|hidalgo|jalisco|michoacan|morelos|nayarit|nuevo\s+leon|oaxaca"
+    r"|puebla|queretaro|quintana\s+roo|san\s+luis\s+potosi|sinaloa|sonora|tabasco|tamaulipas"
+    r"|tlaxcala|veracruz|yucatan|zacatecas)(?![a-zñ]))"
+)
+# El nombre hasta la primera entidad que menciona, aunque lleve minúsculas, comas o número.
+HASTA_ENTIDAD = re.compile(
+    r"(?:ley|codigo|constitucion|reglamento|estatuto)(?![a-zñ])[^;:\n]{3,260}?(?<![a-zñ])"
+    r"(?:aguascalientes|baja\s+california(?:\s+sur)?|campeche|chiapas|chihuahua|ciudad\s+de\s+mexico"
+    r"|cdmx|distrito\s+federal|coahuila|colima|durango|estado\s+de\s+mexico|guanajuato|guerrero"
+    r"|hidalgo|jalisco|michoacan|morelos|nayarit|nuevo\s+leon|oaxaca|puebla|queretaro"
+    r"|quintana\s+roo|san\s+luis\s+potosi|sinaloa|sonora|tabasco|tamaulipas|tlaxcala|veracruz"
+    r"|yucatan|zacatecas)(?![a-zñ])"
 )
 NOMBRE_GENERICO = re.compile(
     r"(?P<cab>Ley|LEY|Código|Codigo|CÓDIGO|Reglamento|REGLAMENTO|Constitución|Norma|NOM)"
@@ -521,15 +538,24 @@ def _leer_ley(
         por_nombre = nombre_despues
     if por_nombre:
         ley, fin = por_nombre
-        if LOCAL.match(f, fin) and ley.slug:
+        if ley.ambigua and (otra := _por_palabras(f, o, q, cat)):
+            return otra
+        if LOCAL.match(f, fin) and (ley.slug or ley.ambigua):
             loc = LOCAL.match(f, fin)
             fin_local = _fin_nombre(o, loc.end())
             escrito = o[q:fin_local]
+            if otra := _por_palabras(f, o, q, cat):
+                return otra
             return ("local", escrito, escrito), fin_local
+        if (m := OTRO_ANIO.match(f, fin)) and ley.slug:
+            escrito = o[q : m.end()]
+            return ("ley" if m[1] in ley.nombre else "otro_anio", ley, escrito), m.end()
         return ("ley", ley, o[q:fin]), fin
     if ab := cat.por_abreviatura(o, q):
         ley, fin, escrito = ab
         return ("ley", ley, escrito), fin
+    if otra := _por_palabras(f, o, q, cat):
+        return otra
     if mm := NOMBRE_GENERICO.match(o, q):
         nombre = _recortar_nombre(o[q : mm.end()])
         if nombre and nombre.split()[0] in ("Norma", "NOM"):
@@ -543,6 +569,21 @@ def _leer_ley(
         return ("abreviatura", mm[0], mm[0]), mm.end()
     if mm := LEY_SOLA.match(f, q):
         return ("definida", None, o[q : mm.end()]), mm.end()
+    return None
+
+
+def _por_palabras(
+    f: str, o: str, pos: int, cat: Catalogo
+) -> tuple[tuple[str, object, str], int] | None:
+    """«Ley Ganadera para Yucatán»: la ley con las mismas palabras, si sólo hay una."""
+    nombres = []
+    if m := NOMBRE_GENERICO.match(o, pos):
+        nombres.append(_recortar_nombre(m[0]))
+    if m := HASTA_ENTIDAD.match(f, pos):
+        nombres.append(o[pos : m.end()])
+    for nombre in nombres:
+        if nombre and (ley := cat.por_palabras(nombre)):
+            return ("ley", ley, nombre), pos + len(nombre)
     return None
 
 
@@ -818,6 +859,7 @@ class _Contexto:
             "reglamento": "No es uno de los reglamentos de leyes federales que tiene el corpus.",
             "desconocida": "Ley no reconocida.",
             "abreviatura": "Abreviatura no reconocida.",
+            "otro_anio": "Es la ley de otro año; el archivo sólo tiene la más reciente.",
         }
         r = LeyCitada(tipo="desconocida", escrito=escrito, motivo=motivos[tipo])
         self.historia.append((fin, r))
@@ -827,14 +869,9 @@ class _Contexto:
 def _menciones(f: str, o: str, cat: Catalogo) -> list[tuple[int, LeyCitada]]:
     """Nombres de leyes que aparecen en el texto aunque no acompañen a una cita."""
     salida: list[tuple[int, LeyCitada]] = []
-    for m in cat.patron_nombres().finditer(f):
-        if not o[m.start()].isupper():
-            continue  # "la constitución de la sociedad" no es la Constitución
-        ley = cat.por_nombre(f, m.start())
-        if ley:
-            salida.append(
-                (m.end(), LeyCitada(tipo=_tipo(ley[0]), escrito=o[m.start() : m.end()], ley=ley[0]))
-            )
+    for inicio, fin, ley in cat.menciones(f):
+        if o[inicio].isupper():  # "la constitución de la sociedad" no es la Constitución
+            salida.append((fin, LeyCitada(tipo=_tipo(ley), escrito=o[inicio:fin], ley=ley)))
     for m in cat.patron_abreviaturas().finditer(o):
         ley = cat.abreviaturas.get(m[0])
         if ley:
@@ -1095,8 +1132,10 @@ def patrones() -> dict:
         "LEY_ESTA",
         "LEY_ANTERIOR",
         "LEY_SOLA",
+        "OTRO_ANIO",
         "LOCAL",
         "NOMBRE_GENERICO",
+        "HASTA_ENTIDAD",
         "ABREV_DESCONOCIDA",
         "NO_ES_LEY",
         "CALIFICA",
@@ -1108,11 +1147,12 @@ def patrones() -> dict:
         "ROTULO_DESPUES",
         "REFORMA",
     ]
-    from .leyes import _TOKEN_ABREV
+    from .leyes import _TOKEN_ABREV, SOBRA, VACIAS
     from .tesis import constantes_tesis, patrones_tesis
 
     regex = {n: globals()[n].pattern.replace("(?P<", "(?<") for n in nombres}
     regex["TOKEN_ABREV"] = _TOKEN_ABREV.pattern
+    regex["SOBRA"] = SOBRA.pattern
     regex.update(patrones_tesis())
     return {
         "regex": regex,
@@ -1120,5 +1160,6 @@ def patrones() -> dict:
         "ordinales_fraccion": _ORD_VALOR,
         "conectores": sorted(_CONECTORES),
         "letras": _LETRAS,
+        "vacias": sorted(VACIAS),
         "tesis": constantes_tesis(),
     }

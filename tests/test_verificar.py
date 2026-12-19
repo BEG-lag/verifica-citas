@@ -515,3 +515,56 @@ def test_numero_repetido_y_derogado():
     [c] = extraer("artículo 64 de la Ley de Premios, Estímulos y Recompensas Civiles")
     r = verificar(c, datos)
     assert r.estado == "vigente" and "Mérito Cívico" in r.texto_vigente
+
+
+def test_leyes_estatales_que_no_se_adivinan():
+    from verifica_citas.extraer import extraer
+    from verifica_citas.leyes import catalogo_de
+    from verifica_citas.verificar import Datos, verificar
+
+    cat = catalogo_de(
+        {
+            "corpus": {
+                "jalisco_ley_del_agua": {
+                    "titulo": "Ley del Agua para el Estado de Jalisco y sus Municipios",
+                    "nombres": ["Ley del Agua del Estado de Jalisco"],
+                    "abreviaturas": [],
+                },
+                "jalisco_ingresos": {
+                    "titulo": "Ley de Ingresos del Municipio de Tonalá, Jalisco para el ejercicio fiscal 2026",
+                    "nombres": ["Ley de Ingresos del Municipio de Tonalá, Jalisco"],
+                    "abreviaturas": [],
+                },
+            },
+            "fuera": [
+                {
+                    "nombres": ["Ley del Agua"],
+                    "abreviaturas": [],
+                    "nota": "hay leyes con ese nombre en Jalisco y Sonora. Indica la entidad.",
+                    "ambigua": True,
+                }
+            ],
+        }
+    )
+
+    def ley(texto):
+        [c] = extraer(f"artículo 5 de la {texto}", cat=cat)
+        return c.ley.tipo, c.ley.slug
+
+    agua = ("corpus", "jalisco_ley_del_agua")
+    assert ley("Ley del Agua del Estado de Jalisco") == agua
+    # Otro orden, otros artículos, minúsculas: mismas palabras.
+    assert ley("Ley de Aguas del Estado de Sonora") != agua
+    assert ley("Ley de agua para Jalisco") == agua
+    assert ley("Ley del Agua") == ("fuera", None)
+    assert ley("Ley del Agua del Estado de Chiapas") == ("desconocida", None)
+    tonala = "Ley de Ingresos del Municipio de Tonalá, Jalisco, para el ejercicio fiscal"
+    assert ley(f"{tonala} 2026") == ("corpus", "jalisco_ingresos")
+    assert ley(f"{tonala} de 2019") == ("desconocida", None)
+
+    [c] = extraer("artículo 5 de la Ley del Agua", cat=cat)
+    datos = Datos(Path(__file__).resolve().parents[1] / "docs" / "data")
+    r = verificar(c, datos)
+    assert r.estado == "sin_ley" and "Indica la entidad" in r.motivo
+    [c] = extraer("artículo 5 del Código Fiscal del Distrito Federal")
+    assert any("«Distrito Federal»" in a for a in verificar(c, datos).avisos)

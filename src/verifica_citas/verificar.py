@@ -33,7 +33,7 @@ from .articulos import (
     quitar_notas,
 )
 from .extraer import Cita
-from .texto import romano_a_entero
+from .texto import doblar, romano_a_entero
 
 ESTADOS = {
     "vigente": "Existe y vigente",
@@ -297,6 +297,9 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
     if tipo == "sin_ley":
         r.estado, r.motivo = "sin_ley", cita.ley.motivo
         return r
+    if tipo == "fuera" and cita.ley.ley.ambigua:
+        r.estado, r.motivo = "sin_ley", f"«{cita.ley.escrito}»: {cita.ley.ley.nota}"
+        return r
     if tipo == "fuera":
         r.motivo = f"{cita.ley.ley.nombre}: no está en el corpus de leyes-mx."
         if cita.ley.ley.nota:
@@ -312,6 +315,14 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
     if cita.ley.aviso:
         r.avisos.append(cita.ley.aviso)
     ley = datos.ley(slug)
+    if "distrito federal" in doblar(cita.ley.escrito) and "distrito federal" not in doblar(
+        ley["titulo"]
+    ):
+        r.comentar = True
+        r.avisos.append(
+            "La cita dice «Distrito Federal» y el texto es el de la ley actual de la Ciudad de "
+            "México. Si se refiere a una ley anterior ya abrogada, el artículo puede ser otro."
+        )
     versiones = [v["dof"] for v in ley["versiones"]]
     ultima = len(versiones) - 1
     r.version_vigente = versiones[ultima]
