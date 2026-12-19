@@ -8,6 +8,8 @@
   --serif: Georgia, "Times New Roman", serif;
 }
 * { box-sizing: border-box; }
+/* Sin esto, un display propio (.descarga) le gana al atributo hidden. */
+[hidden] { display: none !important; }
 html { background: var(--ink); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; color: var(--paper); background: var(--ink);
