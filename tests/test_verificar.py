@@ -434,6 +434,7 @@ def test_los_reglamentos_no_se_confunden_con_su_ley():
 
 def test_los_textos_estatales():
     from verifica_citas.extraer import extraer
+    from verifica_citas.indice import _auditoria
     from verifica_citas.verificar import Datos, verificar
 
     raiz = Path(__file__).resolve().parents[1]
@@ -449,8 +450,13 @@ def test_los_textos_estatales():
                 assert "DOF" not in r.motivo
                 assert any("con corte al" in a for a in r.avisos)
     # La auditoría de vigencia llega a cada cita.
-    [hacienda] = extraer("artículo 1 de la Ley de Hacienda del Estado de Tabasco")
-    r = verificar(hacienda, datos)
+    [cita] = extraer("artículo 1 de la Ley de Hacienda del Estado de Tabasco")
+    ley = {**datos.ley("tabasco_ley_de_hacienda")}
+    ley["auditoria"] = _auditoria(
+        {"audit": "atrasado", "captured": "2026-12-19", "congress_last_reform": "2026-12-12"}
+    )
+    datos._leyes["tabasco_ley_de_hacienda"] = ley
+    r = verificar(cita, datos)
     assert r.comentar and any("no incluye" in a for a in r.avisos)
     [procesal] = extraer("artículo 1 del Código de Procedimientos Civiles del Estado de Chiapas")
     assert any("01-04-2027" in a for a in verificar(procesal, datos).avisos)
@@ -469,3 +475,43 @@ def test_reforma_estatal_que_aun_no_rige():
     assert not any("DOF" in t for t in [antes.motivo, *antes.avisos])
     despues = verificar(cita, datos, "2027-01-02")
     assert despues.version_fecha == "2026-12-12"
+
+
+def test_numeraciones_estatales():
+    """Cada forma de numerar llega al artículo correcto, escrita como la escribe un abogado."""
+    from verifica_citas.extraer import extraer
+    from verifica_citas.verificar import Datos, verificar
+
+    datos = Datos(Path(__file__).resolve().parents[1] / "docs" / "data")
+    casos = [
+        ("artículo 2448 D del Código Civil para el Distrito Federal", "2448-d"),
+        ("artículos 2448 D y 2448 E del Código Civil para la Ciudad de México", "2448-d"),
+        ("artículo 47-AA de la Ley General de Hacienda del Estado de Yucatán", "47-aa"),
+        ("artículo 1053 Bis II del Código Civil para el Estado de Nuevo León", "1053-bis-ii"),
+        ("artículo 2.325.1 del Código de Procedimientos Civiles del Estado de México", "2.325.1"),
+        ("artículo 52 Tricies de la Ley de Hacienda para el Estado de Tamaulipas", "52-tricies"),
+    ]
+    for texto, clave in casos:
+        cita = extraer(texto)[0]
+        r = verificar(cita, datos)
+        assert (cita.articulo, r.estado) == (clave, "vigente"), texto
+    # Sin un 123-A, «123 A» es el apartado A; y un número que no existe sigue sin existir.
+    [c] = extraer("artículo 123 A de la Constitución")
+    r = verificar(c, datos)
+    assert (r.cita.articulo, r.cita.apartado, r.estado) == ("123", "A", "vigente")
+    [c] = extraer("artículo 2448 Z del Código Civil para el Distrito Federal")
+    assert verificar(c, datos).estado == "no_existe"
+    # Los juicios de la justicia de paz vuelven a numerar desde el 1: se avisa.
+    [c] = extraer("artículo 8 del Código de Procedimientos Civiles para el Distrito Federal")
+    assert any("más de un artículo" in a for a in verificar(c, datos).avisos)
+
+
+def test_numero_repetido_y_derogado():
+    """Ley de Premios: «Artículos 60 a 68. Se derogan» y, después, un 64 que sí rige."""
+    from verifica_citas.extraer import extraer
+    from verifica_citas.verificar import Datos, verificar
+
+    datos = Datos(Path(__file__).resolve().parents[1] / "docs" / "data")
+    [c] = extraer("artículo 64 de la Ley de Premios, Estímulos y Recompensas Civiles")
+    r = verificar(c, datos)
+    assert r.estado == "vigente" and "Mérito Cívico" in r.texto_vigente

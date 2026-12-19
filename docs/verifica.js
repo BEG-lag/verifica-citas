@@ -210,6 +210,7 @@ export function configurar(patronesJson) {
   }
   P.PREVIO_d = new RegExp(patronesJson.regex.PREVIO, "uyd"); // con índices de grupos
   P.SUFIJOS = patronesJson.sufijos;
+  P.LATINOS = new Set(Object.values(patronesJson.sufijos));
 }
 
 function coincide(nombre, texto, pos) {
@@ -323,29 +324,38 @@ function casarEtiqueta(f, pos, punto = false) {
   return m && m[3] && parseInt(m[3], 10) >= parseInt(m[1], 10) ? coincide("ETIQUETA_SIN_GUION", f, pos) : m;
 }
 
+// «ii», «xiv»: sólo con I, V y X, como numeran los «Bis» que ya no alcanzan.
+const esRomanoCorto = (s) => /^[ivx]+$/.test(s) && romanoAEntero(s) !== null;
+
+// doblar(), con las letras sueltas unidas a su número: «2448 D» -> «2448-d».
+export function doblarEtiquetas(texto) {
+  const f = doblar(texto).split("");
+  for (const m of texto.matchAll(P.LETRA_SUELTA_g)) f[fin(m) - 2] = "-";
+  return f.join("");
+}
+
 function etiquetaDe(m) {
   const sufijo = [m[3], m[4], m[5]].filter(Boolean);
   for (const token of (m[6] || "").replaceAll("-", " ").split(/\s+/).filter(Boolean)) {
-    if (/^\d+$/.test(token) && sufijo.length) sufijo.push(token);
+    if (sufijo.length && (/^\d+$/.test(token) || token.length === 1 || esRomanoCorto(token))) sufijo.push(token);
     else if (token in P.SUFIJOS) sufijo.push(P.SUFIJOS[token]);
     else {
       const mm = /^([a-z]+)(\d)$/.exec(token);
       if (mm && mm[1] in P.SUFIJOS) sufijo.push(P.SUFIJOS[mm[1]], mm[2]);
     }
   }
-  const [numero, punto] = m[1].split(".");
-  return { numero: parseInt(numero, 10), sufijo, punto: punto ? parseInt(punto, 10) : null };
+  const [numero, punto = null, subpunto = null] = m[1].split(".").map((n) => parseInt(n, 10));
+  return { numero, sufijo, punto, subpunto };
 }
 
-const cabeza = (e) => (e.punto == null ? String(e.numero) : `${e.numero}.${e.punto}`);
+const cabeza = (e) => [e.numero, e.punto, e.subpunto].filter((n) => n != null).join(".");
 const clave = (e) => [cabeza(e), ...e.sufijo].join("-");
 function textoEtiqueta(e) {
   let s = cabeza(e);
   let previo = s;
-  const palabras = Object.values(P.SUFIJOS);
   for (const x of e.sufijo) {
-    if (x === "ll" || (x.length === 1 && /\p{L}/u.test(x))) s += "-" + x.toUpperCase();
-    else if (/^\d+$/.test(x)) s += (palabras.includes(previo) ? " " : "-") + x;
+    if (/^\d+$/.test(x)) s += (P.LATINOS.has(previo) ? " " : "-") + x;
+    else if (!P.LATINOS.has(x)) s += (P.LATINOS.has(previo) && esRomanoCorto(x) ? " " : "-") + x.toUpperCase();
     else s += " " + x[0].toUpperCase() + x.slice(1);
     previo = x;
   }
@@ -440,7 +450,7 @@ function leerGrupoDe(f, o, pos, cat, punto = false) {
   while (true) {
     const m = casarEtiqueta(f, pos, punto);
     if (!m) break;
-    const item = { etiqueta: etiquetaDe(m), inicio: m.index, fin: fin(m), detalles: detallesVacios(), rango: false, extra: [] };
+    const item = { etiqueta: etiquetaDe(m), inicio: m.index, fin: fin(m), detalles: detallesVacios(), rango: false, extra: [], suelta: Boolean(coincide("LETRA_SUELTA", o, m.index)) };
     pos = fin(m);
     [item.detalles, pos] = leerDetalles(f, o, pos);
     items.push(item);
@@ -609,7 +619,7 @@ function menciones(f, o, cat) {
 export function extraer(texto, cat, { leyPorOmision = null } = {}) {
   let omision = null;
   if (leyPorOmision) omision = cat.porSlug.get(leyPorOmision.toLowerCase()) || cat.abreviaturas.get(leyPorOmision) || null;
-  const f = doblar(texto);
+  const f = doblarEtiquetas(texto);
   const ctx = crearContexto(omision, menciones(f, texto, cat), f);
   const grupos = [];
   let ocupado = -1;
@@ -728,7 +738,7 @@ export function extraer(texto, cat, { leyPorOmision = null } = {}) {
         const a = item.etiqueta, b = grupo.items[i + 1].etiqueta;
         const L = CONST.letras;
         if (a.punto != null || b.punto != null) {
-          if (a.numero === b.numero && a.punto != null && b.punto != null && !a.sufijo.length && !b.sufijo.length && b.punto - a.punto > 0 && b.punto - a.punto <= 150) {
+          if (a.numero === b.numero && a.punto != null && b.punto != null && a.subpunto == null && b.subpunto == null && !a.sufijo.length && !b.sufijo.length && b.punto - a.punto > 0 && b.punto - a.punto <= 150) {
             for (let n = a.punto + 1; n < b.punto; n++) etiquetas.push([{ numero: a.numero, sufijo: [], punto: n }, true]);
           }
         } else if (!a.sufijo.length && !b.sufijo.length && b.numero - a.numero > 0 && b.numero - a.numero <= 150) {
@@ -753,6 +763,7 @@ export function extraer(texto, cat, { leyPorOmision = null } = {}) {
             parrafo: enRango ? null : det.parrafo,
             enRango,
             fecha: grupo.fecha,
+            alterna: item.suelta && !enRango && et.sufijo.length ? [cabeza(et), ...et.sufijo.slice(0, -1)].join("-") : null,
           });
         }
       }
@@ -879,13 +890,15 @@ export function verificar(cita, datos, fecha) {
   return r;
 }
 
+const conArticulo = (p) => (/^(?:Suprema|Secretaría|Consejería|Gaceta|Dirección|Legislatura)/.test(p) ? "la " : "el ") + p;
+
 // Un texto estatal sale en el periódico oficial de su estado, no en el DOF (ver verificar.py).
 function comoEstatal(r, fuente, auditoria) {
   const sinDof = (t) => t.replaceAll("versión DOF ", "versión del ").replaceAll("(DOF ", "(");
   r.motivo = sinDof(r.motivo.replace("El archivo de leyes-mx tiene", "El archivo tiene"));
   r.avisos = r.avisos.map(sinDof);
   r.avisos.push(
-    `Texto estatal consolidado por la ${fuente.texto}, con corte al ${dof(fuente.consultada)}. `
+    `Texto estatal consolidado por ${conArticulo(fuente.texto)}, con corte al ${dof(fuente.consultada)}. `
     + "Confirma en el periódico oficial del estado que no haya reformas posteriores.",
     ...auditoria.avisos,
   );
@@ -893,8 +906,17 @@ function comoEstatal(r, fuente, auditoria) {
     r.estado = "derogado";
     r.motivo = "El ordenamiento completo está abrogado, según la Suprema Corte.";
   }
-  r.comentar = auditoria.estado === "atrasado"; // en Word, aunque esté vigente
+  r.comentar = Boolean(r.comentar) || auditoria.estado === "atrasado"; // en Word, aunque esté vigente
   r.estatal = true; // sale en el periódico oficial de su estado, no en el DOF
+}
+
+// Dos artículos con el mismo número en el original: el que tenga lo citado (ver verificar.py).
+function elegirRepetido(ley, art, ti, vi, cita) {
+  const tramos = art.r.filter(([a, b]) => a <= vi && vi <= b);
+  const vivos = [ti, ...tramos.map((t) => t[2])].filter((t) => !estaDerogado(ley.textos[t]));
+  const completos = vivos.filter((t) => unidadDe(ley.textos[t], cita)[0] !== null);
+  const elegido = completos[0] ?? vivos[0] ?? ti;
+  return [elegido, elegido === ti ? art : { e: art.e, t: tramos.filter((t) => t[2] === elegido) }, vivos.length];
 }
 
 function verificarSinLimpiar(cita, datos, fecha) {
@@ -959,7 +981,20 @@ function verificarSinLimpiar(cita, datos, fecha) {
   if (cita.parrafo) r.avisos.push(`El ${cita.parrafo} no se verifica por separado; revisa el texto.`);
   if (cita.enRango) r.avisos.push("Artículo incluido por un rango («artículos X a Y»).");
 
-  const art = ley.articulos[cita.articulo];
+  let art = ley.articulos[cita.articulo];
+  if (!art && cita.alterna && ley.articulos[cita.alterna]) {
+    // «artículo 123 A»: no hay un 123-A, pero el 123 tiene un apartado A.
+    const letra = cita.articulo.slice(cita.articulo.lastIndexOf("-") + 1).toUpperCase();
+    const base = ley.articulos[cita.alterna];
+    const ti = textoEn(base, vi);
+    if (ti !== null && !cita.apartado && apartado(ley.textos[ti], letra) !== null) {
+      const etiqueta = cita.etiqueta.replace(/[\s-]\S+$/u, "");
+      r.avisos.push(`No hay artículo ${cita.etiqueta}; se leyó como el artículo ${etiqueta}, apartado ${letra}.`);
+      cita = { ...cita, articulo: cita.alterna, etiqueta, apartado: letra };
+      r.cita = cita;
+      art = base;
+    }
+  }
   if (!art) {
     r.estado = "no_existe";
     const numero = cita.articulo.split("-")[0];
@@ -974,7 +1009,7 @@ function verificarSinLimpiar(cita, datos, fecha) {
     r.textoVigente = ley.textos[tiVig];
     r.enlace = ley.fuente ? ley.fuente.url : `${REPO_LEYES}/blob/${ley.versiones[ultima].commit}/leyes/${slug}.md#${ancla(art.e)}`;
   }
-  const ti = textoEn(art, vi);
+  let ti = textoEn(art, vi);
   if (ti === null) {
     const despues = art.t.filter(([d]) => d > vi).map(([d]) => d);
     if (despues.length) {
@@ -986,6 +1021,16 @@ function verificarSinLimpiar(cita, datos, fecha) {
       r.motivo = `El artículo ${cita.etiqueta} ${deLey} dejó de aparecer en la versión DOF ${dof(versiones[finT + 1])}.`;
     }
     return r;
+  }
+  if ((art.r ?? []).some(([a, b]) => a <= vi && vi <= b)) {
+    const primero = ti;
+    let vivos;
+    [ti, art, vivos] = elegirRepetido(ley, art, ti, vi, cita);
+    if (vivos > 1 || ti !== primero) {
+      r.comentar = true;
+      r.avisos.push(`El texto del archivo trae más de un artículo con el número ${cita.etiqueta}. Confirma a cuál se refiere la cita.`);
+    }
+    if (tiVig !== null) r.textoVigente = ley.textos[textoEn(art, ultima) ?? tiVig];
   }
   const texto = ley.textos[ti];
   r.textoFecha = texto;

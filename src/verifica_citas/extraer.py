@@ -25,7 +25,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from .articulos import SUFIJOS, Etiqueta
+from .articulos import SUFIJOS, Etiqueta, es_romano_corto
 from .leyes import Catalogo, Ley, catalogo
 from .texto import doblar, entero_a_romano, romano_a_entero
 
@@ -39,10 +39,14 @@ ANCLA_SINGULAR = re.compile(r"(?<![a-zñ])(?:articulo|art\.?|precepto)\s*$")
 
 def _patron_etiqueta(numero_guion: str, numero: str = r"\d{1,4}") -> re.Pattern:
     return re.compile(
-        rf"({numero})(?![\d])(?![.,]\d)(o\.?(?![a-zñ]))?"
+        rf"({numero})(?![\d])(?![.,]\d)((?:o|er|ro|ero|do|to|mo|vo|no)\.?(?![a-zñ]))?"
         + numero_guion
-        + r"(?:\s?-\s?(ll|[a-zñ])(?![a-zñ0-9])(?:-(\d{1,2})(?!\d))?)?"
-        rf"((?:\s+(?:{_SUF})(?:\s?-?\s?\d{{1,2}}(?!\d))?(?![a-zñ]))*)(?!\s*%|[a-zñ/])\.?"
+        # «47-AA»: dos letras sólo con el guion pegado.
+        + r"(?:(?:\s?-\s?(?=(?:ll|[a-zñ])(?![a-zñ0-9]))|-(?=[a-zñ]{2}(?![a-zñ0-9])))"
+        r"(ll|[a-zñ]{1,2})(?![a-zñ0-9])(?:-(\d{1,2})(?!\d))?)?"
+        # «17 Bis», «17-Bis», «21 Bis 1», «21 Bis II», «29 Bis-L».
+        rf"((?:(?:\s+|\s?-\s?)(?:{_SUF})(?:\s?-?\s?\d{{1,2}}(?!\d)|[\s-][ivx]{{1,5}}(?![a-zñ0-9)])"
+        r"|-[a-zñ](?![a-zñ0-9)]))?(?![a-zñ]))*)(?!\s*%|[a-zñ/])\.?"
     )
 
 
@@ -52,7 +56,16 @@ ETIQUETA = _patron_etiqueta(r"(?:-(\d{1,2})(?!\d))?")
 ETIQUETA_SIN_GUION = _patron_etiqueta(r"(?:-(\d{1,2})(?!\d)(?!))?")
 # «artículo 7.32 del Código Civil del Estado de México». En cualquier otra ley un número así no
 # es un artículo («8.1 de la Convención Americana», «1.5%»): ver _leer_grupo.
-ETIQUETA_PUNTO = _patron_etiqueta(r"(?:-(\d{1,2})(?!\d)(?!))?", r"\d{1,4}(?:\.\d{1,4})?")
+ETIQUETA_PUNTO = _patron_etiqueta(r"(?:-(\d{1,2})(?!\d)(?!))?", r"\d{1,4}(?:\.\d{1,4}){0,2}")
+# «2448 D» y «29 Bis A»: la letra separada por un espacio, como la escribe el Código Civil de la
+# Ciudad de México. Se busca en el original, porque sólo vale en mayúscula, y en el texto
+# doblado el espacio se cambia por un guion. No entran I, V ni X (fracciones), ni una abreviatura
+# («27 C. Civil»), ni «ARTÍCULOS 14 Y 16» o «ARTÍCULO 5 A 10».
+LETRA_SUELTA = re.compile(
+    r"(?<![\d.,])(\d{1,4}(?:\.\d{1,4})?(?:[oº°]\.?)?(?:[ \u00a0](?:[Bb][Ii][Ss]|[Tt][Ee][Rr]))?)"
+    r"[ \u00a0](?:[B-DF-HJ-NÑP-TWZ](?![\wÁÉÍÓÚÑáéíóúñ)º°]|\.\s?[A-ZÁÉÍÓÚÑ])"
+    r"|[AEOUY](?=[,;.]?(?:\s+[a-zñ]|\s*$)|[,;]))"
+)
 RANGO = re.compile(r"\s+(?:a|al)\s+(?=\d)")
 SEPARADOR = re.compile(
     r"\s*[,;]\s*(?:y\s+|e\s+)?(?:(?:el|los|del|al)\s+)?(?:(?:articulos?|arts?\.?|numerales?)\s*)?(?=\d)"
@@ -259,6 +272,8 @@ class Cita:
     parrafo: str | None = None  # sólo informativo: no se verifica
     en_rango: bool = False  # artículo intermedio de "artículos 1 a 5"
     fecha: str | None = None  # fecha propia: "vigente hasta el 31 de diciembre de 2013"
+    # «artículo 123 A»: si la ley no tiene un 123-A, puede ser el apartado A del 123.
+    alterna: str | None = None
 
     def describir(self) -> str:
         partes = [f"art. {self.etiqueta}"]
@@ -296,6 +311,7 @@ class _Item:
     detalles: _Detalles
     rango_al_siguiente: bool = False
     extra: list[_Detalles] = field(default_factory=list)  # otras partes citadas antes
+    suelta: bool = False  # «2448 D», con espacio
 
 
 @dataclass
@@ -459,7 +475,7 @@ def _casar_etiqueta(f: str, pos: int, punto: bool = False) -> re.Match | None:
 def _etiqueta(m: re.Match) -> Etiqueta:
     sufijo: list[str] = [g for g in (m[3], m[4], m[5]) if g]
     for token in (m[6] or "").replace("-", " ").split():
-        if token.isdigit() and sufijo:
+        if sufijo and (token.isdigit() or len(token) == 1 or es_romano_corto(token)):
             sufijo.append(token)
         elif token in SUFIJOS:
             sufijo.append(SUFIJOS[token])
@@ -467,8 +483,16 @@ def _etiqueta(m: re.Match) -> Etiqueta:
             mm = re.match(r"([a-z]+)(\d)$", token)
             if mm and mm[1] in SUFIJOS:
                 sufijo += [SUFIJOS[mm[1]], mm[2]]
-    numero, _, punto = m[1].partition(".")
-    return Etiqueta(numero=int(numero), sufijo=tuple(sufijo), punto=int(punto) if punto else None)
+    numero, punto, subpunto = [*(int(n) for n in m[1].split(".")), None, None][:3]
+    return Etiqueta(numero=numero, sufijo=tuple(sufijo), punto=punto, subpunto=subpunto)
+
+
+def doblar_etiquetas(texto: str) -> str:
+    """``doblar``, con las letras sueltas unidas a su número: «2448 D» -> «2448-d»."""
+    f = list(doblar(texto))
+    for m in LETRA_SUELTA.finditer(texto):
+        f[m.end() - 2] = "-"
+    return "".join(f)
 
 
 def _leer_ley(
@@ -566,7 +590,13 @@ def _leer_grupo_de(f: str, o: str, pos: int, cat: Catalogo, punto: bool = False)
         m = _casar_etiqueta(f, pos, punto)
         if not m:
             break
-        item = _Item(etiqueta=_etiqueta(m), inicio=m.start(), fin=m.end(), detalles=_Detalles())
+        item = _Item(
+            etiqueta=_etiqueta(m),
+            inicio=m.start(),
+            fin=m.end(),
+            detalles=_Detalles(),
+            suelta=bool(LETRA_SUELTA.match(o, m.start())),
+        )
         pos = m.end()
         item.detalles, pos = _leer_detalles(f, o, pos)
         items.append(item)
@@ -831,7 +861,7 @@ def extraer(
     omision = None
     if ley_por_omision:
         omision = cat.por_slug.get(ley_por_omision.lower()) or cat.abreviaturas.get(ley_por_omision)
-    f = doblar(texto)
+    f = doblar_etiquetas(texto)
     ctx = _Contexto(omision, _menciones(f, texto, cat), f)
     grupos: list[tuple[int, _Grupo, _Detalles, int]] = []  # (inicio visible, grupo, previos, ...)
     ocupado_hasta = -1
@@ -978,6 +1008,8 @@ def extraer(
                         a.numero == b.numero
                         and a.punto is not None
                         and b.punto is not None
+                        and a.subpunto is None
+                        and b.subpunto is None
                         and not a.sufijo
                         and not b.sufijo
                         and 0 < b.punto - a.punto <= RANGO_MAXIMO
@@ -1020,6 +1052,11 @@ def extraer(
                             parrafo=det.parrafo if not en_rango else None,
                             en_rango=en_rango,
                             fecha=grupo.fecha,
+                            alterna=(
+                                "-".join([etiqueta.cabeza, *etiqueta.sufijo[:-1]])
+                                if item.suelta and not en_rango and etiqueta.sufijo
+                                else None
+                            ),
                         )
                     )
     return citas
@@ -1037,6 +1074,7 @@ def patrones() -> dict:
         "ETIQUETA",
         "ETIQUETA_SIN_GUION",
         "ETIQUETA_PUNTO",
+        "LETRA_SUELTA",
         "RANGO",
         "SEPARADOR",
         "CONTINUA",

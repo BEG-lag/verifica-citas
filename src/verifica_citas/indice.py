@@ -16,7 +16,8 @@ cada versión en artículos y guarda, por ley, un JSON compacto:
 ``t`` es una lista de tramos ``[primera_versión, última_versión, texto]``: el
 artículo existe con ese texto de la versión ``primera`` a la ``última``
 (índices de ``versiones``). Fuera de los tramos el artículo no aparece. El
-mismo JSON lo leen la librería y el sitio web.
+mismo JSON lo leen la librería y el sitio web. ``r``, con la misma forma, sólo aparece si
+el original repite el número en otro artículo.
 
 ``vigor`` sólo aparece cuando los transitorios de los decretos de esa versión
 fijan una fecha de entrada en vigor posterior a la publicación («entrará en
@@ -293,6 +294,15 @@ def _auditoria(front: dict) -> dict:
     return {"estado": estado, "avisos": salida}
 
 
+def _agregar(tramos: list[list[int]], vi: int, ti: int) -> None:
+    """Alarga el tramo de ese texto si llegaba a la versión anterior, o abre otro."""
+    for tramo in tramos:
+        if tramo[1] == vi - 1 and tramo[2] == ti:
+            tramo[1] = vi
+            return
+    tramos.append([vi, vi, ti])
+
+
 def _indexar(
     slug: str, versiones: list[_Version], contenidos: list[str], reformas: list[str]
 ) -> dict:
@@ -312,11 +322,14 @@ def _indexar(
             textos[ti] = sin_comentarios_de_imagen(a.texto)
             entrada = articulos.setdefault(a.clave, {"e": a.etiqueta, "t": []})
             entrada["e"] = a.etiqueta
-            tramos = entrada["t"]
-            if tramos and tramos[-1][1] == vi - 1 and tramos[-1][2] == ti:
-                tramos[-1][1] = vi
-            else:
-                tramos.append([vi, vi, ti])
+            _agregar(entrada["t"], vi, ti)
+            for otro in a.repetidos:
+                igual = para_comparar(otro)
+                if igual not in id_texto:
+                    id_texto[igual] = len(textos)
+                    textos.append(sin_comentarios_de_imagen(otro))
+                if id_texto[igual] != ti:
+                    _agregar(entrada.setdefault("r", []), vi, id_texto[igual])
     return {
         "formato": FORMATO,
         "slug": slug,
