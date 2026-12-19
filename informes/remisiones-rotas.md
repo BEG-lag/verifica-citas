@@ -7,7 +7,7 @@ Generado con verifica-citas sobre leyes-mx (commit `e089df2`, 19-12-2026). **19 
 
 Columnas: *escrita desde* es la versión del archivo desde la que el artículo contiene esa remisión con esas palabras. La marca **⚠** indica que se escribió en una versión posterior a la que derogó el destino. La fecha de derogación es la del decreto, según la nota de la Cámara.
 
-Descartados: fracción dentro de un rango: 10; sin ley escrita en la cita: 54 (ver el método en `scripts/remisiones_rotas.py`).
+Descartados: fracción dentro de un rango: 10; sin ley escrita en la cita: 53 (ver el método en `scripts/remisiones_rotas.py`).
 
 ## Rotas hoy
 
