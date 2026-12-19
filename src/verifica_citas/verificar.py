@@ -87,6 +87,7 @@ class Resultado:
     estado: str
     motivo: str
     avisos: list[str] = field(default_factory=list)
+    comentar: bool = False  # en Word, aunque esté vigente
     fecha: str = ""  # fecha de la verificación (AAAA-MM-DD)
     version_fecha: str | None = None  # DOF de la versión aplicable en la fecha
     version_vigente: str | None = None  # la más reciente del archivo
@@ -228,11 +229,11 @@ def verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Resu
         r.avisos = [a for a in r.avisos if not a.startswith("Entre la versión DOF")]
     slug = cita.ley.slug
     if slug and datos.tiene(slug) and (fuente := datos.ley(slug).get("fuente")):
-        _como_estatal(r, fuente)
+        _como_estatal(r, fuente, datos.ley(slug)["auditoria"])
     return r
 
 
-def _como_estatal(r: Resultado, fuente: dict) -> None:
+def _como_estatal(r: Resultado, fuente: dict, auditoria: dict) -> None:
     """Un texto estatal sale en el periódico oficial de su estado, no en el DOF, y no tiene
     historial. Se dice de dónde viene en cada cita."""
     r.motivo = r.motivo.replace("El archivo de leyes-mx tiene", "El archivo tiene")
@@ -243,6 +244,12 @@ def _como_estatal(r: Resultado, fuente: dict) -> None:
         f"{dof(fuente['consultada'])}. Confirma en el periódico oficial del estado que no haya "
         "reformas posteriores."
     )
+    r.avisos += auditoria["avisos"]
+    if auditoria["estado"] == "abrogado" and r.estado == "vigente":
+        r.estado = "derogado"
+        r.motivo = "El ordenamiento completo está abrogado, según la Suprema Corte."
+    # Un texto atrasado se comenta en Word aunque el artículo exista: pudo cambiar.
+    r.comentar = auditoria["estado"] == "atrasado"
 
 
 def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Resultado:

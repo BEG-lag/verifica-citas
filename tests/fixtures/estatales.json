@@ -137,5 +137,41 @@
     "no_cubierta"
    ]
   ]
+ },
+ {
+  "id": "est-11",
+  "texto": "artículo 5 del Código de Procedimientos Civiles para el Estado Libre y Soberano de Quintana Roo",
+  "fecha": null,
+  "esperado": [
+   [
+    "quintana_roo_codigo_de_procedimientos_civiles",
+    "5",
+    "derogado"
+   ]
+  ]
+ },
+ {
+  "id": "est-12",
+  "texto": "artículo 1 del Código Civil del Estado de Oaxaca",
+  "fecha": null,
+  "esperado": [
+   [
+    "oaxaca_codigo_civil",
+    "1",
+    "vigente"
+   ]
+  ]
+ },
+ {
+  "id": "est-13",
+  "texto": "artículo 1 del Código de Procedimientos Civiles del Estado de Chiapas",
+  "fecha": null,
+  "esperado": [
+   [
+    "chiapas_codigo_de_procedimientos_civiles",
+    "1",
+    "vigente"
+   ]
+  ]
  }
 ]

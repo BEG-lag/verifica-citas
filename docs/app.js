@@ -211,7 +211,7 @@ function prepararDescarga(texto) {
   const caja = $("descarga");
   const vale = docxCargado && docxCargado.texto === texto;
   caja.hidden = !vale;
-  if (vale) $("descarga-nombre").textContent = docxCargado.nombre;
+  if (vale) $("descarga-nombre").textContent = (docxCargado.nombre) || "tu texto";
 }
 
 async function descargarDocx() {

@@ -302,10 +302,10 @@ export function notasDeResultados(resultados, abreviaturas, largoCuerpo, { todas
   const fuera = [];
   for (const r of resultados) {
     if (r.cita.inicio >= largoCuerpo) {
-      if (r.estado !== "vigente" || todas) fuera.push(r);
+      if (r.estado !== "vigente" || r.comentar || todas) fuera.push(r);
       continue;
     }
-    if (r.estado === "vigente" && !todas) continue;
+    if (r.estado === "vigente" && !r.comentar && !todas) continue;
     const k = `${r.cita.inicio}:${r.cita.fin}`;
     if (!grupos.has(k)) grupos.set(k, []);
     grupos.get(k).push(r);

@@ -231,7 +231,34 @@ def indexar_estatal(ruta: Path) -> dict:
         "url": str(front["source"]),
         "consultada": str(front["captured"]),
     }
+    datos["auditoria"] = _auditoria(front)
     return datos
+
+
+def _auditoria(front: dict) -> dict:
+    """Qué tan al día está un texto estatal, y los avisos que van en cada cita suya."""
+
+    def dmy(iso: object) -> str:
+        return "-".join(reversed(str(iso).split("-")))
+
+    estado = str(front.get("audit") or "sin_confirmar")
+    dia = dmy(front.get("audit_date") or front["captured"])
+    avisos = {
+        "coincide": f"Su última reforma es la misma que publicaba el congreso del estado el {dia}.",
+        "atrasado": "ATENCIÓN: el congreso del estado ya publica una reforma del "
+        f"{dmy(front.get('congress_last_reform') or '')} que este texto no incluye. "
+        "Revisa el artículo en la fuente oficial.",
+        "sin_confirmar": "No se pudo confirmar su vigencia con el congreso del estado.",
+        "abrogado": "Puede seguir rigiendo asuntos anteriores, según sus transitorios.",
+    }
+    salida = [avisos[estado]]
+    if front.get("superseded_by") == "CNPCF" and estado != "abrogado":
+        salida.append(
+            "El Código Nacional de Procedimientos Civiles y Familiares sustituye a este código "
+            "cuando lo declare el congreso del estado y, a más tardar, el 01-04-2027. Confirma "
+            "cuál rige."
+        )
+    return {"estado": estado, "avisos": salida}
 
 
 def _indexar(
