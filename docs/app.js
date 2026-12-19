@@ -61,7 +61,7 @@ async function iniciar() {
     sel.append(o);
   }
   const lm = catalogo.leyes_mx;
-  $("datos-info").textContent = `Índice de ${catalogo.leyes.length} leyes y reglamentos construido el ${dof(catalogo.generado)} desde leyes-mx (commit ${lm.commit.slice(0, 7)}, ${dof(lm.fecha)}).`;
+  $("datos-info").textContent = `Índice de ${catalogo.leyes.length} ordenamientos construido el ${dof(catalogo.generado)} desde leyes-mx (commit ${lm.commit.slice(0, 7)}, ${dof(lm.fecha)}).`;
   mostrarHallazgo();
   $("verificar").addEventListener("click", correr);
   // El ejemplo se verifica al 01-06-2025 para que aparezcan citas reformadas después de esa fecha.
@@ -312,7 +312,7 @@ function tarjeta(r, i, fecha) {
   if (columnas.length) {
     const abrir = r.estado === "reformado" ? " open" : "";
     const titulo = distinto ? (futuro ? "Texto a la fecha y texto que entrará en vigor" : "Texto a la fecha y texto vigente") : futuro ? "Texto que entrará en vigor" : "Texto vigente del artículo";
-    textos = `<details${abrir}><summary>${titulo}${r.etiquetaLey ? " · " + esc(r.etiquetaLey) : ""}</summary><div class="textos${columnas.length > 1 ? " dos" : ""}">${columnas.join("")}</div>${r.enlace ? `<a class="enlace" href="${esc(r.enlace)}" rel="noreferrer">Ver en leyes-mx ↗</a>` : ""}</details>`;
+    textos = `<details${abrir}><summary>${titulo}${r.etiquetaLey ? " · " + esc(r.etiquetaLey) : ""}</summary><div class="textos${columnas.length > 1 ? " dos" : ""}">${columnas.join("")}</div>${r.enlace ? `<a class="enlace" href="${esc(r.enlace)}" rel="noreferrer">${r.enlace.includes("scjn.gob.mx") ? "Ver en la Suprema Corte" : r.enlace.includes("github.com") ? "Ver en leyes-mx" : "Ver la fuente"} ↗</a>` : ""}</details>`;
   }
   return `<li id="cita-${i}" class="cita ${r.estado}">
     <div class="cita-cab"><span class="chip ${r.estado}">${esc(ESTADOS[r.estado])}</span><span class="cita-ref">${esc(ref)}</span><span class="cita-ley">${esc(nombreLey(c))}</span></div>

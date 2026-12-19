@@ -226,7 +226,23 @@ def verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Resu
     )
     if confirmado:
         r.avisos = [a for a in r.avisos if not a.startswith("Entre la versión DOF")]
+    slug = cita.ley.slug
+    if slug and datos.tiene(slug) and (fuente := datos.ley(slug).get("fuente")):
+        _como_estatal(r, fuente)
     return r
+
+
+def _como_estatal(r: Resultado, fuente: dict) -> None:
+    """Un texto estatal sale en el periódico oficial de su estado, no en el DOF, y no tiene
+    historial. Se dice de dónde viene en cada cita."""
+    r.motivo = r.motivo.replace("El archivo de leyes-mx tiene", "El archivo tiene")
+    r.motivo = r.motivo.replace("versión DOF ", "versión del ").replace("(DOF ", "(")
+    r.avisos = [a.replace("versión DOF ", "versión del ").replace("(DOF ", "(") for a in r.avisos]
+    r.avisos.append(
+        f"Texto estatal consolidado por la {fuente['texto']}, con corte al "
+        f"{dof(fuente['consultada'])}. Confirma en el periódico oficial del estado que no haya "
+        "reformas posteriores."
+    )
 
 
 def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Resultado:
@@ -365,6 +381,8 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
         r.texto_vigente = ley["textos"][ti_vigente]
         commit = ley["versiones"][ultima]["commit"]
         r.enlace = f"{REPO_LEYES}/blob/{commit}/leyes/{slug}.md#{_ancla(art['e'])}"
+        if "fuente" in ley:  # estatal: no está en leyes-mx, sino en la Suprema Corte
+            r.enlace = ley["fuente"]["url"]
     ti = _texto_en(art, vi)
     if ti is None:
         despues = [d for d, _, _ in art["t"] if d > vi]

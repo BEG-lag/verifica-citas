@@ -37,9 +37,9 @@ ANCLA = re.compile(r"(?<![a-zñ])(?:articulos?|arts?\.?|numerales?|preceptos?)\s
 ANCLA_SINGULAR = re.compile(r"(?<![a-zñ])(?:articulo|art\.?|precepto)\s*$")
 
 
-def _patron_etiqueta(numero_guion: str) -> re.Pattern:
+def _patron_etiqueta(numero_guion: str, numero: str = r"\d{1,4}") -> re.Pattern:
     return re.compile(
-        r"(\d{1,4})(?![\d])(?![.,]\d)(o\.?(?![a-zñ]))?"
+        rf"({numero})(?![\d])(?![.,]\d)(o\.?(?![a-zñ]))?"
         + numero_guion
         + r"(?:\s?-\s?(ll|[a-zñ])(?![a-zñ0-9])(?:-(\d{1,2})(?!\d))?)?"
         rf"((?:\s+(?:{_SUF})(?:\s?-?\s?\d{{1,2}}(?!\d))?(?![a-zñ]))*)(?!\s*%|[a-zñ/])\.?"
@@ -50,6 +50,9 @@ def _patron_etiqueta(numero_guion: str) -> re.Pattern:
 # número de una etiqueta siempre es menor: si no lo es, se lee sin él (ETIQUETA_SIN_GUION).
 ETIQUETA = _patron_etiqueta(r"(?:-(\d{1,2})(?!\d))?")
 ETIQUETA_SIN_GUION = _patron_etiqueta(r"(?:-(\d{1,2})(?!\d)(?!))?")
+# «artículo 7.32 del Código Civil del Estado de México». En cualquier otra ley un número así no
+# es un artículo («8.1 de la Convención Americana», «1.5%»): ver _leer_grupo.
+ETIQUETA_PUNTO = _patron_etiqueta(r"(?:-(\d{1,2})(?!\d)(?!))?", r"\d{1,4}(?:\.\d{1,4})?")
 RANGO = re.compile(r"\s+(?:a|al)\s+(?=\d)")
 SEPARADOR = re.compile(
     r"\s*[,;]\s*(?:y\s+|e\s+)?(?:(?:el|los|del|al)\s+)?(?:(?:articulos?|arts?\.?|numerales?)\s*)?(?=\d)"
@@ -444,7 +447,9 @@ def _unidades_previas(
     return salida, pos
 
 
-def _casar_etiqueta(f: str, pos: int) -> re.Match | None:
+def _casar_etiqueta(f: str, pos: int, punto: bool = False) -> re.Match | None:
+    if punto:
+        return ETIQUETA_PUNTO.match(f, pos)
     m = ETIQUETA.match(f, pos)
     if m and m[3] and int(m[3]) >= int(m[1]):
         m = ETIQUETA_SIN_GUION.match(f, pos)
@@ -462,7 +467,8 @@ def _etiqueta(m: re.Match) -> Etiqueta:
             mm = re.match(r"([a-z]+)(\d)$", token)
             if mm and mm[1] in SUFIJOS:
                 sufijo += [SUFIJOS[mm[1]], mm[2]]
-    return Etiqueta(numero=int(m[1]), sufijo=tuple(sufijo))
+    numero, _, punto = m[1].partition(".")
+    return Etiqueta(numero=int(numero), sufijo=tuple(sufijo), punto=int(punto) if punto else None)
 
 
 def _leer_ley(
@@ -536,11 +542,28 @@ def _recortar_nombre(nombre: str) -> str:
     return " ".join(palabras).rstrip(",")
 
 
+_CON_PUNTO = re.compile(r"\d\.\d")
+
+
 def _leer_grupo(f: str, o: str, pos: int, cat: Catalogo) -> _Grupo | None:
+    if _CON_PUNTO.search(f[pos : pos + 400]):
+        g = _leer_grupo_de(f, o, pos, cat, punto=True)
+        if (
+            g
+            and g.ley
+            and g.ley[0] == "ley"
+            and g.ley[1].decimales
+            and any(i.etiqueta.punto is not None for i in g.items)
+        ):
+            return g
+    return _leer_grupo_de(f, o, pos, cat)
+
+
+def _leer_grupo_de(f: str, o: str, pos: int, cat: Catalogo, punto: bool = False) -> _Grupo | None:
     items: list[_Item] = []
     inicio = pos
     while True:
-        m = _casar_etiqueta(f, pos)
+        m = _casar_etiqueta(f, pos, punto)
         if not m:
             break
         item = _Item(etiqueta=_etiqueta(m), inicio=m.start(), fin=m.end(), detalles=_Detalles())
@@ -553,7 +576,7 @@ def _leer_grupo(f: str, o: str, pos: int, cat: Catalogo) -> _Grupo | None:
             continue
         if s := SEPARADOR.match(f, pos):
             # No partir "artículo 5, y de la ley" ni comerse un número que no es artículo.
-            if ETIQUETA.match(f, s.end()):
+            if (ETIQUETA_PUNTO if punto else ETIQUETA).match(f, s.end()):
                 pos = s.end()
                 continue
         break
@@ -761,7 +784,7 @@ class _Contexto:
                 motivo="Se refiere al propio decreto, no a una ley del corpus.",
             )
         motivos = {
-            "local": "Parece una ley o código local; el corpus sólo tiene leyes federales.",
+            "local": "Parece una ley o código local, y no es de los que tiene el corpus.",
             "reglamento": "No es uno de los reglamentos de leyes federales que tiene el corpus.",
             "desconocida": "Ley no reconocida.",
             "abreviatura": "Abreviatura no reconocida.",
@@ -949,7 +972,21 @@ def extraer(
             if item.rango_al_siguiente and i + 1 < len(grupo.items):
                 sig = grupo.items[i + 1].etiqueta
                 a, b = item.etiqueta, sig
-                if not a.sufijo and not b.sufijo and 0 < b.numero - a.numero <= RANGO_MAXIMO:
+                if a.punto is not None or b.punto is not None:
+                    # «artículos 7.32 a 7.40»: sólo dentro del mismo libro.
+                    if (
+                        a.numero == b.numero
+                        and a.punto is not None
+                        and b.punto is not None
+                        and not a.sufijo
+                        and not b.sufijo
+                        and 0 < b.punto - a.punto <= RANGO_MAXIMO
+                    ):
+                        etiquetas += [
+                            (Etiqueta(numero=a.numero, punto=n), True)
+                            for n in range(a.punto + 1, b.punto)
+                        ]
+                elif not a.sufijo and not b.sufijo and 0 < b.numero - a.numero <= RANGO_MAXIMO:
                     etiquetas += [(Etiqueta(numero=n), True) for n in range(a.numero + 1, b.numero)]
                 elif (
                     a.numero == b.numero
@@ -999,6 +1036,7 @@ def patrones() -> dict:
         "ANCLA_SINGULAR",
         "ETIQUETA",
         "ETIQUETA_SIN_GUION",
+        "ETIQUETA_PUNTO",
         "RANGO",
         "SEPARADOR",
         "CONTINUA",

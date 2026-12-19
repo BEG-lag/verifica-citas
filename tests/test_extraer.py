@@ -80,7 +80,7 @@ def test_leyes_fuera_y_desconocidas():
         c.ley.tipo == "desconocida" and c.ley.escrito == "Reglamento de la Ley Federal del Trabajo"
     )
     [c] = extraer("artículo 1916 del Código Civil para el Distrito Federal")
-    assert c.ley.tipo == "fuera"
+    assert (c.ley.tipo, c.ley.slug) == ("corpus", "cdmx_codigo_civil")
 
 
 def test_esta_ley_y_ley_por_omision():

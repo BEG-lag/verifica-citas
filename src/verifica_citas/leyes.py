@@ -20,6 +20,7 @@ class Ley:
     nota: str | None = None  # para leyes fuera del corpus: abrogada, local, ambigua...
     antes: str | None = None  # para leyes del corpus: qué hubo antes de su primera versión
     vigor_desde: str | None = None  # si abrogó a una ley homónima: su entrada en vigor
+    decimales: bool = False  # numera «7.32»: sólo en estas leyes se lee así
     avisos_abreviatura: dict[str, str] = field(default_factory=dict, compare=False, hash=False)
 
     @property
@@ -94,6 +95,7 @@ def catalogo_de(crudo: dict) -> Catalogo:
             slug=slug,
             antes=info.get("antes"),
             vigor_desde=info.get("vigor_desde"),
+            decimales=info.get("decimales", False),
             avisos_abreviatura=info.get("aviso_abreviatura", {}),
         )
         por_slug[slug] = ley

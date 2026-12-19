@@ -19,9 +19,13 @@ SUFIJOS = {
     "bis": "bis",
     "ter": "ter",
     "quater": "quater",
+    "quarter": "quater",
+    "cuarter": "quater",
+    "cuater": "quater",
     "quat": "quater",  # «83 Quat», así abrevia un decreto de la LFAFE
     "quintus": "quinquies",
     "quinquies": "quinquies",
+    "quinque": "quinquies",
     "sextus": "sexies",
     "sexies": "sexies",
     "sexties": "sexies",  # LGDNNA 135
@@ -48,6 +52,9 @@ SUFIJOS = {
     "octodecies": "octodecies",
     "novodecies": "novodecies",
     "vicies": "vicies",
+    "unvicies": "unvicies",
+    "duovicies": "duovicies",
+    "tervicies": "tervicies",
 }
 
 # «1,000»: así numera la Ordenanza General de la Armada a partir del mil.
@@ -56,6 +63,7 @@ _ETIQUETA = re.compile(
 )
 # «58-1» (LFPCA), no «133-135» escrito como rango: el segundo número siempre es menor.
 _NUMERO_GUION = re.compile(r"^-(\d{1,2})(?!\d)")
+_PUNTO = re.compile(r"^\.(\d{1,4})(?!\d)")
 _ORDINAL = re.compile(r"^(?:/?[oº°ª]|\s+[º°ª])(?![A-Za-zÁÉÍÓÚáéíóúÑñ])\.?")
 _RANGO = re.compile(r"^\s*\.?\s*(?:a|al|y)\s+(\d+)\s*(?:[oº°ª](?![A-Za-zñ]))?\.?", re.IGNORECASE)
 _SEPARA = re.compile(r"[\s.,;:\-–]+")
@@ -80,14 +88,19 @@ class Etiqueta:
     numero: int
     sufijo: tuple[str, ...] = ()
     ultimo: int | None = None  # "Artículos 133 a 135."
+    punto: int | None = None  # «Artículo 7.32»: libro 7, artículo 32 (Código Civil mexiquense)
+
+    @property
+    def cabeza(self) -> str:
+        return str(self.numero) if self.punto is None else f"{self.numero}.{self.punto}"
 
     @property
     def clave(self) -> str:
-        return "-".join([str(self.numero), *self.sufijo])
+        return "-".join([self.cabeza, *self.sufijo])
 
     @property
     def texto(self) -> str:
-        salida = str(self.numero)
+        salida = self.cabeza
         previo = salida
         for s in self.sufijo:
             if s == "ll" or (len(s) == 1 and s.isalpha()):
@@ -108,6 +121,10 @@ def leer_etiqueta(texto: str) -> Etiqueta | None:
         return None
     numero = int(m[1].replace(",", ""))
     resto = m[2]
+    punto = None
+    if pm := _PUNTO.match(resto):
+        punto = int(pm[1])
+        resto = resto[pm.end() :]
     if om := _ORDINAL.match(resto):
         resto = resto[om.end() :]
     ultimo = None
@@ -130,7 +147,7 @@ def leer_etiqueta(texto: str) -> Etiqueta | None:
             sufijo.append(palabra)
         else:
             break
-    return Etiqueta(numero=numero, sufijo=tuple(sufijo), ultimo=ultimo)
+    return Etiqueta(numero=numero, sufijo=tuple(sufijo), ultimo=ultimo, punto=punto)
 
 
 # «ARTICULO PRIMERO.»: así numeran su articulado unas pocas leyes (la de Neutralidad de 1939).

@@ -77,17 +77,18 @@ def descargar_todo(directorio: Path, url: str = URL_DATOS) -> dict:
     return catalogo
 
 
-def construir_desde(fuente: str, directorio: Path) -> dict:
+def construir_desde(fuente: str, directorio: Path, estatales: str | None = None) -> dict:
     """Construye el índice desde una copia local de leyes-mx o desde una URL de git."""
     from .indice import construir
 
+    locales = Path(estatales).expanduser() if estatales else None
     ruta = Path(fuente).expanduser()
     if ruta.exists():
-        return construir(ruta, directorio)
+        return construir(ruta, directorio, estatales=locales)
     with tempfile.TemporaryDirectory() as tmp:
         clon = Path(tmp) / "leyes-mx.git"
         subprocess.run(
             ["git", "clone", "--bare", "--quiet", fuente, str(clon)],
             check=True,
         )
-        return construir(clon, directorio)
+        return construir(clon, directorio, estatales=locales)

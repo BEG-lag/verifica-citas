@@ -398,12 +398,13 @@ def bloque(reporte: dict, ciega3: dict, ciega4: dict, anotadas4: dict, ciega5: d
 def portada(catalogo: dict, ciega4: dict, ciega5: dict) -> str:
     """Los tres datos que van arriba de la herramienta."""
     leyes = [x for x in catalogo["leyes"] if x["tipo"] == "ley"]
-    reglamentos = len(catalogo["leyes"]) - len(leyes)
+    reglamentos = sum(x["tipo"] == "reglamento" for x in catalogo["leyes"])
+    estatales = sum(x["tipo"] == "estatal" for x in catalogo["leyes"])
     con_historial = sum(ley["versiones"] > 1 for ley in leyes)
     a, b = ciega4["actual-A"]["tasas"], ciega5["actual"]["tasas"]
     return f"""    <ul class="datos">
       <li><a href="#exactitud"><b>{a["deteccion"]}% y {b["deteccion"]}%</b> de las citas detectadas, en dos pruebas a ciegas</a></li>
-      <li><b>{len(leyes)} leyes federales</b>, {con_historial} con versiones anteriores, y {reglamentos} reglamentos</li>
+      <li><b>{len(leyes)} leyes federales</b>, {con_historial} con versiones anteriores, {reglamentos} reglamentos y {estatales} textos de los 32 estados</li>
       <li><b>Tu texto no sale de tu navegador.</b> La página bloquea cualquier envío a otro sitio</li>
     </ul>"""
 
@@ -429,7 +430,7 @@ def exacta(catalogo: dict, ciega4: dict, ciega5: dict) -> str:
     <div class="cifras">
       {cifras}
     </div>
-    <p>Los reglamentos se agregaron después y todavía no se miden. Úsala como segunda lectura, no como la última: lo que no marca no está comprobado. <a href="exactitud.html">Método, intervalos y lista de fallas →</a></p>"""
+    <p>Los reglamentos y los textos estatales se agregaron después y todavía no se miden. Úsala como segunda lectura, no como la última: lo que no marca no está comprobado. <a href="exactitud.html">Método, intervalos y lista de fallas →</a></p>"""
 
 
 def entre(texto: str, marca: str, contenido: str) -> str:

@@ -38,6 +38,7 @@ def test_mismo_resultado_que_python(tmp_path):
     js = json.loads(salida.read_text("utf-8"))
     datos = Datos(RAIZ / "docs" / "data")
     casos = json.loads((RAIZ / "evaluacion" / "casos.json").read_text("utf-8"))["casos"]
+    casos += json.loads((RAIZ / "tests" / "fixtures" / "estatales.json").read_text("utf-8"))
     for caso in casos:
         py = []
         for c in extraer(caso["texto"], ley_por_omision=caso.get("ley_por_omision")):
@@ -51,6 +52,8 @@ def test_mismo_resultado_que_python(tmp_path):
                     "inicio": c.inicio,
                     "fin": c.fin,
                     "motivo": r.motivo,
+                    "avisos": r.avisos,
+                    "enlace": r.enlace,
                 }
             )
         assert js[caso["id"]] == py, caso["id"]
