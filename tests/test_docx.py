@@ -107,3 +107,9 @@ def test_mismo_docx_que_el_navegador(datos, tmp_path):
     assert sorted(a.namelist()) == sorted(b.namelist())
     for nombre in a.namelist():
         assert a.read(nombre) == b.read(nombre), nombre
+
+
+def test_el_boton_de_descarga_se_puede_ocultar():
+    """Con texto pegado no hay .docx que devolver: la caja lleva ``hidden`` y debe respetarse."""
+    estilo = (RAIZ / "docs" / "estilo.css").read_text("utf-8")
+    assert "[hidden] { display: none !important; }" in estilo
