@@ -1,7 +1,7 @@
 {
  "fecha": "2026-12-18",
  "leyes_mx": {
-  "commit": "f3172421c5d81c1a797a5754640a03912ac3c2b0",
+  "commit": "a1471191115e17ccebd1e223a7f9bbd117236899",
   "fecha": "2026-12-18"
  },
  "total": 19,
@@ -66,7 +66,7 @@
    "motivo": "El artículo 41 del CFF no tiene fracción III el 18-12-2026 (tiene fracciones I a II).",
    "derogado_desde": null,
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/cff.md#artículo-41",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/eba78e319f3e985c714f400e96efffcac414629a/leyes/cff.md#artículo-41",
    "posterior": false
   },
   {
@@ -85,7 +85,7 @@
    "motivo": "El artículo 59 de la LISR está derogado (dice «Se deroga») desde el DOF 13-11-2026 (en vigor desde el 01-01-2027).",
    "derogado_desde": "2026-11-13",
    "rota_desde": "2027-01-01",
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lisr.md#artículo-59",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/eba78e319f3e985c714f400e96efffcac414629a/leyes/lisr.md#artículo-59",
    "posterior": false
   },
   {
@@ -104,7 +104,7 @@
    "motivo": "El artículo 32 del CFF no tiene fracción V el 18-12-2026 (tiene fracciones I a IV).",
    "derogado_desde": null,
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/cff.md#artículo-32",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/eba78e319f3e985c714f400e96efffcac414629a/leyes/cff.md#artículo-32",
    "posterior": false
   },
   {
@@ -123,7 +123,7 @@
    "motivo": "El artículo 63 de la LISR está derogado (dice «Se deroga») desde el DOF 13-11-2026 (en vigor desde el 01-01-2027).",
    "derogado_desde": "2026-11-13",
    "rota_desde": "2027-01-01",
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lisr.md#artículo-63",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/eba78e319f3e985c714f400e96efffcac414629a/leyes/lisr.md#artículo-63",
    "posterior": false
   },
   {
@@ -142,7 +142,7 @@
    "motivo": "El artículo 66 de la LISR está derogado (dice «Se deroga») desde el DOF 13-11-2026 (en vigor desde el 01-01-2027).",
    "derogado_desde": "2026-11-13",
    "rota_desde": "2027-01-01",
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lisr.md#artículo-66",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/eba78e319f3e985c714f400e96efffcac414629a/leyes/lisr.md#artículo-66",
    "posterior": false
   },
   {
@@ -161,7 +161,7 @@
    "motivo": "El artículo 68 de la LISR está derogado (dice «Se deroga») desde el DOF 13-11-2026 (en vigor desde el 01-01-2027).",
    "derogado_desde": "2026-11-13",
    "rota_desde": "2027-01-01",
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lisr.md#artículo-68",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/eba78e319f3e985c714f400e96efffcac414629a/leyes/lisr.md#artículo-68",
    "posterior": false
   },
   {
@@ -180,7 +180,7 @@
    "motivo": "El artículo 84 de la LISR está derogado (dice «Se deroga») desde el DOF 08-12-2020 (en vigor desde el 01-01-2021).",
    "derogado_desde": "2020-12-08",
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lisr.md#artículo-84",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/eba78e319f3e985c714f400e96efffcac414629a/leyes/lisr.md#artículo-84",
    "posterior": false
   },
   {
@@ -199,7 +199,7 @@
    "motivo": "El artículo 84 de la LISR está derogado (dice «Se deroga») desde el DOF 08-12-2020 (en vigor desde el 01-01-2021).",
    "derogado_desde": "2020-12-08",
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lisr.md#artículo-84",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/eba78e319f3e985c714f400e96efffcac414629a/leyes/lisr.md#artículo-84",
    "posterior": false
   },
   {
@@ -408,7 +408,7 @@
    "motivo": "El artículo 196 de la LISR está derogado (dice «Se deroga») desde el DOF 12-11-2021.",
    "derogado_desde": "2021-11-12",
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lisr.md#artículo-196",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/eba78e319f3e985c714f400e96efffcac414629a/leyes/lisr.md#artículo-196",
    "posterior": false
   },
   {
@@ -427,7 +427,7 @@
    "motivo": "El artículo 84 de la LISR está derogado (dice «Se deroga») desde el DOF 08-12-2020 (en vigor desde el 01-01-2021).",
    "derogado_desde": "2020-12-08",
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lisr.md#artículo-84",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/eba78e319f3e985c714f400e96efffcac414629a/leyes/lisr.md#artículo-84",
    "posterior": false
   },
   {

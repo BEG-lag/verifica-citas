@@ -1,8 +1,8 @@
 {
  "formato": 1,
- "generado": "2026-12-18",
+ "generado": "2026-12-19",
  "leyes_mx": {
-  "commit": "f3172421c5d81c1a797a5754640a03912ac3c2b0",
+  "commit": "a1471191115e17ccebd1e223a7f9bbd117236899",
   "fecha": "2026-12-18"
  },
  "leyes": [
@@ -400,7 +400,7 @@
    "ultima": "2026-04-09",
    "pendientes": [],
    "articulos": 421,
-   "bytes": 3450203
+   "bytes": 3450183
   },
   {
    "slug": "lisr",
@@ -411,7 +411,7 @@
    "ultima": "2026-11-13",
    "pendientes": [],
    "articulos": 242,
-   "bytes": 2134490
+   "bytes": 2136006
   },
   {
    "slug": "cpf",
@@ -466,7 +466,7 @@
    "ultima": "2026-10-23",
    "pendientes": [],
    "articulos": 277,
-   "bytes": 539549
+   "bytes": 539652
   },
   {
    "slug": "lfpca",
@@ -587,7 +587,7 @@
    "ultima": "2026-01-15",
    "pendientes": [],
    "articulos": 385,
-   "bytes": 352736
+   "bytes": 356994
   },
   {
    "slug": "lissste",
@@ -686,7 +686,7 @@
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 150,
-   "bytes": 116429
+   "bytes": 116744
   },
   {
    "slug": "lec",
@@ -1401,7 +1401,7 @@
    "ultima": "2024-01-03",
    "pendientes": [],
    "articulos": 67,
-   "bytes": 156135
+   "bytes": 157216
   },
   {
    "slug": "ldfefm",
@@ -1566,7 +1566,7 @@
    "ultima": "2026-11-13",
    "pendientes": [],
    "articulos": 789,
-   "bytes": 859810
+   "bytes": 859917
   },
   {
    "slug": "lgdp",
