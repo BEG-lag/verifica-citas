@@ -2,7 +2,7 @@
  "formato": 1,
  "generado": "2026-12-19",
  "leyes_mx": {
-  "commit": "a1471191115e17ccebd1e223a7f9bbd117236899",
+  "commit": "08ccd38234472db370e5b3e3716c494fd1724acf",
   "fecha": "2026-12-18"
  },
  "leyes": [
@@ -252,12 +252,12 @@
    "slug": "lcm",
    "titulo": "Ley de Concursos Mercantiles",
    "abreviatura": "LCM",
-   "versiones": 1,
-   "primera": "2026-01-16",
+   "versiones": 7,
+   "primera": "2000-05-12",
    "ultima": "2026-01-16",
    "pendientes": [],
    "articulos": 355,
-   "bytes": 280448
+   "bytes": 377606
   },
   {
    "slug": "lfda",
@@ -351,12 +351,12 @@
    "slug": "cfpc",
    "titulo": "Código Federal de Procedimientos Civiles",
    "abreviatura": "CFPC",
-   "versiones": 1,
-   "primera": "2025-06-05",
+   "versiones": 9,
+   "primera": "2003-06-13",
    "ultima": "2025-06-05",
    "pendientes": [],
    "articulos": 630,
-   "bytes": 303262
+   "bytes": 326293
   },
   {
    "slug": "loapf",
@@ -439,45 +439,45 @@
    "slug": "liva",
    "titulo": "Ley del Impuesto al Valor Agregado",
    "abreviatura": "LIVA",
-   "versiones": 1,
-   "primera": "2021-11-12",
+   "versiones": 9,
+   "primera": "2006-07-18",
    "ultima": "2021-11-12",
    "pendientes": [],
    "articulos": 80,
-   "bytes": 173816
+   "bytes": 502397
   },
   {
    "slug": "lieps",
    "titulo": "Ley del Impuesto Especial sobre Producción y Servicios",
    "abreviatura": "LIEPS",
-   "versiones": 1,
-   "primera": "2025-12-22",
+   "versiones": 19,
+   "primera": "2005-12-23",
    "ultima": "2025-12-22",
    "pendientes": [],
    "articulos": 70,
-   "bytes": 152652
+   "bytes": 914808
   },
   {
    "slug": "ladua",
    "titulo": "Ley Aduanera",
    "abreviatura": "LAdua",
-   "versiones": 1,
-   "primera": "2026-10-23",
+   "versiones": 16,
+   "primera": "2006-04-10",
    "ultima": "2026-10-23",
    "pendientes": [],
    "articulos": 277,
-   "bytes": 539652
+   "bytes": 1954344
   },
   {
    "slug": "lfpca",
    "titulo": "Ley Federal de Procedimiento Contencioso Administrativo",
    "abreviatura": "LFPCA",
-   "versiones": 1,
-   "primera": "2026-06-09",
+   "versiones": 9,
+   "primera": "2005-12-01",
    "ultima": "2026-06-09",
    "pendientes": [],
    "articulos": 135,
-   "bytes": 200084
+   "bytes": 522479
   },
   {
    "slug": "laassp",
@@ -494,12 +494,12 @@
    "slug": "lopsrm",
    "titulo": "Ley de Obras Públicas y Servicios Relacionados con las Mismas",
    "abreviatura": "LOPSRM",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 9,
+   "primera": "2005-07-07",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 133,
-   "bytes": 236662
+   "bytes": 547379
   },
   {
    "slug": "lgtaip",
@@ -516,122 +516,122 @@
    "slug": "lopjf",
    "titulo": "Ley Orgánica del Poder Judicial de la Federación",
    "abreviatura": "LOPJF",
-   "versiones": 1,
-   "primera": "2025-11-28",
+   "versiones": 2,
+   "primera": "2024-12-20",
    "ultima": "2025-11-28",
    "pendientes": [],
    "articulos": 307,
-   "bytes": 282094
+   "bytes": 282904
   },
   {
    "slug": "lic",
    "titulo": "Ley de Instituciones de Crédito",
    "abreviatura": "LIC",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 14,
+   "primera": "2006-07-18",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 492,
-   "bytes": 796516
+   "bytes": 1534566
   },
   {
    "slug": "lmv",
    "titulo": "Ley del Mercado de Valores",
    "abreviatura": "LMV",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 8,
+   "primera": "2005-12-30",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 463,
-   "bytes": 720486
+   "bytes": 1141162
   },
   {
    "slug": "lritf",
    "titulo": "Ley para Regular las Instituciones de Tecnología Financiera",
    "abreviatura": "LRITF",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 4,
+   "primera": "2018-03-09",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 145,
-   "bytes": 232859
+   "bytes": 249694
   },
   {
    "slug": "lcs",
    "titulo": "Ley Sobre el Contrato de Seguro",
    "abreviatura": "LCS",
-   "versiones": 1,
-   "primera": "2013-04-04",
+   "versiones": 4,
+   "primera": "2006-04-24",
    "ultima": "2013-04-04",
    "pendientes": [],
    "articulos": 210,
-   "bytes": 86976
+   "bytes": 109719
   },
   {
    "slug": "lfpiorpi",
    "titulo": "Ley Federal para la Prevención e Identificación de Operaciones con Recursos de Procedencia Ilícita",
    "abreviatura": "LFPIORPI",
-   "versiones": 1,
-   "primera": "2025-07-16",
+   "versiones": 4,
+   "primera": "2012-10-17",
    "ultima": "2025-07-16",
    "pendientes": [],
    "articulos": 73,
-   "bytes": 97107
+   "bytes": 185469
   },
   {
    "slug": "lss",
    "titulo": "Ley del Seguro Social",
    "abreviatura": "LSS",
-   "versiones": 1,
-   "primera": "2026-01-15",
+   "versiones": 18,
+   "primera": "2006-08-11",
    "ultima": "2026-01-15",
    "pendientes": [],
    "articulos": 385,
-   "bytes": 356994
+   "bytes": 527623
   },
   {
    "slug": "lissste",
    "titulo": "Ley del Instituto de Seguridad y Servicios Sociales de los Trabajadores del Estado",
    "abreviatura": "LISSSTE",
-   "versiones": 1,
-   "primera": "2026-01-15",
+   "versiones": 14,
+   "primera": "2007-03-31",
    "ultima": "2026-01-15",
    "pendientes": [],
    "articulos": 259,
-   "bytes": 247631
+   "bytes": 337676
   },
   {
    "slug": "lifnvt",
    "titulo": "Ley del Instituto del Fondo Nacional de la Vivienda para los Trabajadores",
    "abreviatura": "LIFNVT",
-   "versiones": 1,
-   "primera": "2025-02-21",
+   "versiones": 12,
+   "primera": "2005-06-01",
    "ultima": "2025-02-21",
    "pendientes": [],
    "articulos": 95,
-   "bytes": 133329
+   "bytes": 252364
   },
   {
    "slug": "lgs",
    "titulo": "Ley General de Salud",
    "abreviatura": "LGS",
-   "versiones": 1,
-   "primera": "2026-01-15",
+   "versiones": 37,
+   "primera": "2006-06-06",
    "ultima": "2026-01-15",
    "pendientes": [],
    "articulos": 733,
-   "bytes": 630895
+   "bytes": 1764263
   },
   {
    "slug": "lbogm",
    "titulo": "Ley de Bioseguridad de Organismos Genéticamente Modificados",
    "abreviatura": "LBOGM",
-   "versiones": 1,
-   "primera": "2022-05-11",
+   "versiones": 3,
+   "primera": "2005-03-18",
    "ultima": "2022-05-11",
    "pendientes": [],
    "articulos": 124,
-   "bytes": 133787
+   "bytes": 136647
   },
   {
    "slug": "lcpro",
@@ -659,12 +659,12 @@
    "slug": "ldrs",
    "titulo": "Ley de Desarrollo Rural Sustentable",
    "abreviatura": "LDRS",
-   "versiones": 1,
-   "primera": "2024-06-07",
+   "versiones": 10,
+   "primera": "2001-12-07",
    "ultima": "2024-06-07",
    "pendientes": [],
    "articulos": 193,
-   "bytes": 188967
+   "bytes": 255960
   },
   {
    "slug": "ldsc",
@@ -681,23 +681,23 @@
    "slug": "ldsca",
    "titulo": "Ley de Desarrollo Sustentable de la Caña de Azúcar",
    "abreviatura": "LDSCA",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 5,
+   "primera": "2005-08-22",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 150,
-   "bytes": 116744
+   "bytes": 121725
   },
   {
    "slug": "lec",
    "titulo": "Ley de Energía para el Campo",
    "abreviatura": "LEC",
-   "versiones": 1,
-   "primera": "2012-12-28",
+   "versiones": 2,
+   "primera": "2002-12-30",
    "ultima": "2012-12-28",
    "pendientes": [],
    "articulos": 14,
-   "bytes": 8064
+   "bytes": 8312
   },
   {
    "slug": "lfiv",
@@ -714,23 +714,23 @@
    "slug": "lfaar",
    "titulo": "Ley de Fondos de Aseguramiento Agropecuario y Rural",
    "abreviatura": "LFAAR",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 2,
+   "primera": "2005-05-13",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 96,
-   "bytes": 106543
+   "bytes": 107197
   },
   {
    "slug": "log",
    "titulo": "Ley de Organizaciones Ganaderas",
    "abreviatura": "LOG",
-   "versiones": 1,
-   "primera": "2012-04-09",
+   "versiones": 2,
+   "primera": "1999-01-06",
    "ultima": "2012-04-09",
    "pendientes": [],
    "articulos": 26,
-   "bytes": 19831
+   "bytes": 24068
   },
   {
    "slug": "lpo",
@@ -747,45 +747,45 @@
    "slug": "lfpccs",
    "titulo": "Ley Federal de Producción, Certificación y Comercio de Semillas",
    "abreviatura": "LFPCCS",
-   "versiones": 1,
-   "primera": "2018-05-11",
+   "versiones": 2,
+   "primera": "2007-06-15",
    "ultima": "2018-05-11",
    "pendientes": [],
    "articulos": 42,
-   "bytes": 45798
+   "bytes": 50667
   },
   {
    "slug": "lfsa",
    "titulo": "Ley Federal de Sanidad Animal",
    "abreviatura": "LFSA",
-   "versiones": 1,
-   "primera": "2024-05-21",
+   "versiones": 5,
+   "primera": "2007-07-25",
    "ultima": "2024-05-21",
    "pendientes": [],
    "articulos": 177,
-   "bytes": 178699
+   "bytes": 238645
   },
   {
    "slug": "lfsv",
    "titulo": "Ley Federal de Sanidad Vegetal",
    "abreviatura": "LFSV",
-   "versiones": 1,
-   "primera": "2022-05-11",
+   "versiones": 6,
+   "primera": "1994-01-05",
    "ultima": "2022-05-11",
    "pendientes": [],
    "articulos": 97,
-   "bytes": 95534
+   "bytes": 147146
   },
   {
    "slug": "lfvv",
    "titulo": "Ley Federal de Variedades Vegetales",
    "abreviatura": "LFVV",
-   "versiones": 1,
-   "primera": "2022-05-11",
+   "versiones": 3,
+   "primera": "1996-10-25",
    "ultima": "2022-05-11",
    "pendientes": [],
    "articulos": 48,
-   "bytes": 32089
+   "bytes": 35595
   },
   {
    "slug": "lffpmn",
@@ -813,12 +813,12 @@
    "slug": "lgpas",
    "titulo": "Ley General de Pesca y Acuacultura Sustentables",
    "abreviatura": "LGPAS",
-   "versiones": 1,
-   "primera": "2024-04-01",
+   "versiones": 11,
+   "primera": "2007-07-24",
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 167,
-   "bytes": 179316
+   "bytes": 341187
   },
   {
    "slug": "lota",
@@ -835,56 +835,56 @@
    "slug": "lfgfaga",
    "titulo": "Ley que Crea el Fondo de Garantía y Fomento para la Agricultura, Ganadería y Avicultura",
    "abreviatura": "LFGFAGA",
-   "versiones": 1,
-   "primera": "2012-04-09",
+   "versiones": 2,
+   "primera": "2005-05-12",
    "ultima": "2012-04-09",
    "pendientes": [],
    "articulos": 14,
-   "bytes": 11038
+   "bytes": 12249
   },
   {
    "slug": "lcaaa",
    "titulo": "Ley sobre Cámaras Agrícolas, que en lo sucesivo se denominarán Asociaciones Agrícolas",
    "abreviatura": "LCAAA",
-   "versiones": 1,
-   "primera": "2012-04-09",
+   "versiones": 3,
+   "primera": "1970-01-01",
    "ultima": "2012-04-09",
    "pendientes": [],
    "articulos": 19,
-   "bytes": 9331
+   "bytes": 14293
   },
   {
    "slug": "lrcdn",
    "titulo": "Ley de Responsabilidad Civil por Daños Nucleares",
    "abreviatura": "LRCDN",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 2,
+   "primera": "1974-12-31",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 31,
-   "bytes": 13808
+   "bytes": 14114
   },
   {
    "slug": "lvzmm",
    "titulo": "Ley de Vertimientos en las Zonas Marinas Mexicanas",
    "abreviatura": "LVZMM",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 3,
+   "primera": "2014-01-17",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 68,
-   "bytes": 59928
+   "bytes": 69158
   },
   {
    "slug": "lfra",
    "titulo": "Ley Federal de Responsabilidad Ambiental",
    "abreviatura": "LFRA",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 3,
+   "primera": "2013-06-07",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 56,
-   "bytes": 48650
+   "bytes": 57327
   },
   {
    "slug": "lfm",
@@ -901,23 +901,23 @@
    "slug": "lgcc",
    "titulo": "Ley General de Cambio Climático",
    "abreviatura": "LGCC",
-   "versiones": 1,
-   "primera": "2024-04-01",
+   "versiones": 11,
+   "primera": "2012-06-06",
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 116,
-   "bytes": 131367
+   "bytes": 269417
   },
   {
    "slug": "lgdfs",
    "titulo": "Ley General de Desarrollo Forestal Sustentable",
    "abreviatura": "LGDFS",
-   "versiones": 1,
-   "primera": "2024-04-01",
+   "versiones": 5,
+   "primera": "2018-06-05",
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 173,
-   "bytes": 227289
+   "bytes": 421950
   },
   {
    "slug": "lgec",
@@ -934,23 +934,23 @@
    "slug": "lgvs",
    "titulo": "Ley General de Vida Silvestre",
    "abreviatura": "LGVS",
-   "versiones": 1,
-   "primera": "2025-07-16",
+   "versiones": 15,
+   "primera": "2006-06-26",
    "ultima": "2025-07-16",
    "pendientes": [],
    "articulos": 143,
-   "bytes": 148781
+   "bytes": 233264
   },
   {
    "slug": "lgpgir",
    "titulo": "Ley General para la Prevención y Gestión Integral de los Residuos",
    "abreviatura": "LGPGIR",
-   "versiones": 1,
-   "primera": "2026-01-19",
+   "versiones": 13,
+   "primera": "2006-05-22",
    "ultima": "2026-01-19",
    "pendientes": [],
    "articulos": 126,
-   "bytes": 132563
+   "bytes": 285486
   },
   {
    "slug": "lrmnyut",
@@ -967,56 +967,56 @@
    "slug": "lrart27_mn",
    "titulo": "Ley Reglamentaria del Artículo 27 Constitucional en Materia Nuclear",
    "abreviatura": "LRART27 MN",
-   "versiones": 1,
-   "primera": "2012-04-09",
+   "versiones": 2,
+   "primera": "1998-01-23",
    "ultima": "2012-04-09",
    "pendientes": [],
    "articulos": 52,
-   "bytes": 47661
+   "bytes": 77040
   },
   {
    "slug": "lfmped",
    "titulo": "Ley del Fondo Mexicano del Petróleo para la Estabilización y el Desarrollo",
    "abreviatura": "LFMPED",
-   "versiones": 1,
-   "primera": "2025-03-18",
+   "versiones": 4,
+   "primera": "2014-08-11",
    "ultima": "2025-03-18",
    "pendientes": [],
    "articulos": 25,
-   "bytes": 33765
+   "bytes": 51295
   },
   {
    "slug": "lfpsdmh",
    "titulo": "Ley Federal para Prevenir y Sancionar los Delitos Cometidos en Materia de Hidrocarburos",
    "abreviatura": "LFPSDMH",
-   "versiones": 1,
-   "primera": "2021-11-12",
+   "versiones": 4,
+   "primera": "2016-01-12",
    "ultima": "2021-11-12",
    "pendientes": [],
    "articulos": 24,
-   "bytes": 24059
+   "bytes": 34139
   },
   {
    "slug": "lcec",
    "titulo": "Ley de Cámaras Empresariales y sus Confederaciones",
    "abreviatura": "LCEC",
-   "versiones": 1,
-   "primera": "2019-04-12",
+   "versiones": 3,
+   "primera": "2005-01-20",
    "ultima": "2019-04-12",
    "pendientes": [],
    "articulos": 45,
-   "bytes": 53845
+   "bytes": 60008
   },
   {
    "slug": "lce",
    "titulo": "Ley de Comercio Exterior",
    "abreviatura": "LCE",
-   "versiones": 1,
-   "primera": "2026-05-01",
+   "versiones": 3,
+   "primera": "2006-01-24",
    "ultima": "2026-05-01",
    "pendientes": [],
    "articulos": 109,
-   "bytes": 96252
+   "bytes": 106588
   },
   {
    "slug": "ledpde",
@@ -1033,12 +1033,12 @@
    "slug": "lfea",
    "titulo": "Ley de Firma Electrónica Avanzada",
    "abreviatura": "LFEA",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 3,
+   "primera": "2012-01-11",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 31,
-   "bytes": 29144
+   "bytes": 36006
   },
   {
    "slug": "lical",
@@ -1055,67 +1055,67 @@
    "slug": "less",
    "titulo": "Ley de la Economía Social y Solidaria",
    "abreviatura": "LESS",
-   "versiones": 1,
-   "primera": "2025-04-16",
+   "versiones": 8,
+   "primera": "2012-05-23",
    "ultima": "2025-04-16",
    "pendientes": [],
    "articulos": 58,
-   "bytes": 38281
+   "bytes": 95859
   },
   {
    "slug": "lpcinecdi",
    "titulo": "Ley de Protección al Comercio y la Inversión de Normas Extranjeras que Contravengan el Derecho Internacional",
    "abreviatura": "LPCINECDI",
-   "versiones": 1,
-   "primera": "2012-04-09",
+   "versiones": 2,
+   "primera": "1996-10-23",
    "ultima": "2012-04-09",
    "pendientes": [],
    "articulos": 9,
-   "bytes": 5325
+   "bytes": 7539
   },
   {
    "slug": "lsrlip",
    "titulo": "Ley de Sociedades de Responsabilidad Limitada de Interés Público",
    "abreviatura": "LSRLIP",
-   "versiones": 1,
-   "primera": "2012-04-09",
+   "versiones": 2,
+   "primera": "1970-01-01",
    "ultima": "2012-04-09",
    "pendientes": [],
    "articulos": 13,
-   "bytes": 4591
+   "bytes": 5945
   },
   {
    "slug": "lsss",
    "titulo": "Ley de Sociedades de Solidaridad Social",
    "abreviatura": "LSSS",
-   "versiones": 1,
-   "primera": "2018-04-24",
+   "versiones": 2,
+   "primera": "1976-05-27",
    "ultima": "2018-04-24",
    "pendientes": [],
    "articulos": 43,
-   "bytes": 27125
+   "bytes": 32419
   },
   {
    "slug": "lrpv",
    "titulo": "Ley del Registro Público Vehicular",
    "abreviatura": "LRPV",
-   "versiones": 1,
-   "primera": "2021-05-20",
+   "versiones": 4,
+   "primera": "2004-09-01",
    "ultima": "2021-05-20",
    "pendientes": [],
    "articulos": 27,
-   "bytes": 17450
+   "bytes": 22491
   },
   {
    "slug": "lfcp",
    "titulo": "Ley Federal de Correduría Pública",
    "abreviatura": "LFCP",
-   "versiones": 1,
-   "primera": "2012-04-09",
+   "versiones": 3,
+   "primera": "2006-05-23",
    "ultima": "2012-04-09",
    "pendientes": [],
    "articulos": 23,
-   "bytes": 21734
+   "bytes": 28490
   },
   {
    "slug": "lfjs",
@@ -1132,78 +1132,78 @@
    "slug": "lfzee",
    "titulo": "Ley Federal de Zonas Económicas Especiales",
    "abreviatura": "LFZEE",
-   "versiones": 1,
-   "primera": "2024-04-01",
+   "versiones": 2,
+   "primera": "2016-06-01",
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 50,
-   "bytes": 86967
+   "bytes": 87859
   },
   {
    "slug": "lffmaa",
    "titulo": "Ley Federal para el Fomento de la Microindustria y la Actividad Artesanal",
    "abreviatura": "LFFMAA",
-   "versiones": 1,
-   "primera": "2023-03-27",
+   "versiones": 3,
+   "primera": "1991-07-22",
    "ultima": "2023-03-27",
    "pendientes": [],
    "articulos": 45,
-   "bytes": 32110
+   "bytes": 47709
   },
   {
    "slug": "lgsc",
    "titulo": "Ley General de Sociedades Cooperativas",
    "abreviatura": "LGSC",
-   "versiones": 1,
-   "primera": "2025-04-16",
+   "versiones": 5,
+   "primera": "2001-06-04",
    "ultima": "2025-04-16",
    "pendientes": [],
    "articulos": 123,
-   "bytes": 79663
+   "bytes": 94054
   },
   {
    "slug": "lgt",
    "titulo": "Ley General de Turismo",
    "abreviatura": "LGT",
-   "versiones": 1,
-   "primera": "2026-11-13",
+   "versiones": 13,
+   "primera": "2009-06-17",
    "ultima": "2026-11-13",
    "pendientes": [],
    "articulos": 73,
-   "bytes": 72277
+   "bytes": 160538
   },
   {
    "slug": "lcnp",
    "titulo": "Ley para Conservar la Neutralidad del País",
    "abreviatura": "LCNP",
-   "versiones": 1,
-   "primera": "2018-06-21",
+   "versiones": 2,
+   "primera": "1970-01-01",
    "ultima": "2018-06-21",
    "pendientes": [],
-   "articulos": 0,
-   "bytes": 298
+   "articulos": 4,
+   "bytes": 1983
   },
   {
    "slug": "ldcmpme",
    "titulo": "Ley para el Desarrollo de la Competitividad de la Micro, Pequeña y Mediana Empresa",
    "abreviatura": "LDCMPME",
-   "versiones": 1,
-   "primera": "2023-10-20",
+   "versiones": 8,
+   "primera": "2006-06-06",
    "ultima": "2023-10-20",
    "pendientes": [],
    "articulos": 26,
-   "bytes": 29535
+   "bytes": 70566
   },
   {
    "slug": "liispcen",
    "titulo": "Ley para Impulsar el Incremento Sostenido de la Productividad y la Competitividad de la Economía Nacional",
    "abreviatura": "LIISPCEN",
-   "versiones": 1,
-   "primera": "2024-04-17",
+   "versiones": 3,
+   "primera": "2015-05-06",
    "ultima": "2024-04-17",
    "pendientes": [],
    "articulos": 21,
-   "bytes": 32525
+   "bytes": 49380
   },
   {
    "slug": "ltpcpimcp",
@@ -1220,45 +1220,45 @@
    "slug": "lfll",
    "titulo": "Ley de Fomento para la Lectura y el Libro",
    "abreviatura": "LFLL",
-   "versiones": 1,
-   "primera": "2023-11-29",
+   "versiones": 4,
+   "primera": "2008-07-24",
    "ultima": "2023-11-29",
    "pendientes": [],
    "articulos": 28,
-   "bytes": 25455
+   "bytes": 49557
   },
   {
    "slug": "lfppcpcia",
    "titulo": "Ley Federal de Protección del Patrimonio Cultural de los Pueblos y Comunidades Indígenas y Afromexicanas",
    "abreviatura": "LFPPCPCIA",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 3,
+   "primera": "2022-01-17",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 75,
-   "bytes": 55340
+   "bytes": 56816
   },
   {
    "slug": "lga",
    "titulo": "Ley General de Archivos",
    "abreviatura": "LGA",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 4,
+   "primera": "2018-06-15",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 123,
-   "bytes": 107284
+   "bytes": 113281
   },
   {
    "slug": "lgb",
    "titulo": "Ley General de Bibliotecas",
    "abreviatura": "LGB",
-   "versiones": 1,
-   "primera": "2023-11-29",
+   "versiones": 2,
+   "primera": "2021-06-01",
    "ultima": "2023-11-29",
    "pendientes": [],
    "articulos": 45,
-   "bytes": 32219
+   "bytes": 33339
   },
   {
    "slug": "laat",
@@ -1286,12 +1286,12 @@
    "slug": "lfdefp",
    "titulo": "Ley Federal de Defensoría Pública",
    "abreviatura": "LFDefP",
-   "versiones": 1,
-   "primera": "2024-04-01",
+   "versiones": 9,
+   "primera": "1998-05-28",
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 42,
-   "bytes": 40080
+   "bytes": 68362
   },
   {
    "slug": "lfdc",
@@ -1308,12 +1308,12 @@
    "slug": "lftse",
    "titulo": "Ley Federal de los Trabajadores al Servicio del Estado, Reglamentaria del Apartado B) del Artículo 123 Constitucional",
    "abreviatura": "LFTSE",
-   "versiones": 1,
-   "primera": "2026-01-15",
+   "versiones": 7,
+   "primera": "2006-05-03",
    "ultima": "2026-01-15",
    "pendientes": [],
    "articulos": 177,
-   "bytes": 101873
+   "bytes": 159872
   },
   {
    "slug": "lgmasc",
@@ -1330,45 +1330,45 @@
    "slug": "lrfxiiib_art123",
    "titulo": "Ley Reglamentaria de la Fracción XIII Bis del Apartado B, del Artículo 123 de la Constitución Política de los Estados Unidos Mexicanos",
    "abreviatura": "LRFXIIIB ART123",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 6,
+   "primera": "1984-05-11",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 25,
-   "bytes": 24929
+   "bytes": 27865
   },
   {
    "slug": "lrfiyii_art105",
    "titulo": "Ley Reglamentaria de las Fracciones I y II del Artículo 105 de la Constitución Política de los Estados Unidos Mexicanos",
    "abreviatura": "LRFIYII ART105",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 6,
+   "primera": "1996-11-22",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 74,
-   "bytes": 50631
+   "bytes": 94343
   },
   {
    "slug": "lrart5_prof",
    "titulo": "Ley Reglamentaria del Artículo 5o. Constitucional, relativo al ejercicio de las profesiones en la Ciudad de México",
    "abreviatura": "LRART5 PROF",
-   "versiones": 1,
-   "primera": "2018-01-19",
+   "versiones": 3,
+   "primera": "1993-12-22",
    "ultima": "2018-01-19",
    "pendientes": [],
    "articulos": 73,
-   "bytes": 32245
+   "bytes": 36985
   },
   {
    "slug": "egdf",
    "titulo": "Estatuto de Gobierno del Distrito Federal",
    "abreviatura": "EGDF",
-   "versiones": 1,
-   "primera": "2014-06-27",
+   "versiones": 7,
+   "primera": "1999-10-14",
    "ultima": "2014-06-27",
    "pendientes": [],
    "articulos": 145,
-   "bytes": 149595
+   "bytes": 192222
   },
   {
    "slug": "lisipl",
@@ -1378,63 +1378,63 @@
    "primera": "1970-01-01",
    "ultima": "1970-01-01",
    "pendientes": [],
-   "articulos": 0,
-   "bytes": 495
+   "articulos": 7,
+   "bytes": 2864
   },
   {
    "slug": "lapp",
    "titulo": "Ley de Asociaciones Público Privadas",
    "abreviatura": "LAPP",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 6,
+   "primera": "2012-01-16",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 143,
-   "bytes": 125587
+   "bytes": 157358
   },
   {
    "slug": "lcf",
    "titulo": "Ley de Coordinación Fiscal",
    "abreviatura": "LCF",
-   "versiones": 1,
-   "primera": "2024-01-03",
+   "versiones": 13,
+   "primera": "2006-12-27",
    "ultima": "2024-01-03",
    "pendientes": [],
    "articulos": 67,
-   "bytes": 157216
+   "bytes": 471341
   },
   {
    "slug": "ldfefm",
    "titulo": "Ley de Disciplina Financiera de las Entidades Federativas y los Municipios",
    "abreviatura": "LDFEFM",
-   "versiones": 1,
-   "primera": "2022-05-10",
+   "versiones": 3,
+   "primera": "2016-04-27",
    "ultima": "2022-05-10",
    "pendientes": [],
    "articulos": 65,
-   "bytes": 93589
+   "bytes": 142370
   },
   {
    "slug": "lexp",
    "titulo": "Ley de Expropiación",
    "abreviatura": "LEXP",
-   "versiones": 1,
-   "primera": "2012-01-27",
+   "versiones": 3,
+   "primera": "1997-12-04",
    "ultima": "2012-01-27",
    "pendientes": [],
    "articulos": 25,
-   "bytes": 21544
+   "bytes": 32692
   },
   {
    "slug": "lfrcf",
    "titulo": "Ley de Fiscalización y Rendición de Cuentas de la Federación",
    "abreviatura": "LFRCF",
-   "versiones": 1,
-   "primera": "2026-05-15",
+   "versiones": 4,
+   "primera": "2016-07-18",
    "ultima": "2026-05-15",
    "pendientes": [],
    "articulos": 115,
-   "bytes": 136851
+   "bytes": 222075
   },
   {
    "slug": "lfcc",
@@ -1462,34 +1462,34 @@
    "slug": "lhheum",
    "titulo": "Ley de los Husos Horarios en los Estados Unidos Mexicanos",
    "abreviatura": "LHHEUM",
-   "versiones": 1,
-   "primera": "2022-11-29",
+   "versiones": 3,
+   "primera": "2022-10-28",
    "ultima": "2022-11-29",
    "pendientes": [],
    "articulos": 7,
-   "bytes": 5939
+   "bytes": 6913
   },
   {
    "slug": "ligie_2022",
    "titulo": "Ley de los Impuestos Generales de Importación y de Exportación",
    "abreviatura": "LIGIE 2022",
-   "versiones": 1,
-   "primera": "2026-10-13",
+   "versiones": 2,
+   "primera": "2023-12-27",
    "ultima": "2026-10-13",
    "pendientes": [],
    "articulos": 2,
-   "bytes": 15491
+   "bytes": 15564
   },
   {
    "slug": "lplan",
    "titulo": "Ley de Planeación",
    "abreviatura": "LPlan",
-   "versiones": 1,
-   "primera": "2026-01-15",
+   "versiones": 8,
+   "primera": "2003-06-13",
    "ultima": "2026-01-15",
    "pendientes": [],
    "articulos": 48,
-   "bytes": 42209
+   "bytes": 94533
   },
   {
    "slug": "ltf",
@@ -1506,23 +1506,23 @@
    "slug": "ldofgg",
    "titulo": "Ley del Diario Oficial de la Federación y Gacetas Gubernamentales",
    "abreviatura": "LDOFGG",
-   "versiones": 1,
-   "primera": "2019-06-10",
+   "versiones": 3,
+   "primera": "1986-12-24",
    "ultima": "2019-06-10",
    "pendientes": [],
    "articulos": 20,
-   "bytes": 9868
+   "bytes": 17881
   },
   {
    "slug": "lsat",
    "titulo": "Ley del Servicio de Administración Tributaria",
    "abreviatura": "LSAT",
-   "versiones": 1,
-   "primera": "2018-12-04",
+   "versiones": 5,
+   "primera": "2003-06-12",
    "ultima": "2018-12-04",
    "pendientes": [],
    "articulos": 41,
-   "bytes": 54602
+   "bytes": 58375
   },
   {
    "slug": "lspcapf",
@@ -1539,67 +1539,67 @@
    "slug": "lsnieg",
    "titulo": "Ley del Sistema Nacional de Información Estadística y Geográfica",
    "abreviatura": "LSNIEG",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 9,
+   "primera": "2008-04-16",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 134,
-   "bytes": 109677
+   "bytes": 147938
   },
   {
    "slug": "lfar",
    "titulo": "Ley Federal de Austeridad Republicana",
    "abreviatura": "LFAR",
-   "versiones": 1,
-   "primera": "2025-04-16",
+   "versiones": 3,
+   "primera": "2019-11-19",
    "ultima": "2025-04-16",
    "pendientes": [],
    "articulos": 30,
-   "bytes": 27134
+   "bytes": 31398
   },
   {
    "slug": "lfd",
    "titulo": "Ley Federal de Derechos",
    "abreviatura": "LFD",
-   "versiones": 1,
-   "primera": "2026-11-13",
+   "versiones": 28,
+   "primera": "2006-02-03",
    "ultima": "2026-11-13",
    "pendientes": [],
    "articulos": 789,
-   "bytes": 859917
+   "bytes": 9155554
   },
   {
    "slug": "lgdp",
    "titulo": "Ley Federal de Deuda Pública",
    "abreviatura": "LGDP",
-   "versiones": 1,
-   "primera": "2018-01-30",
+   "versiones": 5,
+   "primera": "1995-12-21",
    "ultima": "2018-01-30",
    "pendientes": [],
    "articulos": 32,
-   "bytes": 22129
+   "bytes": 35781
   },
   {
    "slug": "lfep",
    "titulo": "Ley Federal de las Entidades Paraestatales",
    "abreviatura": "LFEP",
-   "versiones": 1,
-   "primera": "2025-07-16",
+   "versiones": 11,
+   "primera": "2006-06-02",
    "ultima": "2025-07-16",
    "pendientes": [],
    "articulos": 69,
-   "bytes": 55674
+   "bytes": 99492
   },
   {
    "slug": "lfprh",
    "titulo": "Ley Federal de Presupuesto y Responsabilidad Hacendaria",
    "abreviatura": "LFPRH",
-   "versiones": 1,
-   "primera": "2026-04-09",
+   "versiones": 16,
+   "primera": "2006-03-30",
    "ultima": "2026-04-09",
    "pendientes": [],
    "articulos": 124,
-   "bytes": 234132
+   "bytes": 611298
   },
   {
    "slug": "lfremsp",
@@ -1616,89 +1616,89 @@
    "slug": "lfrpe",
    "titulo": "Ley Federal de Responsabilidad Patrimonial del Estado",
    "abreviatura": "LFRPE",
-   "versiones": 1,
-   "primera": "2023-12-29",
+   "versiones": 4,
+   "primera": "2004-12-31",
    "ultima": "2023-12-29",
    "pendientes": [],
    "articulos": 35,
-   "bytes": 24347
+   "bytes": 31404
   },
   {
    "slug": "lfrsp",
    "titulo": "Ley Federal de Responsabilidades de los Servidores Públicos",
    "abreviatura": "LFRSP",
-   "versiones": 1,
-   "primera": "2024-04-01",
+   "versiones": 7,
+   "primera": "2003-06-13",
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 94,
-   "bytes": 35393
+   "bytes": 120294
   },
   {
    "slug": "lfisan",
    "titulo": "Ley Federal del Impuesto sobre Automóviles Nuevos",
    "abreviatura": "LFISAN",
-   "versiones": 1,
-   "primera": "2025-12-28",
+   "versiones": 22,
+   "primera": "2006-12-27",
    "ultima": "2025-12-28",
    "pendientes": [],
    "articulos": 14,
-   "bytes": 18966
+   "bytes": 103532
   },
   {
    "slug": "lfaebsp",
    "titulo": "Ley Federal para la Administración y Enajenación de Bienes del Sector Público",
    "abreviatura": "LFAEBSP",
-   "versiones": 1,
-   "primera": "2024-04-30",
+   "versiones": 7,
+   "primera": "2005-02-23",
    "ultima": "2024-04-30",
    "pendientes": [],
    "articulos": 100,
-   "bytes": 109346
+   "bytes": 221910
   },
   {
    "slug": "lgbn",
    "titulo": "Ley General de Bienes Nacionales",
    "abreviatura": "LGBN",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 11,
+   "primera": "2004-05-20",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 158,
-   "bytes": 197921
+   "bytes": 374614
   },
   {
    "slug": "lgcs",
    "titulo": "Ley General de Comunicación Social",
    "abreviatura": "LGCS",
-   "versiones": 1,
-   "primera": "2024-04-01",
+   "versiones": 4,
+   "primera": "2018-05-11",
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 45,
-   "bytes": 72162
+   "bytes": 138390
   },
   {
    "slug": "lgcg",
    "titulo": "Ley General de Contabilidad Gubernamental",
    "abreviatura": "LGCG",
-   "versiones": 1,
-   "primera": "2026-05-14",
+   "versiones": 9,
+   "primera": "2008-12-31",
    "ultima": "2026-05-14",
    "pendientes": [],
    "articulos": 87,
-   "bytes": 96328
+   "bytes": 167858
   },
   {
    "slug": "lgsna",
    "titulo": "Ley General del Sistema Nacional Anticorrupción",
    "abreviatura": "LGSNA",
-   "versiones": 1,
-   "primera": "2021-05-20",
+   "versiones": 2,
+   "primera": "2016-07-18",
    "ultima": "2021-05-20",
    "pendientes": [],
    "articulos": 60,
-   "bytes": 55937
+   "bytes": 61162
   },
   {
    "slug": "lgfacr",
@@ -1726,12 +1726,12 @@
    "slug": "lopdc",
    "titulo": "Ley Orgánica de la Procuraduría de la Defensa del Contribuyente",
    "abreviatura": "LOPDC",
-   "versiones": 1,
-   "primera": "2022-05-11",
+   "versiones": 5,
+   "primera": "2006-09-04",
    "ultima": "2022-05-11",
    "pendientes": [],
    "articulos": 28,
-   "bytes": 35401
+   "bytes": 58196
   },
   {
    "slug": "lopgjdf",
@@ -1748,12 +1748,12 @@
    "slug": "lotfja",
    "titulo": "Ley Orgánica del Tribunal Federal de Justicia Administrativa",
    "abreviatura": "LOTFJA",
-   "versiones": 1,
-   "primera": "2025-10-16",
+   "versiones": 3,
+   "primera": "2016-07-18",
    "ultima": "2025-10-16",
    "pendientes": [],
    "articulos": 70,
-   "bytes": 96098
+   "bytes": 108512
   },
   {
    "slug": "ldvuma",
@@ -1792,177 +1792,177 @@
    "slug": "lacp",
    "titulo": "Ley de Ahorro y Crédito Popular",
    "abreviatura": "LACP",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 7,
+   "primera": "2006-07-18",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 232,
-   "bytes": 338822
+   "bytes": 666677
   },
   {
    "slug": "lfi",
    "titulo": "Ley de Fondos de Inversión",
    "abreviatura": "LFI",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 2,
+   "primera": "2024-01-24",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 195,
-   "bytes": 333584
+   "bytes": 337118
   },
   {
    "slug": "lisf",
    "titulo": "Ley de Instituciones de Seguros y de Fianzas",
    "abreviatura": "LISF",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 6,
+   "primera": "2013-04-04",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 510,
-   "bytes": 855763
+   "bytes": 910838
   },
   {
    "slug": "lcmm",
    "titulo": "Ley de la Casa de Moneda de México",
    "abreviatura": "LCMM",
-   "versiones": 1,
-   "primera": "2022-05-11",
+   "versiones": 3,
+   "primera": "1986-01-24",
    "ultima": "2022-05-11",
    "pendientes": [],
    "articulos": 17,
-   "bytes": 11981
+   "bytes": 14744
   },
   {
    "slug": "lcnbv",
    "titulo": "Ley de la Comisión Nacional Bancaria y de Valores",
    "abreviatura": "LCNBV",
-   "versiones": 1,
-   "primera": "2022-05-11",
+   "versiones": 7,
+   "primera": "2005-06-20",
    "ultima": "2022-05-11",
    "pendientes": [],
    "articulos": 31,
-   "bytes": 52989
+   "bytes": 110649
   },
   {
    "slug": "lsar",
    "titulo": "Ley de los Sistemas de Ahorro para el Retiro",
    "abreviatura": "LSAR",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 9,
+   "primera": "2005-01-11",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 148,
-   "bytes": 230213
+   "bytes": 336395
   },
   {
    "slug": "lpab",
    "titulo": "Ley de Protección al Ahorro Bancario",
    "abreviatura": "LPAB",
-   "versiones": 1,
-   "primera": "2022-05-11",
+   "versiones": 4,
+   "primera": "2006-07-06",
    "ultima": "2022-05-11",
    "pendientes": [],
    "articulos": 95,
-   "bytes": 42924
+   "bytes": 62649
   },
   {
    "slug": "lpdusf",
    "titulo": "Ley de Protección y Defensa al Usuario de Servicios Financieros",
    "abreviatura": "LPDUSF",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 9,
+   "primera": "2006-06-06",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 129,
-   "bytes": 128473
+   "bytes": 270843
   },
   {
    "slug": "lsp",
    "titulo": "Ley de Sistemas de Pagos",
    "abreviatura": "LSP",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 2,
+   "primera": "2002-12-12",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 44,
-   "bytes": 36536
+   "bytes": 38820
   },
   {
    "slug": "ltfccg",
    "titulo": "Ley de Transparencia y de Fomento a la Competencia en el Crédito Garantizado",
    "abreviatura": "LTFCCG",
-   "versiones": 1,
-   "primera": "2014-01-10",
+   "versiones": 4,
+   "primera": "2005-02-07",
    "ultima": "2014-01-10",
    "pendientes": [],
    "articulos": 23,
-   "bytes": 28751
+   "bytes": 38192
   },
   {
    "slug": "luc",
    "titulo": "Ley de Uniones de Crédito",
    "abreviatura": "LUC",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 4,
+   "primera": "2008-08-20",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 151,
-   "bytes": 207362
+   "bytes": 279026
   },
   {
    "slug": "lbm",
    "titulo": "Ley del Banco de México",
    "abreviatura": "LBM",
-   "versiones": 1,
-   "primera": "2014-01-10",
+   "versiones": 4,
+   "primera": "2000-12-31",
    "ultima": "2014-01-10",
    "pendientes": [],
    "articulos": 73,
-   "bytes": 74386
+   "bytes": 89117
   },
   {
    "slug": "lgoaac",
    "titulo": "Ley General de Organizaciones y Actividades Auxiliares del Crédito",
    "abreviatura": "LGOAAC",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 9,
+   "primera": "2006-07-18",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 265,
-   "bytes": 348471
+   "bytes": 768544
   },
   {
    "slug": "lmeum",
    "titulo": "Ley Monetaria de los Estados Unidos Mexicanos",
    "abreviatura": "LMEUM",
-   "versiones": 1,
-   "primera": "2026-01-19",
+   "versiones": 3,
+   "primera": "2004-05-11",
    "ultima": "2026-01-19",
    "pendientes": [],
    "articulos": 24,
-   "bytes": 18280
+   "bytes": 32106
   },
   {
    "slug": "lonf",
    "titulo": "Ley Orgánica de Nacional Financiera",
    "abreviatura": "LONF",
-   "versiones": 1,
-   "primera": "2014-01-10",
+   "versiones": 4,
+   "primera": "2005-08-01",
    "ultima": "2014-01-10",
    "pendientes": [],
    "articulos": 38,
-   "bytes": 39620
+   "bytes": 60099
   },
   {
    "slug": "loshf",
    "titulo": "Ley Orgánica de Sociedad Hipotecaria Federal",
    "abreviatura": "LOSHF",
-   "versiones": 1,
-   "primera": "2024-04-01",
+   "versiones": 4,
+   "primera": "2006-06-22",
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 38,
-   "bytes": 45749
+   "bytes": 100705
   },
   {
    "slug": "lobb",
@@ -1979,199 +1979,199 @@
    "slug": "lobnce",
    "titulo": "Ley Orgánica del Banco Nacional de Comercio Exterior",
    "abreviatura": "LOBNCE",
-   "versiones": 1,
-   "primera": "2024-04-01",
+   "versiones": 4,
+   "primera": "2005-08-01",
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 37,
-   "bytes": 35840
+   "bytes": 54136
   },
   {
    "slug": "lobnosp",
    "titulo": "Ley Orgánica del Banco Nacional de Obras y Servicios Públicos",
    "abreviatura": "LOBNOSP",
-   "versiones": 1,
-   "primera": "2024-04-01",
+   "versiones": 5,
+   "primera": "2005-08-01",
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 36,
-   "bytes": 37523
+   "bytes": 59612
   },
   {
    "slug": "lobnefaa",
    "titulo": "Ley Orgánica del Banco Nacional del Ejército, Fuerza Aérea y Armada",
    "abreviatura": "LOBNEFAA",
-   "versiones": 1,
-   "primera": "2014-01-10",
+   "versiones": 3,
+   "primera": "2002-07-08",
    "ultima": "2014-01-10",
    "pendientes": [],
    "articulos": 59,
-   "bytes": 39952
+   "bytes": 56781
   },
   {
    "slug": "ltosf",
    "titulo": "Ley para la Transparencia y Ordenamiento de los Servicios Financieros",
    "abreviatura": "LTOSF",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 7,
+   "primera": "2007-06-15",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 88,
-   "bytes": 118254
+   "bytes": 228780
   },
   {
    "slug": "lrascap",
    "titulo": "Ley para Regular las Actividades de las Sociedades Cooperativas de Ahorro y Préstamo",
    "abreviatura": "LRASCAP",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 7,
+   "primera": "2009-08-21",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 144,
-   "bytes": 300257
+   "bytes": 479542
   },
   {
    "slug": "lraf",
    "titulo": "Ley para Regular las Agrupaciones Financieras",
    "abreviatura": "LRAF",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 4,
+   "primera": "2014-01-10",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 193,
-   "bytes": 309273
+   "bytes": 321541
   },
   {
    "slug": "lrsic",
    "titulo": "Ley para Regular las Sociedades de Información Crediticia",
    "abreviatura": "LRSIC",
-   "versiones": 1,
-   "primera": "2024-01-24",
+   "versiones": 7,
+   "primera": "2004-01-23",
    "ultima": "2024-01-24",
    "pendientes": [],
    "articulos": 85,
-   "bytes": 134398
+   "bytes": 278057
   },
   {
    "slug": "lmccbdc",
    "titulo": "Ley que Aprueba la Adhesión de México al Convenio Constitutivo del Banco de Desarrollo del Caribe y su Ejecución",
    "abreviatura": "LMCCBDC",
-   "versiones": 1,
-   "primera": "2014-12-29",
+   "versiones": 3,
+   "primera": "1991-12-24",
    "ultima": "2014-12-29",
    "pendientes": [],
    "articulos": 10,
-   "bytes": 5617
+   "bytes": 9568
   },
   {
    "slug": "lccaif",
    "titulo": "Ley que Establece Bases para la Ejecución en México, por el Poder Ejecutivo Federal, del Convenio Constitutivo de la Asociación Internacional de Fomento",
    "abreviatura": "LCCAIF",
-   "versiones": 1,
-   "primera": "2025-06-06",
+   "versiones": 4,
+   "primera": "1997-05-07",
    "ultima": "2025-06-06",
    "pendientes": [],
    "articulos": 11,
-   "bytes": 4488
+   "bytes": 8369
   },
   {
    "slug": "lccbid",
    "titulo": "Ley que Establece Bases para la Ejecución en México, por el Poder Ejecutivo Federal, del Convenio Constitutivo del Banco Interamericano de Desarrollo",
    "abreviatura": "LCCBID",
-   "versiones": 1,
-   "primera": "2014-12-29",
+   "versiones": 3,
+   "primera": "1996-05-10",
    "ultima": "2014-12-29",
    "pendientes": [],
    "articulos": 12,
-   "bytes": 5616
+   "bytes": 9863
   },
   {
    "slug": "lasoc",
    "titulo": "Ley de Asistencia Social",
    "abreviatura": "LASoc",
-   "versiones": 1,
-   "primera": "2024-04-01",
+   "versiones": 9,
+   "primera": "2004-09-02",
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 68,
-   "bytes": 45564
+   "bytes": 66538
   },
   {
    "slug": "lins",
    "titulo": "Ley de los Institutos Nacionales de Salud",
    "abreviatura": "LINS",
-   "versiones": 1,
-   "primera": "2022-05-11",
+   "versiones": 8,
+   "primera": "2006-06-22",
    "ultima": "2022-05-11",
    "pendientes": [],
    "articulos": 60,
-   "bytes": 47751
+   "bytes": 60162
   },
   {
    "slug": "lviv",
    "titulo": "Ley de Vivienda",
    "abreviatura": "LViv",
-   "versiones": 1,
-   "primera": "2026-04-29",
+   "versiones": 7,
+   "primera": "2006-06-27",
    "ultima": "2026-04-29",
    "pendientes": [],
    "articulos": 97,
-   "bytes": 102092
+   "bytes": 216809
   },
   {
    "slug": "lissfam",
    "titulo": "Ley del Instituto de Seguridad Social para las Fuerzas Armadas Mexicanas",
    "abreviatura": "LISSFAM",
-   "versiones": 1,
-   "primera": "2025-12-16",
+   "versiones": 10,
+   "primera": "2006-05-08",
    "ultima": "2025-12-16",
    "pendientes": [],
    "articulos": 231,
-   "bytes": 197848
+   "bytes": 376803
   },
   {
    "slug": "lifnct",
    "titulo": "Ley del Instituto del Fondo Nacional para el Consumo de los Trabajadores",
    "abreviatura": "LIFNCT",
-   "versiones": 1,
-   "primera": "2024-01-03",
+   "versiones": 3,
+   "primera": "2006-04-24",
    "ultima": "2024-01-03",
    "pendientes": [],
    "articulos": 33,
-   "bytes": 26687
+   "bytes": 33578
   },
   {
    "slug": "lfcpq",
    "titulo": "Ley Federal para el Control de Precursores Químicos, Productos Químicos Esenciales y Máquinas para Elaborar Cápsulas, Tabletas y/o Comprimidos",
    "abreviatura": "LFCPQ",
-   "versiones": 1,
-   "primera": "2023-05-03",
+   "versiones": 6,
+   "primera": "1997-12-26",
    "ultima": "2023-05-03",
    "pendientes": [],
    "articulos": 31,
-   "bytes": 30813
+   "bytes": 50520
   },
   {
    "slug": "lfcsq",
    "titulo": "Ley Federal para el Control de Sustancias Químicas Susceptibles de Desvío para la Fabricación de Armas Químicas",
    "abreviatura": "LFCSQ",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 3,
+   "primera": "2009-07-03",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 75,
-   "bytes": 100841
+   "bytes": 139332
   },
   {
    "slug": "lgct",
    "titulo": "Ley General para el Control del Tabaco",
    "abreviatura": "LGCT",
-   "versiones": 1,
-   "primera": "2022-02-17",
+   "versiones": 5,
+   "primera": "2008-05-30",
    "ultima": "2022-02-17",
    "pendientes": [],
    "articulos": 57,
-   "bytes": 34892
+   "bytes": 48097
   },
   {
    "slug": "lgdocia",
@@ -2199,12 +2199,12 @@
    "slug": "lamn",
    "titulo": "Ley de Amnistía",
    "abreviatura": "LAmn",
-   "versiones": 1,
-   "primera": "2024-06-14",
+   "versiones": 2,
+   "primera": "2020-04-22",
    "ultima": "2024-06-14",
    "pendientes": [],
    "articulos": 9,
-   "bytes": 8827
+   "bytes": 8900
   },
   {
    "slug": "lamni",
@@ -2221,210 +2221,210 @@
    "slug": "larcp",
    "titulo": "Ley de Asociaciones Religiosas y Culto Público",
    "abreviatura": "LARCP",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 5,
+   "primera": "2006-04-24",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 37,
-   "bytes": 29519
+   "bytes": 34541
   },
   {
    "slug": "lcndh",
    "titulo": "Ley de la Comisión Nacional de los Derechos Humanos",
    "abreviatura": "LCNDH",
-   "versiones": 1,
-   "primera": "2024-04-01",
+   "versiones": 11,
+   "primera": "2006-06-30",
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 86,
-   "bytes": 70050
+   "bytes": 102082
   },
   {
    "slug": "ldpam",
    "titulo": "Ley de los Derechos de las Personas Adultas Mayores",
    "abreviatura": "LDPAM",
-   "versiones": 1,
-   "primera": "2024-06-14",
+   "versiones": 10,
+   "primera": "2006-01-26",
    "ultima": "2024-06-14",
    "pendientes": [],
    "articulos": 52,
-   "bytes": 60790
+   "bytes": 112059
   },
   {
    "slug": "lmigra",
    "titulo": "Ley de Migración",
    "abreviatura": "LMigra",
-   "versiones": 1,
-   "primera": "2026-01-15",
+   "versiones": 13,
+   "primera": "2011-05-25",
    "ultima": "2026-01-15",
    "pendientes": [],
    "articulos": 162,
-   "bytes": 154674
+   "bytes": 278817
   },
   {
    "slug": "lnac",
    "titulo": "Ley de Nacionalidad",
    "abreviatura": "LNAC",
-   "versiones": 1,
-   "primera": "2012-04-23",
+   "versiones": 2,
+   "primera": "2005-01-12",
    "ultima": "2012-04-23",
    "pendientes": [],
    "articulos": 37,
-   "bytes": 17979
+   "bytes": 20300
   },
   {
    "slug": "limj",
    "titulo": "Ley del Instituto Mexicano de la Juventud",
    "abreviatura": "LIMJ",
-   "versiones": 1,
-   "primera": "2024-04-01",
+   "versiones": 7,
+   "primera": "2006-06-22",
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 20,
-   "bytes": 25491
+   "bytes": 67913
   },
   {
    "slug": "linpi",
    "titulo": "Ley del Instituto Nacional de los Pueblos Indígenas",
    "abreviatura": "LINPI",
-   "versiones": 1,
-   "primera": "2023-12-29",
+   "versiones": 3,
+   "primera": "2018-12-04",
    "ultima": "2023-12-29",
    "pendientes": [],
    "articulos": 29,
-   "bytes": 43615
+   "bytes": 64405
   },
   {
    "slug": "lfdeapd",
    "titulo": "Ley Federal de Declaración Especial de Ausencia para Personas Desaparecidas",
    "abreviatura": "LFDEAPD",
-   "versiones": 1,
-   "primera": "2024-04-01",
+   "versiones": 3,
+   "primera": "2018-06-22",
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 33,
-   "bytes": 30505
+   "bytes": 38357
   },
   {
    "slug": "lffaosc",
    "titulo": "Ley Federal de Fomento a las Actividades Realizadas por Organizaciones de la Sociedad Civil",
    "abreviatura": "LFFAOSC",
-   "versiones": 1,
-   "primera": "2024-04-01",
+   "versiones": 7,
+   "primera": "2004-02-09",
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 32,
-   "bytes": 31709
+   "bytes": 53656
   },
   {
    "slug": "lfppipp",
    "titulo": "Ley Federal para la Protección a Personas que Intervienen en el Procedimiento Penal",
    "abreviatura": "LFPPIPP",
-   "versiones": 1,
-   "primera": "2021-05-20",
+   "versiones": 4,
+   "primera": "2012-06-08",
    "ultima": "2021-05-20",
    "pendientes": [],
    "articulos": 52,
-   "bytes": 50699
+   "bytes": 91639
   },
   {
    "slug": "lfped",
    "titulo": "Ley Federal para Prevenir y Eliminar la Discriminación",
    "abreviatura": "LFPED",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 12,
+   "primera": "2003-06-11",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 112,
-   "bytes": 78944
+   "bytes": 180444
   },
   {
    "slug": "lgamvlv",
    "titulo": "Ley General de Acceso de las Mujeres a una Vida Libre de Violencias",
    "abreviatura": "LGAMVLV",
-   "versiones": 1,
-   "primera": "2026-01-15",
+   "versiones": 15,
+   "primera": "2007-02-01",
    "ultima": "2026-01-15",
    "pendientes": [],
    "articulos": 107,
-   "bytes": 157545
+   "bytes": 401873
   },
   {
    "slug": "lgdlpi",
    "titulo": "Ley General de Derechos Lingüísticos de los Pueblos Indígenas",
    "abreviatura": "LGDLPI",
-   "versiones": 1,
-   "primera": "2023-10-18",
+   "versiones": 8,
+   "primera": "2003-03-13",
    "ultima": "2023-10-18",
    "pendientes": [],
    "articulos": 25,
-   "bytes": 21152
+   "bytes": 50199
   },
   {
    "slug": "lgds",
    "titulo": "Ley General de Desarrollo Social",
    "abreviatura": "LGDS",
-   "versiones": 1,
-   "primera": "2026-01-15",
+   "versiones": 10,
+   "primera": "2004-01-20",
    "ultima": "2026-01-15",
    "pendientes": [],
    "articulos": 87,
-   "bytes": 54606
+   "bytes": 105348
   },
   {
    "slug": "lgdnna",
    "titulo": "Ley General de los Derechos de Niñas, Niños y Adolescentes",
    "abreviatura": "LGDNNA",
-   "versiones": 1,
-   "primera": "2026-01-15",
+   "versiones": 12,
+   "primera": "2014-12-04",
    "ultima": "2026-01-15",
    "pendientes": [],
    "articulos": 182,
-   "bytes": 220492
+   "bytes": 427957
   },
   {
    "slug": "lgp",
    "titulo": "Ley General de Población",
    "abreviatura": "LGP",
-   "versiones": 1,
-   "primera": "2025-07-16",
+   "versiones": 8,
+   "primera": "1999-01-04",
    "ultima": "2025-07-16",
    "pendientes": [],
    "articulos": 165,
-   "bytes": 37240
+   "bytes": 120115
   },
   {
    "slug": "lgpsacdii",
    "titulo": "Ley General de Prestación de Servicios para la Atención, Cuidado y Desarrollo Integral Infantil",
    "abreviatura": "LGPSACDII",
-   "versiones": 1,
-   "primera": "2024-04-01",
+   "versiones": 7,
+   "primera": "2011-10-24",
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 76,
-   "bytes": 58250
+   "bytes": 86160
   },
   {
    "slug": "lgv",
    "titulo": "Ley General de Víctimas",
    "abreviatura": "LGV",
-   "versiones": 1,
-   "primera": "2024-04-01",
+   "versiones": 8,
+   "primera": "2013-01-09",
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 203,
-   "bytes": 239887
+   "bytes": 675821
   },
   {
    "slug": "lgmdfp",
    "titulo": "Ley General en Materia de Desaparición Forzada de Personas, Desaparición Cometida por Particulares y del Sistema Nacional de Búsqueda de Personas",
    "abreviatura": "LGMDFP",
-   "versiones": 1,
-   "primera": "2025-07-16",
+   "versiones": 5,
+   "primera": "2017-11-17",
    "ultima": "2025-07-16",
    "pendientes": [],
    "articulos": 191,
-   "bytes": 200729
+   "bytes": 331223
   },
   {
    "slug": "lgappcea",
@@ -2441,34 +2441,34 @@
    "slug": "lgimh",
    "titulo": "Ley General para la Igualdad Sustantiva entre Mujeres y Hombres",
    "abreviatura": "LGIMH",
-   "versiones": 1,
-   "primera": "2026-01-15",
+   "versiones": 14,
+   "primera": "2006-08-02",
    "ultima": "2026-01-15",
    "pendientes": [],
    "articulos": 52,
-   "bytes": 49921
+   "bytes": 116839
   },
   {
    "slug": "lgipd",
    "titulo": "Ley General para la Inclusión de las Personas con Discapacidad",
    "abreviatura": "LGIPD",
-   "versiones": 1,
-   "primera": "2024-06-14",
+   "versiones": 6,
+   "primera": "2011-05-30",
    "ultima": "2024-06-14",
    "pendientes": [],
    "articulos": 60,
-   "bytes": 65118
+   "bytes": 101782
   },
   {
    "slug": "lgpist",
    "titulo": "Ley General para Prevenir, Investigar y Sancionar la Tortura y Otros Tratos o Penas Crueles, Inhumanos o Degradantes",
    "abreviatura": "LGPIST",
-   "versiones": 1,
-   "primera": "2022-04-28",
+   "versiones": 3,
+   "primera": "2017-06-26",
    "ultima": "2022-04-28",
    "pendientes": [],
    "articulos": 96,
-   "bytes": 80284
+   "bytes": 110110
   },
   {
    "slug": "ldcpdch",
@@ -2485,56 +2485,56 @@
    "slug": "lppddhp",
    "titulo": "Ley para la Protección de Personas Defensoras de Derechos Humanos y Periodistas",
    "abreviatura": "LPPDDHP",
-   "versiones": 1,
-   "primera": "2022-04-28",
+   "versiones": 4,
+   "primera": "2012-06-25",
    "ultima": "2022-04-28",
    "pendientes": [],
    "articulos": 67,
-   "bytes": 37084
+   "bytes": 49248
   },
   {
    "slug": "lrpcap",
    "titulo": "Ley sobre Refugiados, Protección Complementaria y Asilo Político",
    "abreviatura": "LRPCAP",
-   "versiones": 1,
-   "primera": "2022-02-18",
+   "versiones": 3,
+   "primera": "2014-10-30",
    "ultima": "2022-02-18",
    "pendientes": [],
    "articulos": 79,
-   "bytes": 57864
+   "bytes": 67510
   },
   {
    "slug": "lemefam",
    "titulo": "Ley de Educación Militar del Ejército, Fuerza Aérea y Guardia Nacional",
    "abreviatura": "LEMEFAM",
-   "versiones": 1,
-   "primera": "2025-07-16",
+   "versiones": 4,
+   "primera": "2005-12-23",
    "ultima": "2025-07-16",
    "pendientes": [],
    "articulos": 52,
-   "bytes": 20016
+   "bytes": 29790
   },
   {
    "slug": "len",
    "titulo": "Ley de Educación Naval",
    "abreviatura": "LEN",
-   "versiones": 1,
-   "primera": "2023-03-24",
+   "versiones": 2,
+   "primera": "2019-03-12",
    "ultima": "2023-03-24",
    "pendientes": [],
    "articulos": 24,
-   "bytes": 11670
+   "bytes": 12897
   },
   {
    "slug": "lperc",
    "titulo": "Ley de Premios, Estímulos y Recompensas Civiles",
    "abreviatura": "LPERC",
-   "versiones": 1,
-   "primera": "2024-04-01",
+   "versiones": 10,
+   "primera": "2006-06-30",
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 145,
-   "bytes": 71286
+   "bytes": 108306
   },
   {
    "slug": "lfca",
@@ -2551,45 +2551,45 @@
    "slug": "lfmzaah",
    "titulo": "Ley Federal sobre Monumentos y Zonas Arqueológicos, Artísticos e Históricos",
    "abreviatura": "LFMZAAH",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 5,
+   "primera": "1986-01-13",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 62,
-   "bytes": 37765
+   "bytes": 69720
   },
   {
    "slug": "lgcfd",
    "titulo": "Ley General de Cultura Física y Deporte",
    "abreviatura": "LGCFD",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 12,
+   "primera": "2013-06-07",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 157,
-   "bytes": 157020
+   "bytes": 281630
   },
   {
    "slug": "lgcdc",
    "titulo": "Ley General de Cultura y Derechos Culturales",
    "abreviatura": "LGCDC",
-   "versiones": 1,
-   "primera": "2026-01-15",
+   "versiones": 5,
+   "primera": "2017-06-19",
    "ultima": "2026-01-15",
    "pendientes": [],
    "articulos": 42,
-   "bytes": 27156
+   "bytes": 37053
   },
   {
    "slug": "lge",
    "titulo": "Ley General de Educación",
    "abreviatura": "LGE",
-   "versiones": 1,
-   "primera": "2026-01-15",
+   "versiones": 4,
+   "primera": "2019-09-30",
    "ultima": "2026-01-15",
    "pendientes": [],
    "articulos": 183,
-   "bytes": 218314
+   "bytes": 280866
   },
   {
    "slug": "lges",
@@ -2661,12 +2661,12 @@
    "slug": "loinah",
    "titulo": "Ley Orgánica del Instituto Nacional de Antropología e Historia",
    "abreviatura": "LOINAH",
-   "versiones": 1,
-   "primera": "2015-12-17",
+   "versiones": 2,
+   "primera": "1998-01-23",
    "ultima": "2015-12-17",
    "pendientes": [],
    "articulos": 20,
-   "bytes": 11422
+   "bytes": 19119
   },
   {
    "slug": "loipn",
@@ -2683,23 +2683,23 @@
    "slug": "loscm",
    "titulo": "Ley Orgánica del Seminario de Cultura Mexicana",
    "abreviatura": "LOSCM",
-   "versiones": 1,
-   "primera": "2022-05-11",
+   "versiones": 2,
+   "primera": "1970-01-01",
    "ultima": "2022-05-11",
    "pendientes": [],
    "articulos": 16,
-   "bytes": 5068
+   "bytes": 5312
   },
   {
    "slug": "linbal",
    "titulo": "Ley que crea el Instituto Nacional de Bellas Artes y Literatura",
    "abreviatura": "LINBAL",
-   "versiones": 1,
-   "primera": "2015-12-17",
+   "versiones": 2,
+   "primera": "1970-01-01",
    "ultima": "2015-12-17",
    "pendientes": [],
    "articulos": 16,
-   "bytes": 10949
+   "bytes": 15179
   },
   {
    "slug": "laem",
@@ -2749,56 +2749,56 @@
    "slug": "lebhn",
    "titulo": "Ley sobre el Escudo, la Bandera y el Himno Nacionales",
    "abreviatura": "LEBHN",
-   "versiones": 1,
-   "primera": "2025-07-21",
+   "versiones": 14,
+   "primera": "2007-10-20",
    "ultima": "2025-07-21",
    "pendientes": [],
    "articulos": 70,
-   "bytes": 42384
+   "bytes": 108598
   },
   {
    "slug": "laero",
    "titulo": "Ley de Aeropuertos",
    "abreviatura": "LAero",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 8,
+   "primera": "2006-07-05",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 109,
-   "bytes": 101315
+   "bytes": 166895
   },
   {
    "slug": "lac",
    "titulo": "Ley de Aviación Civil",
    "abreviatura": "LAC",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 9,
+   "primera": "2006-07-05",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 154,
-   "bytes": 211566
+   "bytes": 434362
   },
   {
    "slug": "lcpaf",
    "titulo": "Ley de Caminos, Puentes y Autotransporte Federal",
    "abreviatura": "LCPAF",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 13,
+   "primera": "2005-10-25",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 93,
-   "bytes": 71369
+   "bytes": 99665
   },
   {
    "slug": "lncm",
    "titulo": "Ley de Navegación y Comercio Marítimos",
    "abreviatura": "LNCM",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 7,
+   "primera": "2006-06-01",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 334,
-   "bytes": 242918
+   "bytes": 417323
   },
   {
    "slug": "lpeam",
@@ -2815,45 +2815,45 @@
    "slug": "lpue",
    "titulo": "Ley de Puertos",
    "abreviatura": "LPUE",
-   "versiones": 1,
-   "primera": "2020-12-07",
+   "versiones": 6,
+   "primera": "1993-07-19",
    "ultima": "2020-12-07",
    "pendientes": [],
    "articulos": 73,
-   "bytes": 62692
+   "bytes": 116361
   },
   {
    "slug": "lvgc",
    "titulo": "Ley de Vías Generales de Comunicación",
    "abreviatura": "LVGC",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 9,
+   "primera": "2005-10-25",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 593,
-   "bytes": 141868
+   "bytes": 253039
   },
   {
    "slug": "lspm",
    "titulo": "Ley del Servicio Postal Mexicano",
    "abreviatura": "LSPM",
-   "versiones": 1,
-   "primera": "2023-01-19",
+   "versiones": 5,
+   "primera": "1986-12-24",
    "ultima": "2023-01-19",
    "pendientes": [],
    "articulos": 72,
-   "bytes": 27025
+   "bytes": 29250
   },
   {
    "slug": "lsprem",
    "titulo": "Ley del Sistema Público de Radiodifusión del Estado Mexicano",
    "abreviatura": "LSPREM",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 6,
+   "primera": "2014-07-14",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 32,
-   "bytes": 31997
+   "bytes": 37178
   },
   {
    "slug": "lmtr",
@@ -2870,100 +2870,100 @@
    "slug": "lgahotdu",
    "titulo": "Ley General de Asentamientos Humanos, Ordenamiento Territorial y Desarrollo Urbano",
    "abreviatura": "LGAHOTDU",
-   "versiones": 1,
-   "primera": "2024-04-01",
+   "versiones": 6,
+   "primera": "2016-11-28",
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 119,
-   "bytes": 162244
+   "bytes": 228656
   },
   {
    "slug": "lgmsv",
    "titulo": "Ley General de Movilidad y Seguridad Vial",
    "abreviatura": "LGMSV",
-   "versiones": 1,
-   "primera": "2023-12-29",
+   "versiones": 2,
+   "primera": "2022-05-17",
    "ultima": "2023-12-29",
    "pendientes": [],
    "articulos": 82,
-   "bytes": 144550
+   "bytes": 171781
   },
   {
    "slug": "lrart6_mdr",
    "titulo": "Ley Reglamentaria del artículo 6o., párrafo primero, de la Constitución Política de los Estados Unidos Mexicanos, en materia del Derecho de Réplica",
    "abreviatura": "LRART6 MDR",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 4,
+   "primera": "2015-11-04",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 42,
-   "bytes": 27101
+   "bytes": 36109
   },
   {
    "slug": "lrsf",
    "titulo": "Ley Reglamentaria del Servicio Ferroviario",
    "abreviatura": "LRSF",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 8,
+   "primera": "1995-05-12",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 69,
-   "bytes": 77871
+   "bytes": 157391
   },
   {
    "slug": "cjm",
    "titulo": "Código de Justicia Militar",
    "abreviatura": "CJM",
-   "versiones": 1,
-   "primera": "2025-07-16",
+   "versiones": 7,
+   "primera": "2005-06-29",
    "ultima": "2025-07-16",
    "pendientes": [],
    "articulos": 954,
-   "bytes": 313466
+   "bytes": 858295
   },
   {
    "slug": "cmpp",
    "titulo": "Código Militar de Procedimientos Penales",
    "abreviatura": "CMPP",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 5,
+   "primera": "2016-05-16",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 452,
-   "bytes": 405332
+   "bytes": 555319
   },
   {
    "slug": "laam",
    "titulo": "Ley de Ascensos de la Armada de México",
    "abreviatura": "LAAM",
-   "versiones": 1,
-   "primera": "2025-12-17",
+   "versiones": 3,
+   "primera": "2004-06-25",
    "ultima": "2025-12-17",
    "pendientes": [],
    "articulos": 57,
-   "bytes": 25908
+   "bytes": 49145
   },
   {
    "slug": "larefam",
    "titulo": "Ley de Ascensos y Recompensas del Ejército, Fuerza Aérea y Guardia Nacional",
    "abreviatura": "LAREFAM",
-   "versiones": 1,
-   "primera": "2025-07-16",
+   "versiones": 9,
+   "primera": "2003-10-30",
    "ultima": "2025-07-16",
    "pendientes": [],
    "articulos": 78,
-   "bytes": 58378
+   "bytes": 121780
   },
   {
    "slug": "ldefam",
    "titulo": "Ley de Disciplina del Ejército, Fuerza Aérea y Guardia Nacional",
    "abreviatura": "LDEFAM",
-   "versiones": 1,
-   "primera": "2025-07-16",
+   "versiones": 3,
+   "primera": "2004-12-10",
    "ultima": "2025-07-16",
    "pendientes": [],
    "articulos": 57,
-   "bytes": 23221
+   "bytes": 30437
   },
   {
    "slug": "ldparm",
@@ -2980,12 +2980,12 @@
    "slug": "lfgr",
    "titulo": "Ley de la Fiscalía General de la República",
    "abreviatura": "LFGR",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 4,
+   "primera": "2021-05-20",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 101,
-   "bytes": 161117
+   "bytes": 179645
   },
   {
    "slug": "lgn",
@@ -3002,23 +3002,23 @@
    "slug": "lpf",
    "titulo": "Ley de la Policía Federal",
    "abreviatura": "LPF",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 5,
+   "primera": "2009-06-01",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 55,
-   "bytes": 64292
+   "bytes": 73424
   },
   {
    "slug": "lram",
    "titulo": "Ley de Recompensas de la Armada de México",
    "abreviatura": "LRAM",
-   "versiones": 1,
-   "primera": "2021-11-22",
+   "versiones": 2,
+   "primera": "1985-01-14",
    "ultima": "2021-11-22",
    "pendientes": [],
    "articulos": 71,
-   "bytes": 46691
+   "bytes": 47162
   },
   {
    "slug": "lsint",
@@ -3035,23 +3035,23 @@
    "slug": "lsn",
    "titulo": "Ley de Seguridad Nacional",
    "abreviatura": "LSN",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 5,
+   "primera": "2005-12-26",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 76,
-   "bytes": 45806
+   "bytes": 52432
   },
   {
    "slug": "lsm",
    "titulo": "Ley del Servicio Militar",
    "abreviatura": "LSM",
-   "versiones": 1,
-   "primera": "2022-05-18",
+   "versiones": 5,
+   "primera": "1998-01-23",
    "ultima": "2022-05-18",
    "pendientes": [],
    "articulos": 65,
-   "bytes": 26992
+   "bytes": 30713
   },
   {
    "slug": "lsniimsp",
@@ -3068,45 +3068,45 @@
    "slug": "lfcdo",
    "titulo": "Ley Federal contra la Delincuencia Organizada",
    "abreviatura": "LFCDO",
-   "versiones": 1,
-   "primera": "2025-11-28",
+   "versiones": 17,
+   "primera": "2004-12-21",
    "ultima": "2025-11-28",
    "pendientes": [],
    "articulos": 57,
-   "bytes": 52438
+   "bytes": 152878
   },
   {
    "slug": "lfafe",
    "titulo": "Ley Federal de Armas de Fuego y Explosivos",
    "abreviatura": "LFAFE",
-   "versiones": 1,
-   "primera": "2025-05-29",
+   "versiones": 5,
+   "primera": "2004-01-23",
    "ultima": "2025-05-29",
    "pendientes": [],
    "articulos": 125,
-   "bytes": 94569
+   "bytes": 180224
   },
   {
    "slug": "lfsp",
    "titulo": "Ley Federal de Seguridad Privada",
    "abreviatura": "LFSP",
-   "versiones": 1,
-   "primera": "2011-10-17",
+   "versiones": 3,
+   "primera": "2006-07-06",
    "ultima": "2011-10-17",
    "pendientes": [],
    "articulos": 50,
-   "bytes": 58953
+   "bytes": 88063
   },
   {
    "slug": "lgpc",
    "titulo": "Ley General de Protección Civil",
    "abreviatura": "LGPC",
-   "versiones": 1,
-   "primera": "2023-12-21",
+   "versiones": 9,
+   "primera": "2012-06-06",
    "ultima": "2023-12-21",
    "pendientes": [],
    "articulos": 94,
-   "bytes": 97504
+   "bytes": 252805
   },
   {
    "slug": "lgsnsp",
@@ -3123,12 +3123,12 @@
    "slug": "lgpsvd",
    "titulo": "Ley General para la Prevención Social de la Violencia y la Delincuencia",
    "abreviatura": "LGPSVD",
-   "versiones": 1,
-   "primera": "2021-05-04",
+   "versiones": 2,
+   "primera": "2012-01-24",
    "ultima": "2021-05-04",
    "pendientes": [],
    "articulos": 30,
-   "bytes": 28898
+   "bytes": 31432
   },
   {
    "slug": "lgpisdme",
@@ -3145,56 +3145,56 @@
    "slug": "lgpsedmtp",
    "titulo": "Ley General para Prevenir, Sancionar y Erradicar los Delitos en Materia de Trata de Personas y para la Protección y Asistencia a las Víctimas de estos Delitos",
    "abreviatura": "LGPSEDMTP",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 6,
+   "primera": "2012-06-14",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 126,
-   "bytes": 143333
+   "bytes": 232174
   },
   {
    "slug": "lgpsdms",
    "titulo": "Ley General para Prevenir y Sancionar los Delitos en Materia de Secuestro, Reglamentaria de la fracción XXI del artículo 73 de la Constitución Política de los Estados Unidos Mexicanos",
    "abreviatura": "LGPSDMS",
-   "versiones": 1,
-   "primera": "2021-05-20",
+   "versiones": 5,
+   "primera": "2011-02-27",
    "ultima": "2021-05-20",
    "pendientes": [],
    "articulos": 48,
-   "bytes": 47449
+   "bytes": 102319
   },
   {
    "slug": "lnep",
    "titulo": "Ley Nacional de Ejecución Penal",
    "abreviatura": "LNEP",
-   "versiones": 1,
-   "primera": "2024-04-01",
+   "versiones": 3,
+   "primera": "2016-06-16",
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 207,
-   "bytes": 214425
+   "bytes": 219856
   },
   {
    "slug": "lned",
    "titulo": "Ley Nacional de Extinción de Dominio",
    "abreviatura": "LNED",
-   "versiones": 1,
-   "primera": "2025-11-28",
+   "versiones": 4,
+   "primera": "2019-08-09",
    "ultima": "2025-11-28",
    "pendientes": [],
    "articulos": 251,
-   "bytes": 175744
+   "bytes": 206743
   },
   {
    "slug": "lnmascmp",
    "titulo": "Ley Nacional de Mecanismos Alternativos de Solución de Controversias en Materia Penal",
    "abreviatura": "LNMASCMP",
-   "versiones": 1,
-   "primera": "2024-04-01",
+   "versiones": 3,
+   "primera": "2014-12-29",
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 52,
-   "bytes": 43408
+   "bytes": 48650
   },
   {
    "slug": "lnrd",
@@ -3211,23 +3211,23 @@
    "slug": "lnsijpa",
    "titulo": "Ley Nacional del Sistema Integral de Justicia Penal para Adolescentes",
    "abreviatura": "LNSIJPA",
-   "versiones": 1,
-   "primera": "2022-12-20",
+   "versiones": 3,
+   "primera": "2016-06-16",
    "ultima": "2022-12-20",
    "pendientes": [],
    "articulos": 266,
-   "bytes": 236329
+   "bytes": 245590
   },
   {
    "slug": "lnuf",
    "titulo": "Ley Nacional sobre el Uso de la Fuerza",
    "abreviatura": "LNUF",
-   "versiones": 1,
-   "primera": "2024-01-24",
+   "versiones": 3,
+   "primera": "2019-05-27",
    "ultima": "2024-01-24",
    "pendientes": [],
    "articulos": 44,
-   "bytes": 31403
+   "bytes": 39139
   },
   {
    "slug": "loam",
@@ -3244,111 +3244,111 @@
    "slug": "loefam",
    "titulo": "Ley Orgánica del Ejército y Fuerza Aérea Mexicanos",
    "abreviatura": "LOEFAM",
-   "versiones": 1,
-   "primera": "2025-07-16",
+   "versiones": 13,
+   "primera": "1998-01-23",
    "ultima": "2025-07-16",
    "pendientes": [],
    "articulos": 233,
-   "bytes": 122343
+   "bytes": 226878
   },
   {
    "slug": "lcacsam",
    "titulo": "Ley para la Comprobación, Ajuste y Cómputo de Servicios de la Armada de México",
    "abreviatura": "LCACSAM",
-   "versiones": 1,
-   "primera": "2009-06-12",
+   "versiones": 2,
+   "primera": "2004-06-14",
    "ultima": "2009-06-12",
    "pendientes": [],
    "articulos": 25,
-   "bytes": 12868
+   "bytes": 13182
   },
   {
    "slug": "lcacsefam",
    "titulo": "Ley para la Comprobación, Ajuste y Cómputo de Servicios en el Ejército y Fuerza Aérea Mexicanos",
    "abreviatura": "LCACSEFAM",
-   "versiones": 1,
-   "primera": "2024-05-03",
+   "versiones": 3,
+   "primera": "2006-02-09",
    "ultima": "2024-05-03",
    "pendientes": [],
    "articulos": 37,
-   "bytes": 29214
+   "bytes": 32248
   },
   {
    "slug": "oga",
    "titulo": "Ordenanza General de la Armada",
    "abreviatura": "OGA",
-   "versiones": 1,
-   "primera": "2000-10-19",
+   "versiones": 2,
+   "primera": "1970-01-01",
    "ultima": "2000-10-19",
    "pendientes": [],
    "articulos": 1868,
-   "bytes": 708787
+   "bytes": 796992
   },
   {
    "slug": "lcid",
    "titulo": "Ley de Cooperación Internacional para el Desarrollo",
    "abreviatura": "LCID",
-   "versiones": 1,
-   "primera": "2020-11-06",
+   "versiones": 3,
+   "primera": "2011-04-06",
    "ultima": "2020-11-06",
    "pendientes": [],
    "articulos": 42,
-   "bytes": 29078
+   "bytes": 39307
   },
   {
    "slug": "lei",
    "titulo": "Ley de Extradición Internacional",
    "abreviatura": "LEI",
-   "versiones": 1,
-   "primera": "2021-05-20",
+   "versiones": 3,
+   "primera": "1999-05-18",
    "ultima": "2021-05-20",
    "pendientes": [],
    "articulos": 38,
-   "bytes": 18306
+   "bytes": 21226
   },
   {
    "slug": "lsem",
    "titulo": "Ley del Servicio Exterior Mexicano",
    "abreviatura": "LSEM",
-   "versiones": 1,
-   "primera": "2018-04-19",
+   "versiones": 4,
+   "primera": "2002-01-25",
    "ultima": "2018-04-19",
    "pendientes": [],
    "articulos": 86,
-   "bytes": 101429
+   "bytes": 180423
   },
   {
    "slug": "lfcpo",
    "titulo": "Ley Federal de Consulta Popular",
    "abreviatura": "LFCPO",
-   "versiones": 1,
-   "primera": "2021-05-19",
+   "versiones": 2,
+   "primera": "2014-03-14",
    "ultima": "2021-05-19",
    "pendientes": [],
    "articulos": 65,
-   "bytes": 48610
+   "bytes": 74822
   },
   {
    "slug": "lfrm",
    "titulo": "Ley Federal de Revocación de Mandato",
    "abreviatura": "LFRM",
-   "versiones": 1,
-   "primera": "2022-09-26",
+   "versiones": 2,
+   "primera": "2021-09-14",
    "ultima": "2022-09-26",
    "pendientes": [],
    "articulos": 61,
-   "bytes": 38792
+   "bytes": 40677
   },
   {
    "slug": "lgipe",
    "titulo": "Ley General de Instituciones y Procedimientos Electorales",
    "abreviatura": "LGIPE",
-   "versiones": 1,
-   "primera": "2026-06-02",
+   "versiones": 10,
+   "primera": "2014-05-23",
    "ultima": "2026-06-02",
    "pendientes": [],
    "articulos": 542,
-   "bytes": 845874
+   "bytes": 1889581
   },
   {
    "slug": "lgmime",
@@ -3365,37 +3365,37 @@
    "slug": "lgpp",
    "titulo": "Ley General de Partidos Políticos",
    "abreviatura": "LGPP",
-   "versiones": 1,
-   "primera": "2023-03-02",
+   "versiones": 5,
+   "primera": "2014-05-23",
    "ultima": "2023-03-02",
    "pendientes": [],
    "articulos": 97,
-   "bytes": 176509
+   "bytes": 312476
   },
   {
    "slug": "lgsmime",
    "titulo": "Ley General del Sistema de Medios de Impugnación en Materia Electoral",
    "abreviatura": "LGSMIME",
-   "versiones": 1,
-   "primera": "2023-03-02",
+   "versiones": 7,
+   "primera": "1996-11-22",
    "ultima": "2023-03-02",
    "pendientes": [
     "2024-10-15",
     "2025-11-14"
    ],
    "articulos": 118,
-   "bytes": 129473
+   "bytes": 213379
   },
   {
    "slug": "lgmde",
    "titulo": "Ley General en Materia de Delitos Electorales",
    "abreviatura": "LGMDE",
-   "versiones": 1,
-   "primera": "2021-05-20",
+   "versiones": 5,
+   "primera": "2014-06-27",
    "ultima": "2021-05-20",
    "pendientes": [],
    "articulos": 29,
-   "bytes": 36369
+   "bytes": 48684
   },
   {
    "slug": "locfcrl",
@@ -3412,12 +3412,12 @@
    "slug": "locg",
    "titulo": "Ley Orgánica del Congreso General de los Estados Unidos Mexicanos",
    "abreviatura": "LOCG",
-   "versiones": 1,
-   "primera": "2025-07-07",
+   "versiones": 3,
+   "primera": "2021-10-06",
    "ultima": "2025-07-07",
    "pendientes": [],
    "articulos": 151,
-   "bytes": 177348
+   "bytes": 185195
   },
   {
    "slug": "lrfv_art76",
@@ -3434,12 +3434,12 @@
    "slug": "lrart76_fracvi",
    "titulo": "Ley Reglamentaria de la fracción VI del artículo 76 de la Constitución Política de los Estados Unidos Mexicanos",
    "abreviatura": "LRART76 FRACVI",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 2,
+   "primera": "2007-08-31",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 25,
-   "bytes": 13721
+   "bytes": 14226
   },
   {
    "slug": "lrfxviii_art73",
@@ -3449,8 +3449,8 @@
    "primera": "1982-12-27",
    "ultima": "1982-12-27",
    "pendientes": [],
-   "articulos": 0,
-   "bytes": 450
+   "articulos": 2,
+   "bytes": 1593
   },
   {
    "slug": "latime",
@@ -3467,45 +3467,45 @@
    "slug": "lsct",
    "titulo": "Ley sobre la Celebración de Tratados",
    "abreviatura": "LSCT",
-   "versiones": 1,
-   "primera": "2025-11-14",
+   "versiones": 3,
+   "primera": "1992-01-02",
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 11,
-   "bytes": 7998
+   "bytes": 12250
   },
   {
    "slug": "reg_diputados",
    "titulo": "Reglamento de la Cámara de Diputados",
    "abreviatura": "REG DIPUTADOS",
-   "versiones": 1,
-   "primera": "2025-05-07",
+   "versiones": 15,
+   "primera": "2014-09-08",
    "ultima": "2025-05-07",
    "pendientes": [],
    "articulos": 323,
-   "bytes": 274251
+   "bytes": 387347
   },
   {
    "slug": "reg_senado",
    "titulo": "Reglamento del Senado de la República",
    "abreviatura": "REG SENADO",
-   "versiones": 1,
-   "primera": "2024-12-06",
+   "versiones": 9,
+   "primera": "2014-12-22",
    "ultima": "2024-12-06",
    "pendientes": [],
    "articulos": 317,
-   "bytes": 232052
+   "bytes": 288962
   },
   {
    "slug": "rgic",
    "titulo": "Reglamento para el Gobierno Interior del Congreso General de los Estados Unidos Mexicanos",
    "abreviatura": "RGIC",
-   "versiones": 1,
-   "primera": "2010-12-24",
+   "versiones": 2,
+   "primera": "1981-11-27",
    "ultima": "2010-12-24",
    "pendientes": [],
    "articulos": 214,
-   "bytes": 89738
+   "bytes": 89811
   }
  ]
 }

@@ -223,7 +223,7 @@ flowchart LR
 - **Index.** `indice.py` walks the commits of each `leyes/<slug>.md` in leyes-mx (each one dated
   on the DOF publication of the reform it reflects), splits every version into articles using the
   same heading conventions as [mcp-leyes](https://github.com/BEG-lag/mcp-leyes), and stores for
-  each article the spans of versions in which it had each text. 318 laws, 661 versions, about 53 MB
+  each article the spans of versions in which it had each text. 318 laws, 1,784 versions, about 77 MB
   of JSON, one file per law.
 - **Extractor.** Searches a *folded* copy of the text (lowercase, no accents, same length) so
   that positions map back to the original; abbreviations are matched on the original because

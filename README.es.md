@@ -225,7 +225,7 @@ flowchart LR
   fechado en la publicación en el DOF de la reforma que refleja), divide cada versión en
   artículos con las mismas convenciones de encabezados que
   [mcp-leyes](https://github.com/BEG-lag/mcp-leyes) y guarda, por artículo, los tramos de
-  versiones en que tuvo cada texto. 318 leyes, 661 versiones, unos 53 MB de JSON, un archivo por
+  versiones en que tuvo cada texto. 318 leyes, 1,784 versiones, unos 77 MB de JSON, un archivo por
   ley.
 - **Extractor.** Busca sobre una copia *doblada* del texto (minúsculas, sin acentos, misma
   longitud) para que las posiciones correspondan al original; las abreviaturas se comparan
