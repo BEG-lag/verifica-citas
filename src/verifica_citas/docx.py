@@ -339,7 +339,8 @@ def notas_de_resultados(
                     else "Texto vigente"
                 )
                 parrafos.append(
-                    f"{cual} (versión DOF {dof(r.version_vigente)}): {_recortar(r.texto_vigente)}"
+                    f"{cual} (versión {'del' if r.estatal else 'DOF'} {dof(r.version_vigente)}): "
+                    f"{_recortar(r.texto_vigente)}"
                 )
         parrafos.append(
             "verifica-citas con leyes-mx. No constituye opinión legal; sólo el DOF es fuente auténtica."

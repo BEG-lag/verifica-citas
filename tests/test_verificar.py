@@ -440,7 +440,7 @@ def test_los_textos_estatales():
     datos = Datos(raiz / "docs" / "data")
     for caso in json.loads((raiz / "tests/fixtures/estatales.json").read_text("utf-8")):
         citas = extraer(caso["texto"])
-        res = [verificar(c, datos, "2026-12-19") for c in citas]
+        res = [verificar(c, datos, caso["fecha"] or "2026-12-19") for c in citas]
         obtenido = [[c.ley.slug, c.articulo, r.estado] for c, r in zip(citas, res, strict=True)]
         assert obtenido == caso["esperado"], caso["texto"]
         for c, r in zip(citas, res, strict=True):
@@ -449,8 +449,23 @@ def test_los_textos_estatales():
                 assert "DOF" not in r.motivo
                 assert any("con corte al" in a for a in r.avisos)
     # La auditoría de vigencia llega a cada cita.
-    [civil] = extraer("artículo 1 del Código Civil del Estado de Oaxaca")
-    r = verificar(civil, datos)
+    [hacienda] = extraer("artículo 1 de la Ley de Hacienda del Estado de Tabasco")
+    r = verificar(hacienda, datos)
     assert r.comentar and any("no incluye" in a for a in r.avisos)
     [procesal] = extraer("artículo 1 del Código de Procedimientos Civiles del Estado de Chiapas")
     assert any("01-04-2027" in a for a in verificar(procesal, datos).avisos)
+
+
+def test_reforma_estatal_que_aun_no_rige():
+    """El texto nuevo ya está, pero hasta el 31-12-2026 se usa el anterior (historial/)."""
+    from verifica_citas.extraer import extraer
+    from verifica_citas.verificar import Datos, verificar
+
+    datos = Datos(Path(__file__).resolve().parents[1] / "docs" / "data")
+    [cita] = extraer("artículo 36 del Código Fiscal del Estado de Tabasco")
+    antes = verificar(cita, datos, "2026-12-20")
+    assert antes.version_fecha == "2025-12-24" and antes.estatal
+    assert any("01-01-2027" in a for a in antes.avisos)
+    assert not any("DOF" in t for t in [antes.motivo, *antes.avisos])
+    despues = verificar(cita, datos, "2027-01-02")
+    assert despues.version_fecha == "2026-12-12"

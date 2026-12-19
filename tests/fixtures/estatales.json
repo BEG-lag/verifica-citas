@@ -173,5 +173,65 @@
     "vigente"
    ]
   ]
+ },
+ {
+  "id": "est-14",
+  "texto": "artículo 220 Ter del Código Penal del Estado de Guerrero",
+  "fecha": null,
+  "esperado": [
+   [
+    "guerrero_codigo_penal",
+    "220-ter",
+    "vigente"
+   ]
+  ]
+ },
+ {
+  "id": "est-15",
+  "texto": "artículo 66 Bis del Código Civil del Estado de Oaxaca",
+  "fecha": null,
+  "esperado": [
+   [
+    "oaxaca_codigo_civil",
+    "66-bis",
+    "derogado"
+   ]
+  ]
+ },
+ {
+  "id": "est-16",
+  "texto": "artículo 36, fracción LXV de la Ley Municipal para el Estado de Aguascalientes",
+  "fecha": null,
+  "esperado": [
+   [
+    "aguascalientes_ley_municipal",
+    "36",
+    "vigente"
+   ]
+  ]
+ },
+ {
+  "id": "est-17",
+  "texto": "artículo 37 Bis del Código Fiscal del Estado de Quintana Roo",
+  "fecha": "2026-12-20",
+  "esperado": [
+   [
+    "quintana_roo_codigo_fiscal",
+    "37-bis",
+    "no_existe"
+   ]
+  ]
+ },
+ {
+  "id": "est-18",
+  "texto": "artículo 37 Bis del Código Fiscal del Estado de Quintana Roo",
+  "fecha": "2027-01-02",
+  "esperado": [
+   [
+    "quintana_roo_codigo_fiscal",
+    "37-bis",
+    "vigente"
+   ]
+  ]
  }
 ]

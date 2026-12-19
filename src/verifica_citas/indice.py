@@ -217,11 +217,27 @@ def indexar_ley(repo: Path, slug: str) -> dict:
 
 
 def indexar_estatal(ruta: Path) -> dict:
-    """Un ordenamiento estatal: un solo texto, sin historial, con su fuente y su estado."""
-    contenido = ruta.read_text("utf-8")
-    front, _ = articulos_de_ley(contenido)
-    version = _Version(commit="", dof=str(front.get("last_reform") or front["published"]), blob="")
-    datos = _indexar(ruta.stem, [version], [contenido], [])
+    """Un ordenamiento estatal, con su fuente y su estado.
+
+    Es un solo texto, salvo que su última reforma aún no rija (``in_force``): entonces
+    ``historial/<estado>/<slug>@<fecha>.md`` guarda el que aplica mientras tanto.
+    """
+    anteriores = sorted(
+        (ruta.parents[2] / "historial" / ruta.parent.name).glob(f"{ruta.stem}@*.md")
+    )
+    contenidos = [p.read_text("utf-8") for p in [*anteriores, ruta]]
+    frentes = [articulos_de_ley(c)[0] for c in contenidos]
+    front = frentes[-1]
+    versiones = [
+        _Version(commit="", dof=str(f.get("last_reform") or f["published"]), blob="")
+        for f in frentes
+    ]
+    datos = _indexar(ruta.stem, versiones, contenidos, [])
+    for version in datos["versiones"]:
+        version.pop("diferidos", None)
+        version.pop("vigor", None)
+    if anteriores and front.get("in_force"):
+        datos["versiones"][-1]["vigor"] = str(front["in_force"])
     datos["tipo"] = "estatal"
     datos["estado"] = str(front["jurisdiction"])
     datos["abreviatura"] = str(front.get("abbreviation") or datos["titulo"])
@@ -258,6 +274,8 @@ def _auditoria(front: dict) -> dict:
             "cuando lo declare el congreso del estado y, a más tardar, el 01-04-2027. Confirma "
             "cuál rige."
         )
+    if front.get("audit_note"):
+        salida.append(str(front["audit_note"]))
     return {"estado": estado, "avisos": salida}
 
 

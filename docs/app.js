@@ -304,11 +304,11 @@ function tarjeta(r, i, fecha) {
   let textos = "";
   const distinto = r.textoFecha && r.textoVigente && r.textoFecha !== r.textoVigente;
   const columnas = [];
-  if (distinto) columnas.push(`<div><h3>Al ${esc(dof(fecha))} · versión DOF ${esc(dof(r.versionFecha))}</h3><pre class="articulo">${lineasConFormato(r.textoFecha, c)}</pre></div>`);
+  if (distinto) columnas.push(`<div><h3>Al ${esc(dof(fecha))} · versión ${r.estatal ? "del" : "DOF"} ${esc(dof(r.versionFecha))}</h3><pre class="articulo">${lineasConFormato(r.textoFecha, c)}</pre></div>`);
   const futuro = r.vigorVigente && r.textoFecha !== r.textoVigente;
   const cual = futuro ? `Texto que entra en vigor el ${dof(r.vigorVigente)}` : "Texto vigente";
-  if (r.textoVigente) columnas.push(`<div><h3>${esc(cual)} · versión DOF ${esc(dof(r.versionVigente))}</h3><pre class="articulo">${lineasConFormato(r.textoVigente, c)}</pre></div>`);
-  else if (r.textoFecha) columnas.push(`<div><h3>Texto al ${esc(dof(fecha))} · versión DOF ${esc(dof(r.versionFecha))}</h3><pre class="articulo">${lineasConFormato(r.textoFecha, c)}</pre></div>`);
+  if (r.textoVigente) columnas.push(`<div><h3>${esc(cual)} · versión ${r.estatal ? "del" : "DOF"} ${esc(dof(r.versionVigente))}</h3><pre class="articulo">${lineasConFormato(r.textoVigente, c)}</pre></div>`);
+  else if (r.textoFecha) columnas.push(`<div><h3>Texto al ${esc(dof(fecha))} · versión ${r.estatal ? "del" : "DOF"} ${esc(dof(r.versionFecha))}</h3><pre class="articulo">${lineasConFormato(r.textoFecha, c)}</pre></div>`);
   if (columnas.length) {
     const abrir = r.estado === "reformado" ? " open" : "";
     const titulo = distinto ? (futuro ? "Texto a la fecha y texto que entrará en vigor" : "Texto a la fecha y texto vigente") : futuro ? "Texto que entrará en vigor" : "Texto vigente del artículo";

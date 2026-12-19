@@ -5488,11 +5488,11 @@
    "tipo": "estatal",
    "estado": "Aguascalientes",
    "versiones": 1,
-   "primera": "2026-11-02",
-   "ultima": "2026-11-02",
+   "primera": "2026-11-30",
+   "ultima": "2026-11-30",
    "pendientes": [],
-   "articulos": 2987,
-   "bytes": 1000479
+   "articulos": 2988,
+   "bytes": 1006202
   },
   {
    "slug": "aguascalientes_codigo_de_procedimientos_civiles",
@@ -5527,11 +5527,11 @@
    "tipo": "estatal",
    "estado": "Aguascalientes",
    "versiones": 1,
-   "primera": "2026-10-12",
-   "ultima": "2026-10-12",
+   "primera": "2026-12-07",
+   "ultima": "2026-12-07",
    "pendientes": [],
    "articulos": 242,
-   "bytes": 303516
+   "bytes": 307338
   },
   {
    "slug": "aguascalientes_constitucion",
@@ -5592,11 +5592,11 @@
    "tipo": "estatal",
    "estado": "Aguascalientes",
    "versiones": 1,
-   "primera": "2026-07-03",
-   "ultima": "2026-07-03",
+   "primera": "2026-11-30",
+   "ultima": "2026-11-30",
    "pendientes": [],
    "articulos": 193,
-   "bytes": 158700
+   "bytes": 161871
   },
   {
    "slug": "baja_california_codigo_civil",
@@ -6957,11 +6957,11 @@
    "tipo": "estatal",
    "estado": "Estado de México",
    "versiones": 1,
-   "primera": "2026-12-01",
-   "ultima": "2026-12-01",
+   "primera": "2026-12-11",
+   "ultima": "2026-12-11",
    "pendientes": [],
    "articulos": 246,
-   "bytes": 236172
+   "bytes": 239420
   },
   {
    "slug": "guanajuato_codigo_civil",
@@ -7126,11 +7126,11 @@
    "tipo": "estatal",
    "estado": "Guerrero",
    "versiones": 1,
-   "primera": "2026-05-22",
-   "ultima": "2026-05-22",
+   "primera": "2026-10-23",
+   "ultima": "2026-10-23",
    "pendientes": [],
-   "articulos": 417,
-   "bytes": 348457
+   "articulos": 420,
+   "bytes": 356018
   },
   {
    "slug": "guerrero_constitucion",
@@ -7425,11 +7425,11 @@
    "tipo": "estatal",
    "estado": "Jalisco",
    "versiones": 1,
-   "primera": "2021-07-06",
-   "ultima": "2021-07-06",
+   "primera": "2023-09-05",
+   "ultima": "2023-09-05",
    "pendientes": [],
    "articulos": 1167,
-   "bytes": 614511
+   "bytes": 621271
   },
   {
    "slug": "jalisco_codigo_fiscal",
@@ -7464,11 +7464,11 @@
    "tipo": "estatal",
    "estado": "Jalisco",
    "versiones": 1,
-   "primera": "2026-10-29",
-   "ultima": "2026-10-29",
+   "primera": "2026-12-04",
+   "ultima": "2026-12-04",
    "pendientes": [],
    "articulos": 125,
-   "bytes": 293612
+   "bytes": 295556
   },
   {
    "slug": "jalisco_ley_de_hacienda",
@@ -8101,11 +8101,11 @@
    "tipo": "estatal",
    "estado": "Nuevo León",
    "versiones": 1,
-   "primera": "2023-01-25",
-   "ultima": "2023-01-25",
+   "primera": "2026-12-03",
+   "ultima": "2026-12-03",
    "pendientes": [],
    "articulos": 172,
-   "bytes": 193459
+   "bytes": 195278
   },
   {
    "slug": "nl_ley_de_movilidad",
@@ -8153,11 +8153,11 @@
    "tipo": "estatal",
    "estado": "Oaxaca",
    "versiones": 1,
-   "primera": "2026-08-01",
-   "ultima": "2026-08-01",
+   "primera": "2026-09-05",
+   "ultima": "2026-09-05",
    "pendientes": [],
-   "articulos": 2975,
-   "bytes": 647518
+   "articulos": 2977,
+   "bytes": 651635
   },
   {
    "slug": "oaxaca_codigo_de_procedimientos_civiles",
@@ -8179,11 +8179,11 @@
    "tipo": "estatal",
    "estado": "Oaxaca",
    "versiones": 1,
-   "primera": "2026-08-01",
-   "ultima": "2026-08-01",
+   "primera": "2026-09-26",
+   "ultima": "2026-09-26",
    "pendientes": [],
    "articulos": 1077,
-   "bytes": 358527
+   "bytes": 361863
   },
   {
    "slug": "oaxaca_codigo_fiscal",
@@ -8205,11 +8205,11 @@
    "tipo": "estatal",
    "estado": "Oaxaca",
    "versiones": 1,
-   "primera": "2026-07-25",
-   "ultima": "2026-07-25",
+   "primera": "2026-10-10",
+   "ultima": "2026-10-10",
    "pendientes": [],
-   "articulos": 575,
-   "bytes": 414019
+   "articulos": 577,
+   "bytes": 418487
   },
   {
    "slug": "oaxaca_constitucion",
@@ -8309,11 +8309,11 @@
    "tipo": "estatal",
    "estado": "Oaxaca",
    "versiones": 1,
-   "primera": "2026-08-01",
-   "ultima": "2026-08-01",
+   "primera": "2026-10-17",
+   "ultima": "2026-10-17",
    "pendientes": [],
    "articulos": 215,
-   "bytes": 277814
+   "bytes": 281243
   },
   {
    "slug": "puebla_codigo_civil",
@@ -8582,11 +8582,11 @@
    "tipo": "estatal",
    "estado": "Quintana Roo",
    "versiones": 1,
-   "primera": "2026-07-23",
-   "ultima": "2026-07-23",
+   "primera": "2026-12-08",
+   "ultima": "2026-12-08",
    "pendientes": [],
-   "articulos": 3246,
-   "bytes": 1088995
+   "articulos": 3251,
+   "bytes": 1100783
   },
   {
    "slug": "quintana_roo_codigo_de_procedimientos_civiles",
@@ -8607,12 +8607,12 @@
    "abreviatura": "CF Quintana Roo",
    "tipo": "estatal",
    "estado": "Quintana Roo",
-   "versiones": 1,
+   "versiones": 2,
    "primera": "2025-12-16",
-   "ultima": "2025-12-16",
+   "ultima": "2026-12-16",
    "pendientes": [],
-   "articulos": 280,
-   "bytes": 431936
+   "articulos": 281,
+   "bytes": 497765
   },
   {
    "slug": "quintana_roo_codigo_penal",
@@ -8621,11 +8621,11 @@
    "tipo": "estatal",
    "estado": "Quintana Roo",
    "versiones": 1,
-   "primera": "2026-04-10",
-   "ultima": "2026-04-10",
+   "primera": "2026-12-08",
+   "ultima": "2026-12-08",
    "pendientes": [],
-   "articulos": 387,
-   "bytes": 340544
+   "articulos": 388,
+   "bytes": 345263
   },
   {
    "slug": "quintana_roo_constitucion",
@@ -8634,11 +8634,11 @@
    "tipo": "estatal",
    "estado": "Quintana Roo",
    "versiones": 1,
-   "primera": "2026-06-22",
-   "ultima": "2026-06-22",
+   "primera": "2026-12-08",
+   "ultima": "2026-12-08",
    "pendientes": [],
    "articulos": 177,
-   "bytes": 383563
+   "bytes": 389388
   },
   {
    "slug": "quintana_roo_ley_de_condominio",
@@ -8686,11 +8686,11 @@
    "tipo": "estatal",
    "estado": "Quintana Roo",
    "versiones": 1,
-   "primera": "2026-03-05",
-   "ultima": "2026-03-05",
+   "primera": "2026-12-08",
+   "ultima": "2026-12-08",
    "pendientes": [],
    "articulos": 342,
-   "bytes": 420471
+   "bytes": 425939
   },
   {
    "slug": "quintana_roo_ley_de_transparencia",
@@ -8712,11 +8712,11 @@
    "tipo": "estatal",
    "estado": "Quintana Roo",
    "versiones": 1,
-   "primera": "2026-05-29",
-   "ultima": "2026-05-29",
+   "primera": "2026-12-07",
+   "ultima": "2026-12-07",
    "pendientes": [],
    "articulos": 263,
-   "bytes": 218274
+   "bytes": 222637
   },
   {
    "slug": "san_luis_potosi_codigo_civil",
@@ -9205,12 +9205,12 @@
    "abreviatura": "CF Tabasco",
    "tipo": "estatal",
    "estado": "Tabasco",
-   "versiones": 1,
+   "versiones": 2,
    "primera": "2025-12-24",
-   "ultima": "2025-12-24",
+   "ultima": "2026-12-12",
    "pendientes": [],
    "articulos": 232,
-   "bytes": 370242
+   "bytes": 415890
   },
   {
    "slug": "tabasco_codigo_penal",
@@ -9262,7 +9262,7 @@
    "ultima": "2026-04-11",
    "pendientes": [],
    "articulos": 181,
-   "bytes": 288398
+   "bytes": 293941
   },
   {
    "slug": "tabasco_ley_de_hacienda_municipal",
@@ -9427,11 +9427,11 @@
    "tipo": "estatal",
    "estado": "Tamaulipas",
    "versiones": 1,
-   "primera": "2026-03-30",
-   "ultima": "2026-03-30",
+   "primera": "2026-12-07",
+   "ultima": "2026-12-07",
    "pendientes": [],
    "articulos": 115,
-   "bytes": 149701
+   "bytes": 152486
   },
   {
    "slug": "tamaulipas_ley_de_transito",
@@ -9492,11 +9492,11 @@
    "tipo": "estatal",
    "estado": "Tlaxcala",
    "versiones": 1,
-   "primera": "2025-11-28",
-   "ultima": "2025-11-28",
+   "primera": "2026-12-07",
+   "ultima": "2026-12-07",
    "pendientes": [],
    "articulos": 622,
-   "bytes": 640323
+   "bytes": 726464
   },
   {
    "slug": "tlaxcala_codigo_penal",
@@ -9687,11 +9687,11 @@
    "tipo": "estatal",
    "estado": "Veracruz",
    "versiones": 1,
-   "primera": "2025-06-30",
-   "ultima": "2025-06-30",
+   "primera": "2026-11-24",
+   "ultima": "2026-11-24",
    "pendientes": [],
    "articulos": 169,
-   "bytes": 167353
+   "bytes": 175655
   },
   {
    "slug": "veracruz_ley_organica_municipal",
@@ -9700,11 +9700,11 @@
    "tipo": "estatal",
    "estado": "Veracruz",
    "versiones": 1,
-   "primera": "2026-10-29",
-   "ultima": "2026-10-29",
+   "primera": "2026-12-10",
+   "ultima": "2026-12-10",
    "pendientes": [],
    "articulos": 250,
-   "bytes": 265482
+   "bytes": 271697
   },
   {
    "slug": "yucatan_codigo_civil",

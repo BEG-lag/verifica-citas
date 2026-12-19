@@ -88,6 +88,7 @@ class Resultado:
     motivo: str
     avisos: list[str] = field(default_factory=list)
     comentar: bool = False  # en Word, aunque esté vigente
+    estatal: bool = False  # sale en el periódico oficial de su estado, no en el DOF
     fecha: str = ""  # fecha de la verificación (AAAA-MM-DD)
     version_fecha: str | None = None  # DOF de la versión aplicable en la fecha
     version_vigente: str | None = None  # la más reciente del archivo
@@ -250,6 +251,7 @@ def _como_estatal(r: Resultado, fuente: dict, auditoria: dict) -> None:
         r.motivo = "El ordenamiento completo está abrogado, según la Suprema Corte."
     # Un texto atrasado se comenta en Word aunque el artículo exista: pudo cambiar.
     r.comentar = auditoria["estado"] == "atrasado"
+    r.estatal = True
 
 
 def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Resultado:
