@@ -5,8 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
-<title>verifica-citas · linter de citas legales mexicanas</title>
-<meta name="description" content="Pega un escrito, dictamen o contrato y verifica cada cita a la ley federal mexicana contra el historial de leyes-mx, en cualquier fecha. Corre en tu navegador: el texto no sale de tu equipo.">
+<title>verifica-citas · Revisa las citas legales de tu escrito</title>
+<meta name="description" content="Abre tu demanda, dictamen o contrato y te dice qué artículo sigue vigente, cuál cambió y cuál no existe. 318 leyes federales de México. Gratis, abierta y sin subir tu texto.">
+<link rel="canonical" href="https://beg-lag.github.io/verifica-citas/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="verifica-citas">
+<meta property="og:url" content="https://beg-lag.github.io/verifica-citas/">
+<meta property="og:title" content="Revisa las citas legales de tu escrito">
+<meta property="og:description" content="Qué artículo sigue vigente, cuál cambió y cuál no existe. Y qué tan seguido se equivoca la herramienta. Tu texto no sale de tu navegador.">
+<meta property="og:image" content="https://beg-lag.github.io/verifica-citas/assets/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="verifica-citas: revisa las citas legales de tu escrito">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="assets/pivotek-isotipo-naranja.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilo.css">
@@ -15,13 +27,17 @@
 <body>
 <header>
   <div class="wrap">
-    <div class="kicker"><b>verifica-citas</b><a class="pvk" href="https://pivotek.mx" title="PIVOTEK"><img class="pvk-logo" src="assets/pivotek-logotipo-naranja.svg" alt="PIVOTEK" width="90" height="34"><img class="pvk-iso" src="assets/pivotek-isotipo-naranja.svg" alt="PIVOTEK" width="21" height="24"></a><span class="kicker-txt">· linter de citas legales</span></div>
-    <h1>verifica<span>-</span>citas</h1>
-    <p class="tag">¿Sigue vigente el artículo que citas?</p>
-    <p class="lede">Pega un escrito, dictamen o contrato, o abre el .docx y descárgalo de vuelta con un comentario de Word en cada cita con problema. Cada cita del tipo <code>art. 17-A del CFF</code>, <code>artículos 14 y 16 constitucionales</code> o <code>fracción VIII del art. 14 de la LFDA</code> se compara con el historial de <a href="https://github.com/BEG-lag/leyes-mx">leyes-mx</a> en la fecha que indiques: vigente, reformado después, derogado, inexistente o fuera del corpus, con el texto del artículo al lado. También reconoce las tesis del SJF y enlaza su ficha por registro digital.</p>
-    <p class="hallazgo" id="hallazgo" hidden></p>
-    <p class="medido"><a href="exactitud.html">¿Qué tan exacto es? Medido a ciegas, con método publicado →</a></p>
-    <p class="privado"><span class="candado" aria-hidden="true">●</span> El texto no sale de tu navegador. La página sólo descarga los índices públicos de las leyes que citas; su política de seguridad (CSP) bloquea cualquier envío a otro sitio.</p>
+    <div class="kicker"><b>verifica-citas</b><a class="pvk" href="https://pivotek.mx" title="PIVOTEK"><img class="pvk-logo" src="assets/pivotek-logotipo-naranja.svg" alt="PIVOTEK" width="90" height="34"><img class="pvk-iso" src="assets/pivotek-isotipo-naranja.svg" alt="PIVOTEK" width="21" height="24"></a><span class="kicker-txt">· abierta y gratuita</span></div>
+    <h1>Revisa las citas de tu escrito<span>.</span></h1>
+    <p class="tag">Qué artículo sigue vigente, cuál cambió y cuál no existe.</p>
+    <p class="lede">Abre tu demanda, dictamen o contrato. verifica-citas busca cada cita a una ley federal mexicana, la compara con el texto que había en la fecha que elijas y te devuelve el documento con un comentario de Word en cada cita que debes revisar.</p>
+    <!-- portada:inicio -->
+    <ul class="datos">
+      <li><a href="#exactitud"><b>94.7% y 84.2%</b> de las citas detectadas, en dos pruebas a ciegas</a></li>
+      <li><b>318 leyes federales</b>, 242 con sus versiones anteriores</li>
+      <li><b>Tu texto no sale de tu navegador.</b> La página bloquea cualquier envío a otro sitio</li>
+    </ul>
+    <!-- portada:fin -->
   </div>
 </header>
 
@@ -74,27 +90,53 @@
   </section>
 
   <section class="ayuda">
+    <h2>Cómo te lo devuelve</h2>
+    <div class="word">
+      <figure>
+        <img src="assets/word.png" width="1572" height="1035" loading="lazy" alt="Documento de Word con una demanda de ejemplo: los artículos 16 constitucional, 15-A y 1011 de la LFT y otros aparecen resaltados, y cada uno lleva un comentario al margen que dice si se reformó, si está derogado o si no existe.">
+        <figcaption>Escrito de ejemplo, revisado al 01-06-2020 con la versión actual.</figcaption>
+      </figure>
+      <ol class="pasos">
+        <li><b>Abre el archivo o pega el texto.</b> Acepta .docx, .md y .txt.</li>
+        <li><b>Elige la fecha.</b> Un contrato de 2020 se compara con el texto que había en 2020.</li>
+        <li><b>Descarga el Word.</b> Cada comentario queda sobre su cita y dice qué pasó con el artículo. Tu original no cambia.</li>
+      </ol>
+    </div>
+
+    <h2 id="exactitud">Qué tan exacta es</h2>
+    <!-- exacta:inicio -->
+    <p>Ninguna revisión automática encuentra todo, así que aquí está medido. Se tomaron frases al azar que el programa nunca había visto, se anotaron antes de correrlo y se midió una sola vez. Las cifras se publican como salieron.</p>
+    <div class="cifras">
+      <div class="cifra"><span class="etiqueta">En las 36 leyes con las que empezó</span><span class="valor">94.7%</span><span class="etiqueta">de las citas detectadas (180 de 190)</span><span class="detalle">88.9% con la ley y el estado correctos · 97.3% de lo que marca sí es una cita</span></div>
+      <div class="cifra"><span class="etiqueta">En las otras 282 leyes</span><span class="valor">84.2%</span><span class="etiqueta">de las citas detectadas (271 de 322)</span><span class="detalle">79.8% con la ley y el estado correctos · 97.1% de lo que marca sí es una cita</span></div>
+    </div>
+    <p>Úsala como segunda lectura, no como la última: lo que no marca no está comprobado. <a href="exactitud.html">Método, intervalos y lista de fallas →</a></p>
+    <!-- exacta:fin -->
+
+    <h2>Lo que no hace</h2>
+    <ul>
+      <li><b>No revisa todo.</b> Conoce leyes y códigos federales. Las leyes estatales, las NOM y casi todos los reglamentos salen como «ley no cubierta», nunca como válidos.</li>
+      <li><b>No comprueba las tesis.</b> Reconoce su clave y enlaza la ficha del Semanario Judicial, pero no confirma que exista ni lo que dice.</li>
+      <li><b>No lee el sentido.</b> Te dice si el artículo existe y si cambió, no si sirve para tu argumento.</li>
+      <li><b>No tiene todas las versiones.</b> Las anteriores vienen de copias que guardó el Internet Archive. Si entre dos copias hubo reformas, te avisa.</li>
+      <li><b>No calcula plazos de entrada en vigor.</b> Usa la fecha de publicación en el DOF y respeta las fechas fijas («el 1 de enero de 2027»), pero no los plazos en días ni las excepciones de los transitorios.</li>
+      <li><b>No separa párrafos.</b> Los muestra; lo que sí revisa son fracciones, incisos y apartados.</li>
+    </ul>
+
+    <p class="hallazgo" id="hallazgo" hidden></p>
+
     <h2>Qué significa cada estado</h2>
     <dl class="leyenda">
       <div><dt><span class="chip vigente">Existe y vigente</span></dt><dd>El artículo (o la fracción citada) existe en la fecha y su texto no ha cambiado desde entonces.</dd></div>
       <div><dt><span class="chip reformado">Reformado después</span></dt><dd>Existía en la fecha, pero una versión posterior cambió su texto o lo derogó. Revisa si tu cita debe actualizarse.</dd></div>
       <div><dt><span class="chip derogado">Derogado</span></dt><dd>En la fecha dice «Se deroga» o ya no aparece en la ley.</dd></div>
       <div><dt><span class="chip no_existe">No existe</span></dt><dd>La ley no tiene ese artículo, apartado o fracción en la fecha. Suele ser una errata de número o de ley.</dd></div>
-      <div><dt><span class="chip no_cubierta">Ley no cubierta</span></dt><dd>La ley no está en el corpus (318 leyes federales), es local, es un reglamento, o no hay versión archivada para esa fecha.</dd></div>
+      <div><dt><span class="chip no_cubierta">Ley no cubierta</span></dt><dd>No es una de las leyes federales que conoce la herramienta, o no hay una versión guardada de esa fecha.</dd></div>
       <div><dt><span class="chip sin_ley">Ley no identificada</span></dt><dd>La cita no dice de qué ley es («de esta Ley», «del artículo 5»). Elige una ley por omisión.</dd></div>
       <div><dt><span class="chip t-enlazada">Tesis con registro digital</span></dt><dd>La tesis trae su registro digital (5 a 7 dígitos) y se enlaza su ficha en el SJF. Ábrela: aquí no se comprueba que exista ni lo que dice.</dd></div>
       <div><dt><span class="chip t-sin_registro">Tesis sin registro digital</span></dt><dd>Se reconoció la clave (por ejemplo <code>2a./J. 58/2010</code>) pero no su registro. Agrégalo para que el lector la abra directo.</dd></div>
       <div><dt><span class="chip t-registro_invalido">Registro no válido</span></dt><dd>El número que acompaña a «registro» no tiene el formato del SJF. Suele ser una errata.</dd></div>
     </dl>
-    <h2>Límites</h2>
-    <ul>
-      <li>Compara contra <a href="https://github.com/BEG-lag/leyes-mx">leyes-mx</a>: 318 leyes federales. 242 tienen historial, donde el Internet Archive guardó copias; del resto hay sólo el texto vigente. Entre dos versiones archivadas puede haber reformas sin copia propia; la página lo avisa.</li>
-      <li>La fecha es la de publicación en el DOF. Si el decreto fija una fecha posterior de entrada en vigor («el 1 de enero de 2027»), se respeta; los plazos en días y las excepciones de los transitorios no se calculan.</li>
-      <li>Los párrafos se muestran pero no se verifican por separado; las fracciones, incisos y apartados sí.</li>
-      <li>Tesis: reconoce claves de la Suprema Corte, tribunales colegiados y plenos, y el registro digital. Avisa si el texto llama jurisprudencia a una tesis aislada (o al revés), pero todavía no comprueba que la tesis exista: no hay un acervo de tesis abierto que se pueda consultar.</li>
-      <li>Hallazgo del propio linter: <a href="remisiones.html">remisiones rotas en el texto vigente de las leyes federales</a> (por ejemplo, el CFF remite a un artículo de la LISR derogado en 2020).</li>
-      <li>Es un linter: encuentra lo que reconoce. <a href="exactitud.html">Qué tan exacto es</a>: medición a ciegas con el método publicado antes de medir, intervalos de confianza y fallas conocidas.</li>
-    </ul>
     <p class="aviso"><b>Aviso.</b> No oficial. No constituye opinión legal ni asesoría de ningún tipo. Sólo el Diario Oficial de la Federación es fuente auténtica; valida cualquier conclusión contra la publicación oficial y con la autoridad competente.</p>
   </section>
 </main>
@@ -102,6 +144,7 @@
 <footer>
   <div class="wrap">
     <p id="datos-info">Datos de leyes-mx.</p>
+    <p>Las leyes salen de <a href="https://github.com/BEG-lag/leyes-mx">leyes-mx</a>, que copia los textos de la Cámara de Diputados. Para usarlas desde Claude u otro agente: <a href="https://github.com/BEG-lag/mcp-leyes">mcp-leyes</a>.</p>
     <p><a href="https://github.com/BEG-lag/verifica-citas">Código en GitHub</a> (MIT) · también como librería y CLI en Python · hecho por <a href="https://pivotek.mx">PIVOTEK</a> · Benjamín Esponda García</p>
   </div>
 </footer>

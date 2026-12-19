@@ -49,7 +49,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
-          git add docs/data docs/exactitud.html informes README.md README.es.md
+          git add docs/data docs/exactitud.html docs/index.html informes README.md README.es.md
           git commit -m "chore(data): índice reconstruido desde leyes-mx $(git -C /tmp/leyes-mx rev-parse --short HEAD)"
           git push
       # Lo que empuja GITHUB_TOKEN no dispara otros flujos: sin esto, el índice nuevo quedaba

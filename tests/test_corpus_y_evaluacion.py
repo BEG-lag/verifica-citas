@@ -104,6 +104,27 @@ def test_evaluacion_y_readme(datos, tmp_path):
         )
 
 
+def test_la_portada_dice_lo_que_se_midio():
+    inicio = (RAIZ / "docs" / "index.html").read_text("utf-8")
+    catalogo = json.loads((RAIZ / "docs/data/catalogo.json").read_text("utf-8"))["leyes"]
+    r4 = json.loads((RAIZ / "evaluacion/reservado4/medicion.json").read_text("utf-8"))["actual-A"]
+    r5 = json.loads((RAIZ / "evaluacion/reservado5/medicion.json").read_text("utf-8"))["actual"]
+    esperado = [
+        f"{len(catalogo)} leyes federales</b>, {sum(x['versiones'] > 1 for x in catalogo)} con",
+        f"{r4['tasas']['deteccion']}% y {r5['tasas']['deteccion']}%",
+        *(f"{m['tasas'][k]}%" for m in (r4, r5) for k in ("precision", "ley_y_estado_correctos")),
+    ]
+    for valor in esperado:
+        assert valor in inicio, f"{valor}: corre scripts/actualizar_exactitud.py"
+    for nombre, frase in (("README.md", "federal laws"), ("README.es.md", "leyes federales")):
+        readme = (RAIZ / nombre).read_text("utf-8")
+        bloque = re.search(r"<!-- cifras:inicio -->(.*?)<!-- cifras:fin -->", readme, re.S)[1]
+        assert f"**{len(catalogo)} {frase}**" in bloque, (
+            f"{nombre}: corre scripts/actualizar_readme.py"
+        )
+        assert f"**{r4['tasas']['deteccion']}%** | **{r5['tasas']['deteccion']}%**" in bloque
+
+
 def test_docx(tmp_path):
     ruta = tmp_path / "escrito.docx"
     w = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'

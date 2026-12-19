@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/banner.svg" alt="verifica-citas: ¿sigue vigente el artículo que citas? Linter de citas legales mexicanas" width="100%">
+  <img src="assets/banner.svg" alt="verifica-citas: revisa las citas legales de tu escrito" width="100%">
 </p>
 
 <p align="center">
@@ -20,25 +20,31 @@
 
 # verifica-citas
 
-**Un linter de citas legales mexicanas.** Recibe un escrito, un dictamen o un contrato, detecta
-cada cita del tipo `art. 17-A del CFF`, `artículos 14 y 16 constitucionales` o
-`fracción VIII del art. 14 de la LFDA`, resuelve la abreviatura al nombre oficial de la ley y
-compara el artículo contra [leyes-mx](https://github.com/BEG-lag/leyes-mx), el historial en git
-de 318 leyes federales, **en la fecha que indiques** (por omisión, hoy). Por cada cita dice si el
-artículo existe y está vigente, si se reformó después de esa fecha, si está derogado, si no
-existe o si la ley no está en el corpus, y muestra el texto del artículo al lado.
+**Revisa las citas legales de tu escrito y te dice qué tan exacta es.** Abre una demanda, un
+dictamen o un contrato. La herramienta busca cada cita a una ley federal mexicana, la compara con
+el texto que había **en la fecha que elijas** (por omisión, hoy) y te devuelve el `.docx` con un
+comentario de Word en cada cita que debes revisar: la que se reformó, la derogada y la que no
+existe.
 
-**[Pruébalo en tu navegador →](https://beg-lag.github.io/verifica-citas/)** Pega el texto o abre
-un `.docx`, `.md` o `.txt`, y **descarga el `.docx` de vuelta con un comentario de Word en cada
-cita que requiere atención**. No se sube nada: la página corre completa en tu navegador, sólo
-descarga el índice público de las leyes que citas y su política de seguridad (CSP) bloquea
-cualquier envío a otro sitio.
+### [Pruébala en tu navegador →](https://beg-lag.github.io/verifica-citas/)
+
+Gratis, sin cuenta y sin subir nada: tu texto no sale del navegador.
+
+<!-- cifras:inicio -->
+| Medido a ciegas, con frases al azar | Primeras 36 leyes | Otras 282 leyes |
+| --- | ---: | ---: |
+| Citas que encuentra | **94.7%** | **84.2%** |
+| Con la ley y el estado correctos | 88.9% | 79.8% |
+| De lo que marca, cuánto sí es una cita | 97.3% | 97.1% |
+
+Conoce **318 leyes federales**, 242 con sus versiones anteriores. Lo que no marca no está comprobado: úsala como segunda lectura, no como la última. [Método y fallas conocidas](https://beg-lag.github.io/verifica-citas/exactitud.html).
+<!-- cifras:fin -->
 
 <!-- demo:start -->
 <p align="center">
   <img src="assets/demo.gif" alt="Animación del sitio: se abre en el navegador una demanda laboral en .docx y se verifica al 01-06-2020; cada cita recibe un estado, el artículo 123, apartado A, fracción IV, de la Constitución muestra el texto de 2020 junto al vigente desde la reforma de la jornada de cuarenta horas del 03-03-2026, se descarga el .docx con comentarios y Word muestra cada comentario sobre su cita." width="100%">
 </p>
-<p align="center"><sub>Corrida real, sin maquetas: el sitio con un .docx verificado al 01-06-2020 y después el archivo descargado, abierto en Word. <a href="assets/demo.mp4">Versión MP4</a>.</sub></p>
+<p align="center"><sub>Corrida real, sin maquetas, grabada con una versión anterior de la página: el sitio con un .docx verificado al 01-06-2020 y después el archivo descargado, abierto en Word. <a href="assets/demo.mp4">Versión MP4</a>.</sub></p>
 <!-- demo:fin -->
 
 > [!IMPORTANT]
@@ -54,7 +60,7 @@ cualquier envío a otro sitio.
 | **Reformado después de la fecha** | Existía en la fecha, pero una versión posterior lo cambió o lo derogó. Quizá debas actualizar la cita. |
 | **Derogado** | En la fecha dice «Se deroga» o ya no aparece en la ley. |
 | **No existe** | La ley no tiene ese artículo o esa fracción en la fecha. Suele ser una errata de número o de ley. |
-| **Ley no cubierta** | La ley no está en el corpus (una ley fiscal como la LIVA, un código local, un reglamento) o no hay versión archivada para esa fecha. |
+| **Ley no cubierta** | No es una de las leyes federales que conoce (por ejemplo, un código local o una NOM) o no hay versión archivada para esa fecha. |
 | **Ley no identificada** | La cita no dice de qué ley es («de esta Ley»). Indica una ley por omisión. |
 
 Lee las fechas como las escribe un abogado: `artículo 47 de la LFT vigente hasta el 30 de
@@ -137,7 +143,7 @@ imprime el texto del artículo; `--estricto` sale con código 1 si alguna cita e
 reformada o no existe, para usarlo en CI sobre un repositorio de contratos o formatos. Con `-`
 lee la entrada estándar.
 
-El índice se administra con `verifica-citas datos descargar` (las 318 leyes, unos 53 MB),
+El índice se administra con `verifica-citas datos descargar` (las 318 leyes, unos 77 MB),
 `verifica-citas datos construir --leyes-mx ../leyes-mx` (constrúyelo tú desde una copia o la URL
 git de leyes-mx) y `verifica-citas datos estado`.
 

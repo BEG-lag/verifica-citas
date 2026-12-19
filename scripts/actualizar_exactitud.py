@@ -1,4 +1,4 @@
-"""Escribe las cifras de docs/exactitud.html desde la evaluación y la medición a ciegas.
+"""Escribe las cifras de docs/exactitud.html y docs/index.html desde las mediciones.
 
     uv run python scripts/actualizar_exactitud.py
 
@@ -19,6 +19,7 @@ from verifica_citas.verificar import Datos
 
 RAIZ = Path(__file__).resolve().parents[1]
 PAGINA = RAIZ / "docs" / "exactitud.html"
+INICIO = RAIZ / "docs" / "index.html"
 
 CONJUNTOS = {
     "real": ("Reales", "Frases de leyes federales que citan otra ley", "desarrollo"),
@@ -394,6 +395,54 @@ def bloque(reporte: dict, ciega3: dict, ciega4: dict, anotadas4: dict, ciega5: d
     return "\n".join(partes)
 
 
+def portada(catalogo: dict, ciega4: dict, ciega5: dict) -> str:
+    """Los tres datos que van arriba de la herramienta."""
+    leyes = catalogo["leyes"]
+    con_historial = sum(ley["versiones"] > 1 for ley in leyes)
+    a, b = ciega4["actual-A"]["tasas"], ciega5["actual"]["tasas"]
+    return f"""    <ul class="datos">
+      <li><a href="#exactitud"><b>{a["deteccion"]}% y {b["deteccion"]}%</b> de las citas detectadas, en dos pruebas a ciegas</a></li>
+      <li><b>{len(leyes)} leyes federales</b>, {con_historial} con sus versiones anteriores</li>
+      <li><b>Tu texto no sale de tu navegador.</b> La página bloquea cualquier envío a otro sitio</li>
+    </ul>"""
+
+
+def exacta(catalogo: dict, ciega4: dict, ciega5: dict) -> str:
+    """Las dos mediciones de referencia, en palabras de quien va a usar la herramienta."""
+    total = len(catalogo["leyes"])
+    filas = []
+    for titulo, m in (
+        ("En las 36 leyes con las que empezó", ciega4["actual-A"]),
+        (f"En las otras {total - 36} leyes", ciega5["actual"]),
+    ):
+        c, t = m["cuentas"], m["tasas"]
+        filas.append(
+            f'<div class="cifra"><span class="etiqueta">{e(titulo)}</span>'
+            f'<span class="valor">{t["deteccion"]}%</span>'
+            f'<span class="etiqueta">de las citas detectadas ({c["detectadas"]} de {c["esperadas"]})</span>'
+            f'<span class="detalle">{t["ley_y_estado_correctos"]}% con la ley y el estado correctos · '
+            f"{t['precision']}% de lo que marca sí es una cita</span></div>"
+        )
+    cifras = "\n      ".join(filas)
+    return f"""    <p>Ninguna revisión automática encuentra todo, así que aquí está medido. Se tomaron frases al azar que el programa nunca había visto, se anotaron antes de correrlo y se midió una sola vez. Las cifras se publican como salieron.</p>
+    <div class="cifras">
+      {cifras}
+    </div>
+    <p>Úsala como segunda lectura, no como la última: lo que no marca no está comprobado. <a href="exactitud.html">Método, intervalos y lista de fallas →</a></p>"""
+
+
+def entre(texto: str, marca: str, contenido: str) -> str:
+    nuevo, n = re.subn(
+        rf"(<!-- {marca}:inicio -->).*?([ ]*<!-- {marca}:fin -->)",
+        lambda m: f"{m[1]}\n{contenido}\n{m[2]}",
+        texto,
+        flags=re.S,
+    )
+    if n != 1:
+        raise SystemExit(f"docs/index.html: falta la marca {marca}")
+    return nuevo
+
+
 def main() -> None:
     reporte = evaluar(RAIZ / "evaluacion" / "casos.json", Datos(RAIZ / "docs" / "data"))
     ciega3 = json.loads((RAIZ / "evaluacion" / "medicion_ciega_reservado3.json").read_text("utf-8"))
@@ -410,6 +459,12 @@ def main() -> None:
     )
     PAGINA.write_text(nuevo, encoding="utf-8")
     print(f"{PAGINA.name}: actualizado")
+    catalogo = json.loads((RAIZ / "docs" / "data" / "catalogo.json").read_text("utf-8"))
+    inicio = INICIO.read_text("utf-8")
+    inicio = entre(inicio, "portada", portada(catalogo, ciega4, ciega5))
+    inicio = entre(inicio, "exacta", exacta(catalogo, ciega4, ciega5))
+    INICIO.write_text(inicio, encoding="utf-8")
+    print(f"{INICIO.name}: actualizado")
 
 
 if __name__ == "__main__":

@@ -20,26 +20,30 @@
 
 # verifica-citas
 
-**A linter for Mexican legal citations.** Give it a brief, a legal opinion or a contract and it
-finds every citation like `art. 17-A del CFF`, `artículos 14 y 16 constitucionales` or
-`fracción VIII del art. 14 de la LFDA`, resolves the abbreviation to the official name of the
-law, and checks the article against [leyes-mx](https://github.com/BEG-lag/leyes-mx), the git
-history of 318 federal laws, **on the date you choose** (today by default). For each citation it
-says whether the article exists and is in force, was amended after that date, was repealed, does
-not exist, or belongs to a law the corpus does not cover, and it shows the text of the article
-next to it.
+**Checks the legal citations in your document, and tells you how accurate it is.** Open a brief, a
+legal opinion or a contract. It finds every citation to a Mexican federal law, compares it with
+the text the law had **on the date you choose** (today by default), and gives you back the `.docx`
+with a Word comment on each citation you need to review: amended, repealed or nonexistent.
 
-**[Try it in your browser →](https://beg-lag.github.io/verifica-citas/)** Paste text or open a
-`.docx`, `.md` or `.txt`, and **download the `.docx` back with a Word comment on every citation
-that needs attention**. Nothing is uploaded: the page runs entirely in your browser, downloads
-only the public index of the laws you cite, and its Content Security Policy blocks requests to
-any other site.
+### [Try it in your browser →](https://beg-lag.github.io/verifica-citas/)
+
+Free, no account and nothing is uploaded: your text never leaves the browser.
+
+<!-- cifras:inicio -->
+| Measured blind, on random sentences | First 36 laws | Other 282 laws |
+| --- | ---: | ---: |
+| Citations it finds | **94.7%** | **84.2%** |
+| With the right law and status | 88.9% | 79.8% |
+| Of what it flags, how much is a real citation | 97.3% | 97.1% |
+
+It knows **318 federal laws**, 242 of them with earlier versions. What it does not flag has not been verified: use it as a second read, not as the last one. [Method and known failures](https://beg-lag.github.io/verifica-citas/exactitud.html).
+<!-- cifras:fin -->
 
 <!-- demo:start -->
 <p align="center">
   <img src="assets/demo.gif" alt="Animation of the web app: a labor complaint in .docx is opened in the browser and checked as of 01-06-2020; each citation gets a status, article 123, section A, fraction IV of the Constitution shows the 2020 text next to the text in force since the 40-hour work week reform of 03-03-2026, the .docx is downloaded with comments, and Word shows each comment anchored on its citation." width="100%">
 </p>
-<p align="center"><sub>Real run, no mockups: the web app on a .docx checked as of 01-06-2020, then the downloaded file opened in Word. <a href="assets/demo.mp4">MP4 version</a>.</sub></p>
+<p align="center"><sub>Real run, no mockups, recorded on an earlier version of the page: the web app on a .docx checked as of 01-06-2020, then the downloaded file opened in Word. <a href="assets/demo.mp4">MP4 version</a>.</sub></p>
 <!-- demo:fin -->
 
 > [!IMPORTANT]
@@ -54,7 +58,7 @@ any other site.
 | **Reformado después de la fecha** | It existed on the date, but a later version changed or repealed it. Your citation may need updating. |
 | **Derogado** | On the date it reads «Se deroga», or it no longer appears in the law. |
 | **No existe** | The law has no such article or fraction on that date. Usually a typo in the number or the law. |
-| **Ley no cubierta** | The law is not in the corpus (a tax law like the LIVA, a state code, a regulation), or there is no archived version for that date. |
+| **Ley no cubierta** | Not one of the federal laws it knows (a state code or a NOM, for example), or there is no archived version for that date. |
 | **Ley no identificada** | The citation does not say which law («de esta Ley»). Set a default law. |
 
 It reads date qualifiers the way a lawyer writes them: `artículo 47 de la LFT vigente hasta el 30
@@ -136,7 +140,7 @@ Other options: `--ley LFT` resolves «esta Ley» and citations without a law; `-
 article text; `--estricto` exits with code 1 if any citation is repealed, amended or missing, so
 you can use it in CI for a repository of contracts or templates. Use `-` to read standard input.
 
-Manage the index with `verifica-citas datos descargar` (all 318 laws, about 53 MB),
+Manage the index with `verifica-citas datos descargar` (all 318 laws, about 77 MB),
 `verifica-citas datos construir --leyes-mx ../leyes-mx` (build it yourself from a clone or the
 git URL of leyes-mx) and `verifica-citas datos estado`.
 

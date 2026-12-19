@@ -30,7 +30,7 @@ header { padding: 44px 0 24px; border-bottom: 1px solid var(--line); }
 .pvk img { display: block; transform: translateY(2px); }
 .pvk-iso { display: none !important; }
 @media (max-width: 360px) { .pvk-logo { display: none !important; } .pvk-iso { display: block !important; } .kicker-txt { display: none; } }
-h1 { font: 700 clamp(36px, 9vw, 76px)/1 var(--mono); letter-spacing: -.04em; margin: 18px 0 8px; }
+h1 { font: 700 clamp(34px, 6.4vw, 64px)/1.04 var(--mono); letter-spacing: -.045em; margin: 22px 0 12px; max-width: 18ch; text-wrap: balance; }
 h1 span { color: var(--lime); }
 .tag { font: italic 400 clamp(20px, 3.2vw, 30px)/1.25 var(--serif); margin: 0 0 16px; }
 .lede { max-width: 760px; color: var(--muted); margin: 0 0 14px; }
@@ -162,3 +162,31 @@ footer p { margin: 4px 0; }
 .pasos b, .ayuda li b { color: var(--paper); }
 .medido { margin: 0 0 12px; font-size: 14px; }
 .medido a { color: var(--lime); }
+
+/* Portada */
+.lede { font-size: 16px; }
+.datos { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; max-width: 980px; }
+.datos li { border-top: 2px solid var(--lime); padding-top: 10px; color: var(--muted); font-size: 14px; }
+.datos b { color: var(--paper); font-weight: 650; }
+.datos a { text-decoration: none; }
+.datos a:hover b { color: var(--lime); }
+@media (max-width: 760px) { .datos { grid-template-columns: 1fr; gap: 12px; } .datos li { border-top: 0; border-left: 2px solid var(--lime); padding: 0 0 0 12px; } }
+.ayuda > p { max-width: 760px; }
+.ayuda li b { color: var(--paper); }
+.ayuda > ul { max-width: 820px; }
+.ayuda h2 { margin-top: 38px; }
+.word { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.word figure { margin: 0; }
+.word img { display: block; width: 100%; height: auto; border-radius: 10px; background: #fff; }
+.word figcaption { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+.word .pasos { margin: 0; }
+.word .pasos li { margin: 0 0 14px; }
+@media (max-width: 820px) { .word { grid-template-columns: minmax(0, 1fr); } }
+.hallazgo { margin: 26px 0 0; }
+.cifras:has(> .cifra:nth-child(2):last-child) { max-width: 760px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+@media (min-width: 761px) {
+  textarea { min-height: 170px; }
+  .opciones { flex-wrap: nowrap; }
+  .opciones select { width: 340px; }
+}
+@media (max-width: 480px) { .kicker-txt { display: none; } }
