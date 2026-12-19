@@ -320,7 +320,7 @@ export function notasDeResultados(resultados, abreviaturas, largoCuerpo, { todas
       for (const a of r.avisos) parrafos.push(`Aviso: ${a}`);
       if (r.textoVigente && (r.estado === "reformado" || r.estado === "derogado")) {
         const cual = r.vigorVigente && r.textoFecha !== r.textoVigente ? `Texto que entra en vigor el ${dof(r.vigorVigente)}` : "Texto vigente";
-        parrafos.push(`${cual} (versión DOF ${dof(r.versionVigente)}): ${recortarTexto(r.textoVigente)}`);
+        parrafos.push(`${cual} (versión ${r.estatal ? "del" : "DOF"} ${dof(r.versionVigente)}): ${recortarTexto(r.textoVigente)}`);
       }
     }
     parrafos.push("verifica-citas con leyes-mx. No constituye opinión legal; sólo el DOF es fuente auténtica.");

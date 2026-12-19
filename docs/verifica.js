@@ -894,6 +894,7 @@ function comoEstatal(r, fuente, auditoria) {
     r.motivo = "El ordenamiento completo está abrogado, según la Suprema Corte.";
   }
   r.comentar = auditoria.estado === "atrasado"; // en Word, aunque esté vigente
+  r.estatal = true; // sale en el periódico oficial de su estado, no en el DOF
 }
 
 function verificarSinLimpiar(cita, datos, fecha) {
