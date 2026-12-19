@@ -44,7 +44,8 @@ def pct(a: int, b: int) -> str:
 
 def cifras(catalogo: dict, ciega4: dict, ciega5: dict, idioma: str) -> str:
     """La tabla de arriba del README: qué tan exacta es, sin buscarlo."""
-    leyes = catalogo["leyes"]
+    leyes = [x for x in catalogo["leyes"] if x["tipo"] == "ley"]
+    reglamentos = len(catalogo["leyes"]) - len(leyes)
     con, total = sum(ley["versiones"] > 1 for ley in leyes), len(leyes)
     a, b = ciega4["actual-A"]["tasas"], ciega5["actual"]["tasas"]
     if idioma == "en":
@@ -56,7 +57,7 @@ def cifras(catalogo: dict, ciega4: dict, ciega5: dict, idioma: str) -> str:
                 f"| With the right law and status | {a['ley_y_estado_correctos']}% | {b['ley_y_estado_correctos']}% |",
                 f"| Of what it flags, how much is a real citation | {a['precision']}% | {b['precision']}% |",
                 "",
-                f"It knows **{total} federal laws**, {con} of them with earlier versions. What it does not "
+                f"It knows **{total} federal laws**, {con} of them with earlier versions, and {reglamentos} regulations, added later and not yet measured. What it does not "
                 "flag has not been verified: use it as a second read, not as the last one. "
                 "[Method and known failures](https://beg-lag.github.io/verifica-citas/exactitud.html).",
             ]
@@ -69,7 +70,7 @@ def cifras(catalogo: dict, ciega4: dict, ciega5: dict, idioma: str) -> str:
             f"| Con la ley y el estado correctos | {a['ley_y_estado_correctos']}% | {b['ley_y_estado_correctos']}% |",
             f"| De lo que marca, cuánto sí es una cita | {a['precision']}% | {b['precision']}% |",
             "",
-            f"Conoce **{total} leyes federales**, {con} con sus versiones anteriores. Lo que no marca no "
+            f"Conoce **{total} leyes federales**, {con} con versiones anteriores, y {reglamentos} reglamentos, que se agregaron después y todavía no se miden. Lo que no marca no "
             "está comprobado: úsala como segunda lectura, no como la última. "
             "[Método y fallas conocidas](https://beg-lag.github.io/verifica-citas/exactitud.html).",
         ]

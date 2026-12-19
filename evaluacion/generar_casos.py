@@ -517,7 +517,7 @@ CASOS = [
         "escrito",
         "La facultad de comprobación se ejerció conforme al artículo 109 del Reglamento del Código Fiscal de la Federación.",
         [(None, "109", None, F)],
-        nota="Los reglamentos no están en el corpus.",
+        nota="Los reglamentos no estaban en el corpus con que se anotaron estos casos.",
     ),
     caso(
         "esc-32",

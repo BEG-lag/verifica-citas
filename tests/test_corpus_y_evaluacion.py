@@ -106,7 +106,8 @@ def test_evaluacion_y_readme(datos, tmp_path):
 
 def test_la_portada_dice_lo_que_se_midio():
     inicio = (RAIZ / "docs" / "index.html").read_text("utf-8")
-    catalogo = json.loads((RAIZ / "docs/data/catalogo.json").read_text("utf-8"))["leyes"]
+    todo = json.loads((RAIZ / "docs/data/catalogo.json").read_text("utf-8"))["leyes"]
+    catalogo = [x for x in todo if x["tipo"] == "ley"]
     r4 = json.loads((RAIZ / "evaluacion/reservado4/medicion.json").read_text("utf-8"))["actual-A"]
     r5 = json.loads((RAIZ / "evaluacion/reservado5/medicion.json").read_text("utf-8"))["actual"]
     esperado = [

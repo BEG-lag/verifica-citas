@@ -404,3 +404,29 @@ def test_version_anterior_a_1970_conserva_su_fecha():
     primeras = {ley["slug"]: ley["primera"] for ley in catalogo["leyes"]}
     assert "1970-01-01" not in primeras.values()
     assert primeras["lcnp"] == "1939-11-10"  # Ley para Conservar la Neutralidad del País
+
+
+def test_los_reglamentos_no_se_confunden_con_su_ley():
+    from verifica_citas.extraer import extraer
+    from verifica_citas.verificar import Datos, verificar
+
+    datos = Datos(Path(__file__).resolve().parents[1] / "docs" / "data")
+
+    def revisar(texto):
+        return [
+            (c.ley.slug, c.articulo, verificar(c, datos, "2026-12-18").estado)
+            for c in extraer(texto)
+        ]
+
+    assert revisar(
+        "artículo 96 de la LISR y 45 del Reglamento de la Ley del Impuesto sobre la Renta"
+    ) == [("lisr", "96", "vigente"), ("reg_lisr", "45", "vigente")]
+    assert revisar("el artículo 196 del RACERF") == [("reg_lss_macerf", "196", "vigente")]
+    assert revisar("artículo 900 del Reglamento de la Ley Aduanera")[0][2] == "no_existe"
+    # Abrogado, interior o que no existe: nunca se toma por la ley.
+    for nombre in (
+        "Reglamento de la Ley de Hidrocarburos",
+        "Reglamento Interior de la Secretaría de Economía",
+        "Reglamento de la Ley Federal del Trabajo",
+    ):
+        assert revisar(f"artículo 7 del {nombre}") == [(None, "7", "no_cubierta")], nombre

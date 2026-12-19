@@ -2546,6 +2546,1101 @@
       "abreviaturas": [
         "RGIC"
       ]
+    },
+    "reg_ladua": {
+      "nombres": [
+        "Reglamento de la Ley Aduanera",
+        "Reglamento de la LADUA"
+      ],
+      "abreviaturas": [
+        "RLADUA"
+      ]
+    },
+    "reg_lagra_mcdets": {
+      "nombres": [
+        "Reglamento de la Ley Agraria en Materia de Certificación de Derechos Ejidales y Titulación de Solares"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lagra_mopr": {
+      "nombres": [
+        "Reglamento de la Ley Agraria en Materia de Ordenamiento de la Propiedad Rural"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lagra_fodmc": {
+      "nombres": [
+        "Reglamento de la Ley Agraria para Fomentar la Organización y Desarrollo de la Mujer Campesina"
+      ],
+      "abreviaturas": []
+    },
+    "reg_laassp": {
+      "nombres": [
+        "Reglamento de la Ley de Adquisiciones, Arrendamientos y Servicios del Sector Público",
+        "Reglamento de la LAASSP"
+      ],
+      "abreviaturas": [
+        "RLAASSP"
+      ]
+    },
+    "reg_laero": {
+      "nombres": [
+        "Reglamento de la Ley de Aeropuertos",
+        "Reglamento de la LAERO"
+      ],
+      "abreviaturas": [
+        "RLAERO"
+      ]
+    },
+    "reg_lan": {
+      "nombres": [
+        "Reglamento de la Ley de Aguas Nacionales",
+        "Reglamento de la LAN"
+      ],
+      "abreviaturas": [
+        "RLAN"
+      ]
+    },
+    "reg_laam": {
+      "nombres": [
+        "Reglamento de la Ley de Ascensos de la Armada de México",
+        "Reglamento de la LAAM"
+      ],
+      "abreviaturas": [
+        "RLAAM"
+      ]
+    },
+    "reg_larefagn": {
+      "nombres": [
+        "Reglamento de la Ley de Ascensos y Recompensas del Ejército, Fuerza Aérea y Guardia Nacional",
+        "Reglamento de la LAREFAM"
+      ],
+      "abreviaturas": [
+        "RLAREFAM"
+      ]
+    },
+    "reg_lapp": {
+      "nombres": [
+        "Reglamento de la Ley de Asociaciones Público Privadas",
+        "Reglamento de la LAPP"
+      ],
+      "abreviaturas": [
+        "RLAPP"
+      ]
+    },
+    "reg_larcp": {
+      "nombres": [
+        "Reglamento de la Ley de Asociaciones Religiosas y Culto Público",
+        "Reglamento de la LARCP"
+      ],
+      "abreviaturas": [
+        "RLARCP"
+      ]
+    },
+    "reg_lac": {
+      "nombres": [
+        "Reglamento de la Ley de Aviación Civil",
+        "Reglamento de la LAC"
+      ],
+      "abreviaturas": [
+        "RLAC"
+      ]
+    },
+    "reg_laat": {
+      "nombres": [
+        "Reglamento de la Ley de Ayuda Alimentaria para los Trabajadores",
+        "Reglamento de la LAAT"
+      ],
+      "abreviaturas": [
+        "RLAAT"
+      ]
+    },
+    "reg_lbio": {
+      "nombres": [
+        "Reglamento de la Ley de Biocombustibles",
+        "Reglamento de la LBio"
+      ],
+      "abreviaturas": [
+        "RLBio"
+      ]
+    },
+    "reg_lbogm": {
+      "nombres": [
+        "Reglamento de la Ley de Bioseguridad de Organismos Genéticamente Modificados",
+        "Reglamento de la LBOGM"
+      ],
+      "abreviaturas": [
+        "RLBOGM"
+      ]
+    },
+    "reg_lcec": {
+      "nombres": [
+        "Reglamento de la Ley de Cámaras Empresariales y sus Confederaciones",
+        "Reglamento de la LCEC"
+      ],
+      "abreviaturas": [
+        "RLCEC"
+      ]
+    },
+    "reg_lce": {
+      "nombres": [
+        "Reglamento de la Ley de Comercio Exterior",
+        "Reglamento de la LCE"
+      ],
+      "abreviaturas": [
+        "RLCE"
+      ]
+    },
+    "reg_ldrs_moirsse": {
+      "nombres": [
+        "Reglamento de la Ley de Desarrollo Rural Sustentable en Materia de Organismos, Instancias de Representación, Sistemas y Servicios Especializados"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lemefagn": {
+      "nombres": [
+        "Reglamento de la Ley de Educación Militar del Ejército, Fuerza Aérea y Guardia Nacional",
+        "Reglamento de la LEMEFAM"
+      ],
+      "abreviaturas": [
+        "RLEMEFAM"
+      ]
+    },
+    "reg_len": {
+      "nombres": [
+        "Reglamento de la Ley de Educación Naval"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lecampo": {
+      "nombres": [
+        "Reglamento de la Ley de Energía para el Campo"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lfea": {
+      "nombres": [
+        "Reglamento de la Ley de Firma Electrónica Avanzada",
+        "Reglamento de la LFEA"
+      ],
+      "abreviaturas": [
+        "RLFEA"
+      ]
+    },
+    "reg_lfll": {
+      "nombres": [
+        "Reglamento de la Ley de Fomento para la Lectura y el Libro",
+        "Reglamento de la LFLL"
+      ],
+      "abreviaturas": [
+        "RLFLL"
+      ]
+    },
+    "reg_lgeo": {
+      "nombres": [
+        "Reglamento de la Ley de Geotermia",
+        "Reglamento de la LGeo"
+      ],
+      "abreviaturas": [
+        "RLGeo"
+      ]
+    },
+    "reg_lieg": {
+      "nombres": [
+        "Reglamento de la Ley de Información Estadística y Geográfica"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lical": {
+      "nombres": [
+        "Reglamento de la Ley de Infraestructura de la Calidad",
+        "Reglamento de la LICAL"
+      ],
+      "abreviaturas": [
+        "RLICAL"
+      ]
+    },
+    "reg_lih": {
+      "nombres": [
+        "Reglamento de la Ley de Ingresos sobre Hidrocarburos",
+        "Reglamento de la LIH"
+      ],
+      "abreviaturas": [
+        "RLIH"
+      ]
+    },
+    "reg_liernie": {
+      "nombres": [
+        "Reglamento de la Ley de Inversión Extranjera y del Registro Nacional de Inversiones Extranjeras"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lepecfe": {
+      "nombres": [
+        "Reglamento de la Ley de la Empresa Pública del Estado, Comisión Federal de Electricidad",
+        "Reglamento de la LEPECFE"
+      ],
+      "abreviaturas": [
+        "RLEPECFE"
+      ]
+    },
+    "reg_lepepm": {
+      "nombres": [
+        "Reglamento de la Ley de la Empresa Pública del Estado, Petróleos Mexicanos",
+        "Reglamento de la LEPEPM"
+      ],
+      "abreviaturas": [
+        "RLEPEPM"
+      ]
+    },
+    "reg_lgn": {
+      "nombres": [
+        "Reglamento de la Ley de la Guardia Nacional"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lpf": {
+      "nombres": [
+        "Reglamento de la Ley de la Policía Federal"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lsar": {
+      "nombres": [
+        "Reglamento de la Ley de los Sistemas de Ahorro para el Retiro",
+        "Reglamento de la LSAR"
+      ],
+      "abreviaturas": [
+        "RLSAR"
+      ]
+    },
+    "reg_lmigra": {
+      "nombres": [
+        "Reglamento de la Ley de Migración",
+        "Reglamento de la LMIGRA"
+      ],
+      "abreviaturas": [
+        "RLMIGRA"
+      ]
+    },
+    "reg_lnac": {
+      "nombres": [
+        "Reglamento de la Ley de Nacionalidad",
+        "Reglamento de la LNAC"
+      ],
+      "abreviaturas": [
+        "RLNAC"
+      ]
+    },
+    "reg_lncm": {
+      "nombres": [
+        "Reglamento de la Ley de Navegación y Comercio Marítimos",
+        "Reglamento de la LNCM"
+      ],
+      "abreviaturas": [
+        "RLNCM"
+      ]
+    },
+    "reg_lopsrm": {
+      "nombres": [
+        "Reglamento de la Ley de Obras Públicas y Servicios Relacionados con las Mismas",
+        "Reglamento de la LOPSRM"
+      ],
+      "abreviaturas": [
+        "RLOPSRM"
+      ]
+    },
+    "reg_logan": {
+      "nombres": [
+        "Reglamento de la Ley de Organizaciones Ganaderas"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lpesca": {
+      "nombres": [
+        "Reglamento de la Ley de Pesca"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lpte": {
+      "nombres": [
+        "Reglamento de la Ley de Planeación y Transición Energética",
+        "Reglamento de la LPTE"
+      ],
+      "abreviaturas": [
+        "RLPTE"
+      ]
+    },
+    "reg_lpo": {
+      "nombres": [
+        "Reglamento de la Ley de Productos Orgánicos"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lpeam": {
+      "nombres": [
+        "Reglamento de la Ley de Protección del Espacio Aéreo Mexicano",
+        "Reglamento de la LPEAM"
+      ],
+      "abreviaturas": [
+        "RLPEAM"
+      ]
+    },
+    "reg_lpue": {
+      "nombres": [
+        "Reglamento de la Ley de Puertos",
+        "Reglamento de la LPUE"
+      ],
+      "abreviaturas": [
+        "RLPUE"
+      ]
+    },
+    "reg_ltf": {
+      "nombres": [
+        "Reglamento de la Ley de Tesorería de la Federación"
+      ],
+      "abreviaturas": []
+    },
+    "reg_liva": {
+      "nombres": [
+        "Reglamento de la Ley del Impuesto al Valor Agregado",
+        "Reglamento de la Ley del IVA",
+        "Reglamento de la LIVA"
+      ],
+      "abreviaturas": [
+        "RLIVA"
+      ]
+    },
+    "reg_lieps": {
+      "nombres": [
+        "Reglamento de la Ley del Impuesto Especial sobre Producción y Servicios",
+        "Reglamento de la Ley del IEPS",
+        "Reglamento de la LIEPS"
+      ],
+      "abreviaturas": [
+        "RLIEPS"
+      ]
+    },
+    "reg_lisr": {
+      "nombres": [
+        "Reglamento de la Ley del Impuesto sobre la Renta",
+        "Reglamento de la Ley del Impuesto Sobre la Renta",
+        "Reglamento de la Ley del ISR",
+        "Reglamento de la Ley de ISR",
+        "Reglamento de la LISR"
+      ],
+      "abreviaturas": [
+        "RLISR"
+      ]
+    },
+    "reg_lissfam": {
+      "nombres": [
+        "Reglamento de la Ley del Instituto de Seguridad Social para las Fuerzas Armadas Mexicanas",
+        "Reglamento de la LISSFAM"
+      ],
+      "abreviaturas": [
+        "RLISSFAM"
+      ]
+    },
+    "reg_linfonavit_mtai": {
+      "nombres": [
+        "Reglamento de la Ley del Instituto del Fondo Nacional de la Vivienda para los Trabajadores en Materia de Transparencia y Acceso a la Información"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lifnct": {
+      "nombres": [
+        "Reglamento de la Ley del Instituto del Fondo Nacional para el Consumo de los Trabajadores",
+        "Reglamento de la LIFNCT"
+      ],
+      "abreviaturas": [
+        "RLIFNCT"
+      ]
+    },
+    "reg_lrpv": {
+      "nombres": [
+        "Reglamento de la Ley del Registro Público Vehicular",
+        "Reglamento de la LRPV"
+      ],
+      "abreviaturas": [
+        "RLRPV"
+      ]
+    },
+    "reg_lse": {
+      "nombres": [
+        "Reglamento de la Ley del Sector Eléctrico",
+        "Reglamento de la LSE"
+      ],
+      "abreviaturas": [
+        "RLSE"
+      ]
+    },
+    "reg_lsh": {
+      "nombres": [
+        "Reglamento de la Ley del Sector Hidrocarburos",
+        "Reglamento de la LSH"
+      ],
+      "abreviaturas": [
+        "RLSH"
+      ]
+    },
+    "reg_lss_maeba": {
+      "nombres": [
+        "Reglamento de la Ley del Seguro Social, en materia de administración y enajenación de bienes adjudicados con motivo de la aplicación del procedimiento administrativo de ejecución"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lss_macerf": {
+      "nombres": [
+        "Reglamento de la Ley del Seguro Social en Materia de Afiliación, Clasificación de Empresas, Recaudación y Fiscalización"
+      ],
+      "abreviaturas": [
+        "RACERF"
+      ]
+    },
+    "reg_lss_rfargfa": {
+      "nombres": [
+        "Reglamento de la Ley del Seguro Social para la constitución, inversión y uso para la operación de las Reservas Financieras y Actuariales y la Reserva General Financiera y Actuarial, así como para la determinación de los costos financieros que deberán reintegrarse a la Reserva de Operación para Contingencias y Financiamiento"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lsem": {
+      "nombres": [
+        "Reglamento de la Ley del Servicio Exterior Mexicano",
+        "Reglamento de la LSEM"
+      ],
+      "abreviaturas": [
+        "RLSEM"
+      ]
+    },
+    "reg_lsm": {
+      "nombres": [
+        "Reglamento de la Ley del Servicio Militar"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lspcapf": {
+      "nombres": [
+        "Reglamento de la Ley del Servicio Profesional de Carrera en la Administración Pública Federal",
+        "Reglamento de la LSPCAPF"
+      ],
+      "abreviaturas": [
+        "RLSPCAPF"
+      ]
+    },
+    "reg_lspee_ma": {
+      "nombres": [
+        "Reglamento de la Ley del Servicio Público de Energía Eléctrica, en Materia de Aportaciones"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lfa": {
+      "nombres": [
+        "Reglamento de la Ley Federal de Archivos"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lfafe": {
+      "nombres": [
+        "Reglamento de la Ley Federal de Armas de Fuego y Explosivos",
+        "Reglamento de la LFAFE"
+      ],
+      "abreviaturas": [
+        "RLFAFE"
+      ]
+    },
+    "reg_lfcine": {
+      "nombres": [
+        "Reglamento de la Ley Federal de Cinematografía"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lfce": {
+      "nombres": [
+        "Reglamento de la Ley Federal de Competencia Económica",
+        "Reglamento de la LFCE"
+      ],
+      "abreviaturas": [
+        "RLFCE"
+      ]
+    },
+    "reg_lfcp": {
+      "nombres": [
+        "Reglamento de la Ley Federal de Correduría Pública",
+        "Reglamento de la LFCP"
+      ],
+      "abreviaturas": [
+        "RLFCP"
+      ]
+    },
+    "reg_lffarosc": {
+      "nombres": [
+        "Reglamento de la Ley Federal de Fomento a las Actividades Realizadas por Organizaciones de la Sociedad Civil",
+        "Reglamento de la LFFAOSC"
+      ],
+      "abreviaturas": [
+        "RLFFAOSC"
+      ]
+    },
+    "reg_lfjs": {
+      "nombres": [
+        "Reglamento de la Ley Federal de Juegos y Sorteos",
+        "Reglamento de la LFJS"
+      ],
+      "abreviaturas": [
+        "RLFJS"
+      ]
+    },
+    "reg_lfep": {
+      "nombres": [
+        "Reglamento de la Ley Federal de las Entidades Paraestatales",
+        "Reglamento de la LFEP"
+      ],
+      "abreviaturas": [
+        "RLFEP"
+      ]
+    },
+    "reg_lfprh": {
+      "nombres": [
+        "Reglamento de la Ley Federal de Presupuesto y Responsabilidad Hacendaria",
+        "Reglamento de la LFPRH"
+      ],
+      "abreviaturas": [
+        "RLFPRH"
+      ]
+    },
+    "reg_lfpccs": {
+      "nombres": [
+        "Reglamento de la Ley Federal de Producción, Certificación y Comercio de Semillas",
+        "Reglamento de la LFPCCS"
+      ],
+      "abreviaturas": [
+        "RLFPCCS"
+      ]
+    },
+    "reg_lfppi": {
+      "nombres": [
+        "Reglamento de la Ley Federal de Protección a la Propiedad Industrial",
+        "Reglamento de la LFPPI"
+      ],
+      "abreviaturas": [
+        "RLFPPI"
+      ]
+    },
+    "reg_lfpc": {
+      "nombres": [
+        "Reglamento de la Ley Federal de Protección al Consumidor",
+        "Reglamento de la LFPC"
+      ],
+      "abreviaturas": [
+        "RLFPC"
+      ]
+    },
+    "reg_lfpdppp": {
+      "nombres": [
+        "Reglamento de la Ley Federal de Protección de Datos Personales en Posesión de los Particulares",
+        "Reglamento de la LFPDPPP"
+      ],
+      "abreviaturas": [
+        "RLFPDPPP"
+      ]
+    },
+    "reg_lfrt_mcpctrt": {
+      "nombres": [
+        "Reglamento de la Ley Federal de Radio y Televisión, en Materia de Concesiones, Permisos y Contenido de las Transmisiones de Radio y Televisión"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lfsa": {
+      "nombres": [
+        "Reglamento de la Ley Federal de Sanidad Animal",
+        "Reglamento de la LFSA"
+      ],
+      "abreviaturas": [
+        "RLFSA"
+      ]
+    },
+    "reg_lfsv": {
+      "nombres": [
+        "Reglamento de la Ley Federal de Sanidad Vegetal",
+        "Reglamento de la LFSV"
+      ],
+      "abreviaturas": [
+        "RLFSV"
+      ]
+    },
+    "reg_lfsp": {
+      "nombres": [
+        "Reglamento de la Ley Federal de Seguridad Privada",
+        "Reglamento de la LFSP"
+      ],
+      "abreviaturas": [
+        "RLFSP"
+      ]
+    },
+    "reg_lftr_mcsre": {
+      "nombres": [
+        "Reglamento de la Ley Federal de Telecomunicaciones y Radiodifusión en Materia de Capacidad Satelital como Reserva del Estado"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lftaipg": {
+      "nombres": [
+        "Reglamento de la Ley Federal de Transparencia y Acceso a la Información Pública Gubernamental"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lfvv": {
+      "nombres": [
+        "Reglamento de la Ley Federal de Variedades Vegetales",
+        "Reglamento de la LFVV"
+      ],
+      "abreviaturas": [
+        "RLFVV"
+      ]
+    },
+    "reg_lfzee": {
+      "nombres": [
+        "Reglamento de la Ley Federal de Zonas Económicas Especiales",
+        "Reglamento de la LFZEE"
+      ],
+      "abreviaturas": [
+        "RLFZEE"
+      ]
+    },
+    "reg_lfda": {
+      "nombres": [
+        "Reglamento de la Ley Federal del Derecho de Autor Nueva reforma"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lfcprecquim": {
+      "nombres": [
+        "Reglamento de la Ley Federal para el Control de Precursores Químicos, Productos Químicos Esenciales y Máquinas para Elaborar Cápsulas, Tabletas y/o Comprimidos",
+        "Reglamento de la LFCPQ"
+      ],
+      "abreviaturas": [
+        "RLFCPQ"
+      ]
+    },
+    "reg_lfaebsp": {
+      "nombres": [
+        "Reglamento de la Ley Federal para la Administración y Enajenación de Bienes del Sector Público",
+        "Reglamento de la LFAEBSP"
+      ],
+      "abreviaturas": [
+        "RLFAEBSP"
+      ]
+    },
+    "reg_lfpiorpi": {
+      "nombres": [
+        "Reglamento de la Ley Federal para la Prevención e Identificación de Operaciones con Recursos de Procedencia Ilícita",
+        "Reglamento de la Ley Antilavado",
+        "Reglamento de la LFPIORPI"
+      ],
+      "abreviaturas": [
+        "RLFPIORPI"
+      ]
+    },
+    "reg_lfmzaah": {
+      "nombres": [
+        "Reglamento de la Ley Federal Sobre Monumentos y Zonas Arqueológicas, Artísticos e Históricos"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lgamvlv": {
+      "nombres": [
+        "Reglamento de la Ley General de Acceso de las Mujeres a una Vida Libre de Violencia",
+        "Reglamento de la LGAMVLV"
+      ],
+      "abreviaturas": [
+        "RLGAMVLV"
+      ]
+    },
+    "reg_lgcc_mrne": {
+      "nombres": [
+        "Reglamento de la Ley General de Cambio Climático en Materia del Registro Nacional de Emisiones"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lgcfd": {
+      "nombres": [
+        "Reglamento de la Ley General de Cultura Física y Deporte",
+        "Reglamento de la LGCFD"
+      ],
+      "abreviaturas": [
+        "RLGCFD"
+      ]
+    },
+    "reg_lgcdc": {
+      "nombres": [
+        "Reglamento de la Ley General de Cultura y Derechos Culturales",
+        "Reglamento de la LGCDC"
+      ],
+      "abreviaturas": [
+        "RLGCDC"
+      ]
+    },
+    "reg_lgdfs": {
+      "nombres": [
+        "Reglamento de la Ley General de Desarrollo Forestal Sustentable",
+        "Reglamento de la LGDFS"
+      ],
+      "abreviaturas": [
+        "RLGDFS"
+      ]
+    },
+    "reg_lgds": {
+      "nombres": [
+        "Reglamento de la Ley General de Desarrollo Social",
+        "Reglamento de la LGDS"
+      ],
+      "abreviaturas": [
+        "RLGDS"
+      ]
+    },
+    "reg_lgife": {
+      "nombres": [
+        "Reglamento de la Ley General de la Infraestructura Física Educativa"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lgdnna": {
+      "nombres": [
+        "Reglamento de la Ley General de los Derechos de Niñas, Niños y Adolescentes",
+        "Reglamento de la LGDNNA"
+      ],
+      "abreviaturas": [
+        "RLGDNNA"
+      ]
+    },
+    "reg_lgp": {
+      "nombres": [
+        "Reglamento de la Ley General de Población",
+        "Reglamento de la LGP"
+      ],
+      "abreviaturas": [
+        "RLGP"
+      ]
+    },
+    "reg_lgpsacdii": {
+      "nombres": [
+        "Reglamento de la Ley General de Prestación de Servicios para la Atención, Cuidado y Desarrollo Integral Infantil",
+        "Reglamento de la LGPSACDII"
+      ],
+      "abreviaturas": [
+        "RLGPSACDII"
+      ]
+    },
+    "reg_lgpc": {
+      "nombres": [
+        "Reglamento de la Ley General de Protección Civil",
+        "Reglamento de la LGPC"
+      ],
+      "abreviaturas": [
+        "RLGPC"
+      ]
+    },
+    "reg_lgs_mcsaeps": {
+      "nombres": [
+        "Reglamento de la Ley General de Salud en Materia de Control Sanitario de Actividades, Establecimientos, Productos y Servicios"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lgs_mcsotcsh": {
+      "nombres": [
+        "Reglamento de la Ley General de Salud en Materia de Control Sanitario de la Disposición de Órganos, Tejidos y Cadáveres de Seres Humanos"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lgs_mcspiumc": {
+      "nombres": [
+        "Reglamento de la Ley General de Salud en Materia de Control Sanitario para la Producción, Investigación y Uso Medicinal de la Cannabis y sus Derivados Farmacológicos"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lgs_mis": {
+      "nombres": [
+        "Reglamento de la Ley General de Salud en Materia de Investigación para la Salud"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lgs_mpsam": {
+      "nombres": [
+        "Reglamento de la Ley General de Salud en Materia de Prestación de Servicios de Atención Médica"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lgs_mp": {
+      "nombres": [
+        "Reglamento de la Ley General de Salud en Materia de Publicidad"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lgs_msi": {
+      "nombres": [
+        "Reglamento de la Ley General de Salud en Materia de Sanidad Internacional"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lgs_mt": {
+      "nombres": [
+        "Reglamento de la Ley General de Salud en Materia de Trasplantes"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lgt": {
+      "nombres": [
+        "Reglamento de la Ley General de Turismo"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lgv": {
+      "nombres": [
+        "Reglamento de la Ley General de Víctimas"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lgvs": {
+      "nombres": [
+        "Reglamento de la Ley General de Vida Silvestre",
+        "Reglamento de la LGVS"
+      ],
+      "abreviaturas": [
+        "RLGVS"
+      ]
+    },
+    "reg_lgeepa_anp": {
+      "nombres": [
+        "Reglamento de la Ley General del Equilibrio Ecológico y la Protección al Ambiente en Materia de Áreas Naturales Protegidas"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lgeepa_maaa": {
+      "nombres": [
+        "Reglamento de la Ley General del Equilibrio Ecológico y la Protección al Ambiente en Materia de Autorregulación y Auditorías Ambientales"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lgeepa_meia": {
+      "nombres": [
+        "Reglamento de la Ley General del Equilibrio Ecológico y la Protección al Ambiente en Materia de Evaluación del Impacto Ambiental"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lgeepa_moe": {
+      "nombres": [
+        "Reglamento de la Ley General del Equilibrio Ecológico y la Protección al Ambiente en Materia de Ordenamiento Ecológico"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lgeepa_mpcca": {
+      "nombres": [
+        "Reglamento de la Ley General del Equilibrio Ecológico y la Protección al Ambiente en Materia de Prevención y Control de la Contaminación de la Atmósfera"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lgeepa_mretc": {
+      "nombres": [
+        "Reglamento de la Ley General del Equilibrio Ecológico y la Protección al Ambiente en Materia de Registro de Emisiones y Transferencia de Contaminantes"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lgct": {
+      "nombres": [
+        "Reglamento de la Ley General para el Control del Tabaco",
+        "Reglamento de la LGCT"
+      ],
+      "abreviaturas": [
+        "RLGCT"
+      ]
+    },
+    "reg_lgappcea": {
+      "nombres": [
+        "Reglamento de la Ley General para la Atención y Protección a Personas con la Condición del Espectro Autista",
+        "Reglamento de la LGAPPCEA"
+      ],
+      "abreviaturas": [
+        "RLGAPPCEA"
+      ]
+    },
+    "reg_lgipd": {
+      "nombres": [
+        "Reglamento de la Ley General para la Inclusión de las Personas con Discapacidad",
+        "Reglamento de la LGIPD"
+      ],
+      "abreviaturas": [
+        "RLGIPD"
+      ]
+    },
+    "reg_lgpsvd": {
+      "nombres": [
+        "Reglamento de la Ley General para la Prevención Social de la Violencia y la Delincuencia",
+        "Reglamento de la LGPSVD"
+      ],
+      "abreviaturas": [
+        "RLGPSVD"
+      ]
+    },
+    "reg_lgpgir": {
+      "nombres": [
+        "Reglamento de la Ley General para la Prevención y Gestión Integral de los Residuos",
+        "Reglamento de la LGPGIR"
+      ],
+      "abreviaturas": [
+        "RLGPGIR"
+      ]
+    },
+    "reg_lgpsedmtp": {
+      "nombres": [
+        "Reglamento de la Ley General para Prevenir, Sancionar y Erradicar los Delitos en Materia de Trata de Personas y para la Protección y Asistencia a las Víctimas de estos Delitos",
+        "Reglamento de la LGPSEDMTP"
+      ],
+      "abreviaturas": [
+        "RLGPSEDMTP"
+      ]
+    },
+    "reg_lmin": {
+      "nombres": [
+        "Reglamento de la Ley Minera",
+        "Reglamento de la LMin"
+      ],
+      "abreviaturas": [
+        "RLMin"
+      ]
+    },
+    "reg_lopgjdf": {
+      "nombres": [
+        "Reglamento de la Ley Orgánica de la Procuraduría General de Justicia del Distrito Federal",
+        "Reglamento de la LOPGJDF"
+      ],
+      "abreviaturas": [
+        "RLOPGJDF"
+      ]
+    },
+    "reg_lopgr": {
+      "nombres": [
+        "Reglamento de la Ley Orgánica de la Procuraduría General de la República"
+      ],
+      "abreviaturas": []
+    },
+    "reg_loinah": {
+      "nombres": [
+        "Reglamento de la Ley Orgánica del Instituto Nacional de Antropología e Historia",
+        "Reglamento de la LOINAH"
+      ],
+      "abreviaturas": [
+        "RLOINAH"
+      ]
+    },
+    "reg_ldcmpme": {
+      "nombres": [
+        "Reglamento de la Ley para el Desarrollo de la Competitividad de la Micro, Pequeña y Mediana Empresa",
+        "Reglamento de la LDCMPME"
+      ],
+      "abreviaturas": [
+        "RLDCMPME"
+      ]
+    },
+    "reg_lfiiedb": {
+      "nombres": [
+        "Reglamento de la Ley para el Fomento de la Inversión en Infraestructura Estratégica para el Desarrollo con Bienestar",
+        "Reglamento de la LFIIEDB"
+      ],
+      "abreviaturas": [
+        "RLFIIEDB"
+      ]
+    },
+    "reg_lupdecr": {
+      "nombres": [
+        "Reglamento de la Ley para el Uso y Protección de la Denominación y del Emblema de la Cruz Roja",
+        "Reglamento de la LUPDECR"
+      ],
+      "abreviaturas": [
+        "RLUPDECR"
+      ]
+    },
+    "reg_lppddhp": {
+      "nombres": [
+        "Reglamento de la Ley para la Protección de Personas Defensoras de Derechos Humanos y Periodistas",
+        "Reglamento de la LPPDDHP"
+      ],
+      "abreviaturas": [
+        "RLPPDDHP"
+      ]
+    },
+    "reg_lfgfaga": {
+      "nombres": [
+        "Reglamento de la Ley que Crea el Fondo de Garantía y Fomento para la Agricultura, Ganadería y Avicultura",
+        "Reglamento de la LFGFAGA"
+      ],
+      "abreviaturas": [
+        "RLFGFAGA"
+      ]
+    },
+    "reg_lrmineras": {
+      "nombres": [
+        "Reglamento de la Ley que Declara Reservas Mineras Nacionales los Yacimientos de Uranio, Torio y las demás Substancias de las cuales se Obtengan Isótopos Hendibles que puedan Producir Energía Nuclear",
+        "Reglamento de la LRMNYUT"
+      ],
+      "abreviaturas": [
+        "RLRMNYUT"
+      ]
+    },
+    "reg_lrart5c": {
+      "nombres": [
+        "Reglamento de la Ley Reglamentaria del Artículo 5o. Constitucional, Relativo al Ejercicio de las Profesiones en el Distrito Federal"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lebhn": {
+      "nombres": [
+        "Reglamento de la Ley sobre el Escudo, la Bandera y el Himno Nacionales",
+        "Reglamento de la LEBHN"
+      ],
+      "abreviaturas": [
+        "RLEBHN"
+      ]
+    },
+    "reg_lrpc": {
+      "nombres": [
+        "Reglamento de la Ley sobre Refugiados y Protección Complementaria"
+      ],
+      "abreviaturas": []
+    },
+    "reg_art121_122_lft": {
+      "nombres": [
+        "Reglamento de los Artículos 121 y 122 de la Ley Federal del Trabajo"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lfpc_art122": {
+      "nombres": [
+        "Reglamento del Artículo 122 de la Ley Federal de Protección al Consumidor"
+      ],
+      "abreviaturas": []
+    },
+    "reg_lfif_art95": {
+      "nombres": [
+        "Reglamento del Artículo 95 de la Ley Federal de Instituciones de Fianzas, para el Cobro de Fianzas Otorgadas a Favor de la Federación, del Distrito Federal, de los Estados y de los Municipios, Distintas de las que Garantizan Obligaciones Fiscales Federales a cargo de Terceros"
+      ],
+      "abreviaturas": []
+    },
+    "reg_ccomer_mpsc": {
+      "nombres": [
+        "Reglamento del Código de Comercio en Materia de Prestadores de Servicios de Certificación"
+      ],
+      "abreviaturas": []
+    },
+    "reg_cff": {
+      "nombres": [
+        "Reglamento del Código Fiscal de la Federación",
+        "Reglamento del Código Fiscal Federal",
+        "Reglamento del CFF"
+      ],
+      "abreviaturas": [
+        "RCFF"
+      ]
     }
   },
   "fuera": [
@@ -2718,6 +3813,83 @@
         "CP"
       ],
       "nota": "Sin más datos, «Código Penal» puede ser el Código Penal Federal o un código local. Escribe «Código Penal Federal» o «CPF» para verificarlo."
+    },
+    {
+      "nombres": [
+        "Reglamento de la Ley de Energía Geotérmica"
+      ],
+      "abreviaturas": [],
+      "nota": "La Cámara de Diputados lo tiene por abrogado (DOF 03-10-2025)."
+    },
+    {
+      "nombres": [
+        "Reglamento de la Ley de Hidrocarburos"
+      ],
+      "abreviaturas": [],
+      "nota": "La Cámara de Diputados lo tiene por abrogado (DOF 03-10-2025)."
+    },
+    {
+      "nombres": [
+        "Reglamento de la Ley de la Comisión Federal de Electricidad"
+      ],
+      "abreviaturas": [],
+      "nota": "La Cámara de Diputados lo tiene por abrogado (DOF 02-12-2025)."
+    },
+    {
+      "nombres": [
+        "Reglamento de la Ley de la Industria Eléctrica"
+      ],
+      "abreviaturas": [],
+      "nota": "La Cámara de Diputados lo tiene por abrogado (DOF 03-10-2025)."
+    },
+    {
+      "nombres": [
+        "Reglamento de la Ley de la Propiedad Industrial"
+      ],
+      "abreviaturas": [],
+      "nota": "La Cámara de Diputados lo tiene por abrogado (DOF 28-04-2026)."
+    },
+    {
+      "nombres": [
+        "Reglamento de las actividades a que se refiere el Título Tercero de la Ley de Hidrocarburos"
+      ],
+      "abreviaturas": [],
+      "nota": "La Cámara de Diputados lo tiene por abrogado (DOF 03-10-2025)."
+    },
+    {
+      "nombres": [
+        "Reglamento de la Ley de Petróleos Mexicanos"
+      ],
+      "abreviaturas": [],
+      "nota": "La Cámara de Diputados lo tiene por abrogado (DOF 03-12-2025)."
+    },
+    {
+      "nombres": [
+        "Reglamento de la Ley de Promoción y Desarrollo de los Bioenergéticos"
+      ],
+      "abreviaturas": [],
+      "nota": "La Cámara de Diputados lo tiene por abrogado (DOF 03-10-2025)."
+    },
+    {
+      "nombres": [
+        "Reglamento de la Ley de Transición Energética"
+      ],
+      "abreviaturas": [],
+      "nota": "La Cámara de Diputados lo tiene por abrogado (DOF 03-10-2025)."
+    },
+    {
+      "nombres": [
+        "Reglamento de la Ley Federal sobre Metrología y Normalización"
+      ],
+      "abreviaturas": [],
+      "nota": "La Cámara de Diputados lo tiene por abrogado (DOF 04-09-2026)."
+    },
+    {
+      "nombres": [
+        "Reglamento de la Ley General de Salud en Materia de Protección Social en Salud"
+      ],
+      "abreviaturas": [],
+      "nota": "La Cámara de Diputados lo tiene por abrogado (DOF 15-01-2026)."
     }
   ]
 }

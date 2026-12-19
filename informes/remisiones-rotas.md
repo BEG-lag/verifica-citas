@@ -1,6 +1,6 @@
 # Remisiones rotas en el texto vigente de las leyes federales
 
-Generado con verifica-citas sobre leyes-mx (commit `08ccd38`, 18-12-2026). **19 remisiones, en 17 artículos de 7 leyes,** de un artículo vigente a un artículo, fracción o inciso que hoy está derogado o no existe. Se regenera con `uv run python scripts/remisiones_rotas.py`; versión navegable en <https://beg-lag.github.io/verifica-citas/remisiones.html>.
+Generado con verifica-citas sobre leyes-mx (commit `f02feb6`, 18-12-2026). **19 remisiones, en 17 artículos de 7 leyes,** de un artículo vigente a un artículo, fracción o inciso que hoy está derogado o no existe. Se regenera con `uv run python scripts/remisiones_rotas.py`; versión navegable en <https://beg-lag.github.io/verifica-citas/remisiones.html>.
 
 > [!IMPORTANT]
 > No constituye opinión legal. El informe sólo dice qué remite a qué y qué dice hoy el texto de destino; el alcance de una remisión a un precepto derogado (si se entiende hecha a la disposición que lo sustituyó, si deja sin materia la norma que remite) es cuestión de interpretación que debe validarse con la autoridad competente. Sólo el DOF es fuente auténtica.
