@@ -523,7 +523,11 @@ function leerGrupoDe(f, o, pos, cat, punto = false) {
   items[items.length - 1].rango = false;
   const d = coincide("DEMAS", f, pos);
   if (d) pos = fin(d);
-  if (coincide("NO_ES_LEY", f, pos)) return null;
+  if (coincide("NO_ES_LEY", f, pos)) {
+    // «del Estatuto Jurídico para los Trabajadores…» sí es una ley, si está en el catálogo.
+    const de = coincide("LEY_DE", f, pos);
+    if (!(de && cat.porNombre(f, fin(de)))) return null;
+  }
   const t = coincide("TRANSITORIO", f, pos);
   const transitorio = Boolean(t);
   if (t) pos = fin(t); // «artículo 14 Transitorio de la Ley ...»: la ley va después

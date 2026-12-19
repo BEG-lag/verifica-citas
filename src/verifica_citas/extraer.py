@@ -658,7 +658,10 @@ def _leer_grupo_de(f: str, o: str, pos: int, cat: Catalogo, punto: bool = False)
     if d := DEMAS.match(f, pos):
         pos = d.end()
     if NO_ES_LEY.match(f, pos):
-        return None
+        # «del Estatuto Jurídico para los Trabajadores…» sí es una ley, si está en el catálogo.
+        m = LEY_DE.match(f, pos)
+        if not (m and cat.por_nombre(f, m.end())):
+            return None
     transitorio = False
     if t := TRANSITORIO.match(f, pos):
         transitorio = True

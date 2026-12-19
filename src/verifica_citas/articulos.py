@@ -101,7 +101,10 @@ _ORDINAL = re.compile(
 )
 # «47-AA»: la Ley de Hacienda de Yucatán sigue con dos letras después de la Z.
 _DOS_LETRAS = re.compile(r"^\s?[-–]\s?([A-ZÑ]{2})(?![A-Za-zÁÉÍÓÚáéíóúÑñ])")
-_RANGO = re.compile(r"^\s*\.?\s*(?:a|al|y)\s+(\d+)\s*(?:[oº°ª](?![A-Za-zñ]))?\.?", re.IGNORECASE)
+_RANGO = re.compile(
+    r"^\s*\.?\s*(?:a|al|y)\s+(?:art[ií]culos?\s+)?(\d+)\s*(?:[oº°ª](?![A-Za-zñ]))?\.?",
+    re.IGNORECASE,
+)
 _SEPARA = re.compile(r"[\s.,;:\-–]+")
 
 ENCABEZADO = re.compile(r"^(#{1,6})\s+(.*?)\s*$")

@@ -241,7 +241,9 @@ def indexar_estatal(ruta: Path) -> dict:
     frentes = [articulos_de_ley(c)[0] for c in contenidos]
     front = frentes[-1]
     versiones = [
-        _Version(commit="", dof=str(f.get("last_reform") or f["published"]), blob="")
+        _Version(
+            commit="", dof=str(f.get("last_reform") or f.get("published") or f["captured"]), blob=""
+        )
         for f in frentes
     ]
     datos = _indexar(ruta.stem, versiones, contenidos, [])
@@ -280,6 +282,7 @@ def _auditoria(front: dict) -> dict:
         "mas_reciente": "Es más reciente que la versión que publicaba el congreso del estado "
         f"el {dia}.",
         "publicado": f"El congreso del estado la tenía en su lista de leyes el {dia}.",
+        "anual": "Es una ley anual: sólo rige el ejercicio fiscal que dice su título.",
         "abrogado": "Puede seguir rigiendo asuntos anteriores, según sus transitorios.",
     }
     salida = [avisos.get(estado, avisos["sin_confirmar"])]
@@ -291,6 +294,11 @@ def _auditoria(front: dict) -> dict:
         )
     if front.get("audit_note"):
         salida.append(str(front["audit_note"]))
+    if not (front.get("last_reform") or front.get("published")):
+        salida.append(
+            f"El documento oficial no dice cuándo se reformó por última vez: la fecha {dia} es la "
+            "de consulta."
+        )
     return {"estado": estado, "avisos": salida}
 
 
