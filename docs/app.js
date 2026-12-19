@@ -82,7 +82,7 @@ async function mostrarHallazgo() {
     const leyes = new Set(rotas.map((r) => r.ley)).size;
     const ejemplo = rotas.some((r) => r.ley === "ccf" && r.articulo === "23") ? " Por ejemplo, el artículo 23 del CCF remite al 435, que ya estaba derogado cuando se escribió la remisión." : "";
     const p = $("hallazgo");
-    p.innerHTML = `<b>Hallazgo:</b> ${articulos} artículos vigentes de ${leyes} leyes federales remiten a algo derogado o que no existe.${esc(ejemplo)} <a href="remisiones.html">Ver el reporte →</a>`;
+    p.innerHTML = `<b>También revisó las propias leyes:</b> ${articulos} artículos vigentes de ${leyes} leyes federales remiten a algo derogado o que no existe.${esc(ejemplo)} <a href="remisiones.html">Ver el reporte →</a>`;
     p.hidden = false;
   } catch {
     // Sin reporte no se muestra nada.

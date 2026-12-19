@@ -42,6 +42,40 @@ def pct(a: int, b: int) -> str:
     return f"{round(100 * a / b, 1)}%" if b else "n/a"
 
 
+def cifras(catalogo: dict, ciega4: dict, ciega5: dict, idioma: str) -> str:
+    """La tabla de arriba del README: qué tan exacta es, sin buscarlo."""
+    leyes = catalogo["leyes"]
+    con, total = sum(ley["versiones"] > 1 for ley in leyes), len(leyes)
+    a, b = ciega4["actual-A"]["tasas"], ciega5["actual"]["tasas"]
+    if idioma == "en":
+        return "\n".join(
+            [
+                f"| Measured blind, on random sentences | First 36 laws | Other {total - 36} laws |",
+                "| --- | ---: | ---: |",
+                f"| Citations it finds | **{a['deteccion']}%** | **{b['deteccion']}%** |",
+                f"| With the right law and status | {a['ley_y_estado_correctos']}% | {b['ley_y_estado_correctos']}% |",
+                f"| Of what it flags, how much is a real citation | {a['precision']}% | {b['precision']}% |",
+                "",
+                f"It knows **{total} federal laws**, {con} of them with earlier versions. What it does not "
+                "flag has not been verified: use it as a second read, not as the last one. "
+                "[Method and known failures](https://beg-lag.github.io/verifica-citas/exactitud.html).",
+            ]
+        )
+    return "\n".join(
+        [
+            f"| Medido a ciegas, con frases al azar | Primeras 36 leyes | Otras {total - 36} leyes |",
+            "| --- | ---: | ---: |",
+            f"| Citas que encuentra | **{a['deteccion']}%** | **{b['deteccion']}%** |",
+            f"| Con la ley y el estado correctos | {a['ley_y_estado_correctos']}% | {b['ley_y_estado_correctos']}% |",
+            f"| De lo que marca, cuánto sí es una cita | {a['precision']}% | {b['precision']}% |",
+            "",
+            f"Conoce **{total} leyes federales**, {con} con sus versiones anteriores. Lo que no marca no "
+            "está comprobado: úsala como segunda lectura, no como la última. "
+            "[Método y fallas conocidas](https://beg-lag.github.io/verifica-citas/exactitud.html).",
+        ]
+    )
+
+
 def bloque(
     reporte: dict, ciega: dict, ciega3: dict, ciega4: dict, ciega5: dict, idioma: str
 ) -> str:
@@ -233,6 +267,7 @@ def main() -> None:
     ciega4 = json.loads((RAIZ / "evaluacion" / "reservado4" / "medicion.json").read_text("utf-8"))
     ciega5 = json.loads((RAIZ / "evaluacion" / "reservado5" / "medicion.json").read_text("utf-8"))
     remisiones = json.loads((RAIZ / "docs" / "data" / "remisiones.json").read_text("utf-8"))
+    catalogo = json.loads((RAIZ / "docs" / "data" / "catalogo.json").read_text("utf-8"))
     for nombre, idioma in (("README.md", "en"), ("README.es.md", "es")):
         ruta = RAIZ / nombre
         texto = ruta.read_text("utf-8")
@@ -247,6 +282,12 @@ def main() -> None:
         nuevo = re.sub(
             r"(<!-- remisiones:inicio -->).*?(<!-- remisiones:fin -->)",
             lambda m, i=idioma: m[1] + "\n" + bloque_remisiones(remisiones, i) + "\n" + m[2],
+            nuevo,
+            flags=re.S,
+        )
+        nuevo = re.sub(
+            r"(<!-- cifras:inicio -->).*?(<!-- cifras:fin -->)",
+            lambda m, i=idioma: m[1] + "\n" + cifras(catalogo, ciega4, ciega5, i) + "\n" + m[2],
             nuevo,
             flags=re.S,
         )
