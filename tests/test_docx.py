@@ -55,7 +55,7 @@ def test_partir_runs_conserva_el_texto():
 def test_comentarios_exactos(datos, tmp_path):
     destino = tmp_path / "anotado.docx"
     info, fuera = _anotar(datos, destino)
-    assert info["anotadas"] == 8 and not info["sin_ancla"]
+    assert info["anotadas"] == 7 and not info["sin_ancla"]
     assert [r.cita.articulo for r in fuera] == ["15-b"]  # en la nota al pie
     z = zipfile.ZipFile(destino)
     for parte in ("word/document.xml", "word/comments.xml", "[Content_Types].xml"):
@@ -67,13 +67,13 @@ def test_comentarios_exactos(datos, tmp_path):
         "".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", m[1]))
         for m in re.finditer(r"commentRangeStart w:id=\"\d+\"/>(.*?)<w:commentRangeEnd", doc, re.S)
     ]
+    # El artículo 27 de la LSS no lleva comentario: hay una versión de esa fecha y estaba vigente.
     assert anclas[1:] == [
         "artículos 14 y 16 constitucionales",
         "artículo 15-A de la Ley Federal del Trabajo",
         "artículo 123, apartado A, fracción IV, de la Constitución",
         "artículo 1011 de la LFT",
         "artículo 50 de la Ley Federal del Trabajo",
-        "artículo 27 de la Ley del Seguro Social",
         "artículo 5 de esta Ley",
     ]
     comentarios = z.read("word/comments.xml").decode()
