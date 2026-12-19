@@ -395,3 +395,12 @@ def test_articulos_numerados_con_palabras():
     # Con un solo artículo numerado, el de palabras es del decreto.
     mixta = "## Artículo 1.\n\nUno.\n\n## ARTÍCULO SEGUNDO.\n\nDel decreto.\n"
     assert [a.clave for a in articulos_de_ley(mixta)[1]] == ["1"]
+
+
+def test_version_anterior_a_1970_conserva_su_fecha():
+    """Git no acepta fechas anteriores a 1970: el índice toma la del asunto del commit."""
+    raiz = Path(__file__).resolve().parents[1]
+    catalogo = json.loads((raiz / "docs/data/catalogo.json").read_text("utf-8"))
+    primeras = {ley["slug"]: ley["primera"] for ley in catalogo["leyes"]}
+    assert "1970-01-01" not in primeras.values()
+    assert primeras["lcnp"] == "1939-11-10"  # Ley para Conservar la Neutralidad del País

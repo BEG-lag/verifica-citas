@@ -245,7 +245,7 @@ flowchart LR
 
 ## Límites
 
-- **La cobertura es la de leyes-mx:** 318 leyes y códigos federales. Sólo 27 tienen historial, donde el
+- **La cobertura es la de leyes-mx:** 318 leyes y códigos federales. 242 tienen historial, donde el
   Internet Archive guardó copias; del resto hay únicamente el texto vigente. No incluye reglamentos,
   NOM ni leyes estatales: esas citas salen como *ley no cubierta*, nunca como válidas. Las tesis se
   reconocen y se enlazan al SJF, pero no se verifica su contenido (ver *Tesis del SJF*).
