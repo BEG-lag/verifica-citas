@@ -233,5 +233,17 @@
     "vigente"
    ]
   ]
+ },
+ {
+  "id": "est-19",
+  "texto": "artículo 8, fracción I de la Constitución Política del Estado de Morelos",
+  "fecha": null,
+  "esperado": [
+   [
+    "morelos_constitucion",
+    "8",
+    "vigente"
+   ]
+  ]
  }
 ]
