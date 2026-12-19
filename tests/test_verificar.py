@@ -430,3 +430,21 @@ def test_los_reglamentos_no_se_confunden_con_su_ley():
         "Reglamento de la Ley Federal del Trabajo",
     ):
         assert revisar(f"artículo 7 del {nombre}") == [(None, "7", "no_cubierta")], nombre
+
+
+def test_los_textos_estatales():
+    from verifica_citas.extraer import extraer
+    from verifica_citas.verificar import Datos, verificar
+
+    raiz = Path(__file__).resolve().parents[1]
+    datos = Datos(raiz / "docs" / "data")
+    for caso in json.loads((raiz / "tests/fixtures/estatales.json").read_text("utf-8")):
+        citas = extraer(caso["texto"])
+        res = [verificar(c, datos, "2026-12-19") for c in citas]
+        obtenido = [[c.ley.slug, c.articulo, r.estado] for c, r in zip(citas, res, strict=True)]
+        assert obtenido == caso["esperado"], caso["texto"]
+        for c, r in zip(citas, res, strict=True):
+            if c.ley.slug and "fuente" in datos.ley(c.ley.slug):
+                # Sale en el periódico oficial del estado, no en el DOF, y se dice de dónde viene.
+                assert "DOF" not in r.motivo
+                assert "Suprema Corte" in r.avisos[-1] and "con corte al" in r.avisos[-1]

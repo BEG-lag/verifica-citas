@@ -164,7 +164,7 @@ export function crearCatalogo(nombresJson) {
   const abreviaturas = new Map();
   const porSlug = new Map();
   for (const [slug, info] of Object.entries(nombresJson.corpus)) {
-    const ley = { nombre: info.nombres[0], slug, antes: info.antes ?? null, vigorDesde: info.vigor_desde ?? null, avisos: info.aviso_abreviatura ?? {}, nota: null };
+    const ley = { nombre: info.nombres[0], slug, antes: info.antes ?? null, vigorDesde: info.vigor_desde ?? null, avisos: info.aviso_abreviatura ?? {}, nota: null, decimales: info.decimales ?? false };
     porSlug.set(slug, ley);
     for (const n of info.nombres) nombres.push([doblar(n), ley]);
     for (const a of info.abreviaturas) abreviaturas.set(a, ley);
@@ -317,7 +317,8 @@ function unidadesPrevias(f, pos, tope, apartado) {
 }
 
 // «58-1» es una etiqueta; «14-16» es un rango escrito con guion (ver extraer.py).
-function casarEtiqueta(f, pos) {
+function casarEtiqueta(f, pos, punto = false) {
+  if (punto) return coincide("ETIQUETA_PUNTO", f, pos);
   const m = coincide("ETIQUETA", f, pos);
   return m && m[3] && parseInt(m[3], 10) >= parseInt(m[1], 10) ? coincide("ETIQUETA_SIN_GUION", f, pos) : m;
 }
@@ -332,12 +333,14 @@ function etiquetaDe(m) {
       if (mm && mm[1] in P.SUFIJOS) sufijo.push(P.SUFIJOS[mm[1]], mm[2]);
     }
   }
-  return { numero: parseInt(m[1], 10), sufijo };
+  const [numero, punto] = m[1].split(".");
+  return { numero: parseInt(numero, 10), sufijo, punto: punto ? parseInt(punto, 10) : null };
 }
 
-const clave = (e) => [String(e.numero), ...e.sufijo].join("-");
+const cabeza = (e) => (e.punto == null ? String(e.numero) : `${e.numero}.${e.punto}`);
+const clave = (e) => [cabeza(e), ...e.sufijo].join("-");
 function textoEtiqueta(e) {
-  let s = String(e.numero);
+  let s = cabeza(e);
   let previo = s;
   const palabras = Object.values(P.SUFIJOS);
   for (const x of e.sufijo) {
@@ -422,11 +425,20 @@ function leerLey(f, o, pos, cat) {
   return null;
 }
 
+// «7.32» sólo es un artículo en las leyes que numeran así (ver extraer.py).
 function leerGrupo(f, o, pos, cat) {
+  if (/\d\.\d/.test(f.slice(pos, pos + 400))) {
+    const g = leerGrupoDe(f, o, pos, cat, true);
+    if (g && g.ley && g.ley[0] === "ley" && g.ley[1].decimales && g.items.some((i) => i.etiqueta.punto != null)) return g;
+  }
+  return leerGrupoDe(f, o, pos, cat);
+}
+
+function leerGrupoDe(f, o, pos, cat, punto = false) {
   const items = [];
   const inicio = pos;
   while (true) {
-    const m = casarEtiqueta(f, pos);
+    const m = casarEtiqueta(f, pos, punto);
     if (!m) break;
     const item = { etiqueta: etiquetaDe(m), inicio: m.index, fin: fin(m), detalles: detallesVacios(), rango: false, extra: [] };
     pos = fin(m);
@@ -435,7 +447,7 @@ function leerGrupo(f, o, pos, cat) {
     const r = coincide("RANGO", f, pos);
     if (r) { item.rango = true; pos = fin(r); continue; }
     const s = coincide("SEPARADOR", f, pos);
-    if (s && coincide("ETIQUETA", f, fin(s))) { pos = fin(s); continue; }
+    if (s && coincide(punto ? "ETIQUETA_PUNTO" : "ETIQUETA", f, fin(s))) { pos = fin(s); continue; }
     break;
   }
   if (!items.length) return null;
@@ -490,7 +502,7 @@ function encaja(sustantivo, cita) {
 }
 
 const MOTIVOS = {
-  local: "Parece una ley o código local; el corpus sólo tiene leyes federales.",
+  local: "Parece una ley o código local, y no es de los que tiene el corpus.",
   reglamento: "No es uno de los reglamentos de leyes federales que tiene el corpus.",
   desconocida: "Ley no reconocida.",
   abreviatura: "Abreviatura no reconocida.",
@@ -715,7 +727,11 @@ export function extraer(texto, cat, { leyPorOmision = null } = {}) {
       if (item.rango && i + 1 < grupo.items.length) {
         const a = item.etiqueta, b = grupo.items[i + 1].etiqueta;
         const L = CONST.letras;
-        if (!a.sufijo.length && !b.sufijo.length && b.numero - a.numero > 0 && b.numero - a.numero <= 150) {
+        if (a.punto != null || b.punto != null) {
+          if (a.numero === b.numero && a.punto != null && b.punto != null && !a.sufijo.length && !b.sufijo.length && b.punto - a.punto > 0 && b.punto - a.punto <= 150) {
+            for (let n = a.punto + 1; n < b.punto; n++) etiquetas.push([{ numero: a.numero, sufijo: [], punto: n }, true]);
+          }
+        } else if (!a.sufijo.length && !b.sufijo.length && b.numero - a.numero > 0 && b.numero - a.numero <= 150) {
           for (let n = a.numero + 1; n < b.numero; n++) etiquetas.push([{ numero: n, sufijo: [] }, true]);
         } else if (a.numero === b.numero && a.sufijo.length === 1 && b.sufijo.length === 1
           && L.includes(a.sufijo[0]) && L.includes(b.sufijo[0]) && L.indexOf(a.sufijo[0]) < L.indexOf(b.sufijo[0])) {
@@ -857,7 +873,21 @@ export function verificar(cita, datos, fecha) {
   const confirmado = (r.estado === "no_existe" && r.motivo.includes("ninguna versión")) ||
     (r.estado === "derogado" && r.versionFecha !== r.versionVigente && r.textoVigente !== null && estaDerogado(r.textoVigente));
   if (confirmado) r.avisos = r.avisos.filter((a) => !a.startsWith("Entre la versión DOF"));
+  const slug = cita.ley.ley && cita.ley.ley.slug;
+  const ley = slug ? datos.ley(slug) : null;
+  if (ley && ley.fuente) comoEstatal(r, ley.fuente);
   return r;
+}
+
+// Un texto estatal sale en el periódico oficial de su estado, no en el DOF (ver verificar.py).
+function comoEstatal(r, fuente) {
+  const sinDof = (t) => t.replaceAll("versión DOF ", "versión del ").replaceAll("(DOF ", "(");
+  r.motivo = sinDof(r.motivo.replace("El archivo de leyes-mx tiene", "El archivo tiene"));
+  r.avisos = r.avisos.map(sinDof);
+  r.avisos.push(
+    `Texto estatal consolidado por la ${fuente.texto}, con corte al ${dof(fuente.consultada)}. `
+    + "Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+  );
 }
 
 function verificarSinLimpiar(cita, datos, fecha) {
@@ -935,7 +965,7 @@ function verificarSinLimpiar(cita, datos, fecha) {
   const tiVig = textoEn(art, ultima);
   if (tiVig !== null) {
     r.textoVigente = ley.textos[tiVig];
-    r.enlace = `${REPO_LEYES}/blob/${ley.versiones[ultima].commit}/leyes/${slug}.md#${ancla(art.e)}`;
+    r.enlace = ley.fuente ? ley.fuente.url : `${REPO_LEYES}/blob/${ley.versiones[ultima].commit}/leyes/${slug}.md#${ancla(art.e)}`;
   }
   const ti = textoEn(art, vi);
   if (ti === null) {

@@ -37,7 +37,7 @@ Gratis, sin cuenta y sin subir nada: tu texto no sale del navegador.
 | Con la ley y el estado correctos | 88.9% | 79.8% |
 | De lo que marca, cuánto sí es una cita | 97.3% | 97.1% |
 
-Conoce **318 leyes federales**, 242 con versiones anteriores, y 138 reglamentos, que se agregaron después y todavía no se miden. Lo que no marca no está comprobado: úsala como segunda lectura, no como la última. [Método y fallas conocidas](https://beg-lag.github.io/verifica-citas/exactitud.html).
+Conoce **318 leyes federales**, 242 con versiones anteriores, 138 reglamentos y 349 códigos y leyes de los 32 estados; estos dos últimos se agregaron después y todavía no se miden. Lo que no marca no está comprobado: úsala como segunda lectura, no como la última. [Método y fallas conocidas](https://beg-lag.github.io/verifica-citas/exactitud.html).
 <!-- cifras:fin -->
 
 <!-- demo:start -->
@@ -143,7 +143,7 @@ imprime el texto del artículo; `--estricto` sale con código 1 si alguna cita e
 reformada o no existe, para usarlo en CI sobre un repositorio de contratos o formatos. Con `-`
 lee la entrada estándar.
 
-El índice se administra con `verifica-citas datos descargar` (318 leyes y 138 reglamentos, unos 92 MB),
+El índice se administra con `verifica-citas datos descargar` (todo, unos 202 MB),
 `verifica-citas datos construir --leyes-mx ../leyes-mx` (constrúyelo tú desde una copia o la URL
 git de leyes-mx) y `verifica-citas datos estado`.
 
@@ -231,8 +231,8 @@ flowchart LR
   fechado en la publicación en el DOF de la reforma que refleja), divide cada versión en
   artículos con las mismas convenciones de encabezados que
   [mcp-leyes](https://github.com/BEG-lag/mcp-leyes) y guarda, por artículo, los tramos de
-  versiones en que tuvo cada texto. 318 leyes y 138 reglamentos, 1,922 versiones, unos 92 MB de JSON, un archivo por
-  ley.
+  versiones en que tuvo cada texto. 318 leyes y 138 reglamentos, 1,922 versiones, unos 202 MB de JSON, un archivo por
+  ordenamiento, más los 349 estatales.
 - **Extractor.** Busca sobre una copia *doblada* del texto (minúsculas, sin acentos, misma
   longitud) para que las posiciones correspondan al original; las abreviaturas se comparan
   sobre el original porque ahí importan las mayúsculas (`LFT`, `CCom`, `LGAg`). Maneja listas y
@@ -252,8 +252,9 @@ flowchart LR
 ## Límites
 
 - **La cobertura es la de leyes-mx:** 318 leyes y códigos federales, y 138 reglamentos de esas leyes. 242 leyes tienen historial, donde el
-  Internet Archive guardó copias; del resto hay únicamente el texto vigente. No incluye reglamentos
-  interiores de las dependencias, NOM ni leyes estatales: esas citas salen como *ley no cubierta*, nunca como válidas. Las tesis se
+  Internet Archive guardó copias; del resto hay únicamente el texto vigente. También tiene 349 códigos y
+  leyes de los 32 estados, con el texto que consolida la
+  Suprema Corte: de 9 a 13 por estado y sólo el más reciente. No incluye las demás leyes estatales, NOM ni reglamentos interiores: esas citas salen como *ley no cubierta*, nunca como válidas. Las tesis se
   reconocen y se enlazan al SJF, pero no se verifica su contenido (ver *Tesis del SJF*).
 - **Las fechas son de publicación en el DOF.** Si un decreto difiere su entrada en vigor a una fecha
   fija («el 1 de enero de 2027»), hasta ese día se verifica contra el texto anterior. Los plazos en

@@ -213,6 +213,30 @@ def indexar_ley(repo: Path, slug: str) -> dict:
     if not versiones:
         raise ErrorIndice(f"leyes/{slug}.md no tiene versiones en {repo}")
     contenidos = _blobs(repo, [v.blob for v in versiones])
+    return _indexar(slug, versiones, contenidos, _reformas(repo, slug))
+
+
+def indexar_estatal(ruta: Path) -> dict:
+    """Un ordenamiento estatal: un solo texto, sin historial, con su fuente y su estado."""
+    contenido = ruta.read_text("utf-8")
+    front, _ = articulos_de_ley(contenido)
+    version = _Version(commit="", dof=str(front.get("last_reform") or front["published"]), blob="")
+    datos = _indexar(ruta.stem, [version], [contenido], [])
+    datos["tipo"] = "estatal"
+    datos["estado"] = str(front["jurisdiction"])
+    datos["abreviatura"] = str(front.get("abbreviation") or datos["titulo"])
+    datos["publicada"] = str(front.get("published") or "")
+    datos["fuente"] = {
+        "texto": str(front["publisher"]),
+        "url": str(front["source"]),
+        "consultada": str(front["captured"]),
+    }
+    return datos
+
+
+def _indexar(
+    slug: str, versiones: list[_Version], contenidos: list[str], reformas: list[str]
+) -> dict:
     textos: list[str] = []
     id_texto: dict[str, int] = {}
     articulos: dict[str, dict] = {}
@@ -234,7 +258,6 @@ def indexar_ley(repo: Path, slug: str) -> dict:
                 tramos[-1][1] = vi
             else:
                 tramos.append([vi, vi, ti])
-    reformas = _reformas(repo, slug)
     return {
         "formato": FORMATO,
         "slug": slug,
@@ -268,7 +291,9 @@ def leyes_del_catalogo(repo: Path) -> list[str]:
     return [ley["slug"] for ley in datos.get("laws", [])]
 
 
-def construir(repo: Path, destino: Path, slugs: list[str] | None = None) -> dict:
+def construir(
+    repo: Path, destino: Path, slugs: list[str] | None = None, estatales: Path | None = None
+) -> dict:
     """Construye ``destino/leyes/<slug>.json`` y ``destino/catalogo.json``."""
     repo = Path(repo)
     destino = Path(destino)
@@ -276,8 +301,13 @@ def construir(repo: Path, destino: Path, slugs: list[str] | None = None) -> dict
     cabeza = _git(repo, "rev-parse", "HEAD").decode().strip()
     fecha_cabeza = _git(repo, "log", "-1", "--format=%cs", "HEAD").decode().strip()
     leyes = []
-    for slug in slugs or leyes_del_catalogo(repo):
-        datos = indexar_ley(repo, slug)
+    locales = sorted(Path(estatales).glob("estados/*/*.md")) if estatales else []
+    for slug in [*(slugs or leyes_del_catalogo(repo)), *locales]:
+        if isinstance(slug, Path):
+            datos = indexar_estatal(slug)
+            slug = datos["slug"]
+        else:
+            datos = indexar_ley(repo, slug)
         ruta = destino / "leyes" / f"{slug}.json"
         ruta.write_text(
             json.dumps(datos, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
@@ -290,6 +320,7 @@ def construir(repo: Path, destino: Path, slugs: list[str] | None = None) -> dict
                 "titulo": datos["titulo"],
                 "abreviatura": datos["abreviatura"],
                 "tipo": datos["tipo"],
+                **({"estado": datos["estado"]} if "estado" in datos else {}),
                 "versiones": len(datos["versiones"]),
                 "primera": datos["versiones"][0]["dof"],
                 "ultima": ultima,

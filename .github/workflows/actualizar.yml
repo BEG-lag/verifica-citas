@@ -26,9 +26,11 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - name: Clonar leyes-mx
-        run: git clone --quiet https://github.com/BEG-lag/leyes-mx.git /tmp/leyes-mx
+        run: |
+          git clone --quiet https://github.com/BEG-lag/leyes-mx.git /tmp/leyes-mx
+          git clone --quiet --depth 1 https://github.com/BEG-lag/leyes-estatales-mx.git /tmp/leyes-estatales-mx
       - name: Reconstruir el índice
-        run: uv run --frozen verifica-citas datos construir --leyes-mx /tmp/leyes-mx --destino docs/data
+        run: uv run --frozen verifica-citas datos construir --leyes-mx /tmp/leyes-mx --estatales /tmp/leyes-estatales-mx --destino docs/data
       - name: ¿Cambió algo además de la fecha de generación?
         id: cambio
         run: |

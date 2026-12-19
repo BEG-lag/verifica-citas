@@ -36,7 +36,7 @@ Free, no account and nothing is uploaded: your text never leaves the browser.
 | With the right law and status | 88.9% | 79.8% |
 | Of what it flags, how much is a real citation | 97.3% | 97.1% |
 
-It knows **318 federal laws**, 242 of them with earlier versions, and 138 regulations, added later and not yet measured. What it does not flag has not been verified: use it as a second read, not as the last one. [Method and known failures](https://beg-lag.github.io/verifica-citas/exactitud.html).
+It knows **318 federal laws**, 242 of them with earlier versions, 138 regulations and 349 codes and laws of the 32 states; the last two were added later and are not yet measured. What it does not flag has not been verified: use it as a second read, not as the last one. [Method and known failures](https://beg-lag.github.io/verifica-citas/exactitud.html).
 <!-- cifras:fin -->
 
 <!-- demo:start -->
@@ -140,7 +140,7 @@ Other options: `--ley LFT` resolves «esta Ley» and citations without a law; `-
 article text; `--estricto` exits with code 1 if any citation is repealed, amended or missing, so
 you can use it in CI for a repository of contracts or templates. Use `-` to read standard input.
 
-Manage the index with `verifica-citas datos descargar` (318 laws and 138 regulations, about 92 MB),
+Manage the index with `verifica-citas datos descargar` (everything, about 202 MB),
 `verifica-citas datos construir --leyes-mx ../leyes-mx` (build it yourself from a clone or the
 git URL of leyes-mx) and `verifica-citas datos estado`.
 
@@ -227,7 +227,7 @@ flowchart LR
 - **Index.** `indice.py` walks the commits of each `leyes/<slug>.md` in leyes-mx (each one dated
   on the DOF publication of the reform it reflects), splits every version into articles using the
   same heading conventions as [mcp-leyes](https://github.com/BEG-lag/mcp-leyes), and stores for
-  each article the spans of versions in which it had each text. 318 laws and 138 regulations, 1,922 versions, about 92 MB
+  each article the spans of versions in which it had each text. 318 laws and 138 regulations, 1,922 versions, about 202 MB
   of JSON, one file per law.
 - **Extractor.** Searches a *folded* copy of the text (lowercase, no accents, same length) so
   that positions map back to the original; abbreviations are matched on the original because
@@ -247,8 +247,9 @@ flowchart LR
 ## Limits
 
 - **Coverage is leyes-mx's:** 318 federal laws and codes, and 138 regulations of those laws. 242 laws have history, where the
-  Internet Archive kept copies; the rest have their current text only. No internal regulations of
-  government agencies, NOMs or state laws: those citations are reported as *ley no cubierta*, never as valid. Tesis are recognized and
+  Internet Archive kept copies; the rest have their current text only. It also has 349 codes and laws
+  of the 32 states, in the text consolidated by the
+  Supreme Court: 9 to 13 per state and only the latest one. No other state laws, NOMs or internal regulations: those citations are reported as *ley no cubierta*, never as valid. Tesis are recognized and
   linked to the SJF, but their content is not checked (see *SJF case law*).
 - **Dates are DOF publication dates.** When a decree defers its entry into force to a fixed date («el
   1 de enero de 2027»), the previous text is used until that day. Periods in days and exceptions in

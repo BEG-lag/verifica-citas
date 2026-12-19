@@ -1,0 +1,141 @@
+[
+ {
+  "id": "est-01",
+  "texto": "artículo 2110 del Código Civil para el Distrito Federal",
+  "fecha": null,
+  "esperado": [
+   [
+    "cdmx_codigo_civil",
+    "2110",
+    "vigente"
+   ]
+  ]
+ },
+ {
+  "id": "est-02",
+  "texto": "artículos 7.32 a 7.34 y 7.65 del Código Civil del Estado de México",
+  "fecha": null,
+  "esperado": [
+   [
+    "edomex_codigo_civil",
+    "7.32",
+    "vigente"
+   ],
+   [
+    "edomex_codigo_civil",
+    "7.33",
+    "vigente"
+   ],
+   [
+    "edomex_codigo_civil",
+    "7.34",
+    "vigente"
+   ],
+   [
+    "edomex_codigo_civil",
+    "7.65",
+    "vigente"
+   ]
+  ]
+ },
+ {
+  "id": "est-03",
+  "texto": "artículo 1803 del Código Civil Federal y 1803 del Código Civil del Estado de Veracruz",
+  "fecha": null,
+  "esperado": [
+   [
+    "ccf",
+    "1803",
+    "vigente"
+   ],
+   [
+    "veracruz_codigo_civil",
+    "1803",
+    "vigente"
+   ]
+  ]
+ },
+ {
+  "id": "est-04",
+  "texto": "artículo 1910 del Código Civil de Jalisco",
+  "fecha": null,
+  "esperado": [
+   [
+    "jalisco_codigo_civil",
+    "1910",
+    "vigente"
+   ]
+  ]
+ },
+ {
+  "id": "est-05",
+  "texto": "artículo 9999 del Código Penal para el Estado de Sonora",
+  "fecha": null,
+  "esperado": [
+   [
+    "sonora_codigo_penal",
+    "9999",
+    "no_existe"
+   ]
+  ]
+ },
+ {
+  "id": "est-06",
+  "texto": "artículo 14 constitucional y 2 de la Constitución Política del Estado de Oaxaca",
+  "fecha": null,
+  "esperado": [
+   [
+    "cpeum",
+    "14",
+    "vigente"
+   ],
+   [
+    "oaxaca_constitucion",
+    "2",
+    "vigente"
+   ]
+  ]
+ },
+ {
+  "id": "est-07",
+  "texto": "artículo 12 de la Ley de Turismo del Estado de Puebla",
+  "fecha": null,
+  "esperado": [
+   [
+    null,
+    "12",
+    "no_cubierta"
+   ]
+  ]
+ },
+ {
+  "id": "est-08",
+  "texto": "artículo 8.1 de la Convención Americana sobre Derechos Humanos y tasa de 1.5 por ciento",
+  "fecha": null,
+  "esperado": []
+ },
+ {
+  "id": "est-09",
+  "texto": "artículo 5 del Código Civil",
+  "fecha": null,
+  "esperado": [
+   [
+    null,
+    "5",
+    "no_cubierta"
+   ]
+  ]
+ },
+ {
+  "id": "est-10",
+  "texto": "artículo 242 del Código Penal para el Estado de Nuevo León, vigente hasta el 31 de diciembre de 2012",
+  "fecha": null,
+  "esperado": [
+   [
+    "nl_codigo_penal",
+    "242",
+    "no_cubierta"
+   ]
+  ]
+ }
+]

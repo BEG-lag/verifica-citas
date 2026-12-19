@@ -204,7 +204,7 @@ def cmd_revisar(args: argparse.Namespace) -> int:
 def cmd_datos(args: argparse.Namespace) -> int:
     destino = Path(args.destino) if args.destino else directorio_por_omision()
     if args.accion == "construir":
-        catalogo = construir_desde(args.leyes_mx, destino)
+        catalogo = construir_desde(args.leyes_mx, destino, args.estatales)
     elif args.accion == "descargar":
         catalogo = descargar_todo(destino, args.url)
     else:
@@ -290,6 +290,7 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument(
         "--leyes-mx", default=URL_LEYES_MX, help="Copia local o URL git de leyes-mx (construir)."
     )
+    d.add_argument("--estatales", help="Copia local de leyes-estatales-mx (construir).")
     d.set_defaults(func=cmd_datos)
 
     e = sub.add_parser("evaluar", help="Mide la detección contra el conjunto de prueba.")
