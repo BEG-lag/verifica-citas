@@ -875,19 +875,25 @@ export function verificar(cita, datos, fecha) {
   if (confirmado) r.avisos = r.avisos.filter((a) => !a.startsWith("Entre la versión DOF"));
   const slug = cita.ley.ley && cita.ley.ley.slug;
   const ley = slug ? datos.ley(slug) : null;
-  if (ley && ley.fuente) comoEstatal(r, ley.fuente);
+  if (ley && ley.fuente) comoEstatal(r, ley.fuente, ley.auditoria);
   return r;
 }
 
 // Un texto estatal sale en el periódico oficial de su estado, no en el DOF (ver verificar.py).
-function comoEstatal(r, fuente) {
+function comoEstatal(r, fuente, auditoria) {
   const sinDof = (t) => t.replaceAll("versión DOF ", "versión del ").replaceAll("(DOF ", "(");
   r.motivo = sinDof(r.motivo.replace("El archivo de leyes-mx tiene", "El archivo tiene"));
   r.avisos = r.avisos.map(sinDof);
   r.avisos.push(
     `Texto estatal consolidado por la ${fuente.texto}, con corte al ${dof(fuente.consultada)}. `
     + "Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    ...auditoria.avisos,
   );
+  if (auditoria.estado === "abrogado" && r.estado === "vigente") {
+    r.estado = "derogado";
+    r.motivo = "El ordenamiento completo está abrogado, según la Suprema Corte.";
+  }
+  r.comentar = auditoria.estado === "atrasado"; // en Word, aunque esté vigente
 }
 
 function verificarSinLimpiar(cita, datos, fecha) {

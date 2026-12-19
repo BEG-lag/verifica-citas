@@ -315,10 +315,10 @@ def notas_de_resultados(
     fuera = []
     for r in resultados:
         if r.cita.inicio >= largo_cuerpo:
-            if r.estado != "vigente" or todas:
+            if r.estado != "vigente" or r.comentar or todas:
                 fuera.append(r)
             continue
-        if r.estado == "vigente" and not todas:
+        if r.estado == "vigente" and not r.comentar and not todas:
             continue
         grupos.setdefault((r.cita.inicio, r.cita.fin), []).append(r)
     notas: list[Nota] = []

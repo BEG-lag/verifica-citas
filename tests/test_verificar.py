@@ -447,4 +447,10 @@ def test_los_textos_estatales():
             if c.ley.slug and "fuente" in datos.ley(c.ley.slug):
                 # Sale en el periódico oficial del estado, no en el DOF, y se dice de dónde viene.
                 assert "DOF" not in r.motivo
-                assert "Suprema Corte" in r.avisos[-1] and "con corte al" in r.avisos[-1]
+                assert any("con corte al" in a for a in r.avisos)
+    # La auditoría de vigencia llega a cada cita.
+    [civil] = extraer("artículo 1 del Código Civil del Estado de Oaxaca")
+    r = verificar(civil, datos)
+    assert r.comentar and any("no incluye" in a for a in r.avisos)
+    [procesal] = extraer("artículo 1 del Código de Procedimientos Civiles del Estado de Chiapas")
+    assert any("01-04-2027" in a for a in verificar(procesal, datos).avisos)
