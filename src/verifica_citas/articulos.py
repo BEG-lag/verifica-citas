@@ -403,8 +403,19 @@ _DEROGADO_PARTE = re.compile(
 _DEROGADO_INICIO = re.compile(r"^\(?\s*(?:se\s+deroga[n]?|derogad[oa]s?)(?![a-zñ])")
 _DECRETO = re.compile(
     r"^[\s.,;:)\-]*(?:\(|\[|(?:por|segun|mediante|conforme|en|con)\s|(?:el\s+)?(?:decreto|dec\.|articulo\s+\w+\s+"
-    r"(?:transitorio|del\s+decreto))|p\.?\s?o\.?|d\.?\s?o\.?|g\.?\s?[og]\.?|b\.?\s?o\.?|poe|pog|doe|dof|periodico)"
+    r"(?:transitorio|del\s+decreto))|p\.?\s?o\.?|d\.?\s?o\.?|g\.?\s?[og]\.?|b\.?\s?o\.?|poe|pog|doe|dof|periodico|https?:)"
 )
+# Notas que el archivo trae sin cursivas: «[N. DE E. …]», «N. DE E. EN RELACIÓN CON…», «(NOTA: …)».
+_EDICION = re.compile(
+    r"\[N\. DE E\.[^\]]*\]|\(NOTA:[^)]*\)|^\W*N\. DE E\..*$|^> ?Nota:.*$",
+    re.IGNORECASE | re.MULTILINE,
+)
+_VINETA = re.compile(r"^[·•\\*\s]+")
+_TITULO = re.compile(
+    r"(?:De|Del|Disposiciones|Inmatriculaci[oó]n|Cap[ií]tulo|T[ií]tulo|Secci[oó]n)\b[^.]{0,90}",
+    re.IGNORECASE,
+)
+_REPUBLICADA = re.compile(r"^\s*\((?:REPUBLICADA|F\. DE E)[^)]*\)", re.IGNORECASE)
 _NOTA_DEROGADO = re.compile(r"\barticulos?\b(?:(?!\bparrafo|\bfracci|\binciso).)*\bderogad[oa]s?\b")
 
 
@@ -419,16 +430,23 @@ def esta_derogado(texto: str) -> bool:
         # Sólo quedan notas: «*Artículo reformado POG 05-07-1997 y derogado 01-06-2016*».
         notas = [doblar(ln) for ln in texto.splitlines() if NOTA.match(ln.strip())]
         return bool(notas) and bool(_NOTA_DEROGADO.search(notas[-1]))
+    original = _VINETA.sub("", normalizar_espacios(quitar_notas(_EDICION.sub(" ", texto))))
+    t = doblar(original)
     m = _DEROGADO_INICIO.match(t)
     if not m or _DEROGADO_PARTE.match(t):
         return False
     resto = t[m.end() :]
     if t.startswith("("):
-        # «(DEROGADO, P.O. 29 DE DICIEMBRE DE 2000) CAPÍTULO IV…»: lo que sigue es el título siguiente.
+        # «(DEROGADO, P.O. 29 DE DICIEMBRE DE 2000) CAPÍTULO IV…»: lo que sigue es un título, no
+        # una oración. Con una oración después, no se sabe si el artículo está vivo.
         cierre = resto.find(")")
-        original = normalizar_espacios(quitar_notas(texto)).strip()
-        sigue = original[len(original) - len(resto) + cierre + 1 :] if cierre >= 0 else ""
-        return 0 <= cierre < 260 and len(sigue) < 200 and sigue == sigue.upper()
+        sigue = _REPUBLICADA.sub("", original[m.end() + cierre + 1 :]).strip(" .")
+        titulo = (
+            sigue == sigue.upper()
+            or bool(_TITULO.fullmatch(sigue))
+            or not original.rstrip().endswith((".", ";", ":"))
+        )
+        return 0 <= cierre < 300 and len(sigue) < 300 and titulo
     return len(resto) < 300 and bool(_DECRETO.match(resto))
 
 

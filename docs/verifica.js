@@ -70,12 +70,14 @@ export function quitarNotas(texto) {
 // el primer párrafo» no deroga el artículo (ver articulos.py).
 const DEROGADO_PARTE = /^[^\p{L}\p{N}_]*(?:se\s+)?derog[\p{L}\p{N}_]+[^\p{L}\p{N}_]+(?:(?:el|la|los|las|su|sus)\s+)?(?:(?:primer|segund|tercer|cuart|quint|sext|septim|octav|noven|decim|ultim|penultim)[\p{L}\p{N}_]*\s+)?(?:parrafo|fracci|inciso|apartado|numeral|punto|base)/u;
 const DEROGADO_INICIO = /^\(?\s*(?:se\s+deroga[n]?|derogad[oa]s?)(?![a-zñ])/u;
-const DECRETO = /^[\s.,;:)\-]*(?:\(|\[|(?:por|segun|mediante|conforme|en|con)\s|(?:el\s+)?(?:decreto|dec\.|articulo\s+[\p{L}\p{N}_]+\s+(?:transitorio|del\s+decreto))|p\.?\s?o\.?|d\.?\s?o\.?|g\.?\s?[og]\.?|b\.?\s?o\.?|poe|pog|doe|dof|periodico)/u;
+const DECRETO = /^[\s.,;:)\-]*(?:\(|\[|(?:por|segun|mediante|conforme|en|con)\s|(?:el\s+)?(?:decreto|dec\.|articulo\s+[\p{L}\p{N}_]+\s+(?:transitorio|del\s+decreto))|p\.?\s?o\.?|d\.?\s?o\.?|g\.?\s?[og]\.?|b\.?\s?o\.?|poe|pog|doe|dof|periodico|https?:)/u;
+// Notas que el archivo trae sin cursivas: «[N. DE E. …]», «N. DE E. EN RELACIÓN CON…», «(NOTA: …)».
+const EDICION = /\[N\. DE E\.[^\]]*\]|\(NOTA:[^)]*\)|^[^\p{L}\p{N}_]*N\. DE E\..*$|^> ?Nota:.*$/gimu;
+const TITULO = /^(?:De|Del|Disposiciones|Inmatriculaci[oó]n|Cap[ií]tulo|T[ií]tulo|Secci[oó]n)(?![\p{L}\p{N}_])[^.]{0,90}$/iu;
 const NOTA_DEROGADO = /(?<![\p{L}\p{N}_])articulos?(?![\p{L}\p{N}_])(?:(?!(?<![\p{L}\p{N}_])(?:parrafo|fracci|inciso)).)*(?<![\p{L}\p{N}_])derogad[oa]s?(?![\p{L}\p{N}_])/u;
 
 export function estaDerogado(texto) {
-  const original = quitarNotas(texto).trim();
-  let t = doblar(original);
+  let t = doblar(quitarNotas(texto)).trim();
   // «XIII.- (Se deroga)»: el rótulo de la fracción puede llevar punto y guion.
   if (t.length < 80) t = t.replace(/^(?:[a-z]{1,6}[.)]|[ivxlc]+\.)\s*(?:[-–]\s*)?/u, "");
   const sinParentesis = t.replace(/^\(+/, "");
@@ -85,14 +87,18 @@ export function estaDerogado(texto) {
     const notas = texto.split("\n").filter((ln) => NOTA.test(ln.trim())).map(doblar);
     return notas.length > 0 && NOTA_DEROGADO.test(notas[notas.length - 1]);
   }
+  const limpio = normalizarEspacios(quitarNotas(texto.replace(EDICION, " "))).replace(/^[·•\\*\s]+/u, "");
+  t = doblar(limpio);
   const m = DEROGADO_INICIO.exec(t);
   if (!m || DEROGADO_PARTE.test(t)) return false;
   const resto = t.slice(m[0].length);
   if (t.startsWith("(")) {
-    // «(DEROGADO, P.O. 29 DE DICIEMBRE DE 2000) CAPÍTULO IV…»: lo que sigue es el título siguiente.
+    // «(DEROGADO, P.O. 29 DE DICIEMBRE DE 2000) CAPÍTULO IV…»: lo que sigue es un título, no una
+    // oración. Con una oración después, no se sabe si el artículo está vivo.
     const cierre = resto.indexOf(")");
-    const sigue = cierre >= 0 ? original.slice(original.length - resto.length + cierre + 1) : "";
-    return cierre >= 0 && cierre < 260 && sigue.length < 200 && sigue === sigue.toUpperCase();
+    const sigue = limpio.slice(m[0].length + cierre + 1).replace(/^\s*\((?:REPUBLICADA|F\. DE E)[^)]*\)/iu, "").replace(/^[ .]+|[ .]+$/gu, "");
+    const titulo = sigue === sigue.toUpperCase() || TITULO.test(sigue) || !/[.;:]$/u.test(limpio.trimEnd());
+    return cierre >= 0 && cierre < 300 && sigue.length < 300 && titulo;
   }
   return resto.length < 300 && DECRETO.test(resto);
 }

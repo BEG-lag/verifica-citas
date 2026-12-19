@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import subprocess
 from pathlib import Path
 
@@ -502,7 +503,7 @@ def test_numeraciones_estatales():
     [c] = extraer("artículo 2448 Z del Código Civil para el Distrito Federal")
     assert verificar(c, datos).estado == "no_existe"
     # Los juicios de la justicia de paz vuelven a numerar desde el 1: se avisa.
-    [c] = extraer("artículo 6 del Código de Procedimientos Civiles para el Distrito Federal")
+    [c] = extraer("artículo 30 del Código de Procedimientos Civiles para el Distrito Federal")
     assert any("más de un artículo" in a for a in verificar(c, datos).avisos)
 
 
@@ -581,6 +582,10 @@ def test_derogado_con_su_decreto():
         "Derogado.\n\n*REFORMA VIGENTE.- Derogado por artículo segundo del Decreto No. 2498*",
         "(DEROGADO, P.O. 29 DE DICIEMBRE DE 2000)\n\nC A P I T U L O I V\n\nPOR CERTIFICACIONES",
         "(DEROGADO POR EL ARTÍCULO CUARTO TRANSITORIO DEL CÓDIGO DE PROCEDIMIENTOS ADMINISTRATIVOS, G.G. 7 DE FEBRERO DE 1997)",
+        "·(DEROGADO, B.O. 31 DE MAYO DE 2026)",
+        "(DEROGADO, G.G. 19 DE FEBRERO DE 2009)\n\nNombramiento de perito",
+        "(DEROGADO, P.O. 15 DE DICIEMBRE DE 2015)\n\nN. DE E. EN RELACIÓN CON LA ENTRADA EN VIGOR DE LA "
+        "PRESENTE DEROGACIÓN, VÉASE TRANSITORIO PRIMERO.\n\nCAPÍTULO II\n\nDe la prelación",
         "*Artículo reformado POG 5 de julio de 1997 (Decreto 179), y derogado 1 de junio de 2016*",
         "…\n\n*Artículo derogado POG 17 de agosto de 2022 (Decreto 114*",
     ):
@@ -589,9 +594,40 @@ def test_derogado_con_su_decreto():
         "(DEROGADO PRIMER PÁRRAFO, P.O. 12 DE MARZO DE 2024)\n\nEl ajuar del hogar conyugal es de ambos.",
         "Derogado el segundo párrafo por el decreto 12, publicado en el Periódico Oficial del 3 de mayo.",
         "Se derogan las disposiciones que se opongan a esta ley, salvo las de carácter fiscal y penal.",
+        "(DEROGADO, P.O. 1 DE MAYO DE 2012)\n\nEl juez oirá a las partes.",
         "Los poderes se tendrán por derogados cuando lo pida el mandante.",
         "*Artículo reformado DOF 01-05-2019*",
         "*Fracción derogada DOF 01-05-2019*",
         "",
     ):
         assert not esta_derogado(no), no
+
+
+def test_derogados_de_cada_entidad():
+    """Una muestra de las 32: un artículo derogado nunca sale vigente, diga como lo diga su congreso."""
+    from verifica_citas.articulos import esta_derogado, quitar_notas
+    from verifica_citas.extraer import Cita, LeyCitada
+    from verifica_citas.leyes import catalogo
+    from verifica_citas.verificar import Datos, verificar
+
+    raiz = Path(__file__).resolve().parents[1]
+    datos, cat = Datos(raiz / "docs" / "data"), catalogo()
+    muestra = json.loads((raiz / "tests/fixtures/derogados.json").read_text("utf-8"))
+    assert len({m["estado"] for m in muestra}) == 32
+    for m in muestra:
+        ley = LeyCitada(tipo="corpus", ley=cat.por_slug[m["ley"]])
+        clave = m["articulo"]
+        cita = Cita(inicio=0, fin=1, texto="", articulo=clave, etiqueta=clave, ley=ley)
+        assert verificar(cita, datos).estado == "derogado", m
+    # Y en todo el acervo: lo que empieza con «derogado» y no se reconoce debe ser excepcional.
+    dudosos = total = 0
+    for x in datos.catalogo["leyes"]:
+        if x["tipo"] != "estatal":
+            continue
+        ley = datos.ley(x["slug"])
+        for art in ley["articulos"].values():
+            texto = ley["textos"][art["t"][-1][2]]
+            if re.match(r"\W*(?:se )?derog", quitar_notas(texto), re.IGNORECASE):
+                total += 1
+                dudosos += not esta_derogado(texto)
+    assert total > 10_000 and dudosos < 40, (total, dudosos)
