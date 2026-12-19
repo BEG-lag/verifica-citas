@@ -216,6 +216,17 @@ def indexar_ley(repo: Path, slug: str) -> dict:
     return _indexar(slug, versiones, contenidos, _reformas(repo, slug))
 
 
+def _textos_estatales(repo: Path) -> list[Path]:
+    """Los textos que se indexan. ``nucleo.json`` enumera los principales de cada entidad.
+
+    El acervo completo tiene miles de leyes: es demasiado para el índice que carga el navegador.
+    """
+    nucleo = repo / "nucleo.json"
+    if nucleo.exists():
+        return sorted(repo / ruta for ruta in json.loads(nucleo.read_text("utf-8")))
+    return sorted(repo.glob("estados/*/*.md"))
+
+
 def indexar_estatal(ruta: Path) -> dict:
     """Un ordenamiento estatal, con su fuente y su estado.
 
@@ -265,9 +276,12 @@ def _auditoria(front: dict) -> dict:
         f"{dmy(front.get('congress_last_reform') or '')} que este texto no incluye. "
         "Revisa el artículo en la fuente oficial.",
         "sin_confirmar": "No se pudo confirmar su vigencia con el congreso del estado.",
+        "mas_reciente": "Es más reciente que la versión que publicaba el congreso del estado "
+        f"el {dia}.",
+        "publicado": f"El congreso del estado la tenía en su lista de leyes el {dia}.",
         "abrogado": "Puede seguir rigiendo asuntos anteriores, según sus transitorios.",
     }
-    salida = [avisos[estado]]
+    salida = [avisos.get(estado, avisos["sin_confirmar"])]
     if front.get("superseded_by") == "CNPCF" and estado != "abrogado":
         salida.append(
             "El Código Nacional de Procedimientos Civiles y Familiares sustituye a este código "
@@ -346,7 +360,7 @@ def construir(
     cabeza = _git(repo, "rev-parse", "HEAD").decode().strip()
     fecha_cabeza = _git(repo, "log", "-1", "--format=%cs", "HEAD").decode().strip()
     leyes = []
-    locales = sorted(Path(estatales).glob("estados/*/*.md")) if estatales else []
+    locales = _textos_estatales(Path(estatales)) if estatales else []
     for slug in [*(slugs or leyes_del_catalogo(repo)), *locales]:
         if isinstance(slug, Path):
             datos = indexar_estatal(slug)
