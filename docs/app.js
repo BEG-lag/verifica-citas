@@ -61,7 +61,7 @@ async function iniciar() {
     sel.append(o);
   }
   const lm = catalogo.leyes_mx;
-  $("datos-info").textContent = `Índice de ${catalogo.leyes.length} leyes construido el ${dof(catalogo.generado)} desde leyes-mx (commit ${lm.commit.slice(0, 7)}, ${dof(lm.fecha)}).`;
+  $("datos-info").textContent = `Índice de ${catalogo.leyes.length} leyes y reglamentos construido el ${dof(catalogo.generado)} desde leyes-mx (commit ${lm.commit.slice(0, 7)}, ${dof(lm.fecha)}).`;
   mostrarHallazgo();
   $("verificar").addEventListener("click", correr);
   // El ejemplo se verifica al 01-06-2025 para que aparezcan citas reformadas después de esa fecha.

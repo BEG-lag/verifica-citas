@@ -215,7 +215,7 @@ def cmd_datos(args: argparse.Namespace) -> int:
         catalogo = json.loads(ruta.read_text("utf-8"))
     commit = catalogo["leyes_mx"]["commit"][:7]
     print(
-        f"Índice en {destino}: {len(catalogo['leyes'])} leyes, "
+        f"Índice en {destino}: {len(catalogo['leyes'])} leyes y reglamentos, "
         f"leyes-mx {commit} ({catalogo['leyes_mx']['fecha']}), generado {catalogo['generado']}."
     )
     for ley in catalogo["leyes"]:

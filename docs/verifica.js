@@ -491,7 +491,7 @@ function encaja(sustantivo, cita) {
 
 const MOTIVOS = {
   local: "Parece una ley o código local; el corpus sólo tiene leyes federales.",
-  reglamento: "Reglamentos y normas no están en el corpus, que sólo tiene leyes.",
+  reglamento: "No es uno de los reglamentos de leyes federales que tiene el corpus.",
   desconocida: "Ley no reconocida.",
   abreviatura: "Abreviatura no reconocida.",
 };

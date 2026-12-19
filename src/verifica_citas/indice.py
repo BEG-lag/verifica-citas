@@ -240,6 +240,7 @@ def indexar_ley(repo: Path, slug: str) -> dict:
         "slug": slug,
         "titulo": str(front.get("title") or ""),
         "abreviatura": str(front.get("abbreviation") or slug.upper()),
+        "tipo": str(front.get("kind") or "ley"),
         "publicada": str(front.get("published_dof") or ""),
         "ultima_reforma": str(front.get("last_reform_dof") or ""),
         "versiones": [
@@ -288,6 +289,7 @@ def construir(repo: Path, destino: Path, slugs: list[str] | None = None) -> dict
                 "slug": slug,
                 "titulo": datos["titulo"],
                 "abreviatura": datos["abreviatura"],
+                "tipo": datos["tipo"],
                 "versiones": len(datos["versiones"]),
                 "primera": datos["versiones"][0]["dof"],
                 "ultima": ultima,
