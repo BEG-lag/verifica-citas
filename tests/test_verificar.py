@@ -379,3 +379,19 @@ def test_encabezado_que_quedaba_en_el_articulo_no_es_reforma(tmp_path):
     d = _indice(tmp_path, (antes, "2020-01-01"), (base + "\n", "2026-11-13"))
     for n in ("1o", "2o"):
         assert _estado(d, f"artículo {n}. de la LFT", "2025-06-01").estado == "vigente"
+
+
+def test_articulos_numerados_con_palabras():
+    """Ley para Conservar la Neutralidad del País: «ARTICULO PRIMERO.», sin números."""
+    from verifica_citas.articulos import articulos_de_ley
+
+    ley = "# LEY\n\n## ARTICULO PRIMERO.\n\nUno.\n\n## ARTICULO SEGUNDO.\n\nSe deroga.\n\n## TRANSITORIOS\n\n## ARTICULO TERCERO.\n\nNo.\n"
+    assert [(a.clave, a.texto) for a in articulos_de_ley(ley)[1]] == [
+        ("1", "Uno."),
+        ("2", "Se deroga."),
+    ]
+    compuesto = articulos_de_ley("## Artículo Décimo Segundo.\n\nTexto.\n")[1]
+    assert [a.clave for a in compuesto] == ["12"]
+    # Con un solo artículo numerado, el de palabras es del decreto.
+    mixta = "## Artículo 1.\n\nUno.\n\n## ARTÍCULO SEGUNDO.\n\nDel decreto.\n"
+    assert [a.clave for a in articulos_de_ley(mixta)[1]] == ["1"]

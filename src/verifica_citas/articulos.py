@@ -133,6 +133,29 @@ def leer_etiqueta(texto: str) -> Etiqueta | None:
     return Etiqueta(numero=numero, sufijo=tuple(sufijo), ultimo=ultimo)
 
 
+# «ARTICULO PRIMERO.»: así numeran su articulado unas pocas leyes (la de Neutralidad de 1939).
+_PALABRAS = {
+    "unic": 1, "primer": 1, "segund": 2, "tercer": 3, "cuart": 4, "quint": 5, "sext": 6, "septim": 7,
+    "octav": 8, "noven": 9, "decim": 10, "undecim": 11, "duodecim": 12, "vigesim": 20, "trigesim": 30,
+}  # fmt: skip
+_ENCABEZADO_PALABRAS = re.compile(
+    r"^art[ií]culo\s+([^\W\d]+(?:[\s-]+[^\W\d]+){0,2})\s*\.?$", re.IGNORECASE
+)
+
+
+def leer_etiqueta_con_palabras(texto: str) -> Etiqueta | None:
+    """``ARTICULO PRIMERO.``, ``Artículo Décimo Segundo.``
+
+    En las demás leyes un encabezado así es del decreto, no de la ley: sólo se usa cuando no
+    hay ningún artículo con número.
+    """
+    m = _ENCABEZADO_PALABRAS.match(normalizar_espacios(texto))
+    if not m:
+        return None
+    valores = [_PALABRAS.get(doblar(p).rstrip("oa")) for p in re.split(r"[\s-]+", m[1])]
+    return None if None in valores else Etiqueta(numero=sum(v for v in valores if v))
+
+
 def clave_de(texto: str) -> str | None:
     e = leer_etiqueta(texto)
     return e.clave if e else None
@@ -243,12 +266,17 @@ def articulos_de_ley(texto: str) -> tuple[dict, list[Articulo]]:
             fin_cuerpo = i
             break
     cuerpo = [h for h in encabezados if h[0] < fin_cuerpo]
+    etiquetas = [
+        leer_etiqueta(txt) if nivel >= 2 and ENCABEZADO_ARTICULO.match(txt) else None
+        for _, nivel, txt in cuerpo
+    ]
+    if not any(etiquetas):
+        etiquetas = [
+            leer_etiqueta_con_palabras(txt) if nivel >= 2 else None for _, nivel, txt in cuerpo
+        ]
     salida: list[Articulo] = []
     vistos: set[str] = set()
-    for n, (i, nivel, txt) in enumerate(cuerpo):
-        if nivel < 2 or not ENCABEZADO_ARTICULO.match(txt):
-            continue
-        etiqueta = leer_etiqueta(txt)
+    for n, ((i, _, txt), etiqueta) in enumerate(zip(cuerpo, etiquetas, strict=True)):
         if etiqueta is None:
             continue
         hasta = cuerpo[n + 1][0] if n + 1 < len(cuerpo) else fin_cuerpo
