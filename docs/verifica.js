@@ -66,13 +66,35 @@ export function quitarNotas(texto) {
   return normalizarEspacios(lineas.join(" "));
 }
 
+// «Derogado. (Decreto No. 337, P.O. No. 83…)»: después de la palabra sólo viene el decreto. «Derogado
+// el primer párrafo» no deroga el artículo (ver articulos.py).
+const DEROGADO_PARTE = /^[^\p{L}\p{N}_]*(?:se\s+)?derog[\p{L}\p{N}_]+[^\p{L}\p{N}_]+(?:(?:el|la|los|las|su|sus)\s+)?(?:(?:primer|segund|tercer|cuart|quint|sext|septim|octav|noven|decim|ultim|penultim)[\p{L}\p{N}_]*\s+)?(?:parrafo|fracci|inciso|apartado|numeral|punto|base)/u;
+const DEROGADO_INICIO = /^\(?\s*(?:se\s+deroga[n]?|derogad[oa]s?)(?![a-zñ])/u;
+const DECRETO = /^[\s.,;:)\-]*(?:\(|\[|(?:por|segun|mediante|conforme|en|con)\s|(?:el\s+)?(?:decreto|dec\.|articulo\s+[\p{L}\p{N}_]+\s+(?:transitorio|del\s+decreto))|p\.?\s?o\.?|d\.?\s?o\.?|g\.?\s?[og]\.?|b\.?\s?o\.?|poe|pog|doe|dof|periodico)/u;
+const NOTA_DEROGADO = /(?<![\p{L}\p{N}_])articulos?(?![\p{L}\p{N}_])(?:(?!(?<![\p{L}\p{N}_])(?:parrafo|fracci|inciso)).)*(?<![\p{L}\p{N}_])derogad[oa]s?(?![\p{L}\p{N}_])/u;
+
 export function estaDerogado(texto) {
-  let t = doblar(quitarNotas(texto)).trim();
+  const original = quitarNotas(texto).trim();
+  let t = doblar(original);
   // «XIII.- (Se deroga)»: el rótulo de la fracción puede llevar punto y guion.
   if (t.length < 80) t = t.replace(/^(?:[a-z]{1,6}[.)]|[ivxlc]+\.)\s*(?:[-–]\s*)?/u, "");
-  if (t.length >= 60) return false;
-  t = t.replace(/^\(+/, "");
-  return t.startsWith("se deroga") || t.startsWith("derogad");
+  const sinParentesis = t.replace(/^\(+/, "");
+  if (t.length < 60 && (sinParentesis.startsWith("se deroga") || sinParentesis.startsWith("derogad"))) return true;
+  if (!t.replace(/[ .…-]+/gu, "")) {
+    // Sólo quedan notas: «*Artículo reformado POG 05-07-1997 y derogado 01-06-2016*».
+    const notas = texto.split("\n").filter((ln) => NOTA.test(ln.trim())).map(doblar);
+    return notas.length > 0 && NOTA_DEROGADO.test(notas[notas.length - 1]);
+  }
+  const m = DEROGADO_INICIO.exec(t);
+  if (!m || DEROGADO_PARTE.test(t)) return false;
+  const resto = t.slice(m[0].length);
+  if (t.startsWith("(")) {
+    // «(DEROGADO, P.O. 29 DE DICIEMBRE DE 2000) CAPÍTULO IV…»: lo que sigue es el título siguiente.
+    const cierre = resto.indexOf(")");
+    const sigue = cierre >= 0 ? original.slice(original.length - resto.length + cierre + 1) : "";
+    return cierre >= 0 && cierre < 260 && sigue.length < 200 && sigue === sigue.toUpperCase();
+  }
+  return resto.length < 300 && DECRETO.test(resto);
 }
 
 // Fecha del decreto que derogó, según la nota de la Cámara («Derogado DOF 01-05-2019»).

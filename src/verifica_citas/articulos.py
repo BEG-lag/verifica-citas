@@ -394,12 +394,42 @@ def quitar_notas(texto: str) -> str:
     return normalizar_espacios(" ".join(lineas))
 
 
+# «Derogado. (Decreto No. 337, P.O. No. 83, del 10 de julio de 2003)», «Se deroga»: después de la
+# palabra sólo viene el decreto. «Derogado el primer párrafo» no deroga el artículo.
+_DEROGADO_PARTE = re.compile(
+    r"^\W*(?:se\s+)?derog\w+\W+(?:(?:el|la|los|las|su|sus)\s+)?(?:(?:primer|segund|tercer|cuart|quint|sext"
+    r"|septim|octav|noven|decim|ultim|penultim)\w*\s+)?(?:parrafo|fracci|inciso|apartado|numeral|punto|base)"
+)
+_DEROGADO_INICIO = re.compile(r"^\(?\s*(?:se\s+deroga[n]?|derogad[oa]s?)(?![a-zñ])")
+_DECRETO = re.compile(
+    r"^[\s.,;:)\-]*(?:\(|\[|(?:por|segun|mediante|conforme|en|con)\s|(?:el\s+)?(?:decreto|dec\.|articulo\s+\w+\s+"
+    r"(?:transitorio|del\s+decreto))|p\.?\s?o\.?|d\.?\s?o\.?|g\.?\s?[og]\.?|b\.?\s?o\.?|poe|pog|doe|dof|periodico)"
+)
+_NOTA_DEROGADO = re.compile(r"\barticulos?\b(?:(?!\bparrafo|\bfracci|\binciso).)*\bderogad[oa]s?\b")
+
+
 def esta_derogado(texto: str) -> bool:
-    """``Se deroga.``, ``(Se deroga)``, ``Derogado.``, ``(Derogada)``."""
+    """``Se deroga.``, ``(Derogada)``, ``Derogado. (Decreto No. 337, P.O. No. 83…)``."""
     t = doblar(quitar_notas(texto)).strip()
     # «XIII.- (Se deroga)»: el rótulo de la fracción puede llevar punto y guion.
     t = re.sub(r"^(?:[a-z]{1,6}[.)]|[ivxlc]+\.)\s*(?:[-–]\s*)?", "", t) if len(t) < 80 else t
-    return len(t) < 60 and t.lstrip("(").startswith(("se deroga", "derogad"))
+    if len(t) < 60 and t.lstrip("(").startswith(("se deroga", "derogad")):
+        return True
+    if not t.strip(" .…-"):
+        # Sólo quedan notas: «*Artículo reformado POG 05-07-1997 y derogado 01-06-2016*».
+        notas = [doblar(ln) for ln in texto.splitlines() if NOTA.match(ln.strip())]
+        return bool(notas) and bool(_NOTA_DEROGADO.search(notas[-1]))
+    m = _DEROGADO_INICIO.match(t)
+    if not m or _DEROGADO_PARTE.match(t):
+        return False
+    resto = t[m.end() :]
+    if t.startswith("("):
+        # «(DEROGADO, P.O. 29 DE DICIEMBRE DE 2000) CAPÍTULO IV…»: lo que sigue es el título siguiente.
+        cierre = resto.find(")")
+        original = normalizar_espacios(quitar_notas(texto)).strip()
+        sigue = original[len(original) - len(resto) + cierre + 1 :] if cierre >= 0 else ""
+        return 0 <= cierre < 260 and len(sigue) < 200 and sigue == sigue.upper()
+    return len(resto) < 300 and bool(_DECRETO.match(resto))
 
 
 def derogado_dof(texto: str) -> str | None:

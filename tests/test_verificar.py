@@ -502,7 +502,7 @@ def test_numeraciones_estatales():
     [c] = extraer("artículo 2448 Z del Código Civil para el Distrito Federal")
     assert verificar(c, datos).estado == "no_existe"
     # Los juicios de la justicia de paz vuelven a numerar desde el 1: se avisa.
-    [c] = extraer("artículo 8 del Código de Procedimientos Civiles para el Distrito Federal")
+    [c] = extraer("artículo 6 del Código de Procedimientos Civiles para el Distrito Federal")
     assert any("más de un artículo" in a for a in verificar(c, datos).avisos)
 
 
@@ -568,3 +568,30 @@ def test_leyes_estatales_que_no_se_adivinan():
     assert r.estado == "sin_ley" and "Indica la entidad" in r.motivo
     [c] = extraer("artículo 5 del Código Fiscal del Distrito Federal")
     assert any("«Distrito Federal»" in a for a in verificar(c, datos).avisos)
+
+
+def test_derogado_con_su_decreto():
+    from verifica_citas.articulos import esta_derogado
+
+    for si in (
+        "Se deroga.",
+        "Derogado. (Decreto No. LXII-256, P.O. No. 82, del 9 de julio de 2014).",
+        "Derogado. (Según Decreto No. 613 de 26 de julio de 2016, publicado en el Periódico Oficial "
+        "“El Estado de Sinaloa” No. 101 de 19 de agosto de 2016).",
+        "Derogado.\n\n*REFORMA VIGENTE.- Derogado por artículo segundo del Decreto No. 2498*",
+        "(DEROGADO, P.O. 29 DE DICIEMBRE DE 2000)\n\nC A P I T U L O I V\n\nPOR CERTIFICACIONES",
+        "(DEROGADO POR EL ARTÍCULO CUARTO TRANSITORIO DEL CÓDIGO DE PROCEDIMIENTOS ADMINISTRATIVOS, G.G. 7 DE FEBRERO DE 1997)",
+        "*Artículo reformado POG 5 de julio de 1997 (Decreto 179), y derogado 1 de junio de 2016*",
+        "…\n\n*Artículo derogado POG 17 de agosto de 2022 (Decreto 114*",
+    ):
+        assert esta_derogado(si), si
+    for no in (
+        "(DEROGADO PRIMER PÁRRAFO, P.O. 12 DE MARZO DE 2024)\n\nEl ajuar del hogar conyugal es de ambos.",
+        "Derogado el segundo párrafo por el decreto 12, publicado en el Periódico Oficial del 3 de mayo.",
+        "Se derogan las disposiciones que se opongan a esta ley, salvo las de carácter fiscal y penal.",
+        "Los poderes se tendrán por derogados cuando lo pida el mandante.",
+        "*Artículo reformado DOF 01-05-2019*",
+        "*Fracción derogada DOF 01-05-2019*",
+        "",
+    ):
+        assert not esta_derogado(no), no
