@@ -26,6 +26,7 @@ from zoneinfo import ZoneInfo
 
 from .articulos import (
     apartado,
+    derogacion_dudosa,
     derogado_dof,
     esta_derogado,
     fracciones,
@@ -492,6 +493,12 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
                 f"más antigua del archivo (DOF {dof(versiones[0])})."
             )
         return r
+    if derogacion_dudosa(texto):
+        r.comentar = True
+        r.avisos.append(
+            f"Una nota del propio texto dice que el artículo {cita.etiqueta} se derogó, pero el "
+            "texto sigue ahí. Confírmalo en la fuente oficial antes de citarlo."
+        )
     unidad, falta = _unidad(texto, cita)
     if unidad is None:
         r.estado = "no_existe"

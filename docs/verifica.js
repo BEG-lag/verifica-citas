@@ -66,41 +66,91 @@ export function quitarNotas(texto) {
   return normalizarEspacios(lineas.join(" "));
 }
 
-// «Derogado. (Decreto No. 337, P.O. No. 83…)»: después de la palabra sólo viene el decreto. «Derogado
-// el primer párrafo» no deroga el artículo (ver articulos.py).
-const DEROGADO_PARTE = /^[^\p{L}\p{N}_]*(?:se\s+)?derog[\p{L}\p{N}_]+[^\p{L}\p{N}_]+(?:(?:el|la|los|las|su|sus)\s+)?(?:(?:primer|segund|tercer|cuart|quint|sext|septim|octav|noven|decim|ultim|penultim)[\p{L}\p{N}_]*\s+)?(?:parrafo|fracci|inciso|apartado|numeral|punto|base)/u;
-const DEROGADO_INICIO = /^\(?\s*(?:se\s+deroga[n]?|derogad[oa]s?)(?![a-zñ])/u;
-const DECRETO = /^[\s.,;:)\-]*(?:\(|\[|(?:por|segun|mediante|conforme|en|con)\s|(?:el\s+)?(?:decreto|dec\.|articulo\s+[\p{L}\p{N}_]+\s+(?:transitorio|del\s+decreto))|p\.?\s?o\.?|d\.?\s?o\.?|g\.?\s?[og]\.?|b\.?\s?o\.?|poe|pog|doe|dof|periodico|https?:)/u;
-// Notas que el archivo trae sin cursivas: «[N. DE E. …]», «N. DE E. EN RELACIÓN CON…», «(NOTA: …)».
-const EDICION = /\[N\. DE E\.[^\]]*\]|\(NOTA:[^)]*\)|^[^\p{L}\p{N}_]*N\. DE E\..*$|^> ?Nota:.*$/gimu;
-const TITULO = /^(?:De|Del|Disposiciones|Inmatriculaci[oó]n|Cap[ií]tulo|T[ií]tulo|Secci[oó]n)(?![\p{L}\p{N}_])[^.]{0,90}$/iu;
-const NOTA_DEROGADO = /(?<![\p{L}\p{N}_])articulos?(?![\p{L}\p{N}_])(?:(?!(?<![\p{L}\p{N}_])(?:parrafo|fracci|inciso)).)*(?<![\p{L}\p{N}_])derogad[oa]s?(?![\p{L}\p{N}_])/u;
+// Las expresiones y los comentarios están en articulos.py; aquí van igual.
+const NW = "[^\\p{L}\\p{N}_]";
+const LB = "(?:(?<=[\\p{L}\\p{N}_])(?![\\p{L}\\p{N}_])|(?<![\\p{L}\\p{N}_])(?=[\\p{L}\\p{N}_]))";
+const rx = (fuente, modo = "u") => new RegExp(fuente.replaceAll("\\W", NW).replaceAll("\\b", LB).replaceAll("\\w", "[\\p{L}\\p{N}_]").replaceAll("[" + NW + "\\d]", "(?:" + NW + "|\\d)"), modo);
+const DEROGADO_PARTE = rx(String.raw`^\W*(?:se\s+)?derog\w+\W+(?:(?:el|la|los|las|su|sus)\s+)?(?:(?:primer|segund|tercer|cuart|quint|sext|septim|octav|noven|decim|ultim|penultim)\w*\s+)?(?:parrafo|fracci|inciso|apartado|numeral|punto|base|suspensi)`);
+const DEROGADO_INICIO = rx(String.raw`^[(\[]?\s*(?:articulo\s+)?(?:se\s+derogan?|derogad[oa]s?)(?![a-zñ])(?:\s*[)\]])?`);
+const DECRETO = rx(String.raw`^(?:\s*,?\s*(?:por|segun|mediante|conforme|en|con)\s|[\s.,;:\-]*(?:\(|\[|(?:(?:por|segun|mediante|en)\s+)?(?:el\s+)?(?:decreto|dec\.|articulo\s+\w+\s+(?:transitorio|del\s+decreto))|articulo\s+derogado|art\.\s\d|totalidad|p\.?\s?o\.?|d\.?\s?o\.?|g\.?\s?[og]\.?|b\.?\s?o\.?|poe|pog|doe|dof|periodico))`);
+const DEROGADO_ERRATA = rx(String.raw`^(?:s deroga|se deroda|se doroga|derogo|drogado|deregado|dergoado|(?:se )?suprimen?|suprimid[oa]|se abroga|(?:s ?e ?)?d ?e ?r ?o ?g ?a(?: ?d ?[oa])?)(?:\W+pog)?[\W\d]*$|^\((?:der\. segun dec|reformado \[n\. de e\. derogado\]|republicada su derogacion)`);
+const COLA = rx(String.raw`^\W*(?:NOTAS?\W*$|NOTAS? ?:|Nota:|REFORMA VIGENTE|OBSERVACI[OÓ]N ?:)|https?:|C A P [IÍ] T U L O|T [IÍ] T U L O|A R T [IÍ] C U L O|L I B R O|S e c c i [oó] n|\b\d{1,3} ?(?:Art[ií]culo|Fracci[oó]n) (?:derogad|reformad|adicionad)`, "mu");
+const EDICION = rx(String.raw`\[N\. DE E\.(?:[^\[\]]|\[[^\]]*\])*\]|\(NOTA:[^)]*\)|^\W*N\. DE E\..*$|^> ?Nota:.*$|^Art\. \d+.*\bmediante decreto\b.*$|^publicad[oa] en el Peri[oó]dico Oficial.*$|^Cantidad del art[ií]culo actualizada.*$`, "gimu");
+const VINETA = /^[·•¬\\*\s\-]+/u;
+const NUMERAL = rx(String.raw`^\d{1,2}\W+(?=(?:se derog|derogad)\w*\W*$)`);
+const TITULO = rx(String.raw`^(?:De|Del|Disposiciones|Inmatriculaci[oó]n|Cap[ií]tulo|T[ií]tulo|Secci[oó]n)\b[^.]{0,90}$`, "iu");
+const REPUBLICADA = /^\s*\((?:REPUBLICADA|F\. DE E)[^)]*\)/iu;
+const NOTA_DEROGADO = rx(String.raw`\barticulos?\b(?:(?!\bparrafo|\bfracci|\binciso).)*\bderogad[oa]s?\b`);
+const NOTA_ARTICULO = rx(String.raw`^[*\s]*(?:articulos?|reformad[oa]|adicionad[oa]|reubicad[oa])\b(?!.*\b(?:parrafo|fracci|inciso|apartado|numeral|invalid|sentencia))`);
+const ACCION = rx(String.raw`\b(derogad|reformad|adicionad|recorrid|reubicad|modificad|republicad)[oa]s?\b`, "gu");
+const ROTULO = rx(String.raw`^[^:;\d]{3,200}?\b(?:se deroga|derogado)\W*$`);
+const ACCESORIO = rx(String.raw`^(?:\(.*\)\.?$|anexo al p\.?o|\(?(?:se deroga|derogad[oa])\W*$|art(?:iculo|\.)\s.{1,20}?(?:se deroga|derogado)\b)`);
+const SOLA = rx(String.raw`^(?:se deroga|derogad[oa])\W*$`);
+const ROTULOS = /^(?:(?:[^\s.:;\d]+ ){0,8}[^\s.:;\d]+\. ){1,3}se deroga\.?$/u;
+const SOLO_DEROGADO = rx(String.raw`\([^)]*\)|\b(?:se )?deroga(?:d[oa]s?|n)?\b|\b[ivxlc]+\b|\b[a-z]\)|\W|\d|_`, "gu");
+
+const lasNotas = (texto) => texto.split("\n").map((ln) => ln.trim()).filter((ln) => NOTA.test(ln)).map(doblar);
+
+function ultimaNotaDeroga(texto) {
+  const acciones = lasNotas(texto).filter((n) => NOTA_ARTICULO.test(n))
+    .flatMap((n) => [...n.matchAll(ACCION)].map((m) => m[1]).filter((a) => a !== "derogad" || n.replace(/^[* ]+/, "").startsWith("articulo")));
+  return acciones.length > 0 && acciones[acciones.length - 1] === "derogad";
+}
+
+// Lo que sigue a la derogación es el título del capítulo siguiente, no una oración.
+function esTitulo(texto) {
+  const sigue = texto.replace(REPUBLICADA, "").trim();
+  if (sigue.length >= 300) return false;
+  return sigue === sigue.toUpperCase() || TITULO.test(sigue.replace(/^[ .]+|[ .]+$/g, "")) || !/[.;:]$/.test(sigue);
+}
 
 export function estaDerogado(texto) {
-  let t = doblar(quitarNotas(texto)).trim();
+  const cola = COLA.exec(texto);
+  const cuerpo = cola && texto.slice(0, cola.index).replace(/[ *\n]+/g, "") ? texto.slice(0, cola.index) : texto;
+  let t = doblar(quitarNotas(cuerpo)).trim();
   // «XIII.- (Se deroga)»: el rótulo de la fracción puede llevar punto y guion.
   if (t.length < 80) t = t.replace(/^(?:[a-z]{1,6}[.)]|[ivxlc]+\.)\s*(?:[-–]\s*)?/u, "");
-  const sinParentesis = t.replace(/^\(+/, "");
-  if (t.length < 60 && (sinParentesis.startsWith("se deroga") || sinParentesis.startsWith("derogad"))) return true;
+  t = t.replace(VINETA, "").replace(NUMERAL, "");
+  if (t.length < 60 && /^[([]*(?:se deroga|derogad)/.test(t)) return true;
+  if (DEROGADO_ERRATA.test(t)) return true;
   if (!t.replace(/[ .…-]+/gu, "")) {
     // Sólo quedan notas: «*Artículo reformado POG 05-07-1997 y derogado 01-06-2016*».
-    const notas = texto.split("\n").filter((ln) => NOTA.test(ln.trim())).map(doblar);
-    return notas.length > 0 && NOTA_DEROGADO.test(notas[notas.length - 1]);
+    const ultima = (lasNotas(texto).pop() ?? "").replace(/^[* ]+|[* ]+$/g, "");
+    return ultima !== "" && !DEROGADO_PARTE.test(ultima) && (NOTA_DEROGADO.test(ultima) || DEROGADO_INICIO.test(ultima));
   }
-  const limpio = normalizarEspacios(quitarNotas(texto.replace(EDICION, " "))).replace(/^[·•\\*\s]+/u, "");
-  t = doblar(limpio);
+  const parrafos = cuerpo.replace(EDICION, "").split("\n").map((ln) => ln.trim()).filter((ln) => ln && !NOTA.test(ln));
+  if (!parrafos.length) return false;
+  parrafos[0] = parrafos[0].replace(VINETA, "");
+  t = doblar(normalizarEspacios(parrafos.join(" ")));
+  if (t.length < 900 && t.includes("derogad") && !t.replace(SOLO_DEROGADO, "")) return true;
   const m = DEROGADO_INICIO.exec(t);
-  if (!m || DEROGADO_PARTE.test(t)) return false;
+  // «Causas de divorcio necesario» y, en la línea siguiente, «Derogado».
+  if (!m && (parrafos.length === 2 || parrafos.length === 3) && parrafos[0].length < 130 && /^\p{L}[^\d:;]*[\p{L}\p{N}]$/u.test(parrafos[0]) &&
+    SOLA.test(doblar(parrafos[1])) && esTitulo(parrafos.slice(2).join(" "))) return true;
+  if (!m) return (t.length < 230 && ultimaNotaDeroga(texto) && ROTULO.test(t)) || ROTULOS.test(t);
+  if (DEROGADO_PARTE.test(t)) return false;
+  if (ultimaNotaDeroga(texto)) return true;
   const resto = t.slice(m[0].length);
-  if (t.startsWith("(")) {
-    // «(DEROGADO, P.O. 29 DE DICIEMBRE DE 2000) CAPÍTULO IV…»: lo que sigue es un título, no una
-    // oración. Con una oración después, no se sabe si el artículo está vivo.
-    const cierre = resto.indexOf(")");
-    const sigue = limpio.slice(m[0].length + cierre + 1).replace(/^\s*\((?:REPUBLICADA|F\. DE E)[^)]*\)/iu, "").replace(/^[ .]+|[ .]+$/gu, "");
-    const titulo = sigue === sigue.toUpperCase() || TITULO.test(sigue) || !/[.;:]$/u.test(limpio.trimEnd());
-    return cierre >= 0 && cierre < 300 && sigue.length < 300 && titulo;
+  // No cuentan los párrafos que son sólo el decreto u otro artículo derogado.
+  const sigue = parrafos.slice(1).filter((ln) => !ACCESORIO.test(doblar(ln))).join(" ");
+  const primero = normalizarEspacios(parrafos[0]);
+  if ("([".includes(t[0]) && !")]".includes(m[0][m[0].length - 1])) {
+    const cierre = resto.indexOf(t[0] === "(" ? ")" : "]");
+    if (cierre < 0) return t.length < 300 && esTitulo(sigue) && DECRETO.test(resto);
+    if (cierre >= 300) return false;
+    return esTitulo(`${primero.slice(m[0].length + cierre + 1)} ${sigue}`.trim());
   }
-  return resto.length < 300 && DECRETO.test(resto);
+  if (parrafos[0].length >= 500 || !esTitulo(sigue)) return false;
+  return DECRETO.test(resto) || (parrafos.length > 1 && !primero.slice(m[0].length).replace(/[ .)\]]+/g, ""));
+}
+
+// Una nota dice que el artículo se derogó, pero el archivo conserva texto que parece vigente.
+export function derogacionDudosa(texto) {
+  if (estaDerogado(texto) || doblar(texto).includes("inconstitucionalidad notificada")) return false;
+  const t = doblar(quitarNotas(texto)).replace(VINETA, "");
+  const m = DEROGADO_INICIO.exec(t);
+  if (m && !DEROGADO_PARTE.test(t) && !/^\s+(?:las?|los|el|tod[oa]s?)(?![\p{L}\p{N}_])/u.test(t.slice(m[0].length))) return true;
+  return doblar(texto).includes("presente articulo fue derogado") || ultimaNotaDeroga(texto);
 }
 
 // Fecha del decreto que derogó, según la nota de la Cámara («Derogado DOF 01-05-2019»).
@@ -1141,6 +1191,10 @@ function verificarSinLimpiar(cita, datos, fecha) {
       ? `El artículo ${cita.etiqueta} ${deLey} ya aparecía derogado en la versión más antigua del archivo (DOF ${dof(versiones[0])}).`
       : `El artículo ${cita.etiqueta} ${deLey} está derogado (dice «Se deroga») desde ${cuando}.`;
     return r;
+  }
+  if (derogacionDudosa(texto)) {
+    r.comentar = true;
+    r.avisos.push(`Una nota del propio texto dice que el artículo ${cita.etiqueta} se derogó, pero el texto sigue ahí. Confírmalo en la fuente oficial antes de citarlo.`);
   }
   const [unidad, falta] = unidadDe(texto, cita);
   if (unidad === null) {

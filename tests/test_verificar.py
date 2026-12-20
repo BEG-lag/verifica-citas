@@ -588,6 +588,21 @@ def test_derogado_con_su_decreto():
         "PRESENTE DEROGACIÓN, VÉASE TRANSITORIO PRIMERO.\n\nCAPÍTULO II\n\nDe la prelación",
         "*Artículo reformado POG 5 de julio de 1997 (Decreto 179), y derogado 1 de junio de 2016*",
         "…\n\n*Artículo derogado POG 17 de agosto de 2022 (Decreto 114*",
+        "*Derogado POG 15-07-2017*",
+        "*Adicionado POG 03-12-2014*\n\n*Derogado POG 27-01-2018*",
+        "Derogado.\n\n*NOTAS:*\n\n*REFORMA VIGENTE.- Derogado por artículo primero del Decreto No. 1962. "
+        "Antes decía:*\n\nLos partidos políticos tendrán derecho a un representante.",
+        "[Derogados mediante Decreto No. 1030-98 II P.O. publicado en el P.O.E. No. 51 del 27 de junio de 1998]",
+        "(Se deroga). (Decreto No. LIX-916, P.O. No. 80, del 04 julio de 2007).",
+        "1\\. Derogado.",
+        "Derogado. I. Derogada. II. Derogada.",
+        "Se deroga.\n\nC A P Í T U L O I V\n\nD E L C E N T R O",
+        "Integración\n\nSe deroga.\n\n*Artículo adicionado DO 19-12-2023/ derogado 28-08-2025*",
+        "Consejo de Trasplantes. Comisiones. Se deroga.",
+        "Causas de divorcio necesario\n\nDerogado",
+        "Se deroda.",
+        "S e d e r o g a",
+        "SE SUPRIME",
     ):
         assert esta_derogado(si), si
     for no in (
@@ -598,9 +613,33 @@ def test_derogado_con_su_decreto():
         "Los poderes se tendrán por derogados cuando lo pida el mandante.",
         "*Artículo reformado DOF 01-05-2019*",
         "*Fracción derogada DOF 01-05-2019*",
+        "Derogado P.O. 7005 Spto. L 24-Oct-2009\n\nLa estructura tarifaria debe establecer criterios de "
+        "equidad.\n\n*Reformado P.O. 7005 Spto. L 24-Oct-2009*",
+        "Al asignar responsabilidades a los Secretarios, el Presidente deberá hacerlo de manera "
+        "equitativa.\n\nDerogado.",
+        "1\\. Derogado.\n\n2\\. Los juicios electorales se resolverán antes del día quince.",
+        "Derogado. En los casos previstos por esta ley, el juez resolverá de plano.",
         "",
     ):
         assert not esta_derogado(no), no
+
+
+def test_derogacion_dudosa():
+    """El texto se contradice: no se afirma que esté derogado, pero se avisa."""
+    from verifica_citas.articulos import derogacion_dudosa
+
+    for si in (
+        "(DEROGADO, P.O. 1 DE MAYO DE 2012)\n\nEl juez oirá a las partes.",
+        "La Secretaría tendrá las siguientes atribuciones.\n\n*ARTÍCULO DEROGADO P.O. 27 DE DICIEMBRE DE 2024*",
+    ):
+        assert derogacion_dudosa(si), si
+    for no in (
+        "Se deroga.",
+        "Se derogan todas las leyes expedidas con anterioridad sobre división territorial.",
+        "El juez oirá a las partes.\n\n*Artículo derogado DOF 20-04-1943. Adicionado DOF 22-07-1993*",
+        "El juez oirá a las partes.\n\n*Párrafo derogado DOF 20-04-1943*",
+    ):
+        assert not derogacion_dudosa(no), no
 
 
 def test_derogados_de_cada_entidad():
@@ -630,4 +669,4 @@ def test_derogados_de_cada_entidad():
             if re.match(r"\W*(?:se )?derog", quitar_notas(texto), re.IGNORECASE):
                 total += 1
                 dudosos += not esta_derogado(texto)
-    assert total > 10_000 and dudosos < 40, (total, dudosos)
+    assert total > 10_000 and dudosos < 30, (total, dudosos)
