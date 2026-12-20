@@ -8,7 +8,8 @@ Estados posibles:
   o lo derogó.
 * ``derogado``: en la fecha dice «Se deroga» o ya no aparece en la ley.
 * ``no_existe``: la ley no tiene ese artículo (o esa fracción) en la fecha.
-* ``no_cubierta``: la ley no está en el corpus, o no hay versión para esa fecha.
+* ``no_cubierta``: la ley no está en el corpus, no hay versión para esa fecha o el artículo es de una
+  reforma estatal que el texto aún no incluye.
 * ``sin_ley``: no se pudo saber de qué ley es la cita.
 
 Una reforma publicada que todavía no entra en vigor no cambia el resultado: se
@@ -41,7 +42,7 @@ ESTADOS = {
     "reformado": "Reformado después de la fecha",
     "derogado": "Derogado",
     "no_existe": "No existe",
-    "no_cubierta": "Ley no cubierta",
+    "no_cubierta": "No cubierta",
     "sin_ley": "Ley no identificada",
 }
 
@@ -262,6 +263,30 @@ def _con_articulo(publicador: str) -> str:
     return ("la " if publicador.startswith(_FEMENINAS) else "el ") + publicador
 
 
+def _puede_haber_cambiado(r: Resultado, auditoria: dict) -> bool:
+    """Si a un texto atrasado le falta una reforma que toca lo citado, y el aviso que lo dice."""
+    reformas = auditoria.get("reformas")
+    if not reformas:
+        return auditoria["estado"] == "atrasado"
+    etiqueta = r.cita.etiqueta
+    tocan = [x for x in reformas if r.cita.articulo in x.get("articulos", [])]
+    for x in tocan:
+        desde = f", desde el {dof(x['rige'])}" if x.get("rige", "") > r.fecha else ""
+        r.avisos.append(
+            f"ATENCIÓN: el decreto {x['decreto']} cambia o agrega el artículo {etiqueta}{desde}. "
+            "Lee ahí el texto nuevo antes de citarlo."
+        )
+    # El texto que rige en esa fecha no está en el archivo: ni vigente ni inexistente.
+    if r.estado in ("vigente", "no_existe") and any(x.get("rige", "") <= r.fecha for x in tocan):
+        r.estado = "no_cubierta"
+        r.motivo += " Una reforma ya publicada lo cambia o agrega, y este texto aún no la incluye."
+    if not tocan and all("articulos" in x for x in reformas):
+        decretos = "El decreto no menciona" if len(reformas) == 1 else "Los decretos no mencionan"
+        r.avisos.append(f"{decretos} el artículo {etiqueta}.")
+        return False
+    return True
+
+
 def _como_estatal(r: Resultado, fuente: dict, auditoria: dict) -> None:
     """Un texto estatal sale en el periódico oficial de su estado, no en el DOF, y no tiene
     historial. Se dice de dónde viene en cada cita."""
@@ -278,7 +303,7 @@ def _como_estatal(r: Resultado, fuente: dict, auditoria: dict) -> None:
         r.estado = "derogado"
         r.motivo = "El ordenamiento completo está abrogado, según la Suprema Corte."
     # Un texto atrasado se comenta en Word aunque el artículo exista: pudo cambiar.
-    r.comentar = r.comentar or auditoria["estado"] == "atrasado"
+    r.comentar = _puede_haber_cambiado(r, auditoria) or r.comentar
     r.estatal = True
 
 

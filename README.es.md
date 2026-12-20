@@ -60,14 +60,14 @@ Conoce **318 leyes federales**, 242 con versiones anteriores, 138 reglamentos y 
 | **Reformado después de la fecha** | Existía en la fecha, pero una versión posterior lo cambió o lo derogó. Quizá debas actualizar la cita. |
 | **Derogado** | En la fecha dice «Se deroga» o ya no aparece en la ley. |
 | **No existe** | La ley no tiene ese artículo o esa fracción en la fecha. Suele ser una errata de número o de ley. |
-| **Ley no cubierta** | No es una de las leyes federales que conoce (por ejemplo, un código local o una NOM) o no hay versión archivada para esa fecha. |
+| **No cubierta** | No es una de las leyes que conoce (por ejemplo, una NOM), no hay versión archivada para esa fecha o el artículo es de una reforma estatal ya publicada que el texto aún no incluye. |
 | **Ley no identificada** | La cita no dice de qué ley es («de esta Ley»). Indica una ley por omisión. |
 
 Lee las fechas como las escribe un abogado: `artículo 47 de la LFT vigente hasta el 30 de
 noviembre de 2012` se verifica en esa fecha y no en la del documento, y
 `de la Ley del Impuesto sobre la Renta que se abroga` se reporta como la ley abrogada, no como la
 vigente. En las leyes que sustituyeron a otra del mismo nombre (LISR 2014, Ley de Amparo 2013,
-LFCE 2014, LFPDPPP 2025), una fecha anterior a la entrada en vigor de la nueva sale como *ley no
+LFCE 2014, LFPDPPP 2025), una fecha anterior a la entrada en vigor de la nueva sale como *no
 cubierta*, porque entonces la cita se refiere a la ley anterior.
 
 También avisa cuando entre la versión archivada que usó y tu fecha se publicaron reformas sin
@@ -254,7 +254,7 @@ flowchart LR
 - **La cobertura es la de leyes-mx:** 318 leyes y códigos federales, y 138 reglamentos de esas leyes. 242 leyes tienen historial, donde el
   Internet Archive guardó copias; del resto hay únicamente el texto vigente. También tiene 349 códigos y
   leyes de los 32 estados, con el texto que consolida la
-  Suprema Corte: de 9 a 13 por estado y sólo el más reciente. No incluye las demás leyes estatales, NOM ni reglamentos interiores: esas citas salen como *ley no cubierta*, nunca como válidas. Las tesis se
+  Suprema Corte: de 9 a 13 por estado y sólo el más reciente. No incluye las demás leyes estatales, NOM ni reglamentos interiores: esas citas salen como *no cubierta*, nunca como válidas. Las tesis se
   reconocen y se enlazan al SJF, pero no se verifica su contenido (ver *Tesis del SJF*).
 - **Las fechas son de publicación en el DOF.** Si un decreto difiere su entrada en vigor a una fecha
   fija («el 1 de enero de 2027»), hasta ese día se verifica contra el texto anterior. Los plazos en

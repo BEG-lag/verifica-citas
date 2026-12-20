@@ -58,14 +58,14 @@ It knows **318 federal laws**, 242 of them with earlier versions, 138 regulation
 | **Reformado después de la fecha** | It existed on the date, but a later version changed or repealed it. Your citation may need updating. |
 | **Derogado** | On the date it reads «Se deroga», or it no longer appears in the law. |
 | **No existe** | The law has no such article or fraction on that date. Usually a typo in the number or the law. |
-| **Ley no cubierta** | Not one of the federal laws it knows (a state code or a NOM, for example), or there is no archived version for that date. |
+| **No cubierta** | Not one of the laws it knows (a NOM, for example), there is no archived version for that date, or the article belongs to a published state reform the text does not include yet. |
 | **Ley no identificada** | The citation does not say which law («de esta Ley»). Set a default law. |
 
 It reads date qualifiers the way a lawyer writes them: `artículo 47 de la LFT vigente hasta el 30
 de noviembre de 2012` is checked on that date, not on the date of your document, and
 `de la Ley del Impuesto sobre la Renta que se abroga` is reported as the repealed law, not the
 current one. For laws that replaced a law with the same name (LISR 2014, Ley de Amparo 2013,
-LFCE 2014, LFPDPPP 2025), a date before the new law took effect is reported as *ley no
+LFCE 2014, LFPDPPP 2025), a date before the new law took effect is reported as *no
 cubierta*, because the citation then refers to the old law.
 
 It also warns when reforms were published between the archived version it used and your date,
@@ -249,7 +249,7 @@ flowchart LR
 - **Coverage is leyes-mx's:** 318 federal laws and codes, and 138 regulations of those laws. 242 laws have history, where the
   Internet Archive kept copies; the rest have their current text only. It also has 349 codes and laws
   of the 32 states, in the text consolidated by the
-  Supreme Court: 9 to 13 per state and only the latest one. No other state laws, NOMs or internal regulations: those citations are reported as *ley no cubierta*, never as valid. Tesis are recognized and
+  Supreme Court: 9 to 13 per state and only the latest one. No other state laws, NOMs or internal regulations: those citations are reported as *no cubierta*, never as valid. Tesis are recognized and
   linked to the SJF, but their content is not checked (see *SJF case law*).
 - **Dates are DOF publication dates.** When a decree defers its entry into force to a fixed date («el
   1 de enero de 2027»), the previous text is used until that day. Periods in days and exceptions in

@@ -670,3 +670,71 @@ def test_derogados_de_cada_entidad():
                 total += 1
                 dudosos += not esta_derogado(texto)
     assert total > 10_000 and dudosos < 30, (total, dudosos)
+
+
+def test_reforma_estatal_publicada_que_falta():
+    """El periódico oficial ya la publicó y el congreso aún no la incorpora (pending_reforms)."""
+    from verifica_citas.extraer import extraer
+    from verifica_citas.indice import _auditoria
+    from verifica_citas.verificar import Datos, verificar
+
+    datos = Datos(Path(__file__).resolve().parents[1] / "docs" / "data")
+    slug = "cdmx_codigo_penal"
+    reforma = {
+        "published": "2026-12-16",
+        "gazette": "Gaceta Oficial de la Ciudad de México",
+        "in_force": "2026-12-17",
+        "articles": ["125", "209 Quáter"],
+    }
+
+    def revisar(articulo, fecha="2026-12-20", **cambios):
+        pendientes = [{k: v for k, v in {**reforma, **cambios}.items() if v is not None}]
+        front = {"audit": "atrasado", "captured": "2026-12-19", "pending_reforms": pendientes}
+        datos._leyes[slug] = {**datos.ley(slug), "auditoria": _auditoria(front)}
+        [cita] = extraer(f"artículo {articulo} del Código Penal para el Distrito Federal")
+        r = verificar(cita, datos, fecha)
+        return r, " ".join(r.avisos)
+
+    r, avisos = revisar("125")
+    assert r.estado == "no_cubierta" and r.comentar and r.texto_fecha
+    assert "(Gaceta Oficial de la Ciudad de México, 16-12-2026; rige desde el 17-12-2026)" in avisos
+    assert "ATENCIÓN: el decreto del 16-12-2026 cambia o agrega el artículo 125. " in avisos
+    # El decreto no lo toca: se avisa, pero no se comenta en Word.
+    r, avisos = revisar("1")
+    assert not r.comentar and "aún no incluye" in avisos
+    assert "El decreto no menciona el artículo 1." in avisos and "ATENCIÓN" not in avisos
+    # Lo agregó la reforma: no se dice que no existe, salvo que aún no rija en esa fecha.
+    r, avisos = revisar("209 Quáter")
+    assert r.estado == "no_cubierta" and r.comentar and "aún no la incluye" in r.motivo
+    r, avisos = revisar("125", in_force="2027-01-01")
+    assert r.estado == "vigente" and r.comentar and "desde el 01-01-2027" in avisos
+    r, avisos = revisar("209 Quáter", in_force="2027-01-01", decree="410")
+    assert r.estado == "no_existe" and "el decreto 410 del 16-12-2026" in avisos
+    assert "desde el 01-01-2027. Lee" in avisos
+    # Sin el decreto completo no se afirma qué toca ni desde cuándo.
+    r, avisos = revisar("1", in_force=None, articles=None)
+    assert r.comentar and "confirma desde cuándo rige" in avisos
+    assert "no menciona" not in avisos
+
+
+def test_el_aviso_de_reforma_sale_aunque_haya_otro():
+    """El 47 de esa ley está repetido en el texto y además lo toca la reforma."""
+    from verifica_citas.extraer import extraer
+    from verifica_citas.verificar import Datos, verificar
+
+    datos = Datos(Path(__file__).resolve().parents[1] / "docs" / "data")
+    [cita] = extraer("artículo 47 de la Ley General de Hacienda del Estado de Yucatán")
+    avisos = " ".join(verificar(cita, datos, "2026-12-20").avisos)
+    assert "más de un artículo con el número 47" in avisos
+    assert "ATENCIÓN: el decreto 263/2026" in avisos
+
+
+def test_donde_se_aplica_ya_el_codigo_nacional():
+    from verifica_citas.indice import _auditoria
+
+    front = {"audit": "coincide", "captured": "2026-12-19", "last_reform": "2024-09-20"}
+    front["superseded_by"] = "CNPCF"
+    avisos = _auditoria({**front, "superseded_note": "En Querétaro, desde el 10-09-2026."})[
+        "avisos"
+    ]
+    assert avisos == [*_auditoria(front)["avisos"], "En Querétaro, desde el 10-09-2026."]

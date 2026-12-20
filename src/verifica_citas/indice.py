@@ -40,7 +40,7 @@ from pathlib import Path
 
 import yaml
 
-from .articulos import articulos_de_ley, para_comparar, sin_comentarios_de_imagen
+from .articulos import articulos_de_ley, clave_de, para_comparar, sin_comentarios_de_imagen
 
 FORMATO = 1
 AUTOR_DOF = "Diario Oficial"  # autor de los commits de leyes-mx que son versiones de una ley
@@ -271,6 +271,16 @@ def _auditoria(front: dict) -> dict:
     def dmy(iso: object) -> str:
         return "-".join(reversed(str(iso).split("-")))
 
+    reformas = front.get("pending_reforms") or []
+
+    def con_datos(r: dict) -> str:
+        rige = "confirma desde cuándo rige"
+        if r.get("in_force"):
+            rige = f"rige desde el {dmy(r['in_force'])}"
+            rige += ", con excepciones" if r.get("exceptions") else ""
+        numero = f" {r['decree']}" if r.get("decree") else ""
+        return f"decreto{numero} ({r['gazette']}, {dmy(r['published'])}; {rige})"
+
     estado = str(front.get("audit") or "sin_confirmar")
     dia = dmy(front.get("audit_date") or front["captured"])
     avisos = {
@@ -285,6 +295,12 @@ def _auditoria(front: dict) -> dict:
         "anual": "Es una ley anual: sólo rige el ejercicio fiscal que dice su título.",
         "abrogado": "Puede seguir rigiendo asuntos anteriores, según sus transitorios.",
     }
+    if reformas:
+        avisos["atrasado"] = (
+            "Este texto aún no incluye "
+            + ("una reforma ya publicada" if len(reformas) == 1 else "reformas ya publicadas")
+            + f": {'; '.join(con_datos(r) for r in reformas)}."
+        )
     salida = [avisos.get(estado, avisos["sin_confirmar"])]
     if front.get("superseded_by") == "CNPCF" and estado != "abrogado":
         salida.append(
@@ -292,6 +308,8 @@ def _auditoria(front: dict) -> dict:
             "cuando lo declare el congreso del estado y, a más tardar, el 01-04-2027. Confirma "
             "cuál rige."
         )
+        if front.get("superseded_note"):
+            salida.append(str(front["superseded_note"]))
     if front.get("audit_note"):
         salida.append(str(front["audit_note"]))
     if not (front.get("last_reform") or front.get("published")):
@@ -299,7 +317,23 @@ def _auditoria(front: dict) -> dict:
             f"El documento oficial no dice cuándo se reformó por última vez: la fecha {dia} es la "
             "de consulta."
         )
-    return {"estado": estado, "avisos": salida}
+    datos = {"estado": estado, "avisos": salida}
+    if reformas:
+        datos["reformas"] = [
+            {
+                "decreto": (f"{r['decree']} " if r.get("decree") else "")
+                + f"del {dmy(r['published'])}",
+                **({"rige": str(r["in_force"])} if r.get("in_force") else {}),
+                # Sin la lista, no se sabe qué artículos toca.
+                **(
+                    {"articulos": [clave_de(f"Artículo {a}") for a in r["articles"]]}
+                    if r.get("articles")
+                    else {}
+                ),
+            }
+            for r in reformas
+        ]
+    return datos
 
 
 def _agregar(tramos: list[list[int]], vi: int, ti: int) -> None:

@@ -936,7 +936,7 @@ export const ESTADOS = {
   reformado: "Reformado después de la fecha",
   derogado: "Derogado",
   no_existe: "No existe",
-  no_cubierta: "Ley no cubierta",
+  no_cubierta: "No cubierta",
   sin_ley: "Ley no identificada",
 };
 
@@ -1031,6 +1031,28 @@ export function verificar(cita, datos, fecha) {
 
 const conArticulo = (p) => (/^(?:Suprema|Secretaría|Consejería|Gaceta|Dirección|Legislatura)/.test(p) ? "la " : "el ") + p;
 
+// Si a un texto atrasado le falta una reforma que toca lo citado, y el aviso que lo dice.
+function puedeHaberCambiado(r, auditoria) {
+  const reformas = auditoria.reformas ?? [];
+  if (!reformas.length) return auditoria.estado === "atrasado";
+  const etiqueta = r.cita.etiqueta;
+  const tocan = reformas.filter((x) => x.articulos?.includes(r.cita.articulo));
+  for (const x of tocan) {
+    const desde = (x.rige ?? "") > r.fecha ? `, desde el ${dof(x.rige)}` : "";
+    r.avisos.push(`ATENCIÓN: el decreto ${x.decreto} cambia o agrega el artículo ${etiqueta}${desde}. Lee ahí el texto nuevo antes de citarlo.`);
+  }
+  // El texto que rige en esa fecha no está en el archivo: ni vigente ni inexistente.
+  if (["vigente", "no_existe"].includes(r.estado) && tocan.some((x) => (x.rige ?? "") <= r.fecha)) {
+    r.estado = "no_cubierta";
+    r.motivo += " Una reforma ya publicada lo cambia o agrega, y este texto aún no la incluye.";
+  }
+  if (!tocan.length && reformas.every((x) => x.articulos)) {
+    r.avisos.push(`${reformas.length === 1 ? "El decreto no menciona" : "Los decretos no mencionan"} el artículo ${etiqueta}.`);
+    return false;
+  }
+  return true;
+}
+
 // Un texto estatal sale en el periódico oficial de su estado, no en el DOF (ver verificar.py).
 function comoEstatal(r, fuente, auditoria) {
   const sinDof = (t) => t.replaceAll("versión DOF ", "versión del ").replaceAll("(DOF ", "(");
@@ -1045,7 +1067,8 @@ function comoEstatal(r, fuente, auditoria) {
     r.estado = "derogado";
     r.motivo = "El ordenamiento completo está abrogado, según la Suprema Corte.";
   }
-  r.comentar = Boolean(r.comentar) || auditoria.estado === "atrasado"; // en Word, aunque esté vigente
+  // Un texto atrasado se comenta en Word aunque el artículo exista: pudo cambiar.
+  r.comentar = puedeHaberCambiado(r, auditoria) || Boolean(r.comentar);
   r.estatal = true; // sale en el periódico oficial de su estado, no en el DOF
 }
 
