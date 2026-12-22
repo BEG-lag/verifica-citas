@@ -58,7 +58,7 @@ def cifras(catalogo: dict, ciega4: dict, ciega5: dict, idioma: str) -> str:
                 f"| With the right law and status | {a['ley_y_estado_correctos']}% | {b['ley_y_estado_correctos']}% |",
                 f"| Of what it flags, how much is a real citation | {a['precision']}% | {b['precision']}% |",
                 "",
-                f"It knows **{total} federal laws**, {con} of them with earlier versions, {reglamentos} regulations and {estatales} codes and laws of the 32 states; the last two were added later and are not yet measured. What it does not "
+                f"It knows **{total} federal laws**, {con} of them with earlier versions, {reglamentos} regulations and {estatales} codes and laws of the 32 states; the last two have only been measured in one small test. What it does not "
                 "flag has not been verified: use it as a second read, not as the last one. "
                 "[Method and known failures](https://beg-lag.github.io/verifica-citas/exactitud.html).",
             ]
@@ -71,7 +71,7 @@ def cifras(catalogo: dict, ciega4: dict, ciega5: dict, idioma: str) -> str:
             f"| Con la ley y el estado correctos | {a['ley_y_estado_correctos']}% | {b['ley_y_estado_correctos']}% |",
             f"| De lo que marca, cuánto sí es una cita | {a['precision']}% | {b['precision']}% |",
             "",
-            f"Conoce **{total} leyes federales**, {con} con versiones anteriores, {reglamentos} reglamentos y {estatales} códigos y leyes de los 32 estados; estos dos últimos se agregaron después y todavía no se miden. Lo que no marca no "
+            f"Conoce **{total} leyes federales**, {con} con versiones anteriores, {reglamentos} reglamentos y {estatales} códigos y leyes de los 32 estados; estos dos últimos sólo se han medido en una prueba pequeña. Lo que no marca no "
             "está comprobado: úsala como segunda lectura, no como la última. "
             "[Método y fallas conocidas](https://beg-lag.github.io/verifica-citas/exactitud.html).",
         ]

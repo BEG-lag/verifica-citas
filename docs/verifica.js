@@ -494,11 +494,30 @@ function casarEtiqueta(f, pos, punto = false) {
 const esRomanoCorto = (s) => /^[ivx]+$/.test(s) && romanoAEntero(s) !== null;
 
 // doblar(), con las letras sueltas unidas a su número: «2448 D» -> «2448-d».
+// «dos mil quinientos cincuenta y cuatro» -> 2554; «noveno» -> 9.
+function cardinal(palabras) {
+  let total = 0, parcial = 0;
+  for (const p of palabras.split(/\s+/u).filter(Boolean)) {
+    if (p === "mil") { total += (parcial || 1) * 1000; parcial = 0; }
+    else if (p in CONST.ordinales) parcial += CONST.ordinales[p];
+    else if (CONST.cientos.includes(p)) parcial += 100 * Math.max(1, CONST.cientos.indexOf(p));
+    else if (p !== "y") parcial += CONST.numeros_letra[p] ?? 21; // «veintiún»
+  }
+  return total + parcial;
+}
+
+function enCifras(todo, antes, palabras) {
+  const n = cardinal(palabras);
+  const cifra = antes.startsWith("fraccion") ? enteroARomano(n).toLowerCase() : String(n);
+  // Mismo largo; si no cabe o no es un número de artículo, se queda como está.
+  return cifra.length >= palabras.length || !(n > 0 && n < 10000) ? todo : antes + cifra + " ".repeat(palabras.length - cifra.length);
+}
+
 export function doblarEtiquetas(texto) {
   const f = doblar(texto).split("");
   for (const m of texto.matchAll(P.LETRA_SUELTA_g)) f[fin(m) - 2] = "-";
   // Mismo largo siempre: las posiciones son las del original.
-  return f.join("").replace(P.MILES_g, " $1$2").replace(P.CON_LETRA_g, (todo, letra) => todo.slice(0, -letra.length) + " ".repeat(letra.length));
+  return f.join("").replace(P.CON_PALABRAS_g, enCifras).replace(P.MILES_g, " $1$2").replace(P.CON_LETRA_g, (todo, letra) => todo.slice(0, -letra.length) + " ".repeat(letra.length));
 }
 
 function etiquetaDe(m) {
@@ -913,6 +932,7 @@ export function extraer(texto, cat, { leyPorOmision = null } = {}) {
     let grupo = leerGrupo(f, texto, pos, cat);
     if (!grupo) continue;
     if (contiene("ANCLA_NUMERAL", f.slice(Math.max(0, pos - 12), pos)) && grupo.ley === null) continue; // «el numeral 9 del artículo 15»
+    if ((grupo.ley === null || grupo.transitorio || grupo.ley[0] === "decreto") && coincide("ANCLA_PALABRAS", f, inicio)) continue; // «el artículo primero» de un decreto
     if (tipo === "bare" && !(grupo.ley && doblar(grupo.ley[2]).startsWith("constitucional"))) continue;
     if (tipo === "ancla") {
       // «**ARTICULO 2o.-**»: rótulo del propio artículo, no una cita

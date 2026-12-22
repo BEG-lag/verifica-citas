@@ -4270,6 +4270,75 @@
    "texto": "artículo 496 del Código Federal de Procedimientos Civiles",
    "fecha": "2026-12-22",
    "invalidez": true
+  },
+  {
+   "texto": "conforme al artículo dos mil quinientos cincuenta y cuatro del Código Civil para el Distrito Federal",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cdmx_codigo_civil",
+     "2554",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo noventa y tres, fracción diecinueve, inciso a), de la Ley del Impuesto sobre la Renta",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lisr",
+     "93",
+     null,
+     "XIX",
+     "a",
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo primero del contrato y artículo segundo del decreto",
+   "fecha": "2026-12-22",
+   "esperado": []
+  },
+  {
+   "texto": "artículo 86 de la Ley de Amparo. El artículo 87 de ese cuerpo normativo",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lamp",
+     "86",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lamp",
+     "87",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 25 de la Convención Americana sobre Derechos Humanos",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "25",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
   }
  ],
  "pendientes": [

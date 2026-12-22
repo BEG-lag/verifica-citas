@@ -36,7 +36,7 @@ Free, no account and nothing is uploaded: your text never leaves the browser.
 | With the right law and status | 88.9% | 79.8% |
 | Of what it flags, how much is a real citation | 97.3% | 97.1% |
 
-It knows **318 federal laws**, 242 of them with earlier versions, 138 regulations and 349 codes and laws of the 32 states; the last two were added later and are not yet measured. What it does not flag has not been verified: use it as a second read, not as the last one. [Method and known failures](https://beg-lag.github.io/verifica-citas/exactitud.html).
+It knows **318 federal laws**, 242 of them with earlier versions, 138 regulations and 349 codes and laws of the 32 states; the last two have only been measured in one small test. What it does not flag has not been verified: use it as a second read, not as the last one. [Method and known failures](https://beg-lag.github.io/verifica-citas/exactitud.html).
 <!-- cifras:fin -->
 
 <!-- demo:start -->
@@ -188,6 +188,8 @@ with a fixed seed. CI recomputes these numbers on every push and fails if this t
 
 **Third blind measurement.** 75 random sentences and 165 citations, with the protocol, seed and frozen commits written down before seeing the sentences ([`evaluacion/reservado3/PROTOCOLO.md`](evaluacion/reservado3/PROTOCOLO.md)), annotated by hand before running the tool and measured once: **139 of 165 detected (84.2%, 95% CI 77.9 to 89.0)**, precision 95.9%, and **130 with the right law and status (78.8%, 95% CI 71.9 to 84.3)**. After measuring, five annotation errors were found: two CPF articles that read «Derogado.» (the tool was right) and three LISR articles whose amendment was published but not yet in force (the tool was wrong too); with them fixed, 129 (78.2%). The official figure is the measured one. Misses: lists separated by semicolons in amending decrees, letter ranges («87-B a 87-Ñ»), «381 con las fracciones XI a XV», citations to «el presente Decreto» or to another law named only at the end of a list, and decree article labels («ARTICULO 2o.-») taken as citations. They were fixed after measuring; the table row shows the current code, the blind figure stays as measured.
 <!-- evaluacion:fin -->
+
+**Sixth blind measurement (2026-12-22), in the style of legal briefs.** 160 excerpts of complaints, amparo petitions, contracts, deeds and opinions, written without seeing the program and sealed before running it ([`evaluacion/ciega-2026-12-22`](evaluacion/ciega-2026-12-22/README.md)): **216 of 222 citations detected (97.3%, 95% CI 94.2 to 98.8)** and **208 with the right status (93.7%, 95% CI 89.7 to 96.2)**. It flagged all 24 wrong citations (95% CI 86.2 to 100) and none of the 189 valid ones was reported as wrong. It includes 45 citations to laws of 21 states. The excerpts were written by an AI model, are not real briefs, and are not comparable with the earlier measurements, which use sentences taken from laws.
 
 Details and method on the [accuracy page](https://beg-lag.github.io/verifica-citas/exactitud.html) (Spanish).
 

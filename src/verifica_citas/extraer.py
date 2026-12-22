@@ -72,6 +72,41 @@ LETRA_SUELTA = re.compile(
     r"|[AEOUY](?=[,;.]?(?:\s+[a-zñ]|\s*$)|[,;]))"
 )
 # «artículos 2,554 y 2,587 del Código Civil», como los escriben los notarios.
+_CIENTOS = "cien|ciento|doscientos|trescientos|cuatrocientos|quinientos|seiscientos|setecientos|ochocientos|novecientos"
+_ORDINAL = {
+    p: i
+    for i, p in enumerate(
+        [
+            "primero",
+            "segundo",
+            "tercero",
+            "cuarto",
+            "quinto",
+            "sexto",
+            "septimo",
+            "octavo",
+            "noveno",
+            "decimo",
+        ],
+        1,
+    )
+}
+_PALABRA_NUM = (
+    rf"(?:{_CIENTOS}|mil|un|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince"
+    r"|dieciseis|diecisiete|dieciocho|diecinueve|veinte|veintiun|veintiuno|veintidos|veintitres|veinticuatro|veinticinco"
+    r"|veintiseis|veintisiete|veintiocho|veintinueve|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa"
+    + "".join(f"|{p}" for p in _ORDINAL)
+    + r")(?![a-zñ])"
+)
+# «artículo dos mil quinientos cincuenta y cuatro», «artículo noveno», «fracción diecinueve».
+CON_PALABRAS = re.compile(
+    r"(?<![a-zñ])((?:articulos?|fraccion)\s+)("
+    + _PALABRA_NUM
+    + r"(?:\s+(?:y\s+)?"
+    + _PALABRA_NUM
+    + r")*)"
+)
+ANCLA_PALABRAS = re.compile(r"(?<![a-zñ])articulos?\s+\d+\s{2,}")
 MILES = re.compile(r"(?<=[\s(])([1-3]),(\d{3})(?![\d,]|\.\d)")
 # «artículo 9o. (noveno)»: la repetición con letra no dice nada nuevo.
 CON_LETRA = re.compile(
@@ -213,7 +248,7 @@ LEY_ESTA = re.compile(
 )
 LEY_ANTERIOR = re.compile(
     r"(?:(?:mism[ao]|citad[ao]|propi[ao]|referid[ao]|aludid[ao]|invocad[ao]|precitad[ao]"
-    r"|mencionad[ao]|senalad[ao]|indicad[ao]|dich[ao])\s+"
+    r"|mencionad[ao]|senalad[ao]|indicad[ao]|dich[ao]|es[ea]|aquell?[ao]?)\s+"
     r"(?:ley|codigo|ordenamiento|constitucion|cuerpo\s+(?:normativo|legal|de\s+leyes)|norma|legislacion)"
     r"|(?:ley|codigo|ordenamiento)(?:\s+(?:legal|adjetivo|sustantivo))?\s+(?:en\s+(?:cita|consulta|comento)|citad[ao]|invocad[ao]|mencionad[ao]"
     r"|referid[ao]|de\s+la\s+materia))(?![a-zñ])"
@@ -626,6 +661,31 @@ def _etiqueta(m: re.Match) -> Etiqueta:
     return Etiqueta(numero=numero, sufijo=tuple(sufijo), punto=punto, subpunto=subpunto)
 
 
+def _cardinal(palabras: str) -> int:
+    """«dos mil quinientos cincuenta y cuatro» -> 2554; «noveno» -> 9."""
+    total = parcial = 0
+    cientos = _CIENTOS.split("|")
+    for p in palabras.split():
+        if p == "mil":
+            total, parcial = total + (parcial or 1) * 1000, 0
+        elif p in _ORDINAL:
+            parcial += _ORDINAL[p]
+        elif p in cientos:
+            parcial += 100 * max(1, cientos.index(p))
+        elif p != "y":
+            parcial += _NUM_LETRA.get(p) or {"veintiun": 21}[p]
+    return total + parcial
+
+
+def _en_cifras(m: re.Match) -> str:
+    n = _cardinal(m[2])
+    cifra = entero_a_romano(n).lower() if m[1].startswith("fraccion") else str(n)
+    # Mismo largo; si no cabe o no es un número de artículo, se queda como está.
+    if len(cifra) >= len(m[2]) or not 0 < n < 10000:
+        return m[0]
+    return m[1] + cifra + " " * (len(m[2]) - len(cifra))
+
+
 def doblar_etiquetas(texto: str) -> str:
     """``doblar``, con las letras sueltas unidas a su número: «2448 D» -> «2448-d»."""
     f = list(doblar(texto))
@@ -633,6 +693,7 @@ def doblar_etiquetas(texto: str) -> str:
         f[m.end() - 2] = "-"
     doblado = "".join(f)
     # Mismo largo siempre: las posiciones son las del original.
+    doblado = CON_PALABRAS.sub(_en_cifras, doblado)
     doblado = MILES.sub(r" \1\2", doblado)
     return CON_LETRA.sub(lambda m: m[0][: -len(m[1])] + " " * len(m[1]), doblado)
 
@@ -1157,6 +1218,10 @@ def extraer(
             continue
         if ANCLA_NUMERAL.search(f[max(0, pos - 12) : pos]) and grupo.ley is None:
             continue  # «el numeral 9 del artículo 15»
+        if (
+            grupo.ley is None or grupo.transitorio or grupo.ley[0] == "decreto"
+        ) and ANCLA_PALABRAS.match(f, inicio):
+            continue  # «el artículo primero» de un decreto o de un contrato
         if tipo == "bare" and not (grupo.ley and doblar(grupo.ley[2]).startswith("constitucional")):
             continue
         if (
@@ -1365,6 +1430,8 @@ def patrones() -> dict:
         "CON_LETRA",
         "MILES",
         "ANCLA_NUMERAL",
+        "CON_PALABRAS",
+        "ANCLA_PALABRAS",
         "ETIQUETA",
         "ETIQUETA_SIN_GUION",
         "ETIQUETA_PUNTO",
@@ -1416,6 +1483,8 @@ def patrones() -> dict:
         "sufijos": SUFIJOS,
         "ordinales_fraccion": _ORD_VALOR,
         "numeros_letra": _NUM_LETRA,
+        "ordinales": _ORDINAL,
+        "cientos": _CIENTOS.split("|"),
         "conectores": sorted(_CONECTORES),
         "letras": _LETRAS,
         "vacias": sorted(VACIAS),

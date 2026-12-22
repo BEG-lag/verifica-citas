@@ -430,7 +430,7 @@ def exacta(catalogo: dict, ciega4: dict, ciega5: dict) -> str:
     <div class="cifras">
       {cifras}
     </div>
-    <p>Los reglamentos y los textos estatales se agregaron después y todavía no se miden. Úsala como segunda lectura, no como la última: lo que no marca no está comprobado. <a href="exactitud.html">Método, intervalos y lista de fallas →</a></p>"""
+    <p>Esas frases salen de leyes. En 160 fragmentos con estilo de demanda, contrato o escritura, redactados por una IA que no vio el programa, detectó 216 de 222 citas y acertó el estado de 208 (93.7%). Los textos estatales sólo se han medido ahí, con 45 citas; los reglamentos, todavía no. Úsala como segunda lectura, no como la última: lo que no marca no está comprobado. <a href="exactitud.html">Método, intervalos y lista de fallas →</a></p>"""
 
 
 def entre(texto: str, marca: str, contenido: str) -> str:

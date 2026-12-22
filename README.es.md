@@ -37,7 +37,7 @@ Gratis, sin cuenta y sin subir nada: tu texto no sale del navegador.
 | Con la ley y el estado correctos | 88.9% | 79.8% |
 | De lo que marca, cuánto sí es una cita | 97.3% | 97.1% |
 
-Conoce **318 leyes federales**, 242 con versiones anteriores, 138 reglamentos y 349 códigos y leyes de los 32 estados; estos dos últimos se agregaron después y todavía no se miden. Lo que no marca no está comprobado: úsala como segunda lectura, no como la última. [Método y fallas conocidas](https://beg-lag.github.io/verifica-citas/exactitud.html).
+Conoce **318 leyes federales**, 242 con versiones anteriores, 138 reglamentos y 349 códigos y leyes de los 32 estados; estos dos últimos sólo se han medido en una prueba pequeña. Lo que no marca no está comprobado: úsala como segunda lectura, no como la última. [Método y fallas conocidas](https://beg-lag.github.io/verifica-citas/exactitud.html).
 <!-- cifras:fin -->
 
 <!-- demo:start -->
@@ -191,6 +191,8 @@ El CI recalcula estas cifras en cada cambio y falla si esta tabla quedó vieja.
 
 **Tercera medición a ciegas.** 75 frases al azar y 165 citas, con el protocolo, la semilla y los commits congelados escritos antes de ver las frases ([`evaluacion/reservado3/PROTOCOLO.md`](evaluacion/reservado3/PROTOCOLO.md)), anotadas a mano antes de correr la herramienta y medidas una sola vez: **139 de 165 detectadas (84.2%, IC 95% 77.9 a 89.0)**, precisión 95.9%, y **130 con ley y estado correctos (78.8%, IC 95% 71.9 a 84.3)**. Después de medir aparecieron cinco errores de anotación: dos artículos del CPF que dicen «Derogado.» (la herramienta tenía razón) y tres de la LISR cuya reforma ya se publicó pero no está en vigor (la herramienta también se equivocaba); corregidos, 129 (78.2%). La cifra oficial es la medida. Fallas: listas separadas por punto y coma en decretos de reforma, rangos con letra («87-B a 87-Ñ»), «381 con las fracciones XI a XV», citas a «el presente Decreto» o a otra ley que sólo se nombra al final de la lista, y rótulos de artículos de decretos («ARTICULO 2o.-») tomados como citas. Se corrigieron después de medir; la fila de la tabla muestra el código actual y la cifra a ciegas queda como se midió.
 <!-- evaluacion:fin -->
+
+**Sexta medición a ciegas (22-12-2026), con estilo de escrito.** 160 fragmentos de demandas, amparos, contratos, escrituras y dictámenes, escritos sin ver el programa y sellados antes de correrlo ([`evaluacion/ciega-2026-12-22`](evaluacion/ciega-2026-12-22/README.md)): **216 de 222 citas detectadas (97.3%, IC 95% 94.2 a 98.8)** y **208 con el estado correcto (93.7%, IC 95% 89.7 a 96.2)**. Marcó las 24 citas erróneas (IC 95% 86.2 a 100) y no dio por falsa ninguna de las 189 vigentes. Incluye 45 citas a leyes de 21 estados. Los fragmentos los redactó un modelo de IA, no son escritos reales, y no se comparan con las mediciones anteriores, que usan frases de leyes.
 
 Detalle y método en la [página de exactitud](https://beg-lag.github.io/verifica-citas/exactitud.html).
 

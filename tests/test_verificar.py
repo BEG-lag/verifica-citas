@@ -759,8 +759,14 @@ def test_casos_de_la_auditoria():
                 assert r.estado != "vigente" or avisa, caso["texto"]
             continue
         obtenido = [
-            [r.cita.ley.slug, r.cita.articulo, r.cita.apartado, r.cita.fraccion, r.cita.inciso]
-            + [r.estado]
+            [
+                r.cita.ley.slug,
+                r.cita.articulo,
+                r.cita.apartado,
+                r.cita.fraccion,
+                r.cita.inciso,
+                r.estado,
+            ]
             for r in res
         ]
         assert sorted(map(str, obtenido)) == sorted(map(str, caso["esperado"])), caso["texto"]

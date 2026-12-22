@@ -16,6 +16,8 @@
   "CON_LETRA": "(?<=\\d)(?:o\\.?|°)?\\s*(\\((?:primer|segund|tercer|cuart|quint|sext|septim|octav|noven|decim|vigesim|trigesim|cuadragesim|quincuagesim|centesim|un[oa]|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieci|veint|treint|cuarent|cincuent|sesent|setent|ochent|novent|cien|dosc|tresc|cuatroc|quinient|seisc|setec|ochoc|novec|mil)[a-zñ ]{0,60}\\))",
   "MILES": "(?<=[\\s(])([1-3]),(\\d{3})(?![\\d,]|\\.\\d)",
   "ANCLA_NUMERAL": "(?<![a-zñ])(?:numeral|diversos?)\\s*$",
+  "CON_PALABRAS": "(?<![a-zñ])((?:articulos?|fraccion)\\s+)((?:cien|ciento|doscientos|trescientos|cuatrocientos|quinientos|seiscientos|setecientos|ochocientos|novecientos|mil|un|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieciseis|diecisiete|dieciocho|diecinueve|veinte|veintiun|veintiuno|veintidos|veintitres|veinticuatro|veinticinco|veintiseis|veintisiete|veintiocho|veintinueve|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|primero|segundo|tercero|cuarto|quinto|sexto|septimo|octavo|noveno|decimo)(?![a-zñ])(?:\\s+(?:y\\s+)?(?:cien|ciento|doscientos|trescientos|cuatrocientos|quinientos|seiscientos|setecientos|ochocientos|novecientos|mil|un|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieciseis|diecisiete|dieciocho|diecinueve|veinte|veintiun|veintiuno|veintidos|veintitres|veinticuatro|veinticinco|veintiseis|veintisiete|veintiocho|veintinueve|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|primero|segundo|tercero|cuarto|quinto|sexto|septimo|octavo|noveno|decimo)(?![a-zñ]))*)",
+  "ANCLA_PALABRAS": "(?<![a-zñ])articulos?\\s+\\d+\\s{2,}",
   "ETIQUETA": "(\\d{1,4})(?![\\d])(?![.,]\\d)((?:\\.?o|er|ro|ero|do|to|mo|vo|no)\\.?(?![a-zñ]))?(?:-(\\d{1,2})(?!\\d))?(?:(?:\\s?-\\s?(?=(?:ll|[a-zñ])(?![a-zñ0-9]))|-(?=[a-zñ]{2}(?![a-zñ0-9])))(ll|[a-zñ]{1,2})(?![a-zñ0-9])(?:-(\\d{1,2})(?!\\d))?)?((?:(?:\\s+|\\s?-\\s?)(?:quinquiesdecies|quinquiedecies|quatertricies|septiesdecies|quaterdecies|quatervicies|septendecies|septenvicies|septiedecies|sexiesdecies|quintricies|duotricies|novodecies|novovicies|octadecies|octodecies|octovicies|quindecies|quinvicies|septdecies|septvicies|sextricies|tertricies|doudecies|duodecies|duodecimo|duovicies|quinquies|sexdecies|sexvicies|terdecies|tervicies|undecimus|untricies|quinques|sedecies|septimus|undecies|unvicies|cuarter|decimus|novenus|octavus|quarter|quatter|quinque|quinter|quintus|septies|sexties|tricies|cuater|decies|nonies|novies|octies|quater|quitus|sexies|sextus|vicies|nonus|sexis|cuar|quat|quin|bis|ter)(?:\\s?-?\\s?\\d{1,2}(?!\\d)|[\\s-][ivx]{1,5}(?![a-zñ0-9)])|-[a-zñ](?![a-zñ0-9)]))?(?![a-zñ]))*)(?!\\s*%|[a-zñ/])\\.?",
   "ETIQUETA_SIN_GUION": "(\\d{1,4})(?![\\d])(?![.,]\\d)((?:\\.?o|er|ro|ero|do|to|mo|vo|no)\\.?(?![a-zñ]))?(?:-(\\d{1,2})(?!\\d)(?!))?(?:(?:\\s?-\\s?(?=(?:ll|[a-zñ])(?![a-zñ0-9]))|-(?=[a-zñ]{2}(?![a-zñ0-9])))(ll|[a-zñ]{1,2})(?![a-zñ0-9])(?:-(\\d{1,2})(?!\\d))?)?((?:(?:\\s+|\\s?-\\s?)(?:quinquiesdecies|quinquiedecies|quatertricies|septiesdecies|quaterdecies|quatervicies|septendecies|septenvicies|septiedecies|sexiesdecies|quintricies|duotricies|novodecies|novovicies|octadecies|octodecies|octovicies|quindecies|quinvicies|septdecies|septvicies|sextricies|tertricies|doudecies|duodecies|duodecimo|duovicies|quinquies|sexdecies|sexvicies|terdecies|tervicies|undecimus|untricies|quinques|sedecies|septimus|undecies|unvicies|cuarter|decimus|novenus|octavus|quarter|quatter|quinque|quinter|quintus|septies|sexties|tricies|cuater|decies|nonies|novies|octies|quater|quitus|sexies|sextus|vicies|nonus|sexis|cuar|quat|quin|bis|ter)(?:\\s?-?\\s?\\d{1,2}(?!\\d)|[\\s-][ivx]{1,5}(?![a-zñ0-9)])|-[a-zñ](?![a-zñ0-9)]))?(?![a-zñ]))*)(?!\\s*%|[a-zñ/])\\.?",
   "ETIQUETA_PUNTO": "(\\d{1,4}(?:\\.\\d{1,4}){0,2})(?![\\d])(?![.,]\\d)((?:\\.?o|er|ro|ero|do|to|mo|vo|no)\\.?(?![a-zñ]))?(?:-(\\d{1,2})(?!\\d)(?!))?(?:(?:\\s?-\\s?(?=(?:ll|[a-zñ])(?![a-zñ0-9]))|-(?=[a-zñ]{2}(?![a-zñ0-9])))(ll|[a-zñ]{1,2})(?![a-zñ0-9])(?:-(\\d{1,2})(?!\\d))?)?((?:(?:\\s+|\\s?-\\s?)(?:quinquiesdecies|quinquiedecies|quatertricies|septiesdecies|quaterdecies|quatervicies|septendecies|septenvicies|septiedecies|sexiesdecies|quintricies|duotricies|novodecies|novovicies|octadecies|octodecies|octovicies|quindecies|quinvicies|septdecies|septvicies|sextricies|tertricies|doudecies|duodecies|duodecimo|duovicies|quinquies|sexdecies|sexvicies|terdecies|tervicies|undecimus|untricies|quinques|sedecies|septimus|undecies|unvicies|cuarter|decimus|novenus|octavus|quarter|quatter|quinque|quinter|quintus|septies|sexties|tricies|cuater|decies|nonies|novies|octies|quater|quitus|sexies|sextus|vicies|nonus|sexis|cuar|quat|quin|bis|ter)(?:\\s?-?\\s?\\d{1,2}(?!\\d)|[\\s-][ivx]{1,5}(?![a-zñ0-9)])|-[a-zñ](?![a-zñ0-9)]))?(?![a-zñ]))*)(?!\\s*%|[a-zñ/])\\.?",
@@ -38,7 +40,7 @@
   "LEY_CONSTITUCIONAL": "\\s*,?\\s*constitucional(?:es)?(?![a-zñ])",
   "LEY_DE": "\\s*,?\\s*(?:(?:ambos|ambas|todos|todas)(?:\\s+ell[oa]s)?\\s+)?(?:de\\s+la|del|de\\s+los|de\\s+las|de\\s+el|de|a\\s+la|al)\\s+",
   "LEY_ESTA": "(?:esta|la\\s+presente|el\\s+presente|este|presente)\\s+(?:ley|codigo|constitucion|ordenamiento|decreto|reglamento)(?![a-zñ])",
-  "LEY_ANTERIOR": "(?:(?:mism[ao]|citad[ao]|propi[ao]|referid[ao]|aludid[ao]|invocad[ao]|precitad[ao]|mencionad[ao]|senalad[ao]|indicad[ao]|dich[ao])\\s+(?:ley|codigo|ordenamiento|constitucion|cuerpo\\s+(?:normativo|legal|de\\s+leyes)|norma|legislacion)|(?:ley|codigo|ordenamiento)(?:\\s+(?:legal|adjetivo|sustantivo))?\\s+(?:en\\s+(?:cita|consulta|comento)|citad[ao]|invocad[ao]|mencionad[ao]|referid[ao]|de\\s+la\\s+materia))(?![a-zñ])",
+  "LEY_ANTERIOR": "(?:(?:mism[ao]|citad[ao]|propi[ao]|referid[ao]|aludid[ao]|invocad[ao]|precitad[ao]|mencionad[ao]|senalad[ao]|indicad[ao]|dich[ao]|es[ea]|aquell?[ao]?)\\s+(?:ley|codigo|ordenamiento|constitucion|cuerpo\\s+(?:normativo|legal|de\\s+leyes)|norma|legislacion)|(?:ley|codigo|ordenamiento)(?:\\s+(?:legal|adjetivo|sustantivo))?\\s+(?:en\\s+(?:cita|consulta|comento)|citad[ao]|invocad[ao]|mencionad[ao]|referid[ao]|de\\s+la\\s+materia))(?![a-zñ])",
   "LEY_SOLA": "(?:ley|codigo)(?![a-zñ])",
   "OTRO_ANIO": "\\s*,?\\s*(?:para|correspondiente|por|del|en)\\s[^.;\\n]{0,30}?ejercicio(?:\\s+fiscal)?[^.;\\n\\d]{0,20}(20\\d\\d)(?!\\d)",
   "LOCAL": "\\s*,?\\s+(?:del\\s+estado|en\\s+el\\s+estado|de\\s+la\\s+ciudad\\s+de\\s+mexico|para\\s+el\\s+estado|para\\s+la\\s+ciudad|del\\s+distrito\\s+federal|para\\s+el\\s+distrito\\s+federal|de\\s+la\\s+cdmx|para\\s+la\\s+cdmx|(?:de|para|en)\\s+(?:aguascalientes|baja\\s+california|campeche|chiapas|chihuahua|coahuila|colima|durango|guanajuato|guerrero|hidalgo|jalisco|michoacan|morelos|nayarit|nuevo\\s+leon|oaxaca|puebla|queretaro|quintana\\s+roo|san\\s+luis\\s+potosi|sinaloa|sonora|tabasco|tamaulipas|tlaxcala|veracruz|yucatan|zacatecas)(?![a-zñ]))",
@@ -192,6 +194,30 @@
   "ochenta": 80,
   "noventa": 90
  },
+ "ordinales": {
+  "primero": 1,
+  "segundo": 2,
+  "tercero": 3,
+  "cuarto": 4,
+  "quinto": 5,
+  "sexto": 6,
+  "septimo": 7,
+  "octavo": 8,
+  "noveno": 9,
+  "decimo": 10
+ },
+ "cientos": [
+  "cien",
+  "ciento",
+  "doscientos",
+  "trescientos",
+  "cuatrocientos",
+  "quinientos",
+  "seiscientos",
+  "setecientos",
+  "ochocientos",
+  "novecientos"
+ ],
  "conectores": [
   "a",
   "al",

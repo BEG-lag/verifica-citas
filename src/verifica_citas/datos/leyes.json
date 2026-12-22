@@ -28,7 +28,8 @@
     "cff": {
       "nombres": [
         "Código Fiscal de la Federación",
-        "Código Fiscal Federal"
+        "Código Fiscal Federal",
+        "Código Tributario Federal"
       ],
       "abreviaturas": [
         "CFF",
@@ -123,7 +124,10 @@
     "lamp": {
       "nombres": [
         "Ley de Amparo, Reglamentaria de los artículos 103 y 107 de la Constitución Política de los Estados Unidos Mexicanos",
-        "Ley de Amparo"
+        "Ley de Amparo",
+        "Ley Reglamentaria de los Artículos 103 y 107 de la Constitución Política de los Estados Unidos Mexicanos",
+        "Ley Reglamentaria de los Artículos 103 y 107 Constitucionales",
+        "Ley Reglamentaria de los Artículos 103 y 107 de la Constitución"
       ],
       "abreviaturas": [
         "LAmp",
@@ -8461,6 +8465,67 @@
       ],
       "abreviaturas": [],
       "nota": "La Cámara de Diputados lo tiene por abrogado (DOF 15-01-2026)."
+    },
+    {
+      "nombres": [
+        "Convención Americana sobre Derechos Humanos",
+        "Convención Americana de Derechos Humanos",
+        "Convención Americana",
+        "Pacto de San José"
+      ],
+      "abreviaturas": [],
+      "nota": "Es un tratado internacional: el archivo sólo tiene leyes mexicanas."
+    },
+    {
+      "nombres": [
+        "Convención sobre los Derechos del Niño"
+      ],
+      "abreviaturas": [],
+      "nota": "Es un tratado internacional: el archivo sólo tiene leyes mexicanas."
+    },
+    {
+      "nombres": [
+        "Pacto Internacional de Derechos Civiles y Políticos"
+      ],
+      "abreviaturas": [],
+      "nota": "Es un tratado internacional: el archivo sólo tiene leyes mexicanas."
+    },
+    {
+      "nombres": [
+        "Pacto Internacional de Derechos Económicos, Sociales y Culturales"
+      ],
+      "abreviaturas": [],
+      "nota": "Es un tratado internacional: el archivo sólo tiene leyes mexicanas."
+    },
+    {
+      "nombres": [
+        "Declaración Universal de los Derechos Humanos",
+        "Declaración Universal de Derechos Humanos"
+      ],
+      "abreviaturas": [],
+      "nota": "Es un tratado internacional: el archivo sólo tiene leyes mexicanas."
+    },
+    {
+      "nombres": [
+        "Convención de Viena sobre el Derecho de los Tratados"
+      ],
+      "abreviaturas": [],
+      "nota": "Es un tratado internacional: el archivo sólo tiene leyes mexicanas."
+    },
+    {
+      "nombres": [
+        "Convención sobre la Eliminación de Todas las Formas de Discriminación contra la Mujer",
+        "CEDAW"
+      ],
+      "abreviaturas": [],
+      "nota": "Es un tratado internacional: el archivo sólo tiene leyes mexicanas."
+    },
+    {
+      "nombres": [
+        "Convención sobre los Derechos de las Personas con Discapacidad"
+      ],
+      "abreviaturas": [],
+      "nota": "Es un tratado internacional: el archivo sólo tiene leyes mexicanas."
     }
   ]
 }
