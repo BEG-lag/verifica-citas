@@ -20,17 +20,18 @@ from .fuentes import (
     directorio_por_omision,
 )
 from .tesis import ESTADOS_TESIS, CitaTesis, extraer_tesis
-from .verificar import ESTADOS, Resultado, dof, verificar
+from .verificar import ESTADOS, Resultado, dof, hoy_mx, verificar
 
 MARCAS = {
     "vigente": "OK",
     "reformado": "REF",
     "derogado": "DER",
+    "invalido": "INVA",
     "no_existe": "NOEX",
     "no_cubierta": "FUERA",
     "sin_ley": "SINLEY",
 }
-PROBLEMAS = {"reformado", "derogado", "no_existe"}
+PROBLEMAS = {"reformado", "derogado", "invalido", "no_existe"}
 MARCAS_TESIS = {"enlazada": "TESIS", "sin_registro": "SINREG", "registro_invalido": "REGINV"}
 
 
@@ -161,7 +162,7 @@ def cmd_revisar(args: argparse.Namespace) -> int:
         tesis_mostrar = [
             t for t in tesis if not args.solo_problemas or t.estado != "enlazada" or t.avisos
         ]
-        fecha = resultados[0].fecha if resultados else (args.fecha or date.today().isoformat())
+        fecha = args.fecha or hoy_mx().isoformat()
         if args.formato == "json":
             salida_json.append(
                 {

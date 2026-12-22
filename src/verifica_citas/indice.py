@@ -209,12 +209,50 @@ def _vigor(versiones: list[_Version], contenidos: list[str], decretos: list[str]
     return salida
 
 
+_LEY_INVALIDA = re.compile(
+    r"invalidez\s+total\s+de\s+est[ae]|^(?:Ley|C[óo]digo)\s+declarad[ao]\s+inv[áa]lid[ao]"
+    r"|invalidez\s+del\s+Decreto\s[^\n]{0,40}?que\s+expidi[óo]\s+est[ae]",
+    re.IGNORECASE | re.MULTILINE,
+)
+_LEY_ABROGADA = re.compile(r"^((?:Ley|C[óo]digo) Abrogad[oa]\b.*)$", re.MULTILINE)
+_NOTA_VIGENCIA = re.compile(r"^>\s*Nota con relaci[óo]n a la vigencia de est[ea]", re.MULTILINE)
+
+
+def _vigencia_de_ley(contenido: str) -> dict | None:
+    """Lo que la Cámara anota sobre la ley completa antes del articulado."""
+    encabezado = re.split(r"^##+ ", contenido, maxsplit=1, flags=re.MULTILINE)[0]
+    encabezado = encabezado[:6000]
+    if "recupera su vigencia" in encabezado:
+        return None
+    if m := _LEY_INVALIDA.search(encabezado):
+        fechas = [
+            f"{a}-{b}-{d}"
+            for d, b, a in re.findall(
+                r"notificad[ao][^\n]{0,80}?(\d\d)-(\d\d)-(\d{4})",
+                encabezado[max(0, m.start() - 10) :],
+            )
+        ]
+        return {"estado": "invalida", "desde": min(fechas, default="")}
+    if m := _LEY_ABROGADA.search(encabezado):
+        return {"estado": "nota", "aviso": f"La Cámara de Diputados anota: «{m[1].strip()}»."}
+    if _NOTA_VIGENCIA.search(encabezado):
+        return {
+            "estado": "nota",
+            "aviso": "El texto oficial trae una nota sobre la vigencia de todo este ordenamiento. "
+            "Léela antes de citarlo.",
+        }
+    return None
+
+
 def indexar_ley(repo: Path, slug: str) -> dict:
     versiones = _versiones(repo, slug)
     if not versiones:
         raise ErrorIndice(f"leyes/{slug}.md no tiene versiones en {repo}")
     contenidos = _blobs(repo, [v.blob for v in versiones])
-    return _indexar(slug, versiones, contenidos, _reformas(repo, slug))
+    datos = _indexar(slug, versiones, contenidos, _reformas(repo, slug))
+    if vigencia := _vigencia_de_ley(contenidos[-1]):
+        datos["vigencia"] = vigencia
+    return datos
 
 
 def _textos_estatales(repo: Path) -> list[Path]:
@@ -323,6 +361,7 @@ def _auditoria(front: dict) -> dict:
             {
                 "decreto": (f"{r['decree']} " if r.get("decree") else "")
                 + f"del {dmy(r['published'])}",
+                "publicada": str(r["published"]),
                 **({"rige": str(r["in_force"])} if r.get("in_force") else {}),
                 # Sin la lista, no se sabe qué artículos toca.
                 **(

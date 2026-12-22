@@ -738,3 +738,44 @@ def test_donde_se_aplica_ya_el_codigo_nacional():
         "avisos"
     ]
     assert avisos == [*_auditoria(front)["avisos"], "En Querétaro, desde el 10-09-2026."]
+
+
+def test_casos_de_la_auditoria():
+    """Formas de citar de escritos reales y normas invalidadas (auditoría del 22-12-2026).
+
+    ``pendientes`` guarda los que el programa todavía no resuelve: no se exigen.
+    """
+    from verifica_citas.extraer import extraer
+    from verifica_citas.verificar import Datos, verificar
+
+    raiz = Path(__file__).resolve().parents[1]
+    datos = Datos(raiz / "docs" / "data")
+    casos = json.loads((raiz / "tests/fixtures/auditoria.json").read_text("utf-8"))["casos"]
+    for caso in casos:
+        res = [verificar(c, datos, caso["fecha"]) for c in extraer(caso["texto"])]
+        if caso.get("invalidez"):
+            for r in res:
+                avisa = any("Suprema Corte declar" in a or "Cámara" in a for a in r.avisos)
+                assert r.estado != "vigente" or avisa, caso["texto"]
+            continue
+        obtenido = [
+            [r.cita.ley.slug, r.cita.articulo, r.cita.apartado, r.cita.fraccion, r.cita.inciso]
+            + [r.estado]
+            for r in res
+        ]
+        assert sorted(map(str, obtenido)) == sorted(map(str, caso["esperado"])), caso["texto"]
+
+
+def test_acentos_separados_conservan_la_posicion():
+    import unicodedata
+
+    from verifica_citas.extraer import extraer
+
+    texto = unicodedata.normalize("NFD", "Según el artículo 5 de la Constitución, así es.")
+    [cita] = extraer(texto)
+    assert cita.ley.slug == "cpeum"
+    assert (
+        texto[cita.inicio : cita.fin]
+        == cita.texto
+        == unicodedata.normalize("NFD", "artículo 5 de la Constitución")
+    )

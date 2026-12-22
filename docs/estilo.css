@@ -73,7 +73,7 @@ textarea:focus, select:focus, input:focus, button:focus-visible { outline: 2px s
 .resumen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .resumen .chip { font-size: 13px; padding: 6px 10px; }
 .chip { display: inline-block; font: 600 12px/1.2 var(--mono); padding: 4px 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
-.vigente { color: var(--lime); } .reformado { color: var(--amber); } .derogado { color: var(--coral); }
+.vigente { color: var(--lime); } .reformado { color: var(--amber); } .derogado, .invalido { color: var(--coral); }
 .no_existe { color: #ff8a7a; } .no_cubierta { color: var(--cyan); } .sin_ley { color: var(--violet); }
 .t-enlazada { color: var(--lime); } .t-sin_registro { color: var(--amber); } .t-registro_invalido { color: var(--coral); }
 

@@ -346,7 +346,7 @@ export function notasDeResultados(resultados, abreviaturas, largoCuerpo, { todas
       const conteo = new Map();
       for (const r of resultados) conteo.set(r.estado, (conteo.get(r.estado) || 0) + 1);
       resumen.push(
-        `verifica-citas: ${resultados.length} cita(s) revisadas al ${dof(resultados[0].fecha)}.`,
+        `verifica-citas: ${resultados.length} cita(s) revisadas al ${dof((resultados.find((r) => !r.cita.fecha) ?? resultados[0]).fecha)}.`,
         [...conteo].map(([k, v]) => `${ESTADOS[k]}: ${v}`).join("; ") + ".",
       );
     }

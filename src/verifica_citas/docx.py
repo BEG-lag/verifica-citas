@@ -375,7 +375,9 @@ def notas_de_resultados(
             for r in resultados:
                 conteo[r.estado] = conteo.get(r.estado, 0) + 1
             resumen += [
-                f"verifica-citas: {len(resultados)} cita(s) revisadas al {dof(resultados[0].fecha)}.",
+                f"verifica-citas: {len(resultados)} cita(s) revisadas al "
+                + dof(next((r for r in resultados if not r.cita.fecha), resultados[0]).fecha)
+                + ".",
                 "; ".join(f"{ESTADOS[k]}: {v}" for k, v in conteo.items()) + ".",
             ]
         if tesis:

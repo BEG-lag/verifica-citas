@@ -59,6 +59,7 @@ Conoce **318 leyes federales**, 242 con versiones anteriores, 138 reglamentos y 
 | **Existe y vigente** | El artículo (o la fracción, inciso o apartado citado) existe en la fecha y su texto no ha cambiado desde entonces. |
 | **Reformado después de la fecha** | Existía en la fecha, pero una versión posterior lo cambió o lo derogó. Quizá debas actualizar la cita. |
 | **Derogado** | En la fecha dice «Se deroga» o ya no aparece en la ley. |
+| **Invalidado por la Suprema Corte** | Una nota del propio texto dice que la Corte declaró inválido el artículo o la ley completa. Si fue una parte, sale como aviso. |
 | **No existe** | La ley no tiene ese artículo o esa fracción en la fecha. Suele ser una errata de número o de ley. |
 | **No cubierta** | No es una de las leyes que conoce (por ejemplo, una NOM), no hay versión archivada para esa fecha o el artículo es de una reforma estatal ya publicada que el texto aún no incluye. |
 | **Ley no identificada** | La cita no dice de qué ley es («de esta Ley»). Indica una ley por omisión. |
@@ -254,7 +255,9 @@ flowchart LR
 - **La cobertura es la de leyes-mx:** 318 leyes y códigos federales, y 138 reglamentos de esas leyes. 242 leyes tienen historial, donde el
   Internet Archive guardó copias; del resto hay únicamente el texto vigente. También tiene 349 códigos y
   leyes de los 32 estados, con el texto que consolida la
-  Suprema Corte: de 9 a 13 por estado y sólo el más reciente. No incluye las demás leyes estatales, NOM ni reglamentos interiores: esas citas salen como *no cubierta*, nunca como válidas. Las tesis se
+  Suprema Corte: de 9 a 13 por estado y sólo el más reciente. No incluye las demás leyes estatales, NOM ni reglamentos interiores: esas citas salen como *no cubierta*. Si una ley local se llama igual que una federal y la cita no dice el estado, se lee como la federal.
+- Las invalideces que declara la Suprema Corte se avisan sólo si el propio texto las anota.
+- Las tesis se
   reconocen y se enlazan al SJF, pero no se verifica su contenido (ver *Tesis del SJF*).
 - **Las fechas son de publicación en el DOF.** Si un decreto difiere su entrada en vigor a una fecha
   fija («el 1 de enero de 2027»), hasta ese día se verifica contra el texto anterior. Los plazos en

@@ -7,6 +7,8 @@ Estados posibles:
 * ``reformado``: existía en la fecha, pero una versión posterior cambió su texto
   o lo derogó.
 * ``derogado``: en la fecha dice «Se deroga» o ya no aparece en la ley.
+* ``invalido``: la Suprema Corte declaró inválido el artículo o la ley completa, según la nota
+  del propio texto.
 * ``no_existe``: la ley no tiene ese artículo (o esa fracción) en la fecha.
 * ``no_cubierta``: la ley no está en el corpus, no hay versión para esa fecha o el artículo es de una
   reforma estatal que el texto aún no incluye.
@@ -21,7 +23,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field, replace
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -32,7 +34,9 @@ from .articulos import (
     esta_derogado,
     fracciones,
     incisos,
+    invalidez,
     quitar_notas,
+    unidad_derogada,
 )
 from .extraer import Cita
 from .texto import doblar, romano_a_entero
@@ -41,6 +45,7 @@ ESTADOS = {
     "vigente": "Existe y vigente",
     "reformado": "Reformado después de la fecha",
     "derogado": "Derogado",
+    "invalido": "Invalidado por la Suprema Corte",
     "no_existe": "No existe",
     "no_cubierta": "No cubierta",
     "sin_ley": "Ley no identificada",
@@ -276,10 +281,21 @@ def _puede_haber_cambiado(r: Resultado, auditoria: dict) -> bool:
             f"ATENCIÓN: el decreto {x['decreto']} cambia o agrega el artículo {etiqueta}{desde}. "
             "Lee ahí el texto nuevo antes de citarlo."
         )
-    # El texto que rige en esa fecha no está en el archivo: ni vigente ni inexistente.
-    if r.estado in ("vigente", "no_existe") and any(x.get("rige", "") <= r.fecha for x in tocan):
-        r.estado = "no_cubierta"
-        r.motivo += " Una reforma ya publicada lo cambia o agrega, y este texto aún no la incluye."
+    # Sin fecha de entrada en vigor, cuenta la de publicación.
+    rige = min((x.get("rige") or x["publicada"] for x in tocan), default="")
+    if r.estado in ("vigente", "no_existe") and tocan:
+        if rige <= r.fecha:
+            # El texto que rige en esa fecha no está en el archivo: ni vigente ni inexistente.
+            r.estado = "no_cubierta"
+            r.motivo += (
+                " Una reforma ya publicada lo cambia o agrega, y este texto aún no la incluye."
+            )
+        elif r.estado == "vigente" and rige <= hoy_mx().isoformat():
+            r.estado = "reformado"
+            r.motivo = (
+                f"Vigente el {dof(r.fecha)}, pero una reforma ya publicada lo cambia desde el "
+                f"{dof(rige)}."
+            )
     if not tocan and all("articulos" in x for x in reformas):
         decretos = "El decreto no menciona" if len(reformas) == 1 else "Los decretos no mencionan"
         r.avisos.append(f"{decretos} el artículo {etiqueta}.")
@@ -299,7 +315,7 @@ def _como_estatal(r: Resultado, fuente: dict, auditoria: dict) -> None:
         "reformas posteriores."
     )
     r.avisos += auditoria["avisos"]
-    if auditoria["estado"] == "abrogado" and r.estado == "vigente":
+    if auditoria["estado"] == "abrogado" and r.estado in ("vigente", "reformado"):
         r.estado = "derogado"
         r.motivo = "El ordenamiento completo está abrogado, según la Suprema Corte."
     # Un texto atrasado se comenta en Word aunque el artículo exista: pudo cambiar.
@@ -350,6 +366,16 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
             "México. Si se refiere a una ley anterior ya abrogada, el artículo puede ser otro."
         )
     versiones = [v["dof"] for v in ley["versiones"]]
+    if cita.anio and cita.anio < int((ley.get("publicada") or versiones[0])[:4]):
+        r.motivo = (
+            f"La cita es de la ley de {cita.anio} y la del archivo es de "
+            f"{(ley.get('publicada') or versiones[0])[:4]}: es otra ley con el mismo nombre."
+        )
+        return r
+    if cita.hasta and f in versiones:
+        # «vigente hasta el 30 de noviembre de 2012», día en que se publicó la reforma: el anterior.
+        f = (date.fromisoformat(f) - timedelta(days=1)).isoformat()
+        r.fecha = f
     ultima = len(versiones) - 1
     r.version_vigente = versiones[ultima]
     if ley["versiones"][ultima].get("vigor", "") > hoy.isoformat():
@@ -524,7 +550,45 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
             f"Una nota del propio texto dice que el artículo {cita.etiqueta} se derogó, pero el "
             "texto sigue ahí. Confírmalo en la fuente oficial antes de citarlo."
         )
+    general = ley.get("vigencia") or {}
+    if general.get("estado") == "invalida" and general.get("desde", "") <= f:
+        r.estado = "invalido"
+        r.motivo = (
+            f"La Suprema Corte declaró inválida toda {la_ley}"
+            + (
+                f" (sentencia notificada el {dof(general['desde'])})"
+                if general.get("desde")
+                else ""
+            )
+            + ". El texto se conserva sólo como referencia."
+        )
+        return r
+    if general.get("aviso"):
+        r.avisos.append(general["aviso"])
+    if (nota := invalidez(texto)) and (not nota[1] or nota[1] <= f):
+        if nota[0] == "todo":
+            r.estado = "invalido"
+            r.motivo = (
+                f"Según la nota del propio texto, la Suprema Corte declaró inválido el artículo "
+                f"{cita.etiqueta} {de_ley} ({dof(nota[1])}). Revisa los efectos de la sentencia."
+            )
+            return r
+        r.comentar = True
+        r.avisos.append(
+            f"La Suprema Corte declaró inválida una parte del artículo {cita.etiqueta}, según una "
+            "nota del propio texto. Revisa si es la que citas."
+        )
     unidad, falta = _unidad(texto, cita)
+    if unidad is None and cita.inciso and not cita.apartado:
+        # «artículo 123, inciso A), fracción IV»: así se cita a veces el apartado A.
+        otra = replace(cita, apartado=cita.inciso.upper(), inciso=None)
+        posible, _ = _unidad(texto, otra)
+        if posible is not None:
+            r.avisos.append(
+                f"No hay inciso {cita.inciso}) en esa parte; se leyó como el apartado {otra.apartado}."
+            )
+            r.cita = cita = otra
+            unidad = posible
     if unidad is None:
         r.estado = "no_existe"
         r.motivo = f"El artículo {cita.etiqueta} {de_ley} no tiene {falta} el {dof(f)}"
@@ -533,12 +597,12 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
             r.motivo += f" ({_rango_fracciones(base or texto)})"
         r.motivo += "."
         return r
-    if (cita.fraccion or cita.inciso) and esta_derogado(unidad):
+    if (cita.fraccion or cita.inciso) and unidad_derogada(unidad):
         desde = vi
         while desde > 0:
             previo = _texto_en(art, desde - 1)
             u = _unidad(ley["textos"][previo], cita)[0] if previo is not None else None
-            if u is None or not esta_derogado(u):
+            if u is None or not unidad_derogada(u):
                 break
             desde -= 1
         r.estado = "derogado"
@@ -562,7 +626,25 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
         if tj == ti:
             continue
         nueva, _ = _unidad(ley["textos"][tj], cita)
-        if nueva is None or esta_derogado(nueva) or esta_derogado(ley["textos"][tj]):
+        if nueva is None or unidad_derogada(nueva) or esta_derogado(ley["textos"][tj]):
+            # En una fracción, sólo su propia nota: las demás son de otras partes del artículo.
+            propia = nueva or ""
+            if cita.fraccion or cita.inciso:
+                propia = "\n".join([ln for ln in propia.splitlines() if ln.strip()][:2])
+            real = derogado_dof(propia)
+            version = ley["versiones"][desde]
+            diferida = version.get("vigor", "") > f or any(
+                d["dof"] == real and d["vigor"] > f for d in version.get("diferidos", [])
+            )
+            if real and versiones[vi] < real <= f and not diferida:
+                # La versión del archivo es posterior, pero el decreto ya se había publicado.
+                r.estado = "derogado"
+                r.derogado_desde, r.derogado_version = real, versiones[desde]
+                r.motivo = (
+                    f"{_que(cita)[0].upper()}{_que(cita)[1:]} se derogó en el DOF {dof(real)}, antes "
+                    f"del {dof(f)}. El archivo lo muestra a partir de la versión DOF {vdof(desde)}."
+                )
+                return r
             r.estado = "reformado"
             r.motivo = (
                 f"Vigente el {dof(f)}, pero {_que(cita)} se derogó o dejó de aparecer en la "

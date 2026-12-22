@@ -565,6 +565,95 @@ def derogacion_dudosa(texto: str) -> bool:
     return bool(inicio) or advierte or _ultima_nota_deroga(texto)
 
 
+# «Se deroga.» en la primera línea de la fracción, aunque el artículo cierre con otro párrafo:
+# ese párrafo es del artículo, no de la fracción (LIVA 1o.-A, IV).
+def unidad_derogada(texto: str) -> bool:
+    if esta_derogado(texto):
+        return True
+    primera, _, resto = texto.strip().partition("\n")
+    sigue = next((ln.strip() for ln in resto.splitlines() if ln.strip()), "")
+    return esta_derogado(primera) and not _INCISO.match(sigue)
+
+
+_FECHA_NOTA = re.compile(
+    r"(?:(\d{2})-(\d{2})-(\d{4})|(\d{1,2})o? de ([a-z]+) (?:de|del) (\d{4}))(?!\d)"
+)
+_MESES = {
+    m: i
+    for i, m in enumerate(
+        [
+            "enero",
+            "febrero",
+            "marzo",
+            "abril",
+            "mayo",
+            "junio",
+            "julio",
+            "agosto",
+            "septiembre",
+            "octubre",
+            "noviembre",
+            "diciembre",
+        ],
+        1,
+    )
+}
+_INVALIDO_TODO = re.compile(
+    r"declaro la invalidez (?:por extension )?(?:de|del) (?:este|presente) articulo\s*(?:,|\.|y\b)"
+    r"|^\W*articulo (?:adicionado [^.]*\. )?declarado invalido\b"
+)
+_INVALIDO = re.compile(r"\binvalid(?:ez|[oa]s?)\b")
+
+
+def _fechas(nota: str) -> list[str]:
+    salida = []
+    for m in _FECHA_NOTA.finditer(nota):
+        if m[1]:
+            salida.append(f"{m[3]}-{m[2]}-{m[1]}")
+        elif m[5] in _MESES:
+            salida.append(f"{m[6]}-{_MESES[m[5]]:02d}-{int(m[4]):02d}")
+    return salida
+
+
+def invalidez(texto: str) -> tuple[str, str] | None:
+    """Lo que dicen las notas sobre una invalidez declarada por la Suprema Corte.
+
+    ``("todo", fecha)`` si alcanza al artículo completo y nada indica una reforma posterior;
+    ``("parte", fecha)`` si es de una porción o no se puede saber. La fecha es la más antigua de
+    la nota. «Recupera su vigencia» no cuenta: el texto que sigue es el que quedó vigente.
+    """
+    partes = []
+    todas = [doblar(ln.strip()) for ln in texto.splitlines() if ln.strip().startswith("*")]
+    for nota in todas:
+        if not _INVALIDO.search(nota) or "recupera su vigencia" in nota:
+            continue
+        fechas = _fechas(
+            nota[_INVALIDO.search(nota).start() :] if nota[1:9] != "nota: el" else nota
+        )
+        desde = min(fechas, default="")
+        entero = _INVALIDO_TODO.search(nota)
+        completo = (
+            entero
+            and "porcion normativa" not in nota
+            and "parcial" not in nota
+            and "suprimido" not in nota
+            and not re.search(r"\b(?:reformad|derogad)[oa]", nota[entero.end() :])
+        )
+        if completo:
+            # Una reforma posterior a la sentencia trae un texto nuevo.
+            reformas = [
+                f
+                for otra in todas
+                if otra is not nota and re.search(r"\b(?:reformad|adicionad)[oa]", otra)
+                for f in _fechas(otra)
+            ]
+            completo = bool(desde) and not any(f > desde for f in reformas)
+        partes.append(("todo" if completo else "parte", desde))
+    if not partes:
+        return None
+    return next((p for p in partes if p[0] == "todo"), partes[0])
+
+
 def derogado_dof(texto: str) -> str | None:
     """Fecha del decreto que derogó, según la nota de la Cámara («Derogado DOF 01-05-2019»)."""
     fechas = [f"{m[3]}-{m[2]}-{m[1]}" for m in DEROGADO_DOF.finditer(texto)]
@@ -574,10 +663,10 @@ def derogado_dof(texto: str) -> str | None:
 # ---------------------------------------------------------- fracciones e incisos
 
 _FRACCION = re.compile(
-    r"^([IVXLC]+)(\s+(?:[Bb]is|BIS|[Tt]er|TER|[Qq]u[aá]ter|QU[AÁ]TER))?\s*\.(?:-)?\s*(.*)$"
+    r"^([IVXLC]+)(\s+(?:[Bb]is|BIS|[Tt]er|TER|[Qq]u[aá]ter|QU[AÁ]TER|(?:[Qq]uinqu|[Ss]ex|[Ss]ept|[Oo]ct|[Nn]on)ies)(?:\s+\d)?|-[A-ZÑ])?(?:\s*\)?\s*\.(?:-)?|\s?-)\s*(.*)$"
 )
-_INCISO = re.compile(r"^(?:[IVXLC]+\.\s+)?([a-zñ])[.)](?:\.?-)?\s+(.*)$")
-_INCISO_MAYUSCULA = re.compile(r"^(?:[IVXLC]+\.\s+)?([A-ZÑ])\)(?:\.?-)?\s+(.*)$")
+_INCISO = re.compile(r"^(?:[IVXLC]+\.\s+)?([a-zñ])[.)](?:\.?-|\.)?\s+(.*)$")
+_INCISO_MAYUSCULA = re.compile(r"^(?:[IVXLC]+\.\s+)?([A-ZÑ])\)(?:\.?-|\.)?\s+(.*)$")
 _APARTADO = re.compile(r"^([A-Z])[.)]\s+(.*)$")
 
 
@@ -618,7 +707,7 @@ def fracciones(texto: str) -> dict[str, str]:
                 esperado = valor + 1
                 continue
             if valor == esperado - 1 and m[2] and actual:
-                actual = f"{m[1].lower()}-{doblar(m[2].strip())}"
+                actual = f"{m[1].lower()}-{doblar(m[2].strip(' -'))}".replace(" ", "-")
                 salida[actual] = [ln]
                 continue
         if actual is not None:

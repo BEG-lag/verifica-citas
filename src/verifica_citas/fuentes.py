@@ -9,11 +9,13 @@ import subprocess
 import sys
 import tempfile
 import urllib.request
+from datetime import date
 from pathlib import Path
 
-from .verificar import Datos
+from .verificar import Datos, hoy_mx
 
 URL_DATOS = "https://beg-lag.github.io/verifica-citas/data"
+DIAS_INDICE = 8
 URL_LEYES_MX = "https://github.com/BEG-lag/leyes-mx.git"
 
 
@@ -46,6 +48,33 @@ class DatosRemotos(Datos):
             _bajar(f"{self.url}/catalogo.json", directorio / "catalogo.json")
         super().__init__(directorio)
         self.avisar = avisar
+        self._refrescar()
+
+    def _refrescar(self) -> None:
+        """Un índice viejo daría por vigente lo que ya cambió: cada semana se vuelve a bajar."""
+        try:
+            edad = (hoy_mx() - date.fromisoformat(self.catalogo["generado"])).days
+        except (KeyError, ValueError):
+            edad = DIAS_INDICE + 1
+        if edad <= DIAS_INDICE:
+            return
+        nuevo = self.directorio / "catalogo.nuevo.json"
+        try:
+            _bajar(f"{self.url}/catalogo.json", nuevo)
+        except OSError:
+            print(
+                f"AVISO: el índice tiene {edad} días y no se pudo actualizar. Puede no reflejar "
+                "reformas recientes.",
+                file=sys.stderr,
+            )
+            return
+        if json.loads(nuevo.read_text("utf-8")) == self.catalogo:
+            nuevo.unlink()
+            return
+        # Las leyes se vuelven a bajar conforme se citan.
+        shutil.rmtree(self.directorio / "leyes", ignore_errors=True)
+        nuevo.replace(self.directorio / "catalogo.json")
+        super().__init__(self.directorio)
 
     def ley(self, slug: str) -> dict:
         ruta = self.directorio / "leyes" / f"{slug}.json"

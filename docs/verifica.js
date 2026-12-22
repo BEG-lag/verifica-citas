@@ -159,9 +159,57 @@ function derogadoDof(texto) {
   return fechas.length ? fechas.sort()[fechas.length - 1] : null;
 }
 
-const FRACCION = /^([IVXLC]+)(\s+(?:[Bb]is|BIS|[Tt]er|TER|[Qq]u[aá]ter|QU[AÁ]TER))?\s*\.(?:-)?\s*(.*)$/;
-const INCISO = /^(?:[IVXLC]+\.\s+)?([a-zñ])[.)](?:\.?-)?\s+(.*)$/;
-const INCISO_MAYUSCULA = /^(?:[IVXLC]+\.\s+)?([A-ZÑ])\)(?:\.?-)?\s+(.*)$/;
+// Lo que dicen las notas sobre una invalidez declarada por la Suprema Corte (ver articulos.py).
+const FECHA_NOTA = /(?:(\d{2})-(\d{2})-(\d{4})|(\d{1,2})o? de ([a-z]+) (?:de|del) (\d{4}))(?!\d)/gu;
+const INVALIDO_TODO = rx(String.raw`declaro la invalidez (?:por extension )?(?:de|del) (?:este|presente) articulo\s*(?:,|\.|y\b)|^\W*articulo (?:adicionado [^.]*\. )?declarado invalido\b`);
+const INVALIDO = rx(String.raw`\binvalid(?:ez|[oa]s?)\b`);
+const REFORMADO = rx(String.raw`\b(?:reformad|derogad)[oa]`);
+const CAMBIADO = rx(String.raw`\b(?:reformad|adicionad)[oa]`);
+
+function fechasDe(nota) {
+  const salida = [];
+  for (const m of nota.matchAll(FECHA_NOTA)) {
+    if (m[1]) salida.push(`${m[3]}-${m[2]}-${m[1]}`);
+    else {
+      const mes = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"].indexOf(m[5]);
+      if (mes >= 0) salida.push(`${m[6]}-${String(mes + 1).padStart(2, "0")}-${m[4].padStart(2, "0")}`);
+    }
+  }
+  return salida;
+}
+
+export function invalidez(texto) {
+  const partes = [];
+  const todas = texto.split("\n").map((ln) => ln.trim()).filter((ln) => ln.startsWith("*")).map(doblar);
+  for (const nota of todas) {
+    const donde = INVALIDO.exec(nota);
+    if (!donde || nota.includes("recupera su vigencia")) continue;
+    const fechas = fechasDe(nota.slice(1, 9) !== "nota: el" ? nota.slice(donde.index) : nota).sort();
+    const desde = fechas[0] ?? "";
+    const entero = INVALIDO_TODO.exec(nota);
+    let completo = Boolean(entero) && !["porcion normativa", "parcial", "suprimido"].some((x) => nota.includes(x))
+      && !REFORMADO.test(nota.slice(entero.index + entero[0].length));
+    if (completo) {
+      // Una reforma posterior a la sentencia trae un texto nuevo.
+      const reformas = todas.filter((otra) => otra !== nota && CAMBIADO.test(otra)).flatMap(fechasDe);
+      completo = Boolean(desde) && !reformas.some((f) => f > desde);
+    }
+    partes.push([completo ? "todo" : "parte", desde]);
+  }
+  return partes.find((p) => p[0] === "todo") ?? partes[0] ?? null;
+}
+
+// «Se deroga.» en la primera línea de la fracción, aunque el artículo cierre con otro párrafo.
+export function unidadDerogada(texto) {
+  if (estaDerogado(texto)) return true;
+  const [primera, ...resto] = texto.trim().split("\n");
+  const sigue = resto.map((ln) => ln.trim()).find((ln) => ln) ?? "";
+  return estaDerogado(primera) && !INCISO.test(sigue);
+}
+
+const FRACCION = /^([IVXLC]+)(\s+(?:[Bb]is|BIS|[Tt]er|TER|[Qq]u[aá]ter|QU[AÁ]TER|(?:[Qq]uinqu|[Ss]ex|[Ss]ept|[Oo]ct|[Nn]on)ies)(?:\s+\d)?|-[A-ZÑ])?(?:\s*\)?\s*\.(?:-)?|\s?-)\s*(.*)$/;
+const INCISO = /^(?:[IVXLC]+\.\s+)?([a-zñ])[.)](?:\.?-|\.)?\s+(.*)$/;
+const INCISO_MAYUSCULA = /^(?:[IVXLC]+\.\s+)?([A-ZÑ])\)(?:\.?-|\.)?\s+(.*)$/;
 const APARTADO = /^([A-Z])[.)]\s+(.*)$/;
 const LETRAS = "abcdefghijklmnñopqrstuvwxyz";
 
@@ -194,7 +242,7 @@ export function fracciones(texto) {
         continue;
       }
       if (valor === esperado - 1 && m[2] && actual) {
-        actual = `${m[1].toLowerCase()}-${doblar(m[2].trim())}`;
+        actual = `${m[1].toLowerCase()}-${doblar(m[2].replace(/^[ -]+|[ -]+$/g, ""))}`.replaceAll(" ", "-");
         salida.set(actual, [ln]);
         continue;
       }
@@ -250,7 +298,7 @@ export function crearCatalogo(nombresJson) {
   const abreviaturas = new Map();
   const porSlug = new Map();
   for (const [slug, info] of Object.entries(nombresJson.corpus)) {
-    const ley = { nombre: info.titulo ?? info.nombres[0], slug, antes: info.antes ?? null, vigorDesde: info.vigor_desde ?? null, avisos: info.aviso_abreviatura ?? {}, nota: null, decimales: info.decimales ?? false };
+    const ley = { nombre: info.titulo ?? info.nombres[0], slug, antes: info.antes ?? null, vigorDesde: info.vigor_desde ?? null, avisos: info.aviso_abreviatura ?? {}, nota: null, decimales: info.decimales ?? false, estatal: info.estatal ?? false };
     porSlug.set(slug, ley);
     for (const n of info.nombres) nombres.push([doblar(n), ley]);
     for (const a of info.abreviaturas) abreviaturas.set(a, ley);
@@ -345,17 +393,19 @@ function valorOrdinal(parte) {
 function romanos(texto) {
   const salida = [];
   let rango = false;
-  for (let parte of texto.split(/\s*(,|\by\b|\be\b|\bo\b|\ba\s+la\b|\ba\b|\bal\b)\s*/u)) {
+  for (let parte of texto.split(/\s*(,|(?<![-\w])(?:y|e|o|a\s+la|a|al)\b)\s*/u)) {
     if (parte === undefined) continue;
     parte = parte.trim();
     if (parte === "a" || parte === "al" || parte.startsWith("a ")) { rango = true; continue; }
     if (!parte || [",", "y", "e", "o"].includes(parte)) continue;
     let bis = "";
-    const sufijo = /\s+(bis|ter|quater)$/u.exec(parte);
+    const sufijo = /\s+((?:bis|ter|quater|quinquies|sexies|septies|octies|nonies)(?:\s+\d)?)$/u.exec(parte);
+    const letra = sufijo ? null : /-([a-zñ])$/u.exec(parte);
     if (sufijo) { parte = parte.slice(0, sufijo.index); bis = " " + sufijo[1][0].toUpperCase() + sufijo[1].slice(1); }
+    else if (letra) { parte = parte.slice(0, letra.index); bis = "-" + letra[1].toUpperCase(); }
     const valor = valorOrdinal(parte);
     if (valor === null || valor === undefined) continue;
-    if (rango && salida.length && !bis && !salida[salida.length - 1].includes(" ")) {
+    if (rango && salida.length && !bis && !/[ -]/.test(salida[salida.length - 1])) {
       const inicio = romanoAEntero(salida[salida.length - 1].toLowerCase()) || 0;
       if (valor - inicio <= 40) for (let n = inicio + 1; n < valor; n++) salida.push(enteroARomano(n));
     }
@@ -447,7 +497,8 @@ const esRomanoCorto = (s) => /^[ivx]+$/.test(s) && romanoAEntero(s) !== null;
 export function doblarEtiquetas(texto) {
   const f = doblar(texto).split("");
   for (const m of texto.matchAll(P.LETRA_SUELTA_g)) f[fin(m) - 2] = "-";
-  return f.join("");
+  // Mismo largo siempre: las posiciones son las del original.
+  return f.join("").replace(P.MILES_g, " $1$2").replace(P.CON_LETRA_g, (todo, letra) => todo.slice(0, -letra.length) + " ".repeat(letra.length));
 }
 
 function etiquetaDe(m) {
@@ -494,8 +545,8 @@ function porAbreviatura(cat, o, pos) {
   const m = coincide("TOKEN_ABREV", o, pos);
   if (!m) return null;
   const token = m[0];
-  for (const c of [token, token.replace(/\.+$/, "")]) {
-    if (cat.abreviaturas.has(c)) return [cat.abreviaturas.get(c), pos + c.length, c];
+  for (const c of [token, token.replace(/\.+$/, ""), token.replaceAll(".", "")]) {
+    if (cat.abreviaturas.has(c)) return [cat.abreviaturas.get(c), pos + (token.replace(/\.+$/, "").includes(".") ? token.length : c.length), c];
   }
   return null;
 }
@@ -507,10 +558,42 @@ function porPalabras(f, o, pos, cat) {
   if (m) nombres.push(recortarNombre(m[0]));
   if ((m = coincide("HASTA_ENTIDAD", f, pos))) nombres.push(o.slice(pos, fin(m)));
   for (const nombre of nombres) {
-    const ley = nombre ? cat.porPalabras(nombre) : null;
+    const ley = nombre ? cat.porPalabras(nombre.replace(/\s+vigente\s+(?=en\s|para\s)/giu, " ")) : null; // «Código Civil vigente en…»
     if (ley) return [["ley", ley, nombre], pos + nombre.length];
   }
   return null;
+}
+
+// «art. 87 LFT», «artículo 89, LGSM», «artículo 5, Ley Federal del Trabajo».
+function leyPegada(f, o, pos, cat) {
+  const m = coincide("LEY_PEGADA", f, pos);
+  if (!m) return null;
+  const q = fin(m);
+  const ab = porAbreviatura(cat, o, q);
+  if (ab && ab[2].replaceAll(".", "").length >= 3) return coincide("EN_LISTA", f, ab[1]) ? null : [["ley", ab[0], ab[2]], ab[1]];
+  const nombre = o[q] && esMayuscula(o[q]) ? cat.porNombre(f, q) : null;
+  if (nombre && f.slice(q, nombre[1]).includes(" ") && !coincide("EN_LISTA", f, nombre[1])) {
+    if (coincide("AJENA", f, nombre[1]) || coincide("LOCAL", f, nombre[1])) return null;
+    return [["ley", nombre[0], o.slice(q, nombre[1])], nombre[1]];
+  }
+  return null;
+}
+
+const contiene = (nombre, texto) => { P[`${nombre}_g`].lastIndex = 0; return P[`${nombre}_g`].test(texto); };
+const enMayusculas = (s) => s === s.toUpperCase() && s !== s.toLowerCase();
+
+// Dónde termina el nombre si sigue después del que se conoce, o null (ver extraer.py).
+function nombreSigue(f, o, q, f2) {
+  if (enMayusculas(o.slice(q, f2))) return null;
+  const renglon = o.indexOf("\n", f2);
+  const linea = renglon >= 0 ? o.slice(0, renglon) : o;
+  const m = coincide("NOMBRE_GENERICO", linea, q);
+  if (!m || fin(m) <= f2) return null;
+  const cola = f.slice(f2, fin(m));
+  if (contiene("HASTA_ESTADO", cola) && !contiene("INSTITUCION", cola)) return q + recortarNombre(o.slice(q, fin(m))).length;
+  if (!coincide("SIGUE_NOMBRE", linea, f2)) return null;
+  const corte = /\s+(?:y|e)\s|,/u.exec(o.slice(f2, fin(m)));
+  return q + recortarNombre(o.slice(q, corte ? f2 + corte.index : fin(m))).length;
 }
 
 function leerLey(f, o, pos, cat) {
@@ -519,9 +602,14 @@ function leerLey(f, o, pos, cat) {
     return [["ley", cat.porSlug.get("cpeum"), o.slice(m.index, fin(m)).replace(/^[ ,]+|[ ,]+$/g, "")], fin(m)];
   }
   m = coincide("LEY_DE", f, pos);
-  if (!m) return null;
-  const q = fin(m);
+  if (!m) return leyPegada(f, o, pos, cat);
+  let q = fin(m);
   let mm;
+  if ((mm = coincide("LEY_CALIFICADA", f, q))) q = fin(mm);
+  if ((mm = coincide("LEY_VIEJA", f, q))) {
+    const vieja = cat.porNombre(f, fin(mm));
+    if (vieja) return [["abrogada", vieja[0], o.slice(q, vieja[1])], vieja[1]];
+  }
   if ((mm = coincide("LEY_ESTA", f, q))) {
     const tipo = f.slice(q, fin(mm)).endsWith("decreto") ? "decreto" : "esta";
     return [[tipo, null, o.slice(q, fin(mm))], fin(mm)];
@@ -534,20 +622,25 @@ function leerLey(f, o, pos, cat) {
       despues = cat.porNombre(f, q + s.index + s[0].length);
       if (despues) break;
     }
-    if (!despues) return [["anterior", null, o.slice(q, fin(mm))], fin(mm)];
+    // «La misma Constitución» no agrega nombre: es la que se venía citando.
+    if (!despues || despues[1] <= fin(mm)) return [["anterior", despues && despues[0], o.slice(q, fin(mm))], fin(mm)];
     porNombre = despues;
   }
   if (porNombre) {
     const [ley, f2] = porNombre;
     const mismas = ley.ambigua ? porPalabras(f, o, q, cat) : null;
     if (mismas) return mismas;
-    const loc = coincide("LOCAL", f, f2);
-    if (loc && (ley.slug || ley.ambigua)) {
-      const finLocal = finNombre(o, fin(loc));
-      const escrito = o.slice(q, finLocal);
-      const otra = porPalabras(f, o, q, cat);
-      if (otra) return otra;
-      return [["local", escrito, escrito], finLocal];
+    if ((ley.slug && !ley.estatal) || ley.ambigua) {
+      const ajena = coincide("NO_AJENA", f, f2) ? null : coincide("AJENA", f, f2);
+      const loc = coincide("LOCAL", f, f2);
+      const mas = ajena || loc ? null : nombreSigue(f, o, q, f2);
+      if (ajena || loc || mas) {
+        const otra = porPalabras(f, o, q, cat);
+        if (otra && otra[0][1].estatal) return otra;
+        const finLocal = mas || finNombre(o, fin(loc || ajena));
+        const escrito = o.slice(q, finLocal);
+        return [[mas ? "desconocida" : "local", escrito, escrito], finLocal];
+      }
     }
     const anio = ley.slug ? coincide("OTRO_ANIO", f, f2) : null;
     if (anio) return [[ley.nombre.includes(anio[1]) ? "ley" : "otro_anio", ley, o.slice(q, fin(anio))], fin(anio)];
@@ -613,11 +706,17 @@ function leerGrupoDe(f, o, pos, cat, punto = false) {
   let finGrupo = items[items.length - 1].fin;
   let fecha = null;
   let abrogada = false;
+  let hasta = false;
+  let anio = null;
   if (ley) {
     [ley, pos] = ley;
+    if (ley[0] === "abrogada") { ley = ["ley", ley[1], ley[2]]; abrogada = true; }
+    const ma = ley[0] === "ley" ? coincide("ANIO_LEY", f, pos) : null;
+    if (ma && !f.slice(pos - 5, pos).includes(ma[1])) { anio = parseInt(ma[1], 10); pos = fin(ma); }
     const cal = coincide("CALIFICA", f, pos);
     if (cal) {
-      abrogada = Boolean(cal.groups.abroga);
+      abrogada = abrogada || Boolean(cal.groups.abroga);
+      hasta = Boolean(cal.groups.hasta);
       fecha = abrogada ? null : fechaCalificada(cal);
       pos = fin(cal);
     }
@@ -628,17 +727,33 @@ function leerGrupoDe(f, o, pos, cat, punto = false) {
     finGrupo = pos;
     ley = null;
   }
-  return { inicio, fin: finGrupo, items, ley, transitorio, fecha, abrogada };
+  return { inicio, fin: finGrupo, items, ley, transitorio, fecha, abrogada, hasta, anio };
 }
 
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 
-// «vigente hasta el 31 de diciembre de 2013» -> 2013-12-31; sólo el año, fin de año.
+// «treinta y uno» -> 31, «mil novecientos noventa y cinco» -> 1995.
+function numeroLetra(texto) {
+  let s = texto.replace(/\s+/gu, " ");
+  if (/^\d+$/.test(s)) return parseInt(s, 10);
+  let base = 0;
+  for (const [prefijo, valor] of [["mil novecientos", 1900], ["dos mil", 2000]]) {
+    if (s.startsWith(prefijo)) { base = valor; s = s.slice(prefijo.length).trim(); }
+  }
+  const N = CONST.numeros_letra;
+  if (s in N || !s) return base + (N[s] ?? 0);
+  const [decena, unidad = ""] = s.split(" y ");
+  return base + (N[decena] ?? 0) + (N[unidad] ?? 1);
+}
+
+// «vigente hasta el 31 de diciembre de 2013» -> 2013-12-31; sólo el año, fin de año. Un día que
+// no existe («31 de noviembre») se toma como el último del mes.
 function fechaCalificada(m) {
-  const anio = m.groups.anio;
+  const anio = numeroLetra(m.groups.anio);
   if (m.groups.mes && m.groups.dia) {
     const mes = m.groups.mes === "setiembre" ? 9 : MESES.indexOf(m.groups.mes) + 1;
-    return `${anio}-${String(mes).padStart(2, "0")}-${m.groups.dia.padStart(2, "0")}`;
+    const dia = Math.max(1, Math.min(numeroLetra(m.groups.dia), new Date(Date.UTC(anio, mes, 0)).getUTCDate()));
+    return `${anio}-${String(mes).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
   }
   return `${anio}-12-31`;
 }
@@ -715,7 +830,7 @@ function crearContexto(omision, menciones, f = "") {
         return r;
       }
       if (tipo === "anterior") {
-        const m = /(ley|codigo|constitucion)/u.exec(doblar(escrito));
+        const m = /(?<![a-z])(ley|codigo|constitucion)(?![a-z])/u.exec(doblar(escrito));
         const sust = m ? m[1] : null;
         let mejor = null;
         for (const [f2, c] of historia) {
@@ -723,6 +838,7 @@ function crearContexto(omision, menciones, f = "") {
         }
         if (mejor) return { ...mejor[1], escrito };
         if (omision) return ley(omision, escrito);
+        if (valor) return ley(valor, escrito); // «la citada Constitución», sin otra antes
         return { tipo: "sin_ley", escrito, ley: null, motivo: `«${escrito}» no tiene una ley anterior a la cual referirse.`, aviso: "" };
       }
       if (tipo === "esta") {
@@ -755,11 +871,36 @@ function menciones(f, o, cat) {
   return salida;
 }
 
+// El texto con sus acentos unidos y, si cambió, la posición original de cada letra.
+function componer(texto) {
+  if (!/[\u0300-\u036f]/.test(texto)) return [texto, null];
+  let compuesto = "";
+  const posiciones = [];
+  for (const m of texto.matchAll(/[^\u0300-\u036f][\u0300-\u036f]*|[\u0300-\u036f]+/gu)) {
+    const parte = m[0].normalize("NFC");
+    compuesto += parte;
+    for (let i = 0; i < parte.length; i++) posiciones.push(m.index);
+  }
+  return [compuesto, [...posiciones, texto.length]];
+}
+
 export function extraer(texto, cat, { leyPorOmision = null } = {}) {
+  const [compuesto, posiciones] = componer(texto);
+  if (posiciones) {
+    // Acentos separados de su letra, como los deja copiar de un PDF en la Mac.
+    return extraer(compuesto, cat, { leyPorOmision }).map((c) => {
+      const inicio = posiciones[c.inicio], final = posiciones[c.fin];
+      return { ...c, inicio, fin: final, texto: texto.slice(inicio, final) };
+    });
+  }
   let omision = null;
   if (leyPorOmision) omision = cat.porSlug.get(leyPorOmision.toLowerCase()) || cat.abreviaturas.get(leyPorOmision) || null;
   const f = doblarEtiquetas(texto);
   const ctx = crearContexto(omision, menciones(f, texto, cat), f);
+  for (const m of f.matchAll(P.ESTATUTOS_g)) {
+    const escrito = texto.slice(m.index + 1, fin(m)).replace(/^[ ,]+|[ ,]+$/g, "");
+    ctx.historia.push([fin(m), { tipo: "desconocida", escrito, ley: null, motivo: `«${escrito}» no es una ley del corpus.`, aviso: "" }]);
+  }
   const grupos = [];
   let ocupado = -1;
   const candidatos = [];
@@ -771,6 +912,7 @@ export function extraer(texto, cat, { leyPorOmision = null } = {}) {
     if (inicio < ocupado) continue;
     let grupo = leerGrupo(f, texto, pos, cat);
     if (!grupo) continue;
+    if (contiene("ANCLA_NUMERAL", f.slice(Math.max(0, pos - 12), pos)) && grupo.ley === null) continue; // «el numeral 9 del artículo 15»
     if (tipo === "bare" && !(grupo.ley && doblar(grupo.ley[2]).startsWith("constitucional"))) continue;
     if (tipo === "ancla") {
       // «**ARTICULO 2o.-**»: rótulo del propio artículo, no una cita
@@ -902,6 +1044,8 @@ export function extraer(texto, cat, { leyPorOmision = null } = {}) {
             parrafo: enRango ? null : det.parrafo,
             enRango,
             fecha: grupo.fecha,
+            hasta: grupo.hasta,
+            anio: grupo.anio,
             alterna: item.suelta && !enRango && et.sufijo.length ? [cabeza(et), ...et.sufijo.slice(0, -1)].join("-") : null,
           });
         }
@@ -935,6 +1079,7 @@ export const ESTADOS = {
   vigente: "Existe y vigente",
   reformado: "Reformado después de la fecha",
   derogado: "Derogado",
+  invalido: "Invalidado por la Suprema Corte",
   no_existe: "No existe",
   no_cubierta: "No cubierta",
   sin_ley: "Ley no identificada",
@@ -966,7 +1111,7 @@ function recortar(texto, cita, apartadoPrimero) {
       unidad = seg;
     }
     if (paso === "fraccion" && cita.fraccion) {
-      const k = cita.fraccion.toLowerCase().replace(" ", "-");
+      const k = cita.fraccion.toLowerCase().replaceAll(" ", "-");
       const fr = fracciones(unidad);
       if (!fr.has(k)) return [null, `fracción ${cita.fraccion}`];
       unidad = fr.get(k);
@@ -1041,10 +1186,17 @@ function puedeHaberCambiado(r, auditoria) {
     const desde = (x.rige ?? "") > r.fecha ? `, desde el ${dof(x.rige)}` : "";
     r.avisos.push(`ATENCIÓN: el decreto ${x.decreto} cambia o agrega el artículo ${etiqueta}${desde}. Lee ahí el texto nuevo antes de citarlo.`);
   }
-  // El texto que rige en esa fecha no está en el archivo: ni vigente ni inexistente.
-  if (["vigente", "no_existe"].includes(r.estado) && tocan.some((x) => (x.rige ?? "") <= r.fecha)) {
-    r.estado = "no_cubierta";
-    r.motivo += " Una reforma ya publicada lo cambia o agrega, y este texto aún no la incluye.";
+  // Sin fecha de entrada en vigor, cuenta la de publicación.
+  const rige = tocan.map((x) => x.rige ?? x.publicada).sort()[0] ?? "";
+  if (["vigente", "no_existe"].includes(r.estado) && tocan.length) {
+    if (rige <= r.fecha) {
+      // El texto que rige en esa fecha no está en el archivo: ni vigente ni inexistente.
+      r.estado = "no_cubierta";
+      r.motivo += " Una reforma ya publicada lo cambia o agrega, y este texto aún no la incluye.";
+    } else if (r.estado === "vigente" && rige <= hoyMx()) {
+      r.estado = "reformado";
+      r.motivo = `Vigente el ${dof(r.fecha)}, pero una reforma ya publicada lo cambia desde el ${dof(rige)}.`;
+    }
   }
   if (!tocan.length && reformas.every((x) => x.articulos)) {
     r.avisos.push(`${reformas.length === 1 ? "El decreto no menciona" : "Los decretos no mencionan"} el artículo ${etiqueta}.`);
@@ -1063,7 +1215,7 @@ function comoEstatal(r, fuente, auditoria) {
     + "Confirma en el periódico oficial del estado que no haya reformas posteriores.",
     ...auditoria.avisos,
   );
-  if (auditoria.estado === "abrogado" && r.estado === "vigente") {
+  if (auditoria.estado === "abrogado" && ["vigente", "reformado"].includes(r.estado)) {
     r.estado = "derogado";
     r.motivo = "El ordenamiento completo está abrogado, según la Suprema Corte.";
   }
@@ -1082,7 +1234,7 @@ function elegirRepetido(ley, art, ti, vi, cita) {
 }
 
 function verificarSinLimpiar(cita, datos, fecha) {
-  const f = cita.fecha || fecha || hoyMx();
+  let f = cita.fecha || fecha || hoyMx();
   const r = { cita, estado: "no_cubierta", motivo: "", avisos: [], fecha: f, versionFecha: null, versionVigente: null, vigorVigente: null, derogadoDesde: null, derogadoVersion: null, textoFecha: null, textoVigente: null, etiquetaLey: null, enlace: null, sugerencias: [] };
   const tipo = cita.ley.tipo;
   if (tipo === "sin_ley") { r.estado = "sin_ley"; r.motivo = cita.ley.motivo; return r; }
@@ -1102,6 +1254,17 @@ function verificarSinLimpiar(cita, datos, fecha) {
     r.avisos.push("La cita dice «Distrito Federal» y el texto es el de la ley actual de la Ciudad de México. Si se refiere a una ley anterior ya abrogada, el artículo puede ser otro.");
   }
   const versiones = ley.versiones.map((v) => v.dof);
+  const deCuando = (ley.publicada || versiones[0]).slice(0, 4);
+  if (cita.anio && cita.anio < parseInt(deCuando, 10)) {
+    r.motivo = `La cita es de la ley de ${cita.anio} y la del archivo es de ${deCuando}: es otra ley con el mismo nombre.`;
+    return r;
+  }
+  if (cita.hasta && versiones.includes(f)) {
+    // «vigente hasta el 30 de noviembre de 2012», día en que se publicó la reforma: el anterior.
+    const [a, m, d] = f.split("-").map(Number);
+    f = new Date(Date.UTC(a, m - 1, d - 1)).toISOString().slice(0, 10);
+    r.fecha = f;
+  }
   const ultima = versiones.length - 1;
   r.versionVigente = versiones[ultima];
   if ((ley.versiones[ultima].vigor ?? "") > hoyMx()) r.vigorVigente = ley.versiones[ultima].vigor;
@@ -1219,7 +1382,35 @@ function verificarSinLimpiar(cita, datos, fecha) {
     r.comentar = true;
     r.avisos.push(`Una nota del propio texto dice que el artículo ${cita.etiqueta} se derogó, pero el texto sigue ahí. Confírmalo en la fuente oficial antes de citarlo.`);
   }
-  const [unidad, falta] = unidadDe(texto, cita);
+  const general = ley.vigencia ?? {};
+  if (general.estado === "invalida" && (general.desde ?? "") <= f) {
+    r.estado = "invalido";
+    r.motivo = `La Suprema Corte declaró inválida toda ${laLey}${general.desde ? ` (sentencia notificada el ${dof(general.desde)})` : ""}. El texto se conserva sólo como referencia.`;
+    return r;
+  }
+  if (general.aviso) r.avisos.push(general.aviso);
+  const nota = invalidez(texto);
+  if (nota && (!nota[1] || nota[1] <= f)) {
+    if (nota[0] === "todo") {
+      r.estado = "invalido";
+      r.motivo = `Según la nota del propio texto, la Suprema Corte declaró inválido el artículo ${cita.etiqueta} ${deLey} (${dof(nota[1])}). Revisa los efectos de la sentencia.`;
+      return r;
+    }
+    r.comentar = true;
+    r.avisos.push(`La Suprema Corte declaró inválida una parte del artículo ${cita.etiqueta}, según una nota del propio texto. Revisa si es la que citas.`);
+  }
+  let [unidad, falta] = unidadDe(texto, cita);
+  if (unidad === null && cita.inciso && !cita.apartado) {
+    // «artículo 123, inciso A), fracción IV»: así se cita a veces el apartado A.
+    const otra = { ...cita, apartado: cita.inciso.toUpperCase(), inciso: null };
+    const [posible] = unidadDe(texto, otra);
+    if (posible !== null) {
+      r.avisos.push(`No hay inciso ${cita.inciso}) en esa parte; se leyó como el apartado ${otra.apartado}.`);
+      cita = otra;
+      r.cita = otra;
+      unidad = posible;
+    }
+  }
   if (unidad === null) {
     r.estado = "no_existe";
     r.motivo = `El artículo ${cita.etiqueta} ${deLey} no tiene ${falta} el ${dof(f)}`;
@@ -1230,12 +1421,12 @@ function verificarSinLimpiar(cita, datos, fecha) {
     r.motivo += ".";
     return r;
   }
-  if ((cita.fraccion || cita.inciso) && estaDerogado(unidad)) {
+  if ((cita.fraccion || cita.inciso) && unidadDerogada(unidad)) {
     let desde = vi;
     while (desde > 0) {
       const previo = textoEn(art, desde - 1);
       const u = previo !== null ? unidadDe(ley.textos[previo], cita)[0] : null;
-      if (u === null || !estaDerogado(u)) break;
+      if (u === null || !unidadDerogada(u)) break;
       desde--;
     }
     r.estado = "derogado";
@@ -1251,7 +1442,21 @@ function verificarSinLimpiar(cita, datos, fecha) {
   for (const [desde, , tj] of art.t) {
     if (desde <= vi || tj === ti) continue;
     const [nueva] = unidadDe(ley.textos[tj], cita);
-    if (nueva === null || estaDerogado(nueva) || estaDerogado(ley.textos[tj])) {
+    if (nueva === null || unidadDerogada(nueva) || estaDerogado(ley.textos[tj])) {
+      // En una fracción, sólo su propia nota: las demás son de otras partes del artículo.
+      let propia = nueva ?? "";
+      if (cita.fraccion || cita.inciso) propia = propia.split("\n").filter((ln) => ln.trim()).slice(0, 2).join("\n");
+      const real = derogadoDof(propia);
+      const version = ley.versiones[desde];
+      const diferida = (version.vigor ?? "") > f || (version.diferidos ?? []).some((d) => d.dof === real && d.vigor > f);
+      if (real && versiones[vi] < real && real <= f && !diferida) {
+        // La versión del archivo es posterior, pero el decreto ya se había publicado.
+        r.estado = "derogado";
+        r.derogadoDesde = real;
+        r.derogadoVersion = versiones[desde];
+        r.motivo = `${que(cita)[0].toUpperCase()}${que(cita).slice(1)} se derogó en el DOF ${dof(real)}, antes del ${dof(f)}. El archivo lo muestra a partir de la versión DOF ${vdof(desde)}.`;
+        return r;
+      }
       r.estado = "reformado";
       r.motivo = `Vigente el ${dof(f)}, pero ${que(cita)} se derogó o dejó de aparecer en la versión DOF ${vdof(desde)}.`;
       return r;

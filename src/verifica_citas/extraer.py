@@ -23,6 +23,8 @@ pruebas corren el mismo conjunto de casos contra las dos implementaciones.
 from __future__ import annotations
 
 import re
+import unicodedata
+from calendar import monthrange
 from dataclasses import dataclass, field
 
 from .articulos import SUFIJOS, Etiqueta, es_romano_corto
@@ -31,15 +33,18 @@ from .texto import doblar, entero_a_romano, romano_a_entero
 
 _SUF = "|".join(sorted(SUFIJOS, key=lambda s: (-len(s), s)))
 
-ANCLA = re.compile(r"(?<![a-zñ])(?:articulos?|arts?\.?|numerales?|preceptos?)\s*(?=\d)")
-
-
-ANCLA_SINGULAR = re.compile(r"(?<![a-zñ])(?:articulo|art\.?|precepto)\s*$")
+ANCLA = re.compile(
+    r"(?<![a-zñ])(?:articulos?|arts?\.?|numeral(?:es)?|diversos?|preceptos?)\s*(?=\d)"
+)
+# «el numeral 47 de la LFT» y «el diverso 27 de la LOPSRM» son artículos; «el numeral 9 del
+# artículo 15» y «diversos 20 trabajadores», no: sólo valen si dicen de qué ley son.
+ANCLA_NUMERAL = re.compile(r"(?<![a-zñ])(?:numeral|diversos?)\s*$")
+ANCLA_SINGULAR = re.compile(r"(?<![a-zñ])(?:articulo|art\.?|precepto|numeral|diverso)\s*$")
 
 
 def _patron_etiqueta(numero_guion: str, numero: str = r"\d{1,4}") -> re.Pattern:
     return re.compile(
-        rf"({numero})(?![\d])(?![.,]\d)((?:o|er|ro|ero|do|to|mo|vo|no)\.?(?![a-zñ]))?"
+        rf"({numero})(?![\d])(?![.,]\d)((?:\.?o|er|ro|ero|do|to|mo|vo|no)\.?(?![a-zñ]))?"
         + numero_guion
         # «47-AA»: dos letras sólo con el guion pegado.
         + r"(?:(?:\s?-\s?(?=(?:ll|[a-zñ])(?![a-zñ0-9]))|-(?=[a-zñ]{2}(?![a-zñ0-9])))"
@@ -66,14 +71,28 @@ LETRA_SUELTA = re.compile(
     r"[ \u00a0](?:[B-DF-HJ-NÑP-TWZ](?![\wÁÉÍÓÚÑáéíóúñ)º°]|\.\s?[A-ZÁÉÍÓÚÑ])"
     r"|[AEOUY](?=[,;.]?(?:\s+[a-zñ]|\s*$)|[,;]))"
 )
+# «artículos 2,554 y 2,587 del Código Civil», como los escriben los notarios.
+MILES = re.compile(r"(?<=[\s(])([1-3]),(\d{3})(?![\d,]|\.\d)")
+# «artículo 9o. (noveno)»: la repetición con letra no dice nada nuevo.
+CON_LETRA = re.compile(
+    r"(?<=\d)(?:o\.?|°)?\s*(\((?:primer|segund|tercer|cuart|quint|sext|septim|octav|noven|decim|vigesim|trigesim"
+    r"|cuadragesim|quincuagesim|centesim|un[oa]|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece"
+    r"|catorce|quince|dieci|veint|treint|cuarent|cincuent|sesent|setent|ochent|novent|cien|dosc|tresc|cuatroc"
+    r"|quinient|seisc|setec|ochoc|novec|mil)[a-zñ ]{0,60}\))"
+)
 RANGO = re.compile(r"\s+(?:a|al)\s+(?=\d)")
 SEPARADOR = re.compile(
     r"\s*[,;]\s*(?:y\s+|e\s+)?(?:(?:el|los|del|al)\s+)?(?:(?:articulos?|arts?\.?|numerales?)\s*)?(?=\d)"
+    # «61, fracción XXIII, en relación con el 107, ambos de la Ley de Amparo».
+    r"|\s*,?\s*en\s+(?:relacion|correlacion|concordancia)\s+con\s+(?:el|los)\s+(?:(?:diversos?|articulos?|numeral(?:es)?|preceptos?)\s+)?(?=\d)"
+    # «47 o 48 de la LFT», pero no «5 o 10 días».
+    r"|\s+(?:o|u|y/o)\s+(?=\d{1,4}(?:o\.?|-[a-z])?(?:\s+(?:bis|ter|quater))?(?:\s*[,;.)]|\s+(?:de\s+la|del|constitucional)(?![a-zñ])))"
     r"|\s*,?\s+(?:y|e)\s*,?\s+(?:(?:el|los|del|al)\s+)?(?:(?:articulos?|arts?\.?|numerales?)\s*)?(?=\d)"
 )
 CONTINUA = re.compile(
-    r"\s*[,;]?\s*(?:y|e|asi\s+como|o)?\s*(?:(?:el|los|del|al|en\s+el|en\s+los)\s+)?"
-    r"(?:(?:articulos?|arts?\.?|numerales?)\s*)?(?=\d)"
+    r"\s*[,;]?\s*(?:y|e|asi\s+como|o|(?:y\s+)?en\s+(?:relacion|correlacion|concordancia)\s+con)?\s*"
+    r"(?:(?:el|los|del|al|en\s+el|en\s+los)\s+)?"
+    r"(?:(?:articulos?|arts?\.?|numeral(?:es)?|diversos?)\s*)?(?=\d)"
 )
 
 _ORDINALES = (
@@ -85,7 +104,8 @@ _ORD_FRACCION = (
     "primera|segunda|tercera|cuarta|quinta|sexta|septima|octava|novena|decima"
     "|undecima|duodecima|decimoprimera|decimosegunda|decimotercera|decimocuarta|decimoquinta"
 )
-_ROMANO = rf"(?:[ivxlc]+(?:\s+(?:bis|ter|quater))?|{_ORD_FRACCION})"
+_SUF_FRACCION = r"(?:\s+(?:bis|ter|quater|quinquies|sexies|septies|octies|nonies)(?:\s+\d(?!\d))?|-[a-zñ](?![a-zñ0-9]))"
+_ROMANO = rf"(?:[ivxlc]+{_SUF_FRACCION}?|{_ORD_FRACCION})"
 _LISTA_ROMANOS = (
     rf"{_ROMANO}(?:\s*(?:,\s*(?:y|e|o)(?![a-zñ])|,|y|e|o|a\s+la|a|al)\s*{_ROMANO}(?![a-zñ]))*"
 )
@@ -104,7 +124,7 @@ DET_PARRAFO = re.compile(
 )
 DET_APARTADO = re.compile(r"\s*,?\s*apartado\s+([a-z])\)?(?![a-zñ])")
 DET_FRACCION = re.compile(
-    r"\s*,?\s*(?:con\s+(?:(?:las?|una)\s+)?)?(?:fracci(?:on|ones)|fracc?\.|frs?\.|bases?)\s*("
+    r"\s*,?\s*(?:con\s+(?:(?:las?|una)\s+)?)?(?:fracci(?:on|ones)|fracc?s?\.|fracc(?=\s)|frs?\.|bases?)\s*:?\s*("
     + _LISTA_ROMANOS
     + r")(?![a-zñ])"
 )
@@ -177,6 +197,16 @@ LEY_DE = re.compile(
     r"\s*,?\s*(?:(?:ambos|ambas|todos|todas)(?:\s+ell[oa]s)?\s+)?"
     r"(?:de\s+la|del|de\s+los|de\s+las|de\s+el|de|a\s+la|al)\s+"
 )
+# «de la vigente Ley Federal del Trabajo»
+LEY_CALIFICADA = re.compile(
+    r"(?:vigente|actual|multicitad[ao]|supracitad[ao]|nuev[ao])\s+(?=ley|codigo|constitucion|reglamento)"
+)
+# «de la anterior Ley de Amparo», «la abrogada Ley del Seguro Social»
+LEY_VIEJA = re.compile(
+    r"(?:anterior|antigu[ao]|abrogad[ao]|derogad[ao]|extint[ao])\s+(?=ley|codigo|constitucion|reglamento)"
+)
+# «artículo 89, LGSM», «art. 87 LFT»: sin «de la» sólo valen las abreviaturas y los nombres exactos.
+LEY_PEGADA = re.compile(r"\s*,?\s+\(?|\s*,\s*|\s*\(")
 LEY_ESTA = re.compile(
     r"(?:esta|la\s+presente|el\s+presente|este|presente)\s+"
     r"(?:ley|codigo|constitucion|ordenamiento|decreto|reglamento)(?![a-zñ])"
@@ -184,19 +214,33 @@ LEY_ESTA = re.compile(
 LEY_ANTERIOR = re.compile(
     r"(?:(?:mism[ao]|citad[ao]|propi[ao]|referid[ao]|aludid[ao]|invocad[ao]|precitad[ao]"
     r"|mencionad[ao]|senalad[ao]|indicad[ao]|dich[ao])\s+"
-    r"(?:ley|codigo|ordenamiento|constitucion|cuerpo\s+(?:normativo|legal)|norma|legislacion)"
-    r"|(?:ley|codigo|ordenamiento)\s+(?:en\s+cita|citad[ao]|invocad[ao]|mencionad[ao]"
+    r"(?:ley|codigo|ordenamiento|constitucion|cuerpo\s+(?:normativo|legal|de\s+leyes)|norma|legislacion)"
+    r"|(?:ley|codigo|ordenamiento)(?:\s+(?:legal|adjetivo|sustantivo))?\s+(?:en\s+(?:cita|consulta|comento)|citad[ao]|invocad[ao]|mencionad[ao]"
     r"|referid[ao]|de\s+la\s+materia))(?![a-zñ])"
 )
 # «Ley de Ingresos del Municipio de Guadalajara, para el ejercicio fiscal 2019»
 OTRO_ANIO = re.compile(
     r"\s*,?\s*(?:para|correspondiente|por|del|en)\s[^.;\n]{0,30}?ejercicio(?:\s+fiscal)?[^.;\n\d]{0,20}(20\d\d)(?!\d)"
 )
+# «Ley de Amparo de 1936»: el año dice de cuál de las leyes con ese nombre se trata.
+ANIO_LEY = re.compile(r"\s*,?\s*(?:de|del(?:\s+ano)?(?:\s+de)?)\s+((?:18|19|20)\d\d)(?!\d)")
+# Lo que, pegado al nombre de una ley federal, dice que es la de un estado o la de otro país.
+AJENA = re.compile(
+    r"\s+(?:politica\s+)?(?:local|estatal|particular|municipal)(?![a-zñ])"
+    r"|\s+(?:del|de\s+este|de\s+nuestro|de\s+dicho|en\s+el|para\s+el|en\s+este)\s+(?:propio\s+)?estado(?!\s+mexicano)(?![a-zñ])"
+    r"|\s+de\s+los\s+estados\s+unidos\s+de\s+(?:norte)?america"
+    r"|\s+(?:[a-zñ]{3,}(?:ense|eca|teca|ana)|yucateca|nayarita|potosina|oaxaquena|tabasquena|hidrocalida|neoleonesa"
+    r"|nuevoleonesa|chiapaneca|jarocha|espanola|argentina|chilena|francesa|italiana|alemana)(?![a-zñ])"
+)
+NO_AJENA = re.compile(
+    r"\s+(?:mexicana|humana|ciudadana|urbana|aduana|semana|republicana)(?![a-zñ])"
+)
+VIGENTE_EN = re.compile(r"\s+vigente\s+(?=en\s|para\s)", re.IGNORECASE)
 LEY_SOLA = re.compile(r"(?:ley|codigo)(?![a-zñ])")
 LOCAL = re.compile(
-    r"\s*,?\s+(?:del\s+estado|de\s+la\s+ciudad\s+de\s+mexico|para\s+el\s+estado|para\s+la\s+ciudad"
+    r"\s*,?\s+(?:del\s+estado|en\s+el\s+estado|de\s+la\s+ciudad\s+de\s+mexico|para\s+el\s+estado|para\s+la\s+ciudad"
     r"|del\s+distrito\s+federal|para\s+el\s+distrito\s+federal|de\s+la\s+cdmx|para\s+la\s+cdmx"
-    r"|(?:de|para)\s+(?:aguascalientes|baja\s+california|campeche|chiapas|chihuahua|coahuila|colima"
+    r"|(?:de|para|en)\s+(?:aguascalientes|baja\s+california|campeche|chiapas|chihuahua|coahuila|colima"
     r"|durango|guanajuato|guerrero|hidalgo|jalisco|michoacan|morelos|nayarit|nuevo\s+leon|oaxaca"
     r"|puebla|queretaro|quintana\s+roo|san\s+luis\s+potosi|sinaloa|sonora|tabasco|tamaulipas"
     r"|tlaxcala|veracruz|yucatan|zacatecas)(?![a-zñ]))"
@@ -218,6 +262,18 @@ NOMBRE_GENERICO = re.compile(
     r"|,?\s+[ou](?=\s+(?!Ley|LEY|C[óo]digo|C[ÓO]DIGO|Reglamento|Constituci[óo]n)[A-ZÁÉÍÓÚÑ]))*)"
 )
 ABREV_DESCONOCIDA = re.compile(r"[LCR][A-Z][A-Za-z]{0,8}(?![A-Za-zÁÉÍÓÚÑáéíóúñ0-9])")
+# El nombre continúa: «… para el Desarrollo», «… Burocrático». No «… en Vigor», «… Vigente»,
+# «… de los Estados Unidos Mexicanos», «… Reglamentaria del…» ni «… del Título Tercero».
+SIGUE_NOMBRE = re.compile(
+    r"\s+(?:(?:de|del|de\s+la|de\s+las|de\s+los|para|para\s+el|para\s+la|en\s+materia\s+de|sobre|contra)\s+)?"
+    r"(?!(?:Vig|Vigente|Vigor|Reglament|Federal|Mexican|México|Estados|Rep[úu]blica|Uni[óo]n|Naci[óo]n|T[íi]tulo|Cap[íi]tulo"
+    r"|Libro|Secci[óo]n|Art|Fracc|Ley|C[óo]digo|Constituci|Poder|Congreso|Juez|Juzgad|Tribunal|Sala|Suprema|Pleno"
+    r"|Decreto|Diario|DOF|Lic|Cd|Ciudad|Secretar|Instituto|Artículo|Nuev|Publicad|Texto|Cláusula|Anexo|Contrato)[a-záéíóúñ]*)"
+    r"[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{3,}"
+)
+EN_LISTA = re.compile(
+    r"\s*[,:]?\s*(?:en\s+sus?\s+)?(?:articulos?|arts?\.?|numeral(?:es)?|preceptos?)\s*\d"
+)
 NO_ES_LEY = re.compile(
     r"\s*,?\s*(?:de\s+(?:este|esta|la\s+presente|el\s+presente|dich[ao]|l[ao]s?|el)|del(?:\s+presente)?)\s+"
     r"(?:contrato|convenio|instrumento|acuerdo|anexo|documento|escrito|demanda|contestacion|clausula"
@@ -229,11 +285,67 @@ _MESES = (
     "enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre"
     "|noviembre|diciembre"
 )
+_DIAS_LETRA = [
+    "uno",
+    "primero",
+    "dos",
+    "tres",
+    "cuatro",
+    "cinco",
+    "seis",
+    "siete",
+    "ocho",
+    "nueve",
+    "diez",
+    "once",
+    "doce",
+    "trece",
+    "catorce",
+    "quince",
+    "dieciseis",
+    "diecisiete",
+    "dieciocho",
+    "diecinueve",
+    "veinte",
+    "veintiuno",
+    "veintidos",
+    "veintitres",
+    "veinticuatro",
+    "veinticinco",
+    "veintiseis",
+    "veintisiete",
+    "veintiocho",
+    "veintinueve",
+    "treinta",
+]
+_DECENAS = {"treinta": 30, "cuarenta": 40, "cincuenta": 50, "sesenta": 60, "setenta": 70}
+_DECENAS |= {"ochenta": 80, "noventa": 90}
+_NUM_LETRA = {p: i for i, p in enumerate((p for p in _DIAS_LETRA if p != "primero"), 1)}
+_NUM_LETRA |= {"primero": 1, "un": 1, "treinta y uno": 31, **_DECENAS}
+_ANIO_LETRA = (
+    r"(?:mil\s+novecientos|dos\s+mil)(?:\s+(?:"
+    + "|".join(sorted({*_DECENAS, *_DIAS_LETRA}, key=lambda s: (-len(s), s)))
+    + r")(?:\s+y\s+(?:un[oa]?|dos|tres|cuatro|cinco|seis|siete|ocho|nueve))?)?"
+)
 CALIFICA = re.compile(
-    r"\s*,?\s*(?:(?P<abroga>que\s+se\s+abroga|abrogad[ao]|que\s+fue\s+abrogad[ao])"
-    r"|(?:vigente|en\s+vigor)\s+(?:hasta\s+(?:el\s+)?|al\s+|el\s+|en\s+(?:el\s+)?(?:ano\s+)?)"
-    rf"(?:(?P<dia>\d{{1,2}})(?:o)?\s+de\s+(?P<mes>{_MESES})\s+(?:de(?:l)?\s+)?)?(?P<anio>(?:19|20)\d\d))"
-    r"(?![\d])"
+    r"\s*,?\s*(?:(?P<abroga>que\s+se\s+abroga|abrogad[ao]|que\s+fue\s+abrogad[ao]|derogad[ao]"
+    r"|(?:anterior|antigu[ao])(?!\s+(?:articulo|mente)))(?![a-zñ])"
+    r"|(?:vigente|en\s+vigor)\s+(?:(?P<hasta>hasta\s+(?:el\s+)?)|al\s+|el\s+|en\s+(?:el\s+)?(?:ano\s+)?)"
+    r"(?:(?:dia\s+)?(?P<dia>\d{1,2}|"
+    + "|".join(sorted({*_DIAS_LETRA, r"treinta\s+y\s+uno"}, key=lambda s: (-len(s), s)))
+    + rf")(?:o)?\s+de\s+(?P<mes>{_MESES})\s+(?:de(?:l)?\s+)?)?(?P<anio>(?:19|20)\d\d|{_ANIO_LETRA}))"
+    r"(?![\da-zñ])"
+)
+# «el artículo 10 de los estatutos sociales»: «el mismo ordenamiento» que sigue ya no es la ley.
+ESTATUTOS = re.compile(
+    r"\d\s*,?\s*(?:de\s+(?:los|sus)|del)\s+(?:estatutos?(?:\s+sociales)?|reglamento\s+interior)(?![a-zñ])"
+)
+# «Ley de Planeación y Prospectiva del Estado de Hidalgo»: termina en una entidad.
+HASTA_ESTADO = re.compile(
+    r"(?<![a-zñ])(?:del|para\s+el|en\s+el|para\s+del)\s+estado(?![a-zñ])|(?<![a-zñ])(?:ciudad\s+de\s+mexico|distrito\s+federal)(?![a-zñ])"
+)
+INSTITUCION = re.compile(
+    r"(?<![a-zñ])(?:juez|jueza|juzgad|tribunal|sala|secretari|institut|congreso|diario|periodico|gobierno|fiscal[ií]|poder|registro|notari|publicad)"
 )
 HUECO = re.compile(r"^\s*[,;]?\s*(?:(?:y|e|asi\s+como)\s+)?$")
 # «La LFT, en su artículo 5», «la Ley de Amparo establece en sus artículos 1 y 2»: entre el
@@ -243,6 +355,8 @@ EN_SU = re.compile(
     r"(?:(?!(?:al|del|de|la|el|los|las|lo|un|una|y|e|o|u|que|a|con|por|para|en|sus?|ley|codigo"
     r"|reglamento|decreto|acuerdo|norma)(?![a-zñ]))[a-zñ]+\s*,?\s*){0,2}"
     r"en\s+sus?\s+$"
+    # «LFT, artículos 76 y 80», «Código de Comercio: artículo 75».
+    r"|\s*[,:]\s*$"
 )
 # Antes del ancla, en la misma línea, sólo marcas de formato; después de la etiqueta, «-» o «**».
 ROTULO_ANTES = re.compile(r"[\s*#>_]*$")
@@ -289,6 +403,8 @@ class Cita:
     parrafo: str | None = None  # sólo informativo: no se verifica
     en_rango: bool = False  # artículo intermedio de "artículos 1 a 5"
     fecha: str | None = None  # fecha propia: "vigente hasta el 31 de diciembre de 2013"
+    hasta: bool = False  # «hasta» ese día, no «al» ese día
+    anio: int | None = None  # «Ley de Amparo de 1936»
     # «artículo 123 A»: si la ley no tiene un 123-A, puede ser el apartado A del 123.
     alterna: str | None = None
 
@@ -340,6 +456,8 @@ class _Grupo:
     transitorio: bool = False
     fecha: str | None = None  # "vigente hasta el 31 de diciembre de 2013"
     abrogada: bool = False  # "de la Ley ... que se abroga"
+    hasta: bool = False
+    anio: int | None = None
 
 
 # «artículos 40 a 84» se expande; un salto mayor suele ser otra cosa (un año, un monto).
@@ -374,7 +492,7 @@ def _romanos(texto: str) -> list[str]:
     """``viii`` -> ["VIII"]; ``i a x`` -> ["I", ..., "X"]; ``segunda`` -> ["II"]."""
     salida: list[str] = []
     rango = False
-    for parte in re.split(r"\s*(,|\by\b|\be\b|\bo\b|\ba\s+la\b|\ba\b|\bal\b)\s*", texto):
+    for parte in re.split(r"\s*(,|(?<![-\w])(?:y|e|o|a\s+la|a|al)\b)\s*", texto):
         parte = parte.strip()
         if parte in ("a", "al") or parte.startswith("a "):
             rango = True
@@ -382,12 +500,16 @@ def _romanos(texto: str) -> list[str]:
         if not parte or parte in (",", "y", "e", "o"):
             continue
         bis = ""
-        if m := re.search(r"\s+(bis|ter|quater)$", parte):
+        if m := re.search(
+            r"\s+((?:bis|ter|quater|quinquies|sexies|septies|octies|nonies)(?:\s+\d)?)$", parte
+        ):
             parte, bis = parte[: m.start()], " " + m[1].capitalize()
+        elif m := re.search(r"-([a-zñ])$", parte):
+            parte, bis = parte[: m.start()], "-" + m[1].upper()
         valor = _valor(parte)
         if valor is None:
             continue
-        if rango and salida and not bis and " " not in salida[-1]:
+        if rango and salida and not bis and not re.search(r"[ -]", salida[-1]):
             inicio = romano_a_entero(salida[-1].lower()) or 0
             salida += [entero_a_romano(n) for n in range(inicio + 1, valor) if valor - inicio <= 40]
         rango = False
@@ -509,7 +631,10 @@ def doblar_etiquetas(texto: str) -> str:
     f = list(doblar(texto))
     for m in LETRA_SUELTA.finditer(texto):
         f[m.end() - 2] = "-"
-    return "".join(f)
+    doblado = "".join(f)
+    # Mismo largo siempre: las posiciones son las del original.
+    doblado = MILES.sub(r" \1\2", doblado)
+    return CON_LETRA.sub(lambda m: m[0][: -len(m[1])] + " " * len(m[1]), doblado)
 
 
 def _leer_ley(
@@ -519,34 +644,45 @@ def _leer_ley(
         return ("ley", cat.por_slug["cpeum"], o[m.start() : m.end()].strip(" ,")), m.end()
     m = LEY_DE.match(f, pos)
     if not m:
-        return None
+        return _ley_pegada(f, o, pos, cat)
     q = m.end()
+    if mm := LEY_CALIFICADA.match(f, q):
+        q = mm.end()
+    if (mm := LEY_VIEJA.match(f, q)) and (vieja := cat.por_nombre(f, mm.end())):
+        escrito = o[q : vieja[1]]
+        return ("abrogada", vieja[0], escrito), vieja[1]
     if mm := LEY_ESTA.match(f, q):
         tipo = "decreto" if f[q : mm.end()].endswith("decreto") else "esta"
         return (tipo, None, o[q : mm.end()]), mm.end()
     # Nombre conocido (el más largo) o abreviatura.
     por_nombre = cat.por_nombre(f, q)
     if mm := LEY_ANTERIOR.match(f, q):
-        # "la citada Ley Federal del Trabajo": si sigue un nombre, manda el nombre.
+        # "la citada Ley Federal del Trabajo": si sigue un nombre, manda el nombre. «La misma
+        # Constitución» no agrega nombre: es la que se venía citando.
         nombre_despues = None
         for salto in re.finditer(r"\s+", f[q : mm.end()]):
             nombre_despues = cat.por_nombre(f, q + salto.end())
             if nombre_despues:
                 break
-        if not nombre_despues:
-            return ("anterior", None, o[q : mm.end()]), mm.end()
+        if not nombre_despues or nombre_despues[1] <= mm.end():
+            return ("anterior", nombre_despues and nombre_despues[0], o[q : mm.end()]), mm.end()
         por_nombre = nombre_despues
     if por_nombre:
         ley, fin = por_nombre
         if ley.ambigua and (otra := _por_palabras(f, o, q, cat)):
             return otra
-        if LOCAL.match(f, fin) and (ley.slug or ley.ambigua):
+        if (ley.slug and not ley.estatal) or ley.ambigua:
+            ajena = AJENA.match(f, fin)
+            if ajena and NO_AJENA.match(f, fin):
+                ajena = None
             loc = LOCAL.match(f, fin)
-            fin_local = _fin_nombre(o, loc.end())
-            escrito = o[q:fin_local]
-            if otra := _por_palabras(f, o, q, cat):
-                return otra
-            return ("local", escrito, escrito), fin_local
+            mas = None if ajena or loc else _nombre_sigue(f, o, q, fin)
+            if ajena or loc or mas:
+                if (otra := _por_palabras(f, o, q, cat)) and otra[0][1].estatal:
+                    return otra
+                fin_local = mas or _fin_nombre(o, (loc or ajena).end())
+                escrito = o[q:fin_local]
+                return ("desconocida" if mas else "local", escrito, escrito), fin_local
         if (m := OTRO_ANIO.match(f, fin)) and ley.slug:
             escrito = o[q : m.end()]
             return ("ley" if m[1] in ley.nombre else "otro_anio", ley, escrito), m.end()
@@ -572,6 +708,49 @@ def _leer_ley(
     return None
 
 
+def _ley_pegada(
+    f: str, o: str, pos: int, cat: Catalogo
+) -> tuple[tuple[str, object, str], int] | None:
+    """«art. 87 LFT», «artículo 89, LGSM», «artículo 5, Ley Federal del Trabajo»."""
+    m = LEY_PEGADA.match(f, pos)
+    if not m:
+        return None
+    q = m.end()
+    ab = cat.por_abreviatura(o, q)
+    if ab and len(ab[2].replace(".", "")) >= 3:
+        # «artículo 5, LFT, artículo 6»: la abreviatura abre otra lista.
+        return None if EN_LISTA.match(f, ab[1]) else (("ley", ab[0], ab[2]), ab[1])
+    nombre = cat.por_nombre(f, q) if o[q : q + 1].isupper() else None
+    if nombre and " " in f[q : nombre[1]] and not EN_LISTA.match(f, nombre[1]):
+        if AJENA.match(f, nombre[1]) or LOCAL.match(f, nombre[1]):
+            return None
+        return ("ley", nombre[0], o[q : nombre[1]]), nombre[1]
+    return None
+
+
+def _nombre_sigue(f: str, o: str, q: int, fin: int) -> int | None:
+    """Dónde termina el nombre si sigue después del que se conoce, o None.
+
+    «Ley de Planeación para el Desarrollo del Estado de Puebla» no es la Ley de Planeación. Sólo
+    con mayúsculas de título: en «LEY FEDERAL DEL TRABAJO EN VIGOR» no se puede distinguir.
+    """
+    if o[q:fin].isupper():
+        return None
+    # Sin pasar de renglón: lo que sigue puede ser otro título.
+    m = NOMBRE_GENERICO.match(o[: o.find("\n", fin)] if "\n" in o[fin:] else o, q)
+    if not m or m.end() <= fin:
+        return None
+    cola = f[fin : m.end()]
+    if HASTA_ESTADO.search(cola) and not INSTITUCION.search(cola):
+        return q + len(_recortar_nombre(o[q : m.end()]))
+    # Hasta la siguiente conjunción o coma: «Ley de Amparo y del Código Civil» son dos.
+    if not SIGUE_NOMBRE.match(m.string, fin):
+        return None
+    corte = re.search(r"\s+(?:y|e)\s|,", o[fin : m.end()])
+    hasta = fin + corte.start() if corte else m.end()
+    return q + len(_recortar_nombre(o[q:hasta]))
+
+
 def _por_palabras(
     f: str, o: str, pos: int, cat: Catalogo
 ) -> tuple[tuple[str, object, str], int] | None:
@@ -582,7 +761,8 @@ def _por_palabras(
     if m := HASTA_ENTIDAD.match(f, pos):
         nombres.append(o[pos : m.end()])
     for nombre in nombres:
-        if nombre and (ley := cat.por_palabras(nombre)):
+        # «Código Civil vigente en el Estado de Nuevo León»
+        if nombre and (ley := cat.por_palabras(VIGENTE_EN.sub(" ", nombre))):
             return ("ley", ley, nombre), pos + len(nombre)
     return None
 
@@ -669,12 +849,19 @@ def _leer_grupo_de(f: str, o: str, pos: int, cat: Catalogo, punto: bool = False)
     ley = _leer_ley(f, o, pos, cat)
     fin = items[-1].fin
     fecha = None
-    abrogada = False
+    abrogada = hasta = False
+    anio = None
     if ley:
         ley, pos = ley
+        if ley[0] == "abrogada":
+            ley, abrogada = ("ley", ley[1], ley[2]), True
+        if ley[0] == "ley" and (m := ANIO_LEY.match(f, pos)) and m[1] not in f[pos - 5 : pos]:
+            anio = int(m[1])
+            pos = m.end()
         if cal := CALIFICA.match(f, pos):
-            abrogada = bool(cal["abroga"])
+            abrogada = abrogada or bool(cal["abroga"])
             fecha = None if abrogada else _fecha_calificada(cal)
+            hasta = bool(cal["hasta"])
             pos = cal.end()
         fin = pos
         despues, pos2 = _leer_detalles(f, o, pos)
@@ -691,6 +878,8 @@ def _leer_grupo_de(f: str, o: str, pos: int, cat: Catalogo, punto: bool = False)
         transitorio=transitorio,
         fecha=fecha,
         abrogada=abrogada,
+        hasta=hasta,
+        anio=anio,
     )
 
 
@@ -717,15 +906,35 @@ _NUM_MES = {
 _NUM_MES["setiembre"] = 9
 
 
+def _numero_letra(texto: str) -> int:
+    """«treinta y uno» -> 31, «mil novecientos noventa y cinco» -> 1995."""
+    t = re.sub(r"\s+", " ", texto)
+    if t.isdigit():
+        return int(t)
+    base = 0
+    for prefijo, valor in (("mil novecientos", 1900), ("dos mil", 2000)):
+        if t.startswith(prefijo):
+            base, t = valor, t[len(prefijo) :].strip()
+    if t in _NUM_LETRA or not t:
+        return base + _NUM_LETRA.get(t, 0)
+    decena, _, unidad = t.partition(" y ")
+    return base + _NUM_LETRA.get(decena, 0) + _NUM_LETRA.get(unidad, 1)
+
+
 def _fecha_calificada(m: re.Match) -> str:
-    """«vigente hasta el 31 de diciembre de 2013» -> 2013-12-31; sólo el año, fin de año."""
-    anio = int(m["anio"])
+    """«vigente hasta el 31 de diciembre de 2013» -> 2013-12-31; sólo el año, fin de año.
+
+    Un día que no existe («31 de noviembre») se toma como el último del mes.
+    """
+    anio = _numero_letra(m["anio"])
     if m["mes"] and m["dia"]:
-        return f"{anio:04d}-{_NUM_MES[m['mes']]:02d}-{int(m['dia']):02d}"
+        mes = _NUM_MES[m["mes"]]
+        dia = max(1, min(_numero_letra(m["dia"]), monthrange(anio, mes)[1]))
+        return f"{anio:04d}-{mes:02d}-{dia:02d}"
     return f"{anio:04d}-12-31"
 
 
-_SUSTANTIVO = re.compile(r"(ley|codigo|constitucion)")
+_SUSTANTIVO = re.compile(r"(?<![a-z])(ley|codigo|constitucion)(?![a-z])")
 
 
 def _encaja(sustantivo: str | None, cita: LeyCitada) -> bool:
@@ -834,6 +1043,8 @@ class _Contexto:
                 return LeyCitada(
                     tipo=_tipo(self.por_omision), escrito=escrito, ley=self.por_omision
                 )
+            if isinstance(valor, Ley):  # «la citada Constitución», sin otra antes
+                return LeyCitada(tipo=_tipo(valor), escrito=escrito, ley=valor)
             return LeyCitada(
                 tipo="sin_ley",
                 escrito=escrito,
@@ -889,6 +1100,19 @@ def _tipo(ley: Ley) -> str:
     return "corpus" if ley.en_corpus else "fuera"
 
 
+def _componer(texto: str) -> tuple[str, list[int] | None]:
+    """El texto con sus acentos unidos y, si cambió, la posición original de cada letra."""
+    if not re.search(r"[\u0300-\u036f]", texto):
+        return texto, None
+    partes: list[str] = []
+    posiciones: list[int] = []
+    for m in re.finditer(r"[^\u0300-\u036f][\u0300-\u036f]*|[\u0300-\u036f]+", texto):
+        parte = unicodedata.normalize("NFC", m[0])
+        partes.append(parte)
+        posiciones += [m.start()] * len(parte)
+    return "".join(partes), [*posiciones, len(texto)]
+
+
 def extraer(
     texto: str, *, ley_por_omision: str | None = None, cat: Catalogo | None = None
 ) -> list[Cita]:
@@ -897,12 +1121,24 @@ def extraer(
     ``ley_por_omision`` (slug o abreviatura) resuelve las citas sin ley o con
     «esta Ley», «la Ley»; sin ella, esas citas salen como ``sin_ley``.
     """
+    compuesto, posiciones = _componer(texto)
+    if posiciones is not None:
+        # Acentos separados de su letra, como los deja copiar de un PDF en la Mac.
+        citas = extraer(compuesto, ley_por_omision=ley_por_omision, cat=cat)
+        for cita in citas:
+            cita.inicio, cita.fin = posiciones[cita.inicio], posiciones[cita.fin]
+            cita.texto = texto[cita.inicio : cita.fin]
+        return citas
     cat = cat or catalogo()
     omision = None
     if ley_por_omision:
         omision = cat.por_slug.get(ley_por_omision.lower()) or cat.abreviaturas.get(ley_por_omision)
     f = doblar_etiquetas(texto)
     ctx = _Contexto(omision, _menciones(f, texto, cat), f)
+    for m in ESTATUTOS.finditer(f):
+        escrito = texto[m.start() + 1 : m.end()].strip(" ,")
+        motivo = f"«{escrito}» no es una ley del corpus."
+        ctx.historia.append((m.end(), LeyCitada("desconocida", escrito, motivo=motivo)))
     grupos: list[tuple[int, _Grupo, _Detalles, int]] = []  # (inicio visible, grupo, previos, ...)
     ocupado_hasta = -1
 
@@ -919,6 +1155,8 @@ def extraer(
         grupo = _leer_grupo(f, texto, pos, cat)
         if grupo is None:
             continue
+        if ANCLA_NUMERAL.search(f[max(0, pos - 12) : pos]) and grupo.ley is None:
+            continue  # «el numeral 9 del artículo 15»
         if tipo == "bare" and not (grupo.ley and doblar(grupo.ley[2]).startswith("constitucional")):
             continue
         if (
@@ -1092,6 +1330,8 @@ def extraer(
                             parrafo=det.parrafo if not en_rango else None,
                             en_rango=en_rango,
                             fecha=grupo.fecha,
+                            hasta=grupo.hasta,
+                            anio=grupo.anio,
                             alterna=(
                                 "-".join([etiqueta.cabeza, *etiqueta.sufijo[:-1]])
                                 if item.suelta and not en_rango and etiqueta.sufijo
@@ -1111,6 +1351,20 @@ def patrones() -> dict:
     nombres = [
         "ANCLA",
         "ANCLA_SINGULAR",
+        "INSTITUCION",
+        "HASTA_ESTADO",
+        "ESTATUTOS",
+        "EN_LISTA",
+        "SIGUE_NOMBRE",
+        "NO_AJENA",
+        "AJENA",
+        "ANIO_LEY",
+        "LEY_PEGADA",
+        "LEY_VIEJA",
+        "LEY_CALIFICADA",
+        "CON_LETRA",
+        "MILES",
+        "ANCLA_NUMERAL",
         "ETIQUETA",
         "ETIQUETA_SIN_GUION",
         "ETIQUETA_PUNTO",
@@ -1161,6 +1415,7 @@ def patrones() -> dict:
         "regex": regex,
         "sufijos": SUFIJOS,
         "ordinales_fraccion": _ORD_VALOR,
+        "numeros_letra": _NUM_LETRA,
         "conectores": sorted(_CONECTORES),
         "letras": _LETRAS,
         "vacias": sorted(VACIAS),

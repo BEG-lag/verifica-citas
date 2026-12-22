@@ -57,6 +57,7 @@ It knows **318 federal laws**, 242 of them with earlier versions, 138 regulation
 | **Existe y vigente** | The article (or the cited *fracción*, *inciso* or *apartado*) exists on the date and its text has not changed since. |
 | **Reformado después de la fecha** | It existed on the date, but a later version changed or repealed it. Your citation may need updating. |
 | **Derogado** | On the date it reads «Se deroga», or it no longer appears in the law. |
+| **Invalidado por la Suprema Corte** | A note in the text itself says the Supreme Court struck down the article or the whole law. A partial ruling shows as a warning. |
 | **No existe** | The law has no such article or fraction on that date. Usually a typo in the number or the law. |
 | **No cubierta** | Not one of the laws it knows (a NOM, for example), there is no archived version for that date, or the article belongs to a published state reform the text does not include yet. |
 | **Ley no identificada** | The citation does not say which law («de esta Ley»). Set a default law. |
@@ -249,7 +250,9 @@ flowchart LR
 - **Coverage is leyes-mx's:** 318 federal laws and codes, and 138 regulations of those laws. 242 laws have history, where the
   Internet Archive kept copies; the rest have their current text only. It also has 349 codes and laws
   of the 32 states, in the text consolidated by the
-  Supreme Court: 9 to 13 per state and only the latest one. No other state laws, NOMs or internal regulations: those citations are reported as *no cubierta*, never as valid. Tesis are recognized and
+  Supreme Court: 9 to 13 per state and only the latest one. No other state laws, NOMs or internal regulations: those citations are reported as *no cubierta*. When a state law shares its name with a federal one and the citation does not name the state, it is read as the federal law.
+- Supreme Court rulings that strike down a provision are flagged only when the text itself carries the note.
+- Tesis are recognized and
   linked to the SJF, but their content is not checked (see *SJF case law*).
 - **Dates are DOF publication dates.** When a decree defers its entry into force to a fixed date («el
   1 de enero de 2027»), the previous text is used until that day. Periods in days and exceptions in

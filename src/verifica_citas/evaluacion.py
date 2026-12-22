@@ -16,7 +16,7 @@ from pathlib import Path
 from .extraer import extraer
 from .verificar import Datos, verificar
 
-PROBLEMAS = {"reformado", "derogado", "no_existe"}
+PROBLEMAS = {"reformado", "derogado", "invalido", "no_existe"}
 
 
 def _emparejar(esperadas: list[dict], obtenidas: list[dict]) -> list[tuple[dict, dict | None]]:
