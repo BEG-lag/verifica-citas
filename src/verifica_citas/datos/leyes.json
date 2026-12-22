@@ -1082,7 +1082,10 @@
     "lfpiorpi": {
       "nombres": [
         "Ley Federal para la Prevención e Identificación de Operaciones con Recursos de Procedencia Ilícita",
-        "Ley Antilavado"
+        "Ley Antilavado",
+        "Ley de Lavado de Dinero",
+        "Ley contra el Lavado de Dinero",
+        "Ley Lavado de Dinero"
       ],
       "abreviaturas": [
         "LFPIORPI"
@@ -2417,7 +2420,8 @@
     },
     "lss": {
       "nombres": [
-        "Ley del Seguro Social"
+        "Ley del Seguro Social",
+        "Ley del IMSS"
       ],
       "abreviaturas": [
         "LSS"
