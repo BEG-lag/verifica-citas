@@ -52,7 +52,7 @@ def cifras(catalogo: dict, ciega4: dict, ciega5: dict, idioma: str) -> str:
     if idioma == "en":
         return "\n".join(
             [
-                f"| Measured blind, on random sentences | First 36 laws | Other 282 laws |",
+                "| Measured blind, on random sentences | First 36 laws | Other 282 laws |",
                 "| --- | ---: | ---: |",
                 f"| Citations it finds | **{a['deteccion']}%** | **{b['deteccion']}%** |",
                 f"| With the right law and status | {a['ley_y_estado_correctos']}% | {b['ley_y_estado_correctos']}% |",
@@ -65,7 +65,7 @@ def cifras(catalogo: dict, ciega4: dict, ciega5: dict, idioma: str) -> str:
         )
     return "\n".join(
         [
-            f"| Medido a ciegas, con frases al azar | Primeras 36 leyes | Otras 282 leyes |",
+            "| Medido a ciegas, con frases al azar | Primeras 36 leyes | Otras 282 leyes |",
             "| --- | ---: | ---: |",
             f"| Citas que encuentra | **{a['deteccion']}%** | **{b['deteccion']}%** |",
             f"| Con la ley y el estado correctos | {a['ley_y_estado_correctos']}% | {b['ley_y_estado_correctos']}% |",

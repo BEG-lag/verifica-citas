@@ -411,11 +411,11 @@ def portada(catalogo: dict, ciega4: dict, ciega5: dict) -> str:
 
 def exacta(catalogo: dict, ciega4: dict, ciega5: dict) -> str:
     """Las dos mediciones de referencia, en palabras de quien va a usar la herramienta."""
-    total = sum(x["tipo"] == "ley" for x in catalogo["leyes"])
+    sum(x["tipo"] == "ley" for x in catalogo["leyes"])
     filas = []
     for titulo, m in (
         ("En las 36 leyes con las que empezó", ciega4["actual-A"]),
-        (f"En las otras 282 leyes", ciega5["actual"]),
+        ("En las otras 282 leyes", ciega5["actual"]),
     ):
         c, t = m["cuentas"], m["tasas"]
         filas.append(
