@@ -119,6 +119,7 @@ textarea:focus, select:focus, input:focus, button:focus-visible { outline: 2px s
 .ayuda li { margin: 4px 0; }
 .aviso { border: 1px solid rgba(255,182,72,.35); background: rgba(255,182,72,.06); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; }
 .aviso b { color: var(--amber); }
+.correccion { margin: 0 0 22px; }
 
 footer { border-top: 1px solid var(--line); padding: 18px 0 30px; color: var(--muted); font-size: 13px; }
 footer p { margin: 4px 0; }
