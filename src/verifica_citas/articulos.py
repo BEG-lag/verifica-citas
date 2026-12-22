@@ -305,9 +305,16 @@ def _sin_encabezado_final(texto: str) -> str:
     return _ENCABEZADO_FINAL.sub("", texto)
 
 
+_PERDIDOS_EN_WORD = str.maketrans(dict.fromkeys("•(≤∇∑|" + "".join(map(chr, range(0x391, 0x3CA)))))
+
+
 def para_comparar(texto: str) -> str:
     """El texto sin las marcas de imagen ni espacios de más, para saber si dos versiones dicen lo mismo."""
-    return normalizar_espacios(_MARCA_IMAGEN.sub("", _sin_encabezado_final(texto)))
+    igual = normalizar_espacios(_MARCA_IMAGEN.sub("", _sin_encabezado_final(texto)))
+    # Hasta diciembre de 2026, leyes-mx perdía los símbolos insertados en Word («(9» por «Δ9»), las
+    # viñetas y la división de algunas filas de tabla: esa corrección no es una reforma.
+    igual = re.sub(r"\|[-:| ]+\|", "", igual) if "|" in igual else igual
+    return "".join(igual.translate(_PERDIDOS_EN_WORD).split())
 
 
 def sin_comentarios_de_imagen(texto: str) -> str:

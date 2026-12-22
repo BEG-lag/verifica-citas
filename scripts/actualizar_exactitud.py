@@ -415,7 +415,7 @@ def exacta(catalogo: dict, ciega4: dict, ciega5: dict) -> str:
     filas = []
     for titulo, m in (
         ("En las 36 leyes con las que empezó", ciega4["actual-A"]),
-        (f"En las otras {total - 36} leyes", ciega5["actual"]),
+        (f"En las otras 282 leyes", ciega5["actual"]),
     ):
         c, t = m["cuentas"], m["tasas"]
         filas.append(

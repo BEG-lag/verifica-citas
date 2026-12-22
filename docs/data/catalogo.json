@@ -2,8 +2,8 @@
  "formato": 1,
  "generado": "2026-12-22",
  "leyes_mx": {
-  "commit": "e089df2e6913acf66279eb30adeec962b5794ca3",
-  "fecha": "2026-12-19"
+  "commit": "0ccbd2799dba5f5913ad1152421ebd4606113d55",
+  "fecha": "2026-12-22"
  },
  "leyes": [
   {
@@ -287,12 +287,12 @@
    "titulo": "Ley Federal del Derecho de Autor",
    "abreviatura": "LFDA",
    "tipo": "ley",
-   "versiones": 10,
+   "versiones": 11,
    "primera": "2003-07-23",
-   "ultima": "2026-05-14",
+   "ultima": "2026-12-18",
    "pendientes": [],
-   "articulos": 259,
-   "bytes": 212569
+   "articulos": 261,
+   "bytes": 222485
   },
   {
    "slug": "lfppi",
@@ -340,7 +340,7 @@
    "ultima": "2026-05-14",
    "pendientes": [],
    "articulos": 1266,
-   "bytes": 2506891
+   "bytes": 2507459
   },
   {
    "slug": "ccf",
@@ -436,7 +436,7 @@
    "ultima": "2026-04-09",
    "pendientes": [],
    "articulos": 421,
-   "bytes": 3450196
+   "bytes": 3447961
   },
   {
    "slug": "lisr",
@@ -496,7 +496,7 @@
    "ultima": "2025-12-22",
    "pendientes": [],
    "articulos": 70,
-   "bytes": 914836
+   "bytes": 908750
   },
   {
    "slug": "ladua",
@@ -676,7 +676,7 @@
    "ultima": "2026-01-15",
    "pendientes": [],
    "articulos": 733,
-   "bytes": 1764276
+   "bytes": 1764318
   },
   {
    "slug": "lbogm",
@@ -748,7 +748,7 @@
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 150,
-   "bytes": 121738
+   "bytes": 125157
   },
   {
    "slug": "lec",
@@ -1319,12 +1319,12 @@
    "titulo": "Ley para la Transparencia, Prevención y Combate de Prácticas Indebidas en Materia de Contratación de Publicidad",
    "abreviatura": "LTPCPIMCP",
    "tipo": "ley",
-   "versiones": 1,
+   "versiones": 2,
    "primera": "2021-06-03",
-   "ultima": "2021-06-03",
+   "ultima": "2023-12-22",
    "pendientes": [],
    "articulos": 13,
-   "bytes": 10269
+   "bytes": 10342
   },
   {
    "slug": "lfll",
@@ -1528,7 +1528,7 @@
    "ultima": "2024-01-03",
    "pendientes": [],
    "articulos": 67,
-   "bytes": 471354
+   "bytes": 471370
   },
   {
    "slug": "ldfefm",
@@ -1589,6 +1589,18 @@
    "pendientes": [],
    "articulos": 34,
    "bytes": 168952
+  },
+  {
+   "slug": "lif_2026",
+   "titulo": "Ley de Ingresos de la Federación para el Ejercicio Fiscal de 2026",
+   "abreviatura": "LIF 2026",
+   "tipo": "ley",
+   "versiones": 1,
+   "primera": "2025-11-07",
+   "ultima": "2025-11-07",
+   "pendientes": [],
+   "articulos": 34,
+   "bytes": 140872
   },
   {
    "slug": "lhheum",
@@ -1708,7 +1720,7 @@
    "ultima": "2026-11-13",
    "pendientes": [],
    "articulos": 789,
-   "bytes": 9155567
+   "bytes": 9147735
   },
   {
    "slug": "lgdp",
@@ -1780,7 +1792,7 @@
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 94,
-   "bytes": 120307
+   "bytes": 120216
   },
   {
    "slug": "lfisan",
@@ -1828,7 +1840,7 @@
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 45,
-   "bytes": 138403
+   "bytes": 143108
   },
   {
    "slug": "lgcg",
@@ -1949,6 +1961,18 @@
    "pendientes": [],
    "articulos": 41,
    "bytes": 141113
+  },
+  {
+   "slug": "pef_2026",
+   "titulo": "Presupuesto de Egresos de la Federación para el Ejercicio Fiscal 2026",
+   "abreviatura": "PEF 2026",
+   "tipo": "ley",
+   "versiones": 1,
+   "primera": "2025-11-21",
+   "ultima": "2025-11-21",
+   "pendientes": [],
+   "articulos": 39,
+   "bytes": 133604
   },
   {
    "slug": "lacp",
@@ -2320,7 +2344,7 @@
    "ultima": "2025-12-16",
    "pendientes": [],
    "articulos": 231,
-   "bytes": 376816
+   "bytes": 376836
   },
   {
    "slug": "lifnct",
@@ -3088,7 +3112,7 @@
    "ultima": "2025-11-14",
    "pendientes": [],
    "articulos": 593,
-   "bytes": 253052
+   "bytes": 252745
   },
   {
    "slug": "lspm",
@@ -3299,12 +3323,12 @@
    "titulo": "Ley de Seguridad Interior",
    "abreviatura": "LSINT",
    "tipo": "ley",
-   "versiones": 1,
+   "versiones": 2,
    "primera": "2017-12-21",
-   "ultima": "2017-12-21",
+   "ultima": "2019-05-30",
    "pendientes": [],
    "articulos": 34,
-   "bytes": 22200
+   "bytes": 22283
   },
   {
    "slug": "lsn",
@@ -3580,7 +3604,7 @@
    "ultima": "2000-10-19",
    "pendientes": [],
    "articulos": 1868,
-   "bytes": 797005
+   "bytes": 793480
   },
   {
    "slug": "lcid",
@@ -3659,39 +3683,36 @@
    "titulo": "Ley General de los Medios de Impugnación en Materia Electoral",
    "abreviatura": "LGMIME",
    "tipo": "ley",
-   "versiones": 1,
+   "versiones": 2,
    "primera": "2023-03-02",
-   "ultima": "2023-03-02",
+   "ultima": "2023-11-24",
    "pendientes": [],
    "articulos": 70,
-   "bytes": 83127
+   "bytes": 83200
   },
   {
    "slug": "lgpp",
    "titulo": "Ley General de Partidos Políticos",
    "abreviatura": "LGPP",
    "tipo": "ley",
-   "versiones": 5,
+   "versiones": 6,
    "primera": "2014-05-23",
-   "ultima": "2023-03-02",
+   "ultima": "2023-11-24",
    "pendientes": [],
    "articulos": 97,
-   "bytes": 312489
+   "bytes": 312562
   },
   {
    "slug": "lgsmime",
    "titulo": "Ley General del Sistema de Medios de Impugnación en Materia Electoral",
    "abreviatura": "LGSMIME",
    "tipo": "ley",
-   "versiones": 7,
+   "versiones": 9,
    "primera": "1996-11-22",
-   "ultima": "2023-03-02",
-   "pendientes": [
-    "2024-10-15",
-    "2025-11-14"
-   ],
+   "ultima": "2025-11-14",
+   "pendientes": [],
    "articulos": 118,
-   "bytes": 213392
+   "bytes": 213538
   },
   {
    "slug": "lgmde",
@@ -3895,7 +3916,7 @@
    "ultima": "2026-06-09",
    "pendientes": [],
    "articulos": 191,
-   "bytes": 195435
+   "bytes": 195441
   },
   {
    "slug": "reg_lan",
@@ -3919,7 +3940,7 @@
    "ultima": "2026-04-02",
    "pendientes": [],
    "articulos": 144,
-   "bytes": 55952
+   "bytes": 55968
   },
   {
    "slug": "reg_larefagn",
@@ -3931,7 +3952,7 @@
    "ultima": "2026-03-20",
    "pendientes": [],
    "articulos": 153,
-   "bytes": 138250
+   "bytes": 133612
   },
   {
    "slug": "reg_lapp",
@@ -3955,7 +3976,7 @@
    "ultima": "2012-09-28",
    "pendientes": [],
    "articulos": 50,
-   "bytes": 41177
+   "bytes": 41336
   },
   {
    "slug": "reg_lac",
@@ -4255,7 +4276,7 @@
    "ultima": "2015-03-04",
    "pendientes": [],
    "articulos": 696,
-   "bytes": 461218
+   "bytes": 461221
   },
   {
    "slug": "reg_lopsrm",
@@ -4399,7 +4420,7 @@
    "ultima": "2026-03-20",
    "pendientes": [],
    "articulos": 95,
-   "bytes": 59091
+   "bytes": 59129
   },
   {
    "slug": "reg_linfonavit_mtai",
@@ -4483,7 +4504,7 @@
    "ultima": "2005-07-15",
    "pendientes": [],
    "articulos": 196,
-   "bytes": 303290
+   "bytes": 303294
   },
   {
    "slug": "reg_lss_rfargfa",
@@ -4627,7 +4648,7 @@
    "ultima": "2023-11-16",
    "pendientes": [],
    "articulos": 158,
-   "bytes": 125210
+   "bytes": 125758
   },
   {
    "slug": "reg_lfep",
@@ -4651,7 +4672,7 @@
    "ultima": "2025-08-08",
    "pendientes": [],
    "articulos": 355,
-   "bytes": 427197
+   "bytes": 427378
   },
   {
    "slug": "reg_lfpccs",
@@ -4771,7 +4792,7 @@
    "ultima": "2003-06-11",
    "pendientes": [],
    "articulos": 95,
-   "bytes": 66343
+   "bytes": 66346
   },
   {
    "slug": "reg_lfvv",
@@ -4891,7 +4912,7 @@
    "ultima": "2024-04-01",
    "pendientes": [],
    "articulos": 147,
-   "bytes": 144120
+   "bytes": 144145
   },
   {
    "slug": "reg_lgcdc",
@@ -9262,7 +9283,7 @@
    "ultima": "2026-12-12",
    "pendientes": [],
    "articulos": 188,
-   "bytes": 654327
+   "bytes": 654210
   },
   {
    "slug": "tabasco_ley_de_hacienda_municipal",
@@ -9327,7 +9348,7 @@
    "ultima": "2026-12-07",
    "pendientes": [],
    "articulos": 2891,
-   "bytes": 957688
+   "bytes": 957542
   },
   {
    "slug": "tamaulipas_codigo_de_procedimientos_civiles",
@@ -9743,7 +9764,7 @@
    "ultima": "2016-12-28",
    "pendientes": [],
    "articulos": 1180,
-   "bytes": 325803
+   "bytes": 325425
   },
   {
    "slug": "yucatan_codigo_fiscal",

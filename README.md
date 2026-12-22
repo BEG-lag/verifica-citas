@@ -36,7 +36,7 @@ Free, no account and nothing is uploaded: your text never leaves the browser.
 | With the right law and status | 88.9% | 79.8% |
 | Of what it flags, how much is a real citation | 97.3% | 97.1% |
 
-It knows **318 federal laws**, 242 of them with earlier versions, 138 regulations and 349 codes and laws of the 32 states; the last two have only been measured in one small test. What it does not flag has not been verified: use it as a second read, not as the last one. [Method and known failures](https://beg-lag.github.io/verifica-citas/exactitud.html).
+It knows **320 federal laws**, 245 of them with earlier versions, 138 regulations and 349 codes and laws of the 32 states; the last two have only been measured in one small test. What it does not flag has not been verified: use it as a second read, not as the last one. [Method and known failures](https://beg-lag.github.io/verifica-citas/exactitud.html).
 <!-- cifras:fin -->
 
 <!-- demo:start -->
@@ -141,7 +141,7 @@ Other options: `--ley LFT` resolves «esta Ley» and citations without a law; `-
 article text; `--estricto` exits with code 1 if any citation is repealed, amended or missing, so
 you can use it in CI for a repository of contracts or templates. Use `-` to read standard input.
 
-Manage the index with `verifica-citas datos descargar` (everything, about 202 MB),
+Manage the index with `verifica-citas datos descargar` (everything, about 211 MB),
 `verifica-citas datos construir --leyes-mx ../leyes-mx` (build it yourself from a clone or the
 git URL of leyes-mx) and `verifica-citas datos estado`.
 
@@ -219,7 +219,7 @@ matched on 20,390 citations extracted from nine full codes.
 ```mermaid
 flowchart LR
     T["Your text<br/>.docx · .md · .txt · paste"] --> X["Extractor<br/>regular expressions on a folded copy<br/>(lowercase, no accents, same length)"]
-    N["Names and abbreviations<br/>318 laws and 138 regulations<br/>+ 30 known ones outside the corpus"] --> X
+    N["Names and abbreviations<br/>320 laws and 138 regulations<br/>+ 35 known ones outside the corpus"] --> X
     X --> C["Citations<br/>law · article · apartado · fracción · inciso"]
     L[("leyes-mx<br/>one git commit per reform,<br/>dated on its DOF publication")] -->|"indice.py: every version,<br/>split into articles"| I["Index per law (JSON)<br/>versions · spans of each article · distinct texts"]
     C --> V{"Verifier<br/>version in force on the date<br/>vs. latest version"}
@@ -230,7 +230,7 @@ flowchart LR
 - **Index.** `indice.py` walks the commits of each `leyes/<slug>.md` in leyes-mx (each one dated
   on the DOF publication of the reform it reflects), splits every version into articles using the
   same heading conventions as [mcp-leyes](https://github.com/BEG-lag/mcp-leyes), and stores for
-  each article the spans of versions in which it had each text. 318 laws and 138 regulations, 1,922 versions, about 202 MB
+  each article the spans of versions in which it had each text. 320 laws and 138 regulations, 1,931 versions, about 95 MB
   of JSON, one file per law.
 - **Extractor.** Searches a *folded* copy of the text (lowercase, no accents, same length) so
   that positions map back to the original; abbreviations are matched on the original because
@@ -249,7 +249,7 @@ flowchart LR
 
 ## Limits
 
-- **Coverage is leyes-mx's:** 318 federal laws and codes, and 138 regulations of those laws. 242 laws have history, where the
+- **Coverage is leyes-mx's:** 320 federal laws and codes, and 138 regulations of those laws. 245 laws have history, where the
   Internet Archive kept copies; the rest have their current text only. It also has 349 codes and laws
   of the 32 states, in the text consolidated by the
   Supreme Court: 9 to 13 per state and only the latest one. No other state laws, NOMs or internal regulations: those citations are reported as *no cubierta*. When a state law shares its name with a federal one and the citation does not name the state, it is read as the federal law.
