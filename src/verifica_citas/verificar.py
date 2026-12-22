@@ -320,7 +320,10 @@ def _como_estatal(r: Resultado, fuente: dict, auditoria: dict) -> None:
     r.avisos += auditoria["avisos"]
     if auditoria["estado"] == "abrogado" and r.estado in ("vigente", "reformado"):
         r.estado = "derogado"
-        r.motivo = "El ordenamiento completo está abrogado, según la Suprema Corte."
+        r.motivo = "El ordenamiento completo está abrogado."
+    if auditoria["estado"] == "invalidado" and r.estado in ("vigente", "reformado"):
+        r.estado = "invalido"
+        r.motivo = "La Suprema Corte declaró inválido el ordenamiento completo."
     # Un texto atrasado se comenta en Word aunque el artículo exista: pudo cambiar.
     r.comentar = _puede_haber_cambiado(r, auditoria) or r.comentar
     r.estatal = True

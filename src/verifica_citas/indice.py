@@ -331,6 +331,7 @@ def _auditoria(front: dict) -> dict:
         f"el {dia}.",
         "publicado": f"El congreso del estado la tenía en su lista de leyes el {dia}.",
         "anual": "Es una ley anual: sólo rige el ejercicio fiscal que dice su título.",
+        "invalidado": "La Suprema Corte invalidó el ordenamiento completo.",
         "abrogado": "Puede seguir rigiendo asuntos anteriores, según sus transitorios.",
     }
     if reformas:
@@ -340,7 +341,7 @@ def _auditoria(front: dict) -> dict:
             + f": {'; '.join(con_datos(r) for r in reformas)}."
         )
     salida = [avisos.get(estado, avisos["sin_confirmar"])]
-    if front.get("superseded_by") == "CNPCF" and estado != "abrogado":
+    if front.get("superseded_by") == "CNPCF" and estado not in ("abrogado", "invalidado"):
         salida.append(
             "El Código Nacional de Procedimientos Civiles y Familiares sustituye a este código "
             "cuando lo declare el congreso del estado y, a más tardar, el 01-04-2027. Confirma "

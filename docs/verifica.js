@@ -1240,7 +1240,11 @@ function comoEstatal(r, fuente, auditoria) {
   );
   if (auditoria.estado === "abrogado" && ["vigente", "reformado"].includes(r.estado)) {
     r.estado = "derogado";
-    r.motivo = "El ordenamiento completo está abrogado, según la Suprema Corte.";
+    r.motivo = "El ordenamiento completo está abrogado.";
+  }
+  if (auditoria.estado === "invalidado" && ["vigente", "reformado"].includes(r.estado)) {
+    r.estado = "invalido";
+    r.motivo = "La Suprema Corte declaró inválido el ordenamiento completo.";
   }
   // Un texto atrasado se comenta en Word aunque el artículo exista: pudo cambiar.
   r.comentar = puedeHaberCambiado(r, auditoria) || Boolean(r.comentar);
