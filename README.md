@@ -36,7 +36,7 @@ Free, no account and nothing is uploaded: your text never leaves the browser.
 | With the right law and status | 88.9% | 79.8% |
 | Of what it flags, how much is a real citation | 97.3% | 97.1% |
 
-It knows **318 federal laws**, 242 of them with earlier versions, 138 regulations and 349 codes and laws of the 32 states; the last two were added later and are not yet measured. What it does not flag has not been verified: use it as a second read, not as the last one. [Method and known failures](https://beg-lag.github.io/verifica-citas/exactitud.html).
+It knows **320 federal laws**, 245 of them with earlier versions, 138 regulations and 349 codes and laws of the 32 states; the last two have only been measured in one small test. What it does not flag has not been verified: use it as a second read, not as the last one. [Method and known failures](https://beg-lag.github.io/verifica-citas/exactitud.html).
 <!-- cifras:fin -->
 
 <!-- demo:start -->
@@ -57,15 +57,16 @@ It knows **318 federal laws**, 242 of them with earlier versions, 138 regulation
 | **Existe y vigente** | The article (or the cited *fracción*, *inciso* or *apartado*) exists on the date and its text has not changed since. |
 | **Reformado después de la fecha** | It existed on the date, but a later version changed or repealed it. Your citation may need updating. |
 | **Derogado** | On the date it reads «Se deroga», or it no longer appears in the law. |
+| **Invalidado por la Suprema Corte** | A note in the text itself says the Supreme Court struck down the article or the whole law. A partial ruling shows as a warning. |
 | **No existe** | The law has no such article or fraction on that date. Usually a typo in the number or the law. |
-| **Ley no cubierta** | Not one of the federal laws it knows (a state code or a NOM, for example), or there is no archived version for that date. |
+| **No cubierta** | Not one of the laws it knows (a NOM, for example), there is no archived version for that date, or the article belongs to a published state reform the text does not include yet. |
 | **Ley no identificada** | The citation does not say which law («de esta Ley»). Set a default law. |
 
 It reads date qualifiers the way a lawyer writes them: `artículo 47 de la LFT vigente hasta el 30
 de noviembre de 2012` is checked on that date, not on the date of your document, and
 `de la Ley del Impuesto sobre la Renta que se abroga` is reported as the repealed law, not the
 current one. For laws that replaced a law with the same name (LISR 2014, Ley de Amparo 2013,
-LFCE 2014, LFPDPPP 2025), a date before the new law took effect is reported as *ley no
+LFCE 2014, LFPDPPP 2025), a date before the new law took effect is reported as *no
 cubierta*, because the citation then refers to the old law.
 
 It also warns when reforms were published between the archived version it used and your date,
@@ -140,7 +141,7 @@ Other options: `--ley LFT` resolves «esta Ley» and citations without a law; `-
 article text; `--estricto` exits with code 1 if any citation is repealed, amended or missing, so
 you can use it in CI for a repository of contracts or templates. Use `-` to read standard input.
 
-Manage the index with `verifica-citas datos descargar` (everything, about 202 MB),
+Manage the index with `verifica-citas datos descargar` (everything, about 211 MB),
 `verifica-citas datos construir --leyes-mx ../leyes-mx` (build it yourself from a clone or the
 git URL of leyes-mx) and `verifica-citas datos estado`.
 
@@ -188,6 +189,8 @@ with a fixed seed. CI recomputes these numbers on every push and fails if this t
 **Third blind measurement.** 75 random sentences and 165 citations, with the protocol, seed and frozen commits written down before seeing the sentences ([`evaluacion/reservado3/PROTOCOLO.md`](evaluacion/reservado3/PROTOCOLO.md)), annotated by hand before running the tool and measured once: **139 of 165 detected (84.2%, 95% CI 77.9 to 89.0)**, precision 95.9%, and **130 with the right law and status (78.8%, 95% CI 71.9 to 84.3)**. After measuring, five annotation errors were found: two CPF articles that read «Derogado.» (the tool was right) and three LISR articles whose amendment was published but not yet in force (the tool was wrong too); with them fixed, 129 (78.2%). The official figure is the measured one. Misses: lists separated by semicolons in amending decrees, letter ranges («87-B a 87-Ñ»), «381 con las fracciones XI a XV», citations to «el presente Decreto» or to another law named only at the end of a list, and decree article labels («ARTICULO 2o.-») taken as citations. They were fixed after measuring; the table row shows the current code, the blind figure stays as measured.
 <!-- evaluacion:fin -->
 
+**Sixth blind measurement (2026-12-22), in the style of legal briefs.** 160 excerpts of complaints, amparo petitions, contracts, deeds and opinions, written without seeing the program and sealed before running it ([`evaluacion/ciega-2026-12-22`](evaluacion/ciega-2026-12-22/README.md)): **216 of 222 citations detected (97.3%, 95% CI 94.2 to 98.8)** and **208 with the right status (93.7%, 95% CI 89.7 to 96.2)**. It flagged all 24 wrong citations (95% CI 86.2 to 100) and none of the 189 valid ones was reported as wrong. It includes 45 citations to laws of 21 states. The excerpts were written by an AI model, are not real briefs, and are not comparable with the earlier measurements, which use sentences taken from laws.
+
 Details and method on the [accuracy page](https://beg-lag.github.io/verifica-citas/exactitud.html) (Spanish).
 
 ## Broken cross-references in federal law
@@ -216,7 +219,7 @@ matched on 20,390 citations extracted from nine full codes.
 ```mermaid
 flowchart LR
     T["Your text<br/>.docx · .md · .txt · paste"] --> X["Extractor<br/>regular expressions on a folded copy<br/>(lowercase, no accents, same length)"]
-    N["Names and abbreviations<br/>318 laws and 138 regulations<br/>+ 30 known ones outside the corpus"] --> X
+    N["Names and abbreviations<br/>320 laws and 138 regulations<br/>+ 35 known ones outside the corpus"] --> X
     X --> C["Citations<br/>law · article · apartado · fracción · inciso"]
     L[("leyes-mx<br/>one git commit per reform,<br/>dated on its DOF publication")] -->|"indice.py: every version,<br/>split into articles"| I["Index per law (JSON)<br/>versions · spans of each article · distinct texts"]
     C --> V{"Verifier<br/>version in force on the date<br/>vs. latest version"}
@@ -227,7 +230,7 @@ flowchart LR
 - **Index.** `indice.py` walks the commits of each `leyes/<slug>.md` in leyes-mx (each one dated
   on the DOF publication of the reform it reflects), splits every version into articles using the
   same heading conventions as [mcp-leyes](https://github.com/BEG-lag/mcp-leyes), and stores for
-  each article the spans of versions in which it had each text. 318 laws and 138 regulations, 1,922 versions, about 202 MB
+  each article the spans of versions in which it had each text. 320 laws and 138 regulations, 1,931 versions, about 95 MB
   of JSON, one file per law.
 - **Extractor.** Searches a *folded* copy of the text (lowercase, no accents, same length) so
   that positions map back to the original; abbreviations are matched on the original because
@@ -246,10 +249,12 @@ flowchart LR
 
 ## Limits
 
-- **Coverage is leyes-mx's:** 318 federal laws and codes, and 138 regulations of those laws. 242 laws have history, where the
+- **Coverage is leyes-mx's:** 320 federal laws and codes, and 138 regulations of those laws. 245 laws have history, where the
   Internet Archive kept copies; the rest have their current text only. It also has 349 codes and laws
   of the 32 states, in the text consolidated by the
-  Supreme Court: 9 to 13 per state and only the latest one. No other state laws, NOMs or internal regulations: those citations are reported as *ley no cubierta*, never as valid. Tesis are recognized and
+  Supreme Court: 9 to 13 per state and only the latest one. No other state laws, NOMs or internal regulations: those citations are reported as *no cubierta*. When a state law shares its name with a federal one and the citation does not name the state, it is read as the federal law.
+- Supreme Court rulings that strike down a provision are flagged only when the text itself carries the note.
+- Tesis are recognized and
   linked to the SJF, but their content is not checked (see *SJF case law*).
 - **Dates are DOF publication dates.** When a decree defers its entry into force to a fixed date («el
   1 de enero de 2027»), the previous text is used until that day. Periods in days and exceptions in

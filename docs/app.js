@@ -3,7 +3,7 @@ import { configurar, crearCatalogo, describir, describirTesis, dof, ESTADOS, EST
 import { anotarArchivos, escribirZip, leerDocx, notasDeResultados } from "./docx.js";
 
 const $ = (id) => document.getElementById(id);
-const ORDEN = ["no_existe", "derogado", "reformado", "sin_ley", "no_cubierta", "vigente"];
+const ORDEN = ["no_existe", "invalido", "derogado", "reformado", "sin_ley", "no_cubierta", "vigente"];
 const leyes = new Map(); // slug -> índice cargado
 let catalogo = null;
 let cat = null;
@@ -284,7 +284,7 @@ function lineasConFormato(texto, cita) {
   let objetivo = null;
   if (cita.fraccion) {
     const base = cita.apartado ? apartado(texto, cita.apartado) || texto : texto;
-    const k = cita.fraccion.toLowerCase().replace(" bis", "-bis");
+    const k = cita.fraccion.toLowerCase().replaceAll(" ", "-");
     objetivo = fracciones(base).get(k) || null;
   }
   const marcar = new Set(objetivo ? objetivo.split("\n") : []);
@@ -304,11 +304,11 @@ function tarjeta(r, i, fecha) {
   let textos = "";
   const distinto = r.textoFecha && r.textoVigente && r.textoFecha !== r.textoVigente;
   const columnas = [];
-  if (distinto) columnas.push(`<div><h3>Al ${esc(dof(fecha))} · versión ${r.estatal ? "del" : "DOF"} ${esc(dof(r.versionFecha))}</h3><pre class="articulo">${lineasConFormato(r.textoFecha, c)}</pre></div>`);
+  if (distinto) columnas.push(`<div><h3>Al ${esc(dof(r.fecha))} · versión ${r.estatal ? "del" : "DOF"} ${esc(dof(r.versionFecha))}</h3><pre class="articulo">${lineasConFormato(r.textoFecha, c)}</pre></div>`);
   const futuro = r.vigorVigente && r.textoFecha !== r.textoVigente;
   const cual = futuro ? `Texto que entra en vigor el ${dof(r.vigorVigente)}` : "Texto vigente";
   if (r.textoVigente) columnas.push(`<div><h3>${esc(cual)} · versión ${r.estatal ? "del" : "DOF"} ${esc(dof(r.versionVigente))}</h3><pre class="articulo">${lineasConFormato(r.textoVigente, c)}</pre></div>`);
-  else if (r.textoFecha) columnas.push(`<div><h3>Texto al ${esc(dof(fecha))} · versión ${r.estatal ? "del" : "DOF"} ${esc(dof(r.versionFecha))}</h3><pre class="articulo">${lineasConFormato(r.textoFecha, c)}</pre></div>`);
+  else if (r.textoFecha) columnas.push(`<div><h3>Texto al ${esc(dof(r.fecha))} · versión ${r.estatal ? "del" : "DOF"} ${esc(dof(r.versionFecha))}</h3><pre class="articulo">${lineasConFormato(r.textoFecha, c)}</pre></div>`);
   if (columnas.length) {
     const abrir = r.estado === "reformado" ? " open" : "";
     const titulo = distinto ? (futuro ? "Texto a la fecha y texto que entrará en vigor" : "Texto a la fecha y texto vigente") : futuro ? "Texto que entrará en vigor" : "Texto vigente del artículo";

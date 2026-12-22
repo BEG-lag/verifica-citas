@@ -305,9 +305,16 @@ def _sin_encabezado_final(texto: str) -> str:
     return _ENCABEZADO_FINAL.sub("", texto)
 
 
+_PERDIDOS_EN_WORD = str.maketrans(dict.fromkeys("•(≤∇∑|" + "".join(map(chr, range(0x391, 0x3CA)))))
+
+
 def para_comparar(texto: str) -> str:
     """El texto sin las marcas de imagen ni espacios de más, para saber si dos versiones dicen lo mismo."""
-    return normalizar_espacios(_MARCA_IMAGEN.sub("", _sin_encabezado_final(texto)))
+    igual = normalizar_espacios(_MARCA_IMAGEN.sub("", _sin_encabezado_final(texto)))
+    # Hasta diciembre de 2026, leyes-mx perdía los símbolos insertados en Word («(9» por «Δ9»), las
+    # viñetas y la división de algunas filas de tabla: esa corrección no es una reforma.
+    igual = re.sub(r"\|[-:| ]+\|", "", igual) if "|" in igual else igual
+    return "".join(igual.translate(_PERDIDOS_EN_WORD).split())
 
 
 def sin_comentarios_de_imagen(texto: str) -> str:
@@ -394,12 +401,264 @@ def quitar_notas(texto: str) -> str:
     return normalizar_espacios(" ".join(lineas))
 
 
+# «Derogado. (Decreto No. 337, P.O. No. 83, del 10 de julio de 2003)», «Se deroga»: después de la
+# palabra sólo viene el decreto. «Derogado el primer párrafo» no deroga el artículo.
+_DEROGADO_PARTE = re.compile(
+    r"^\W*(?:se\s+)?derog\w+\W+(?:(?:el|la|los|las|su|sus)\s+)?(?:(?:primer|segund|tercer|cuart|quint|sext"
+    r"|septim|octav|noven|decim|ultim|penultim)\w*\s+)?(?:parrafo|fracci|inciso|apartado|numeral|punto|base"
+    r"|suspensi)"
+)
+_DEROGADO_INICIO = re.compile(
+    r"^[(\[]?\s*(?:articulo\s+)?(?:se\s+derogan?|derogad[oa]s?)(?![a-zñ])(?:\s*[)\]])?"
+)
+_DECRETO = re.compile(
+    r"^(?:\s*,?\s*(?:por|segun|mediante|conforme|en|con)\s|[\s.,;:\-]*(?:\(|\[|(?:(?:por|segun|mediante|en)\s+)?"
+    r"(?:el\s+)?(?:decreto|dec\.|articulo\s+\w+\s+(?:transitorio|del\s+decreto))|articulo\s+derogado|art\.\s\d|totalidad|p\.?\s?o\.?|d\.?\s?o\.?"
+    r"|g\.?\s?[og]\.?|b\.?\s?o\.?|poe|pog|doe|dof|periodico))"
+)
+# Erratas y sinónimos del propio archivo, cuando son todo el artículo: «Se deroda.», «SE SUPRIME».
+_DEROGADO_ERRATA = re.compile(
+    r"^(?:s deroga|se deroda|se doroga|derogo|drogado|deregado|dergoado|(?:se )?suprimen?|suprimid[oa]"
+    r"|se abroga|(?:s ?e ?)?d ?e ?r ?o ?g ?a(?: ?d ?[oa])?)(?:\W+pog)?[\W\d]*$"
+    r"|^\((?:der\. segun dec|reformado \[n\. de e\. derogado\]|republicada su derogacion)"
+)
+# Lo que el archivo añade después del artículo: notas con el texto anterior («Antes decía…»), ligas,
+# notas al pie y encabezados con las letras separadas («C A P Í T U L O I V»).
+_COLA = re.compile(
+    r"^\W*(?:NOTAS?\W*$|NOTAS? ?:|Nota:|REFORMA VIGENTE|OBSERVACI[OÓ]N ?:)|https?:|C A P [IÍ] T U L O|T [IÍ] T U L O"
+    r"|A R T [IÍ] C U L O|L I B R O|S e c c i [oó] n|\b\d{1,3} ?(?:Art[ií]culo|Fracci[oó]n) "
+    r"(?:derogad|reformad|adicionad)",
+    re.MULTILINE,
+)
+# Notas que el archivo trae sin cursivas: «[N. DE E. …]», «N. DE E. EN RELACIÓN CON…», «(NOTA: …)».
+_EDICION = re.compile(
+    r"\[N\. DE E\.(?:[^\[\]]|\[[^\]]*\])*\]|\(NOTA:[^)]*\)|^\W*N\. DE E\..*$|^> ?Nota:.*$|^Art\. \d+.*\bmediante decreto\b.*$"
+    r"|^publicad[oa] en el Peri[oó]dico Oficial.*$|^Cantidad del art[ií]culo actualizada.*$",
+    re.IGNORECASE | re.MULTILINE,
+)
+_VINETA = re.compile(r"^[·•¬\\*\s\-]+")
+_NUMERAL = re.compile(r"^\d{1,2}\W+(?=(?:se derog|derogad)\w*\W*$)")
+_TITULO = re.compile(
+    r"(?:De|Del|Disposiciones|Inmatriculaci[oó]n|Cap[ií]tulo|T[ií]tulo|Secci[oó]n)\b[^.]{0,90}",
+    re.IGNORECASE,
+)
+_REPUBLICADA = re.compile(r"^\s*\((?:REPUBLICADA|F\. DE E)[^)]*\)", re.IGNORECASE)
+_NOTA_DEROGADO = re.compile(r"\barticulos?\b(?:(?!\bparrafo|\bfracci|\binciso).)*\bderogad[oa]s?\b")
+_NOTA_ARTICULO = re.compile(
+    r"^[*\s]*(?:articulos?|reformad[oa]|adicionad[oa]|reubicad[oa])\b"
+    r"(?!.*\b(?:parrafo|fracci|inciso|apartado|numeral|invalid|sentencia))"
+)
+_ACCION = re.compile(
+    r"\b(derogad|reformad|adicionad|recorrid|reubicad|modificad|republicad)[oa]s?\b"
+)
+# «Integración Se deroga.», «Consejo de Trasplantes. Sesiones. Se deroga.»: rótulo y derogación.
+_ROTULO = re.compile(r"^[^:;\d]{3,200}?\b(?:se deroga|derogado)\W*$")
+_ACCESORIO = re.compile(
+    r"^(?:\(.*\)\.?$|anexo al p\.?o|\(?(?:se deroga|derogad[oa])\W*$|art(?:iculo|\.)\s.{1,20}?(?:se deroga|derogado)\b)"
+)
+_SOLA = re.compile(r"^(?:se deroga|derogad[oa])\W*$")
+# Igual, sin nota al pie: cada rótulo es breve («Consejo de Trasplantes. Comisiones. Se deroga.»).
+_ROTULOS = re.compile(r"^(?:(?:[^\s.:;\d]+ ){0,8}[^\s.:;\d]+\. ){1,3}se deroga\.?$")
+_SOLO_DEROGADO = re.compile(
+    r"\([^)]*\)|\b(?:se )?deroga(?:d[oa]s?|n)?\b|\b[ivxlc]+\b|\b[a-z]\)|\W|\d|_"
+)
+
+
+def _ultima_nota_deroga(texto: str) -> bool:
+    """La última nota sobre el artículo completo dice que se derogó («…/ derogado 28-08-2025»)."""
+    notas = [doblar(ln.strip()) for ln in texto.splitlines() if NOTA.match(ln.strip())]
+    acciones = [
+        a
+        for n in notas
+        if _NOTA_ARTICULO.match(n)
+        for a in _ACCION.findall(n)
+        if a != "derogad" or n.lstrip("* ").startswith("articulo")
+    ]
+    return bool(acciones) and acciones[-1] == "derogad"
+
+
+def _titulo(sigue: str) -> bool:
+    """Lo que sigue a la derogación es el título del capítulo siguiente, no una oración."""
+    sigue = _REPUBLICADA.sub("", sigue).strip()
+    if len(sigue) >= 300:
+        return False
+    return (
+        sigue == sigue.upper()
+        or bool(_TITULO.fullmatch(sigue.strip(" .")))
+        or not sigue.endswith((".", ";", ":"))
+    )
+
+
 def esta_derogado(texto: str) -> bool:
-    """``Se deroga.``, ``(Se deroga)``, ``Derogado.``, ``(Derogada)``."""
-    t = doblar(quitar_notas(texto)).strip()
+    """``Se deroga.``, ``(Derogada)``, ``Derogado. (Decreto No. 337, P.O. No. 83…)``."""
+    cola = _COLA.search(texto)
+    cuerpo = texto[: cola.start()] if cola else texto
+    if not cuerpo.strip(" *\n"):
+        cuerpo = texto
+    t = doblar(quitar_notas(cuerpo)).strip()
     # «XIII.- (Se deroga)»: el rótulo de la fracción puede llevar punto y guion.
     t = re.sub(r"^(?:[a-z]{1,6}[.)]|[ivxlc]+\.)\s*(?:[-–]\s*)?", "", t) if len(t) < 80 else t
-    return len(t) < 60 and t.lstrip("(").startswith(("se deroga", "derogad"))
+    t = _NUMERAL.sub("", _VINETA.sub("", t))
+    if len(t) < 60 and t.lstrip("([").startswith(("se deroga", "derogad")):
+        return True
+    if _DEROGADO_ERRATA.match(t):
+        return True
+    if not t.strip(" .…-"):
+        # Sólo quedan notas: «*Artículo reformado POG 05-07-1997 y derogado 01-06-2016*».
+        notas = [
+            doblar(ln.strip()).strip("* ") for ln in texto.splitlines() if NOTA.match(ln.strip())
+        ]
+        if not notas or _DEROGADO_PARTE.match(notas[-1]):
+            return False
+        return bool(_NOTA_DEROGADO.search(notas[-1]) or _DEROGADO_INICIO.match(notas[-1]))
+    parrafos = [ln.strip() for ln in _EDICION.sub("", cuerpo).splitlines()]
+    parrafos = [ln for ln in parrafos if ln and not NOTA.match(ln)]
+    if not parrafos:
+        return False
+    parrafos[0] = _VINETA.sub("", parrafos[0])
+    original = normalizar_espacios(" ".join(parrafos))
+    t = doblar(original)
+    if len(t) < 900 and "derogad" in t and not _SOLO_DEROGADO.sub("", t):
+        return True  # «Derogado. I. Derogada. II. Derogada.»
+    m = _DEROGADO_INICIO.match(t)
+    if (
+        not m
+        and 2 <= len(parrafos) <= 3
+        and len(parrafos[0]) < 130
+        and re.match(r"[^\W\d_][^\d:;]*[^\W_]$", parrafos[0])
+        and _SOLA.match(doblar(parrafos[1]))
+        and _titulo(" ".join(parrafos[2:]))
+    ):
+        return True  # «Causas de divorcio necesario» y, en la línea siguiente, «Derogado».
+    if not m:
+        rotulo = len(t) < 230 and _ultima_nota_deroga(texto) and _ROTULO.match(t)
+        return bool(rotulo or _ROTULOS.match(t))
+    if _DEROGADO_PARTE.match(t):
+        return False
+    if _ultima_nota_deroga(texto):
+        return True
+    resto = t[m.end() :]
+    # No cuentan los párrafos que son sólo el decreto u otro artículo derogado.
+    sigue = " ".join(ln for ln in parrafos[1:] if not _ACCESORIO.match(doblar(ln)))
+    if t[0] in "([" and m[0][-1] not in ")]":
+        # «(DEROGADO, P.O. 29 DE DICIEMBRE DE 2000) CAPÍTULO IV…»: con una oración después, no se
+        # sabe si el artículo está vivo.
+        cierre = resto.find(")" if t[0] == "(" else "]")
+        if cierre < 0:
+            return len(t) < 300 and _titulo(sigue) and bool(_DECRETO.match(resto))
+        if cierre >= 300:
+            return False
+        primero = normalizar_espacios(parrafos[0])
+        return _titulo(f"{primero[m.end() + cierre + 1 :]} {sigue}".strip())
+    if len(parrafos[0]) >= 500 or not _titulo(sigue):
+        return False
+    return bool(_DECRETO.match(resto)) or (
+        len(parrafos) > 1 and not doblar(normalizar_espacios(parrafos[0]))[m.end() :].strip(" .)]")
+    )
+
+
+def derogacion_dudosa(texto: str) -> bool:
+    """Una nota dice que el artículo se derogó, pero el archivo conserva texto que parece vigente."""
+    if esta_derogado(texto) or "inconstitucionalidad notificada" in doblar(texto):
+        return False
+    t = _VINETA.sub("", doblar(quitar_notas(texto)))
+    m = _DEROGADO_INICIO.match(t)
+    inicio = (
+        m
+        and not _DEROGADO_PARTE.match(t)
+        and not re.match(r"\s+(?:las?|los|el|tod[oa]s?)\b", t[m.end() :])
+    )
+    advierte = "presente articulo fue derogado" in doblar(texto)
+    return bool(inicio) or advierte or _ultima_nota_deroga(texto)
+
+
+# «Se deroga.» en la primera línea de la fracción, aunque el artículo cierre con otro párrafo:
+# ese párrafo es del artículo, no de la fracción (LIVA 1o.-A, IV).
+def unidad_derogada(texto: str) -> bool:
+    if esta_derogado(texto):
+        return True
+    primera, _, resto = texto.strip().partition("\n")
+    sigue = next((ln.strip() for ln in resto.splitlines() if ln.strip()), "")
+    return esta_derogado(primera) and not _INCISO.match(sigue)
+
+
+_FECHA_NOTA = re.compile(
+    r"(?:(\d{2})-(\d{2})-(\d{4})|(\d{1,2})o? de ([a-z]+) (?:de|del) (\d{4}))(?!\d)"
+)
+_MESES = {
+    m: i
+    for i, m in enumerate(
+        [
+            "enero",
+            "febrero",
+            "marzo",
+            "abril",
+            "mayo",
+            "junio",
+            "julio",
+            "agosto",
+            "septiembre",
+            "octubre",
+            "noviembre",
+            "diciembre",
+        ],
+        1,
+    )
+}
+_INVALIDO_TODO = re.compile(
+    r"declaro la invalidez (?:por extension )?(?:de|del) (?:este|presente) articulo\s*(?:,|\.|y\b)"
+    r"|^\W*articulo (?:adicionado [^.]*\. )?declarado invalido\b"
+)
+_INVALIDO = re.compile(r"\binvalid(?:ez|[oa]s?)\b")
+
+
+def _fechas(nota: str) -> list[str]:
+    salida = []
+    for m in _FECHA_NOTA.finditer(nota):
+        if m[1]:
+            salida.append(f"{m[3]}-{m[2]}-{m[1]}")
+        elif m[5] in _MESES:
+            salida.append(f"{m[6]}-{_MESES[m[5]]:02d}-{int(m[4]):02d}")
+    return salida
+
+
+def invalidez(texto: str) -> tuple[str, str] | None:
+    """Lo que dicen las notas sobre una invalidez declarada por la Suprema Corte.
+
+    ``("todo", fecha)`` si alcanza al artículo completo y nada indica una reforma posterior;
+    ``("parte", fecha)`` si es de una porción o no se puede saber. La fecha es la más antigua de
+    la nota. «Recupera su vigencia» no cuenta: el texto que sigue es el que quedó vigente.
+    """
+    partes = []
+    todas = [doblar(ln.strip()) for ln in texto.splitlines() if ln.strip().startswith("*")]
+    for nota in todas:
+        if not _INVALIDO.search(nota) or "recupera su vigencia" in nota:
+            continue
+        fechas = _fechas(
+            nota[_INVALIDO.search(nota).start() :] if nota[1:9] != "nota: el" else nota
+        )
+        desde = min(fechas, default="")
+        entero = _INVALIDO_TODO.search(nota)
+        completo = (
+            entero
+            and "porcion normativa" not in nota
+            and "parcial" not in nota
+            and "suprimido" not in nota
+            and not re.search(r"\b(?:reformad|derogad)[oa]", nota[entero.end() :])
+        )
+        if completo:
+            # Una reforma posterior a la sentencia trae un texto nuevo.
+            reformas = [
+                f
+                for otra in todas
+                if otra is not nota and re.search(r"\b(?:reformad|adicionad)[oa]", otra)
+                for f in _fechas(otra)
+            ]
+            completo = bool(desde) and not any(f > desde for f in reformas)
+        partes.append(("todo" if completo else "parte", desde))
+    if not partes:
+        return None
+    return next((p for p in partes if p[0] == "todo"), partes[0])
 
 
 def derogado_dof(texto: str) -> str | None:
@@ -411,10 +670,10 @@ def derogado_dof(texto: str) -> str | None:
 # ---------------------------------------------------------- fracciones e incisos
 
 _FRACCION = re.compile(
-    r"^([IVXLC]+)(\s+(?:[Bb]is|BIS|[Tt]er|TER|[Qq]u[aá]ter|QU[AÁ]TER))?\s*\.(?:-)?\s*(.*)$"
+    r"^([IVXLC]+)(\s+(?:[Bb]is|BIS|[Tt]er|TER|[Qq]u[aá]ter|QU[AÁ]TER|(?:[Qq]uinqu|[Ss]ex|[Ss]ept|[Oo]ct|[Nn]on)ies)(?:\s+\d)?|-[A-ZÑ])?(?:\s*\)?\s*\.(?:-)?|\s?-)\s*(.*)$"
 )
-_INCISO = re.compile(r"^(?:[IVXLC]+\.\s+)?([a-zñ])[.)](?:\.?-)?\s+(.*)$")
-_INCISO_MAYUSCULA = re.compile(r"^(?:[IVXLC]+\.\s+)?([A-ZÑ])\)(?:\.?-)?\s+(.*)$")
+_INCISO = re.compile(r"^(?:[IVXLC]+\.\s+)?([a-zñ])[.)](?:\.?-|\.)?\s+(.*)$")
+_INCISO_MAYUSCULA = re.compile(r"^(?:[IVXLC]+\.\s+)?([A-ZÑ])\)(?:\.?-|\.)?\s+(.*)$")
 _APARTADO = re.compile(r"^([A-Z])[.)]\s+(.*)$")
 
 
@@ -455,7 +714,7 @@ def fracciones(texto: str) -> dict[str, str]:
                 esperado = valor + 1
                 continue
             if valor == esperado - 1 and m[2] and actual:
-                actual = f"{m[1].lower()}-{doblar(m[2].strip())}"
+                actual = f"{m[1].lower()}-{doblar(m[2].strip(' -'))}".replace(" ", "-")
                 salida[actual] = [ln]
                 continue
         if actual is not None:

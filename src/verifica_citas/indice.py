@@ -40,7 +40,7 @@ from pathlib import Path
 
 import yaml
 
-from .articulos import articulos_de_ley, para_comparar, sin_comentarios_de_imagen
+from .articulos import articulos_de_ley, clave_de, para_comparar, sin_comentarios_de_imagen
 
 FORMATO = 1
 AUTOR_DOF = "Diario Oficial"  # autor de los commits de leyes-mx que son versiones de una ley
@@ -209,12 +209,50 @@ def _vigor(versiones: list[_Version], contenidos: list[str], decretos: list[str]
     return salida
 
 
+_LEY_INVALIDA = re.compile(
+    r"invalidez\s+total\s+de\s+est[ae]|^(?:Ley|C[óo]digo)\s+declarad[ao]\s+inv[áa]lid[ao]"
+    r"|invalidez\s+del\s+Decreto\s[^\n]{0,40}?que\s+expidi[óo]\s+est[ae]",
+    re.IGNORECASE | re.MULTILINE,
+)
+_LEY_ABROGADA = re.compile(r"^((?:Ley|C[óo]digo) Abrogad[oa]\b.*)$", re.MULTILINE)
+_NOTA_VIGENCIA = re.compile(r"^>\s*Nota con relaci[óo]n a la vigencia de est[ea]", re.MULTILINE)
+
+
+def _vigencia_de_ley(contenido: str) -> dict | None:
+    """Lo que la Cámara anota sobre la ley completa antes del articulado."""
+    encabezado = re.split(r"^##+ ", contenido, maxsplit=1, flags=re.MULTILINE)[0]
+    encabezado = encabezado[:6000]
+    if "recupera su vigencia" in encabezado:
+        return None
+    if m := _LEY_INVALIDA.search(encabezado):
+        fechas = [
+            f"{a}-{b}-{d}"
+            for d, b, a in re.findall(
+                r"notificad[ao][^\n]{0,80}?(\d\d)-(\d\d)-(\d{4})",
+                encabezado[max(0, m.start() - 10) :],
+            )
+        ]
+        return {"estado": "invalida", "desde": min(fechas, default="")}
+    if m := _LEY_ABROGADA.search(encabezado):
+        return {"estado": "nota", "aviso": f"La Cámara de Diputados anota: «{m[1].strip()}»."}
+    if _NOTA_VIGENCIA.search(encabezado):
+        return {
+            "estado": "nota",
+            "aviso": "El texto oficial trae una nota sobre la vigencia de todo este ordenamiento. "
+            "Léela antes de citarlo.",
+        }
+    return None
+
+
 def indexar_ley(repo: Path, slug: str) -> dict:
     versiones = _versiones(repo, slug)
     if not versiones:
         raise ErrorIndice(f"leyes/{slug}.md no tiene versiones en {repo}")
     contenidos = _blobs(repo, [v.blob for v in versiones])
-    return _indexar(slug, versiones, contenidos, _reformas(repo, slug))
+    datos = _indexar(slug, versiones, contenidos, _reformas(repo, slug))
+    if vigencia := _vigencia_de_ley(contenidos[-1]):
+        datos["vigencia"] = vigencia
+    return datos
 
 
 def _textos_estatales(repo: Path) -> list[Path]:
@@ -271,6 +309,16 @@ def _auditoria(front: dict) -> dict:
     def dmy(iso: object) -> str:
         return "-".join(reversed(str(iso).split("-")))
 
+    reformas = front.get("pending_reforms") or []
+
+    def con_datos(r: dict) -> str:
+        rige = "confirma desde cuándo rige"
+        if r.get("in_force"):
+            rige = f"rige desde el {dmy(r['in_force'])}"
+            rige += ", con excepciones" if r.get("exceptions") else ""
+        numero = f" {r['decree']}" if r.get("decree") else ""
+        return f"decreto{numero} ({r['gazette']}, {dmy(r['published'])}; {rige})"
+
     estado = str(front.get("audit") or "sin_confirmar")
     dia = dmy(front.get("audit_date") or front["captured"])
     avisos = {
@@ -283,23 +331,51 @@ def _auditoria(front: dict) -> dict:
         f"el {dia}.",
         "publicado": f"El congreso del estado la tenía en su lista de leyes el {dia}.",
         "anual": "Es una ley anual: sólo rige el ejercicio fiscal que dice su título.",
+        "invalidado": "La Suprema Corte invalidó el ordenamiento completo.",
         "abrogado": "Puede seguir rigiendo asuntos anteriores, según sus transitorios.",
     }
+    if reformas:
+        avisos["atrasado"] = (
+            "Este texto aún no incluye "
+            + ("una reforma ya publicada" if len(reformas) == 1 else "reformas ya publicadas")
+            + f": {'; '.join(con_datos(r) for r in reformas)}."
+        )
     salida = [avisos.get(estado, avisos["sin_confirmar"])]
-    if front.get("superseded_by") == "CNPCF" and estado != "abrogado":
+    if front.get("superseded_by") == "CNPCF" and estado not in ("abrogado", "invalidado"):
         salida.append(
             "El Código Nacional de Procedimientos Civiles y Familiares sustituye a este código "
             "cuando lo declare el congreso del estado y, a más tardar, el 01-04-2027. Confirma "
             "cuál rige."
         )
+        if front.get("superseded_note"):
+            salida.append(str(front["superseded_note"]))
     if front.get("audit_note"):
         salida.append(str(front["audit_note"]))
+    if front.get("source_note"):
+        salida.append(str(front["source_note"]))
     if not (front.get("last_reform") or front.get("published")):
         salida.append(
             f"El documento oficial no dice cuándo se reformó por última vez: la fecha {dia} es la "
             "de consulta."
         )
-    return {"estado": estado, "avisos": salida}
+    datos = {"estado": estado, "avisos": salida}
+    if reformas:
+        datos["reformas"] = [
+            {
+                "decreto": (f"{r['decree']} " if r.get("decree") else "")
+                + f"del {dmy(r['published'])}",
+                "publicada": str(r["published"]),
+                **({"rige": str(r["in_force"])} if r.get("in_force") else {}),
+                # Sin la lista, no se sabe qué artículos toca.
+                **(
+                    {"articulos": [clave_de(f"Artículo {a}") for a in r["articles"]]}
+                    if r.get("articles")
+                    else {}
+                ),
+            }
+            for r in reformas
+        ]
+    return datos
 
 
 def _agregar(tramos: list[list[int]], vi: int, ti: int) -> None:

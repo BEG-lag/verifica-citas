@@ -1,0 +1,2875 @@
+{
+ "F001": [
+  {
+   "ley": "cpeum",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Constitución Política de los Estados Unidos Mexicanos', ley=Ley(nombre='Constitución Política de los Estados Unidos Mexicanos', slug='cpeum', nota=None, antes=None, v",
+   "articulo": "103",
+   "fraccion": "I",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 07-10-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "cpeum",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Constitución Política de los Estados Unidos Mexicanos', ley=Ley(nombre='Constitución Política de los Estados Unidos Mexicanos', slug='cpeum', nota=None, antes=None, v",
+   "articulo": "107",
+   "fraccion": "IV",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 07-10-2026).",
+   "avisos": []
+  }
+ ],
+ "F002": [
+  {
+   "ley": "cpeum",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='constitucionales', ley=Ley(nombre='Constitución Política de los Estados Unidos Mexicanos', slug='cpeum', nota=None, antes=None, vigor_desde=None, ambigua=False, estat",
+   "articulo": "14",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 07-10-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "cpeum",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='constitucionales', ley=Ley(nombre='Constitución Política de los Estados Unidos Mexicanos', slug='cpeum', nota=None, antes=None, vigor_desde=None, ambigua=False, estat",
+   "articulo": "16",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 07-10-2026).",
+   "avisos": []
+  }
+ ],
+ "F003": [
+  {
+   "ley": "lamp",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley de Amparo', ley=Ley(nombre='Ley de Amparo, Reglamentaria de los artículos 103 y 107 de la Constitución Política de los Estados Unidos Mexicanos', slug='lamp', not",
+   "articulo": "17",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 16-10-2025).",
+   "avisos": []
+  }
+ ],
+ "F004": [
+  {
+   "ley": "lamp",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley de Amparo', ley=Ley(nombre='Ley de Amparo, Reglamentaria de los artículos 103 y 107 de la Constitución Política de los Estados Unidos Mexicanos', slug='lamp', not",
+   "articulo": "128",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 16-10-2025).",
+   "avisos": []
+  }
+ ],
+ "F005": [
+  {
+   "ley": "lamp",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley de Amparo', ley=Ley(nombre='Ley de Amparo, Reglamentaria de los artículos 103 y 107 de la Constitución Política de los Estados Unidos Mexicanos', slug='lamp', not",
+   "articulo": "63",
+   "fraccion": "V",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 16-10-2025).",
+   "avisos": []
+  },
+  {
+   "ley": "lamp",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='mismo ordenamiento', ley=Ley(nombre='Ley de Amparo, Reglamentaria de los artículos 103 y 107 de la Constitución Política de los Estados Unidos Mexicanos', slug='lamp'",
+   "articulo": "61",
+   "fraccion": "XII",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 16-10-2025).",
+   "avisos": []
+  }
+ ],
+ "F006": [
+  {
+   "ley": "lamp",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley de Amparo', ley=Ley(nombre='Ley de Amparo, Reglamentaria de los artículos 103 y 107 de la Constitución Política de los Estados Unidos Mexicanos', slug='lamp', not",
+   "articulo": "81",
+   "fraccion": "I",
+   "inciso": "a",
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 16-10-2025).",
+   "avisos": []
+  },
+  {
+   "ley": null,
+   "ley_rep": "LeyCitada(tipo='sin_ley', escrito='', ley=None, motivo='La cita no dice de qué ley es.', aviso='')",
+   "articulo": "86",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "sin_ley",
+   "motivo": "La cita no dice de qué ley es.",
+   "avisos": []
+  }
+ ],
+ "F007": [
+  {
+   "ley": "lamp",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley de Amparo', ley=Ley(nombre='Ley de Amparo, Reglamentaria de los artículos 103 y 107 de la Constitución Política de los Estados Unidos Mexicanos', slug='lamp', not",
+   "articulo": "12",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 16-10-2025).",
+   "avisos": []
+  }
+ ],
+ "F008": [
+  {
+   "ley": null,
+   "ley_rep": "LeyCitada(tipo='desconocida', escrito='Ley Reglamentaria de los Artículos', ley=None, motivo='Ley no reconocida.', aviso='')",
+   "articulo": "97",
+   "fraccion": "I",
+   "inciso": "b",
+   "apartado": null,
+   "estado": "no_cubierta",
+   "motivo": "«Ley Reglamentaria de los Artículos»: Ley no reconocida.",
+   "avisos": []
+  },
+  {
+   "ley": "cpeum",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Constitución Política de los Estados Unidos Mexicanos', ley=Ley(nombre='Constitución Política de los Estados Unidos Mexicanos', slug='cpeum', nota=None, antes=None, v",
+   "articulo": "103",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 07-10-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "cpeum",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Constitución Política de los Estados Unidos Mexicanos', ley=Ley(nombre='Constitución Política de los Estados Unidos Mexicanos', slug='cpeum', nota=None, antes=None, v",
+   "articulo": "107",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 07-10-2026).",
+   "avisos": []
+  }
+ ],
+ "F009": [
+  {
+   "ley": "lamp",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley de Amparo', ley=Ley(nombre='Ley de Amparo, Reglamentaria de los artículos 103 y 107 de la Constitución Política de los Estados Unidos Mexicanos', slug='lamp', not",
+   "articulo": "61",
+   "fraccion": "XXIX",
+   "inciso": null,
+   "apartado": null,
+   "estado": "no_existe",
+   "motivo": "El artículo 61 de la LAmp no tiene fracción XXIX el 22-12-2026 (tiene fracciones I a XXIII).",
+   "avisos": []
+  }
+ ],
+ "F010": [
+  {
+   "ley": null,
+   "ley_rep": "LeyCitada(tipo='sin_ley', escrito='', ley=None, motivo='La cita no dice de qué ley es.', aviso='')",
+   "articulo": "17",
+   "fraccion": "IV",
+   "inciso": null,
+   "apartado": null,
+   "estado": "sin_ley",
+   "motivo": "La cita no dice de qué ley es.",
+   "avisos": []
+  },
+  {
+   "ley": null,
+   "ley_rep": "LeyCitada(tipo='sin_ley', escrito='', ley=None, motivo='La cita no dice de qué ley es.', aviso='')",
+   "articulo": "126",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "sin_ley",
+   "motivo": "La cita no dice de qué ley es.",
+   "avisos": []
+  }
+ ],
+ "F011": [
+  {
+   "ley": "cff",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Fiscal de la Federación', ley=Ley(nombre='Código Fiscal de la Federación', slug='cff', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, d",
+   "articulo": "238",
+   "fraccion": "II",
+   "inciso": null,
+   "apartado": null,
+   "estado": "derogado",
+   "motivo": "El artículo 238 del CFF ya aparecía derogado en la versión más antigua del archivo (DOF 12-05-2006).",
+   "avisos": []
+  }
+ ],
+ "F012": [
+  {
+   "ley": "cff",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Fiscal de la Federación', ley=Ley(nombre='Código Fiscal de la Federación', slug='cff', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, d",
+   "articulo": "46-a",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 09-04-2026).",
+   "avisos": []
+  }
+ ],
+ "F013": [],
+ "F014": [
+  {
+   "ley": "lisr",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley del Impuesto sobre la Renta', ley=Ley(nombre='Ley del Impuesto sobre la Renta', slug='lisr', nota=None, antes='La LISR vigente entró en vigor el 01-01-2014 (trans",
+   "articulo": "140",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe el 22-12-2026 (versión DOF 01-04-2024) y su texto no ha cambiado hasta la versión más reciente (DOF 13-11-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "lisr",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley del Impuesto sobre la Renta', ley=Ley(nombre='Ley del Impuesto sobre la Renta', slug='lisr', nota=None, antes='La LISR vigente entró en vigor el 01-01-2014 (trans",
+   "articulo": "164",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe el 22-12-2026 (versión DOF 01-04-2024) y su texto no ha cambiado hasta la versión más reciente (DOF 13-11-2026).",
+   "avisos": []
+  }
+ ],
+ "F015": [
+  {
+   "ley": "lisr",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='LISR', ley=Ley(nombre='Ley del Impuesto sobre la Renta', slug='lisr', nota=None, antes='La LISR vigente entró en vigor el 01-01-2014 (transitorio Primero) y abrogó la",
+   "articulo": "27",
+   "fraccion": "I",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe el 22-12-2026 (versión DOF 01-04-2024) y su texto no ha cambiado hasta la versión más reciente (DOF 13-11-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "lisr",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='LISR', ley=Ley(nombre='Ley del Impuesto sobre la Renta', slug='lisr', nota=None, antes='La LISR vigente entró en vigor el 01-01-2014 (transitorio Primero) y abrogó la",
+   "articulo": "27",
+   "fraccion": "III",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe el 22-12-2026 (versión DOF 01-04-2024) y su texto no ha cambiado hasta la versión más reciente (DOF 13-11-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "lisr",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='LISR', ley=Ley(nombre='Ley del Impuesto sobre la Renta', slug='lisr', nota=None, antes='La LISR vigente entró en vigor el 01-01-2014 (transitorio Primero) y abrogó la",
+   "articulo": "27",
+   "fraccion": "XVIII",
+   "inciso": null,
+   "apartado": null,
+   "estado": "reformado",
+   "motivo": "Vigente el 22-12-2026, pero la fracción XVIII cambió en la versión DOF 13-11-2026 (en vigor desde el 01-01-2027).",
+   "avisos": []
+  },
+  {
+   "ley": "lisr",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='propio ordenamiento', ley=Ley(nombre='Ley del Impuesto sobre la Renta', slug='lisr', nota=None, antes='La LISR vigente entró en vigor el 01-01-2014 (transitorio Prime",
+   "articulo": "28",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "reformado",
+   "motivo": "Vigente el 22-12-2026, pero el artículo cambió en la versión DOF 13-11-2026 (en vigor desde el 01-01-2027).",
+   "avisos": []
+  }
+ ],
+ "F016": [
+  {
+   "ley": "lisr",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley del Impuesto sobre la Renta', ley=Ley(nombre='Ley del Impuesto sobre la Renta', slug='lisr', nota=None, antes='La LISR vigente entró en vigor el 01-01-2014 (trans",
+   "articulo": "111",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "derogado",
+   "motivo": "El artículo 111 de la LISR está derogado (dice «Se deroga») desde el DOF 12-11-2021.",
+   "avisos": []
+  }
+ ],
+ "F017": [
+  {
+   "ley": "liva",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley del Impuesto al Valor Agregado', ley=Ley(nombre='Ley del Impuesto al Valor Agregado', slug='liva', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal",
+   "articulo": "2-a",
+   "fraccion": "I",
+   "inciso": "b",
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 12-11-2021).",
+   "avisos": []
+  }
+ ],
+ "F018": [
+  {
+   "ley": "liva",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley del Impuesto al Valor Agregado', ley=Ley(nombre='Ley del Impuesto al Valor Agregado', slug='liva', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal",
+   "articulo": "2",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "derogado",
+   "motivo": "El artículo 2 de la LIVA está derogado (dice «Se deroga») desde el DOF 11-12-2013 (en vigor desde el 01-01-2014).",
+   "avisos": []
+  }
+ ],
+ "F019": [
+  {
+   "ley": "cff",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Fiscal de la Federación', ley=Ley(nombre='Código Fiscal de la Federación', slug='cff', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, d",
+   "articulo": "116",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 09-04-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "cff",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Fiscal de la Federación', ley=Ley(nombre='Código Fiscal de la Federación', slug='cff', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, d",
+   "articulo": "117",
+   "fraccion": "I",
+   "inciso": "a",
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 09-04-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "cff",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Fiscal de la Federación', ley=Ley(nombre='Código Fiscal de la Federación', slug='cff', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, d",
+   "articulo": "121",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 09-04-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "cff",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Fiscal de la Federación', ley=Ley(nombre='Código Fiscal de la Federación', slug='cff', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, d",
+   "articulo": "122",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 09-04-2026).",
+   "avisos": []
+  }
+ ],
+ "F020": [
+  {
+   "ley": "cff",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Fiscal de la Federación', ley=Ley(nombre='Código Fiscal de la Federación', slug='cff', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, d",
+   "articulo": "26",
+   "fraccion": "III",
+   "inciso": "b",
+   "apartado": null,
+   "estado": "no_existe",
+   "motivo": "El artículo 26 del CFF no tiene inciso b) el 22-12-2026.",
+   "avisos": [
+    "El tercer párrafo no se verifica por separado; revisa el texto."
+   ]
+  }
+ ],
+ "F021": [
+  {
+   "ley": null,
+   "ley_rep": "LeyCitada(tipo='desconocida', escrito='Código Tributario Federal', ley=None, motivo='Ley no reconocida.', aviso='')",
+   "articulo": "67",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "no_cubierta",
+   "motivo": "«Código Tributario Federal»: Ley no reconocida.",
+   "avisos": []
+  }
+ ],
+ "F022": [
+  {
+   "ley": "lfpca",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Federal de Procedimiento Contencioso Administrativo', ley=Ley(nombre='Ley Federal de Procedimiento Contencioso Administrativo', slug='lfpca', nota=None, antes=Non",
+   "articulo": "51",
+   "fraccion": "VI",
+   "inciso": null,
+   "apartado": null,
+   "estado": "no_existe",
+   "motivo": "El artículo 51 de la LFPCA no tiene fracción VI el 22-12-2026 (tiene fracciones I a V).",
+   "avisos": []
+  },
+  {
+   "ley": "lfpca",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Federal de Procedimiento Contencioso Administrativo', ley=Ley(nombre='Ley Federal de Procedimiento Contencioso Administrativo', slug='lfpca', nota=None, antes=Non",
+   "articulo": "52",
+   "fraccion": "II",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 09-06-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "lfpca",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Federal de Procedimiento Contencioso Administrativo', ley=Ley(nombre='Ley Federal de Procedimiento Contencioso Administrativo', slug='lfpca', nota=None, antes=Non",
+   "articulo": "57",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 09-06-2026).",
+   "avisos": []
+  }
+ ],
+ "F023": [
+  {
+   "ley": "cpeum",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='constitucional', ley=Ley(nombre='Constitución Política de los Estados Unidos Mexicanos', slug='cpeum', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal",
+   "articulo": "8",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 07-10-2026).",
+   "avisos": []
+  }
+ ],
+ "F024": [
+  {
+   "ley": "cff",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Fiscal de la Federación', ley=Ley(nombre='Código Fiscal de la Federación', slug='cff', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, d",
+   "articulo": "146",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 09-04-2026).",
+   "avisos": []
+  }
+ ],
+ "F025": [
+  {
+   "ley": "cff",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Fiscal de la Federación', ley=Ley(nombre='Código Fiscal de la Federación', slug='cff', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, d",
+   "articulo": "14-b",
+   "fraccion": "II",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 09-04-2026).",
+   "avisos": []
+  }
+ ],
+ "F026": [
+  {
+   "ley": "ladua",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Aduanera', ley=Ley(nombre='Ley Aduanera', slug='ladua', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avisos_abreviatura",
+   "articulo": "150",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 23-10-2026).",
+   "avisos": [
+    "El texto usado ya incluye reformas que el 22-12-2026 no estaban en vigor: DOF 23-10-2026 (en vigor desde el 01-01-2027)."
+   ]
+  }
+ ],
+ "F027": [
+  {
+   "ley": null,
+   "ley_rep": "LeyCitada(tipo='desconocida', escrito='Ley del Impuesto Empresarial a Tasa Única', ley=None, motivo='Ley no reconocida.', aviso='')",
+   "articulo": "1",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "no_cubierta",
+   "motivo": "«Ley del Impuesto Empresarial a Tasa Única»: Ley no reconocida.",
+   "avisos": []
+  }
+ ],
+ "F028": [
+  {
+   "ley": "lft",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='LFT', ley=Ley(nombre='Ley Federal del Trabajo', slug='lft', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avisos_abreviatura",
+   "articulo": "162",
+   "fraccion": "III",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-05-2026).",
+   "avisos": []
+  }
+ ],
+ "F029": [
+  {
+   "ley": "lft",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Federal del Trabajo', ley=Ley(nombre='Ley Federal del Trabajo', slug='lft', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False",
+   "articulo": "47",
+   "fraccion": "II",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-05-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "lft",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Federal del Trabajo', ley=Ley(nombre='Ley Federal del Trabajo', slug='lft', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False",
+   "articulo": "47",
+   "fraccion": "X",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-05-2026).",
+   "avisos": []
+  }
+ ],
+ "F030": [
+  {
+   "ley": "lft",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Federal del Trabajo', ley=Ley(nombre='Ley Federal del Trabajo', slug='lft', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False",
+   "articulo": "15-a",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "derogado",
+   "motivo": "El artículo 15-A de la LFT está derogado (dice «Se deroga») desde el DOF 23-04-2021.",
+   "avisos": []
+  }
+ ],
+ "F031": [
+  {
+   "ley": "lft",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Federal del Trabajo', ley=Ley(nombre='Ley Federal del Trabajo', slug='lft', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False",
+   "articulo": "76",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-05-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "lft",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Federal del Trabajo', ley=Ley(nombre='Ley Federal del Trabajo', slug='lft', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False",
+   "articulo": "78",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-05-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "lft",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='misma Ley', ley=Ley(nombre='Ley Federal del Trabajo', slug='lft', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avisos_abrev",
+   "articulo": "80",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-05-2026).",
+   "avisos": []
+  }
+ ],
+ "F032": [
+  {
+   "ley": "lft",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Federal del Trabajo', ley=Ley(nombre='Ley Federal del Trabajo', slug='lft', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False",
+   "articulo": "784",
+   "fraccion": "VIII",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-05-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "lft",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Federal del Trabajo', ley=Ley(nombre='Ley Federal del Trabajo', slug='lft', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False",
+   "articulo": "784",
+   "fraccion": "XII",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-05-2026).",
+   "avisos": []
+  }
+ ],
+ "F033": [
+  {
+   "ley": "lft",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='ley laboral', ley=Ley(nombre='Ley Federal del Trabajo', slug='lft', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avisos_abr",
+   "articulo": "684-b",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-05-2026).",
+   "avisos": []
+  }
+ ],
+ "F034": [
+  {
+   "ley": "lftse",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Federal de los Trabajadores al Servicio del Estado', ley=Ley(nombre='Ley Federal de los Trabajadores al Servicio del Estado, Reglamentaria del Apartado B) del Art",
+   "articulo": "46",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 15-01-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "cpeum",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='constitucional', ley=Ley(nombre='Constitución Política de los Estados Unidos Mexicanos', slug='cpeum', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal",
+   "articulo": "123",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": "B",
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 07-10-2026).",
+   "avisos": []
+  }
+ ],
+ "F035": [
+  {
+   "ley": "lss",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley del Seguro Social', ley=Ley(nombre='Ley del Seguro Social', slug='lss', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, av",
+   "articulo": "154",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 15-01-2026).",
+   "avisos": []
+  }
+ ],
+ "F036": [
+  {
+   "ley": "lss",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley del Seguro Social', ley=Ley(nombre='Ley del Seguro Social', slug='lss', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, av",
+   "articulo": "39-c",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 15-01-2026).",
+   "avisos": []
+  }
+ ],
+ "F037": [
+  {
+   "ley": "lifnvt",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley del Instituto del Fondo Nacional de la Vivienda para los Trabajadores', ley=Ley(nombre='Ley del Instituto del Fondo Nacional de la Vivienda para los Trabajadores'",
+   "articulo": "29",
+   "fraccion": "II",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 21-02-2025).",
+   "avisos": []
+  }
+ ],
+ "F038": [
+  {
+   "ley": "lss",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley del Seguro Social', ley=Ley(nombre='Ley del Seguro Social', slug='lss', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, av",
+   "articulo": "412",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "no_existe",
+   "motivo": "La LSS no tiene artículo 412 en ninguna versión del archivo.",
+   "avisos": []
+  }
+ ],
+ "F039": [
+  {
+   "ley": "cdmx_codigo_civil",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil para el Distrito Federal', ley=Ley(nombre='Código Civil para el Distrito Federal', slug='cdmx_codigo_civil', nota=None, antes=None, vigor_desde=None, amb",
+   "articulo": "1797",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (20-08-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 13-10-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  }
+ ],
+ "F040": [
+  {
+   "ley": "cdmx_codigo_civil",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil para la Ciudad de México', ley=Ley(nombre='Código Civil para el Distrito Federal', slug='cdmx_codigo_civil', nota=None, antes=None, vigor_desde=None, amb",
+   "articulo": "2447",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (20-08-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 13-10-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  },
+  {
+   "ley": "cdmx_codigo_civil",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil para la Ciudad de México', ley=Ley(nombre='Código Civil para el Distrito Federal', slug='cdmx_codigo_civil', nota=None, antes=None, vigor_desde=None, amb",
+   "articulo": "2448-c",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (20-08-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 13-10-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  }
+ ],
+ "F041": [
+  {
+   "ley": "cdmx_codigo_civil",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil para el Distrito Federal', ley=Ley(nombre='Código Civil para el Distrito Federal', slug='cdmx_codigo_civil', nota=None, antes=None, vigor_desde=None, amb",
+   "articulo": "267",
+   "fraccion": "XVII",
+   "inciso": null,
+   "apartado": null,
+   "estado": "no_existe",
+   "motivo": "El artículo 267 del CC CDMX no tiene fracción XVII el 22-12-2026 (tiene fracciones I a VI).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 13-10-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  }
+ ],
+ "F042": [
+  {
+   "ley": "cpeum",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Constitución Federal', ley=Ley(nombre='Constitución Política de los Estados Unidos Mexicanos', slug='cpeum', nota=None, antes=None, vigor_desde=None, ambigua=False, e",
+   "articulo": "4",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 07-10-2026).",
+   "avisos": [
+    "El párrafo noveno no se verifica por separado; revisa el texto."
+   ]
+  },
+  {
+   "ley": null,
+   "ley_rep": "LeyCitada(tipo='sin_ley', escrito='', ley=None, motivo='La cita no dice de qué ley es.', aviso='')",
+   "articulo": "3",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "sin_ley",
+   "motivo": "La cita no dice de qué ley es.",
+   "avisos": []
+  }
+ ],
+ "F043": [
+  {
+   "ley": "lgdnna",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley General de los Derechos de Niñas, Niños y Adolescentes', ley=Ley(nombre='Ley General de los Derechos de Niñas, Niños y Adolescentes', slug='lgdnna', nota=None, an",
+   "articulo": "18",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 15-01-2026).",
+   "avisos": []
+  }
+ ],
+ "F044": [
+  {
+   "ley": "cnpcf",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Nacional de Procedimientos Civiles y Familiares', ley=Ley(nombre='Código Nacional de Procedimientos Civiles y Familiares', slug='cnpcf', nota=None, antes=None,",
+   "articulo": "2",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 15-01-2026).",
+   "avisos": []
+  }
+ ],
+ "F045": [
+  {
+   "ley": "ccf",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil Federal', ley=Ley(nombre='Código Civil Federal', slug='ccf', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avis",
+   "articulo": "1159",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-11-2025).",
+   "avisos": []
+  }
+ ],
+ "F046": [
+  {
+   "ley": "ccf",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil Federal', ley=Ley(nombre='Código Civil Federal', slug='ccf', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avis",
+   "articulo": "2919",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-11-2025).",
+   "avisos": []
+  },
+  {
+   "ley": "ccf",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='mismo Código', ley=Ley(nombre='Código Civil Federal', slug='ccf', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avisos_abrev",
+   "articulo": "3120",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "no_existe",
+   "motivo": "El CCF no tiene artículo 3120 en ninguna versión del archivo.",
+   "avisos": []
+  }
+ ],
+ "F047": [
+  {
+   "ley": "ccom",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código de Comercio', ley=Ley(nombre='Código de Comercio', slug='ccom', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avisos_",
+   "articulo": "1391",
+   "fraccion": "IV",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 18-02-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "ccom",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código de Comercio', ley=Ley(nombre='Código de Comercio', slug='ccom', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avisos_",
+   "articulo": "1392",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 18-02-2026).",
+   "avisos": []
+  }
+ ],
+ "F048": [
+  {
+   "ley": "lgtoc",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley General de Títulos y Operaciones de Crédito', ley=Ley(nombre='Ley General de Títulos y Operaciones de Crédito', slug='lgtoc', nota=None, antes=None, vigor_desde=N",
+   "articulo": "170",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 26-03-2024).",
+   "avisos": []
+  }
+ ],
+ "F049": [
+  {
+   "ley": "lgtoc",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='LGTOC', ley=Ley(nombre='Ley General de Títulos y Operaciones de Crédito', slug='lgtoc', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimal",
+   "articulo": "8",
+   "fraccion": "VI",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 26-03-2024).",
+   "avisos": []
+  },
+  {
+   "ley": "lgtoc",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='LGTOC', ley=Ley(nombre='Ley General de Títulos y Operaciones de Crédito', slug='lgtoc', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimal",
+   "articulo": "8",
+   "fraccion": "XI",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 26-03-2024).",
+   "avisos": []
+  }
+ ],
+ "F050": [
+  {
+   "ley": "ccom",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código de Comercio', ley=Ley(nombre='Código de Comercio', slug='ccom', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avisos_",
+   "articulo": "362",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 18-02-2026).",
+   "avisos": []
+  }
+ ],
+ "F051": [
+  {
+   "ley": "lgtoc",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley General de Títulos y Operaciones de Crédito', ley=Ley(nombre='Ley General de Títulos y Operaciones de Crédito', slug='lgtoc', nota=None, antes=None, vigor_desde=N",
+   "articulo": "165",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 26-03-2024).",
+   "avisos": []
+  }
+ ],
+ "F052": [
+  {
+   "ley": "ccom",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código de Comercio', ley=Ley(nombre='Código de Comercio', slug='ccom', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avisos_",
+   "articulo": "1336",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 18-02-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "ccom",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código de Comercio', ley=Ley(nombre='Código de Comercio', slug='ccom', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avisos_",
+   "articulo": "1337",
+   "fraccion": "I",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 18-02-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "ccom",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código de Comercio', ley=Ley(nombre='Código de Comercio', slug='ccom', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avisos_",
+   "articulo": "1339",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 18-02-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "ccom",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código de Comercio', ley=Ley(nombre='Código de Comercio', slug='ccom', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avisos_",
+   "articulo": "1344",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 18-02-2026).",
+   "avisos": []
+  }
+ ],
+ "F053": [
+  {
+   "ley": "ccom",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código de Comercio', ley=Ley(nombre='Código de Comercio', slug='ccom', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avisos_",
+   "articulo": "43",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 18-02-2026).",
+   "avisos": []
+  }
+ ],
+ "F054": [
+  {
+   "ley": "lcm",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley de Concursos Mercantiles', ley=Ley(nombre='Ley de Concursos Mercantiles', slug='lcm', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decim",
+   "articulo": "9",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 16-01-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "lcm",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley de Concursos Mercantiles', ley=Ley(nombre='Ley de Concursos Mercantiles', slug='lcm', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decim",
+   "articulo": "10",
+   "fraccion": "I",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 16-01-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "lcm",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley de Concursos Mercantiles', ley=Ley(nombre='Ley de Concursos Mercantiles', slug='lcm', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decim",
+   "articulo": "11",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 16-01-2026).",
+   "avisos": []
+  }
+ ],
+ "F055": [
+  {
+   "ley": "lcm",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='LCM', ley=Ley(nombre='Ley de Concursos Mercantiles', slug='lcm', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avisos_abrevi",
+   "articulo": "65",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 16-01-2026).",
+   "avisos": []
+  }
+ ],
+ "F056": [
+  {
+   "ley": "lgsm",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley General de Sociedades Mercantiles', ley=Ley(nombre='Ley General de Sociedades Mercantiles', slug='lgsm', nota=None, antes=None, vigor_desde=None, ambigua=False, e",
+   "articulo": "182",
+   "fraccion": "III",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 26-12-2025).",
+   "avisos": []
+  },
+  {
+   "ley": "lgsm",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley General de Sociedades Mercantiles', ley=Ley(nombre='Ley General de Sociedades Mercantiles', slug='lgsm', nota=None, antes=None, vigor_desde=None, ambigua=False, e",
+   "articulo": "182",
+   "fraccion": "XI",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 26-12-2025).",
+   "avisos": []
+  }
+ ],
+ "F057": [
+  {
+   "ley": "lgsm",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='LGSM', ley=Ley(nombre='Ley General de Sociedades Mercantiles', slug='lgsm', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, av",
+   "articulo": "183",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 26-12-2025).",
+   "avisos": []
+  },
+  {
+   "ley": "lgsm",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='LGSM', ley=Ley(nombre='Ley General de Sociedades Mercantiles', slug='lgsm', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, av",
+   "articulo": "186",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 26-12-2025).",
+   "avisos": []
+  },
+  {
+   "ley": "lgsm",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='LGSM', ley=Ley(nombre='Ley General de Sociedades Mercantiles', slug='lgsm', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, av",
+   "articulo": "187",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 26-12-2025).",
+   "avisos": []
+  }
+ ],
+ "F058": [
+  {
+   "ley": "lgsm",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='LGSM', ley=Ley(nombre='Ley General de Sociedades Mercantiles', slug='lgsm', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, av",
+   "articulo": "20",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 26-12-2025).",
+   "avisos": []
+  }
+ ],
+ "F059": [
+  {
+   "ley": "lgsm",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley General de Sociedades Mercantiles', ley=Ley(nombre='Ley General de Sociedades Mercantiles', slug='lgsm', nota=None, antes=None, vigor_desde=None, ambigua=False, e",
+   "articulo": "206",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 26-12-2025).",
+   "avisos": []
+  }
+ ],
+ "F060": [
+  {
+   "ley": "lgsm",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley General de Sociedades Mercantiles', ley=Ley(nombre='Ley General de Sociedades Mercantiles', slug='lgsm', nota=None, antes=None, vigor_desde=None, ambigua=False, e",
+   "articulo": "91",
+   "fraccion": "VII",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 26-12-2025).",
+   "avisos": []
+  },
+  {
+   "ley": "lgsm",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley General de Sociedades Mercantiles', ley=Ley(nombre='Ley General de Sociedades Mercantiles', slug='lgsm', nota=None, antes=None, vigor_desde=None, ambigua=False, e",
+   "articulo": "198",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 26-12-2025).",
+   "avisos": []
+  }
+ ],
+ "F061": [
+  {
+   "ley": "lgsm",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley General de Sociedades Mercantiles', ley=Ley(nombre='Ley General de Sociedades Mercantiles', slug='lgsm', nota=None, antes=None, vigor_desde=None, ambigua=False, e",
+   "articulo": "249-bis-1",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 26-12-2025).",
+   "avisos": []
+  }
+ ],
+ "F062": [
+  {
+   "ley": "lgsm",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley General de Sociedades Mercantiles', ley=Ley(nombre='Ley General de Sociedades Mercantiles', slug='lgsm', nota=None, antes=None, vigor_desde=None, ambigua=False, e",
+   "articulo": "312",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "no_existe",
+   "motivo": "La LGSM no tiene artículo 312 en ninguna versión del archivo.",
+   "avisos": []
+  }
+ ],
+ "F063": [
+  {
+   "ley": "cpeum",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='constitucional', ley=Ley(nombre='Constitución Política de los Estados Unidos Mexicanos', slug='cpeum', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal",
+   "articulo": "27",
+   "fraccion": "I",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 07-10-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "lie",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley de Inversión Extranjera', ley=Ley(nombre='Ley de Inversión Extranjera', slug='lie', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimal",
+   "articulo": "15",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 19-11-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "lie",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley de Inversión Extranjera', ley=Ley(nombre='Ley de Inversión Extranjera', slug='lie', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimal",
+   "articulo": "16",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 19-11-2026).",
+   "avisos": []
+  }
+ ],
+ "F064": [
+  {
+   "ley": "lmv",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley del Mercado de Valores', ley=Ley(nombre='Ley del Mercado de Valores', slug='lmv', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales",
+   "articulo": "24",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-11-2025).",
+   "avisos": []
+  }
+ ],
+ "F065": [
+  {
+   "ley": "lfce",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Federal de Competencia Económica', ley=Ley(nombre='Ley Federal de Competencia Económica', slug='lfce', nota=None, antes='La LFCE vigente entró en vigor el 07-07-2",
+   "articulo": "86",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-11-2025).",
+   "avisos": []
+  }
+ ],
+ "F066": [
+  {
+   "ley": null,
+   "ley_rep": "LeyCitada(tipo='desconocida', escrito='Ley del Notariado para la Ciudad de México', ley=None, motivo='Parece una ley o código local, y no es de los que tiene el corpus.', aviso='')",
+   "articulo": "165",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "no_cubierta",
+   "motivo": "«Ley del Notariado para la Ciudad de México»: Parece una ley o código local, y no es de los que tiene el corpus.",
+   "avisos": []
+  },
+  {
+   "ley": "cdmx_codigo_penal",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Penal para el Distrito Federal', ley=Ley(nombre='Código Penal para el Distrito Federal', slug='cdmx_codigo_penal', nota=None, antes=None, vigor_desde=None, amb",
+   "articulo": "311",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (21-08-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 13-10-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Este texto aún no incluye una reforma ya publicada: decreto (Gaceta Oficial de la Ciudad de México, 16-12-2026; rige desde el 17-12-2026).",
+    "El decreto no menciona el artículo 311."
+   ]
+  }
+ ],
+ "F067": [],
+ "F068": [
+  {
+   "ley": "ccf",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil Federal', ley=Ley(nombre='Código Civil Federal', slug='ccf', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avis",
+   "articulo": "2587",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-11-2025).",
+   "avisos": []
+  }
+ ],
+ "F069": [],
+ "F070": [
+  {
+   "ley": "lfpiorpi",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Federal para la Prevención e Identificación de Operaciones con Recursos de Procedencia Ilícita', ley=Ley(nombre='Ley Federal para la Prevención e Identificación d",
+   "articulo": "17",
+   "fraccion": "XII",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 16-07-2025).",
+   "avisos": []
+  }
+ ],
+ "F071": [],
+ "F072": [
+  {
+   "ley": "cpf",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Penal Federal', ley=Ley(nombre='Código Penal Federal', slug='cpf', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avis",
+   "articulo": "386",
+   "fraccion": "III",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 13-11-2026).",
+   "avisos": []
+  }
+ ],
+ "F073": [
+  {
+   "ley": "cpf",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Penal Federal', ley=Ley(nombre='Código Penal Federal', slug='cpf', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avis",
+   "articulo": "350",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "derogado",
+   "motivo": "El artículo 350 del CPF está derogado (dice «Se deroga») desde la versión DOF 13-04-2007.",
+   "avisos": []
+  }
+ ],
+ "F074": [
+  {
+   "ley": "cpf",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Penal Federal', ley=Ley(nombre='Código Penal Federal', slug='cpf', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avis",
+   "articulo": "382",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 13-11-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "cpf",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='mismo Código', ley=Ley(nombre='Código Penal Federal', slug='cpf', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avisos_abrev",
+   "articulo": "30",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 13-11-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "cpf",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='mismo Código', ley=Ley(nombre='Código Penal Federal', slug='cpf', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avisos_abrev",
+   "articulo": "31",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 13-11-2026).",
+   "avisos": []
+  }
+ ],
+ "F075": [
+  {
+   "ley": "cnpp",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Nacional de Procedimientos Penales', ley=Ley(nombre='Código Nacional de Procedimientos Penales', slug='cnpp', nota=None, antes=None, vigor_desde=None, ambigua=",
+   "articulo": "146",
+   "fraccion": "II",
+   "inciso": "a",
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 28-11-2025).",
+   "avisos": []
+  }
+ ],
+ "F076": [
+  {
+   "ley": "cnpp",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Nacional de Procedimientos Penales', ley=Ley(nombre='Código Nacional de Procedimientos Penales', slug='cnpp', nota=None, antes=None, vigor_desde=None, ambigua=",
+   "articulo": "192",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 28-11-2025).",
+   "avisos": [
+    "La Suprema Corte declaró inválida una parte del artículo 192, según una nota del propio texto. Revisa si es la que citas."
+   ]
+  }
+ ],
+ "F077": [
+  {
+   "ley": "cpf",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Penal Federal', ley=Ley(nombre='Código Penal Federal', slug='cpf', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avis",
+   "articulo": "222",
+   "fraccion": "I",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 13-11-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "lgra",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley General de Responsabilidades Administrativas', ley=Ley(nombre='Ley General de Responsabilidades Administrativas', slug='lgra', nota=None, antes=None, vigor_desde=",
+   "articulo": "52",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 15-12-2025).",
+   "avisos": []
+  }
+ ],
+ "F078": [
+  {
+   "ley": "cpf",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Penal Federal', ley=Ley(nombre='Código Penal Federal', slug='cpf', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avis",
+   "articulo": "400-bis",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 13-11-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "lned",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Nacional de Extinción de Dominio', ley=Ley(nombre='Ley Nacional de Extinción de Dominio', slug='lned', nota=None, antes=None, vigor_desde=None, ambigua=False, est",
+   "articulo": "7",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 28-11-2025).",
+   "avisos": [
+    "La Suprema Corte declaró inválida una parte del artículo 7, según una nota del propio texto. Revisa si es la que citas."
+   ]
+  }
+ ],
+ "F079": [
+  {
+   "ley": "cnpp",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Nacional de Procedimientos Penales', ley=Ley(nombre='Código Nacional de Procedimientos Penales', slug='cnpp', nota=None, antes=None, vigor_desde=None, ambigua=",
+   "articulo": "13",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 28-11-2025).",
+   "avisos": []
+  },
+  {
+   "ley": "cnpp",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Nacional de Procedimientos Penales', ley=Ley(nombre='Código Nacional de Procedimientos Penales', slug='cnpp', nota=None, antes=None, vigor_desde=None, ambigua=",
+   "articulo": "359",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 28-11-2025).",
+   "avisos": []
+  },
+  {
+   "ley": "cnpp",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Nacional de Procedimientos Penales', ley=Ley(nombre='Código Nacional de Procedimientos Penales', slug='cnpp', nota=None, antes=None, vigor_desde=None, ambigua=",
+   "articulo": "402",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 28-11-2025).",
+   "avisos": []
+  }
+ ],
+ "F080": [
+  {
+   "ley": "lnep",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Nacional de Ejecución Penal', ley=Ley(nombre='Ley Nacional de Ejecución Penal', slug='lnep', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False",
+   "articulo": "137",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 01-04-2024).",
+   "avisos": []
+  }
+ ],
+ "F081": [
+  {
+   "ley": "lfpa",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Federal de Procedimiento Administrativo', ley=Ley(nombre='Ley Federal de Procedimiento Administrativo', slug='lfpa', nota=None, antes=None, vigor_desde=None, ambi",
+   "articulo": "3",
+   "fraccion": "V",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-11-2025).",
+   "avisos": []
+  },
+  {
+   "ley": "lfpa",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Federal de Procedimiento Administrativo', ley=Ley(nombre='Ley Federal de Procedimiento Administrativo', slug='lfpa', nota=None, antes=None, vigor_desde=None, ambi",
+   "articulo": "3",
+   "fraccion": "VII",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-11-2025).",
+   "avisos": []
+  },
+  {
+   "ley": "lfpa",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='propia Ley', ley=Ley(nombre='Ley Federal de Procedimiento Administrativo', slug='lfpa', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimal",
+   "articulo": "6",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-11-2025).",
+   "avisos": []
+  }
+ ],
+ "F082": [
+  {
+   "ley": "lfpa",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='LFPA', ley=Ley(nombre='Ley Federal de Procedimiento Administrativo', slug='lfpa', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=Fal",
+   "articulo": "83",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-11-2025).",
+   "avisos": []
+  },
+  {
+   "ley": "lfpa",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='LFPA', ley=Ley(nombre='Ley Federal de Procedimiento Administrativo', slug='lfpa', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=Fal",
+   "articulo": "85",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-11-2025).",
+   "avisos": []
+  },
+  {
+   "ley": "lfpa",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='LFPA', ley=Ley(nombre='Ley Federal de Procedimiento Administrativo', slug='lfpa', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=Fal",
+   "articulo": "86",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-11-2025).",
+   "avisos": []
+  }
+ ],
+ "F083": [
+  {
+   "ley": "lgra",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley General de Responsabilidades Administrativas', ley=Ley(nombre='Ley General de Responsabilidades Administrativas', slug='lgra', nota=None, antes=None, vigor_desde=",
+   "articulo": "80",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 15-12-2025).",
+   "avisos": []
+  }
+ ],
+ "F084": [
+  {
+   "ley": "lfrpe",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Federal de Responsabilidad Patrimonial del Estado', ley=Ley(nombre='Ley Federal de Responsabilidad Patrimonial del Estado', slug='lfrpe', nota=None, antes=None, v",
+   "articulo": "25",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 29-12-2023).",
+   "avisos": []
+  }
+ ],
+ "F085": [
+  {
+   "ley": null,
+   "ley_rep": "LeyCitada(tipo='fuera', escrito='Ley Federal de Transparencia y Acceso a la Información Pública', ley=Ley(nombre='Ley Federal de Transparencia y Acceso a la Información Pública', slug=None, nota='Abro",
+   "articulo": "110",
+   "fraccion": "VIII",
+   "inciso": null,
+   "apartado": null,
+   "estado": "no_cubierta",
+   "motivo": "Ley Federal de Transparencia y Acceso a la Información Pública: no está en el corpus de leyes-mx. Abrogada por la Ley General de Transparencia y Acceso a la Información Pública publicada en el DOF el 20-03-2025.",
+   "avisos": []
+  }
+ ],
+ "F086": [
+  {
+   "ley": "laassp",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley de Adquisiciones, Arrendamientos y Servicios del Sector Público', ley=Ley(nombre='Ley de Adquisiciones, Arrendamientos y Servicios del Sector Público', slug='laas",
+   "articulo": "77",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 16-04-2025).",
+   "avisos": []
+  }
+ ],
+ "F087": [
+  {
+   "ley": "lopsrm",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley de Obras Públicas y Servicios Relacionados con las Mismas', ley=Ley(nombre='Ley de Obras Públicas y Servicios Relacionados con las Mismas', slug='lopsrm', nota=No",
+   "articulo": "48",
+   "fraccion": "I",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-11-2025).",
+   "avisos": []
+  },
+  {
+   "ley": "lopsrm",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley de Obras Públicas y Servicios Relacionados con las Mismas', ley=Ley(nombre='Ley de Obras Públicas y Servicios Relacionados con las Mismas', slug='lopsrm', nota=No",
+   "articulo": "50",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-11-2025).",
+   "avisos": []
+  }
+ ],
+ "F088": [
+  {
+   "ley": null,
+   "ley_rep": "LeyCitada(tipo='fuera', escrito='Ley Federal de Telecomunicaciones y Radiodifusión', ley=Ley(nombre='Ley Federal de Telecomunicaciones y Radiodifusión', slug=None, nota='Abrogada por la Ley en Materia",
+   "articulo": "67",
+   "fraccion": "I",
+   "inciso": null,
+   "apartado": null,
+   "estado": "no_cubierta",
+   "motivo": "Ley Federal de Telecomunicaciones y Radiodifusión: no está en el corpus de leyes-mx. Abrogada por la Ley en Materia de Telecomunicaciones y Radiodifusión (DOF 16-07-2025).",
+   "avisos": []
+  },
+  {
+   "ley": null,
+   "ley_rep": "LeyCitada(tipo='fuera', escrito='Ley Federal de Telecomunicaciones y Radiodifusión', ley=Ley(nombre='Ley Federal de Telecomunicaciones y Radiodifusión', slug=None, nota='Abrogada por la Ley en Materia",
+   "articulo": "75",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "no_cubierta",
+   "motivo": "Ley Federal de Telecomunicaciones y Radiodifusión: no está en el corpus de leyes-mx. Abrogada por la Ley en Materia de Telecomunicaciones y Radiodifusión (DOF 16-07-2025).",
+   "avisos": []
+  }
+ ],
+ "F089": [
+  {
+   "ley": null,
+   "ley_rep": "LeyCitada(tipo='fuera', escrito='Ley de la Industria Eléctrica', ley=Ley(nombre='Ley de la Industria Eléctrica', slug=None, nota='Abrogada por la Ley del Sector Eléctrico (DOF 18-03-2025).', antes=Non",
+   "articulo": "17",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "no_cubierta",
+   "motivo": "Ley de la Industria Eléctrica: no está en el corpus de leyes-mx. Abrogada por la Ley del Sector Eléctrico (DOF 18-03-2025).",
+   "avisos": []
+  }
+ ],
+ "F090": [
+  {
+   "ley": "cpeum",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='constitucional', ley=Ley(nombre='Constitución Política de los Estados Unidos Mexicanos', slug='cpeum', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal",
+   "articulo": "21",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 07-10-2026).",
+   "avisos": []
+  }
+ ],
+ "F091": [
+  {
+   "ley": "lgeepa",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley General del Equilibrio Ecológico y la Protección al Ambiente', ley=Ley(nombre='Ley General del Equilibrio Ecológico y la Protección al Ambiente', slug='lgeepa', n",
+   "articulo": "28",
+   "fraccion": "IX",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 19-01-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "lgeepa",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley General del Equilibrio Ecológico y la Protección al Ambiente', ley=Ley(nombre='Ley General del Equilibrio Ecológico y la Protección al Ambiente', slug='lgeepa', n",
+   "articulo": "28",
+   "fraccion": "X",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 19-01-2026).",
+   "avisos": []
+  }
+ ],
+ "F092": [
+  {
+   "ley": "lgeepa",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='LGEEPA', ley=Ley(nombre='Ley General del Equilibrio Ecológico y la Protección al Ambiente', slug='lgeepa', nota=None, antes=None, vigor_desde=None, ambigua=False, est",
+   "articulo": "189",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 19-01-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "lan",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley de Aguas Nacionales', ley=Ley(nombre='Ley de Aguas Nacionales', slug='lan', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False",
+   "articulo": "86",
+   "fraccion": "V",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 11-12-2025).",
+   "avisos": []
+  }
+ ],
+ "F093": [
+  {
+   "ley": "lgdfs",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley General de Desarrollo Forestal Sustentable', ley=Ley(nombre='Ley General de Desarrollo Forestal Sustentable', slug='lgdfs', nota=None, antes=None, vigor_desde=Non",
+   "articulo": "93",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 01-04-2024).",
+   "avisos": []
+  }
+ ],
+ "F094": [
+  {
+   "ley": "lagra",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Agraria', ley=Ley(nombre='Ley Agraria', slug='lagra', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avisos_abreviatura={",
+   "articulo": "48",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-11-2025).",
+   "avisos": []
+  },
+  {
+   "ley": "lota",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Orgánica de los Tribunales Agrarios', ley=Ley(nombre='Ley Orgánica de los Tribunales Agrarios', slug='lota', nota=None, antes=None, vigor_desde=None, ambigua=Fals",
+   "articulo": "18",
+   "fraccion": "X",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 23-01-1998).",
+   "avisos": []
+  }
+ ],
+ "F095": [
+  {
+   "ley": "lfppi",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Federal de Protección a la Propiedad Industrial', ley=Ley(nombre='Ley Federal de Protección a la Propiedad Industrial', slug='lfppi', nota=None, antes='La LFPPI s",
+   "articulo": "173",
+   "fraccion": "XVIII",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 13-11-2026).",
+   "avisos": []
+  }
+ ],
+ "F096": [
+  {
+   "ley": null,
+   "ley_rep": "LeyCitada(tipo='fuera', escrito='Ley de la Propiedad Industrial', ley=Ley(nombre='Ley de la Propiedad Industrial', slug=None, nota='Abrogada por la Ley Federal de Protección a la Propiedad Industrial ",
+   "articulo": "90",
+   "fraccion": "XVI",
+   "inciso": null,
+   "apartado": null,
+   "estado": "no_cubierta",
+   "motivo": "Ley de la Propiedad Industrial: no está en el corpus de leyes-mx. Abrogada por la Ley Federal de Protección a la Propiedad Industrial (DOF 01-07-2020).",
+   "avisos": []
+  },
+  {
+   "ley": null,
+   "ley_rep": "LeyCitada(tipo='fuera', escrito='misma ley', ley=Ley(nombre='Ley de la Propiedad Industrial', slug=None, nota='Abrogada por la Ley Federal de Protección a la Propiedad Industrial (DOF 01-07-2020).', a",
+   "articulo": "151",
+   "fraccion": "I",
+   "inciso": null,
+   "apartado": null,
+   "estado": "no_cubierta",
+   "motivo": "Ley de la Propiedad Industrial: no está en el corpus de leyes-mx. Abrogada por la Ley Federal de Protección a la Propiedad Industrial (DOF 01-07-2020).",
+   "avisos": []
+  }
+ ],
+ "F097": [
+  {
+   "ley": "lfda",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Federal del Derecho de Autor', ley=Ley(nombre='Ley Federal del Derecho de Autor', slug='lfda', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=Fal",
+   "articulo": "30",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-05-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "lfda",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Federal del Derecho de Autor', ley=Ley(nombre='Ley Federal del Derecho de Autor', slug='lfda', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=Fal",
+   "articulo": "31",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-05-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "lfda",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Federal del Derecho de Autor', ley=Ley(nombre='Ley Federal del Derecho de Autor', slug='lfda', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=Fal",
+   "articulo": "33",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-05-2026).",
+   "avisos": []
+  }
+ ],
+ "F098": [
+  {
+   "ley": "lfda",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='LFDA', ley=Ley(nombre='Ley Federal del Derecho de Autor', slug='lfda', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avisos_",
+   "articulo": "83",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-05-2026).",
+   "avisos": []
+  }
+ ],
+ "F099": [
+  {
+   "ley": "lfpdppp",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Federal de Protección de Datos Personales en Posesión de los Particulares', ley=Ley(nombre='Ley Federal de Protección de Datos Personales en Posesión de los Parti",
+   "articulo": "13",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-11-2025).",
+   "avisos": []
+  },
+  {
+   "ley": "lfpdppp",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Federal de Protección de Datos Personales en Posesión de los Particulares', ley=Ley(nombre='Ley Federal de Protección de Datos Personales en Posesión de los Parti",
+   "articulo": "20",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-11-2025).",
+   "avisos": []
+  }
+ ],
+ "F100": [
+  {
+   "ley": "lfpdppp",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='LFPDPPP', ley=Ley(nombre='Ley Federal de Protección de Datos Personales en Posesión de los Particulares', slug='lfpdppp', nota=None, antes='La LFPDPPP vigente entró e",
+   "articulo": "35",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-11-2025).",
+   "avisos": []
+  }
+ ],
+ "F101": [
+  {
+   "ley": "lfpc",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley Federal de Protección al Consumidor', ley=Ley(nombre='Ley Federal de Protección al Consumidor', slug='lfpc', nota=None, antes=None, vigor_desde=None, ambigua=Fals",
+   "articulo": "7",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 23-12-2025).",
+   "avisos": []
+  },
+  {
+   "ley": "lfpc",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='mismo ordenamiento', ley=Ley(nombre='Ley Federal de Protección al Consumidor', slug='lfpc', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, dec",
+   "articulo": "128",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 23-12-2025).",
+   "avisos": []
+  }
+ ],
+ "F102": [
+  {
+   "ley": "lfpc",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='LFPC', ley=Ley(nombre='Ley Federal de Protección al Consumidor', slug='lfpc', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, ",
+   "articulo": "56",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 23-12-2025).",
+   "avisos": []
+  }
+ ],
+ "F103": [
+  {
+   "ley": "lic",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley de Instituciones de Crédito', ley=Ley(nombre='Ley de Instituciones de Crédito', slug='lic', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False,",
+   "articulo": "68",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-11-2025).",
+   "avisos": []
+  }
+ ],
+ "F104": [
+  {
+   "ley": "lcs",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley sobre el Contrato de Seguro', ley=Ley(nombre='Ley Sobre el Contrato de Seguro', slug='lcs', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False,",
+   "articulo": "71",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 04-04-2013).",
+   "avisos": []
+  },
+  {
+   "ley": "lisf",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley de Instituciones de Seguros y de Fianzas', ley=Ley(nombre='Ley de Instituciones de Seguros y de Fianzas', slug='lisf', nota=None, antes=None, vigor_desde=None, am",
+   "articulo": "276",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-11-2025).",
+   "avisos": []
+  }
+ ],
+ "F105": [
+  {
+   "ley": "lgs",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley General de Salud', ley=Ley(nombre='Ley General de Salud', slug='lgs', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avis",
+   "articulo": "47",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 15-01-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "lgs",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley General de Salud', ley=Ley(nombre='Ley General de Salud', slug='lgs', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avis",
+   "articulo": "200-bis",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 15-01-2026).",
+   "avisos": []
+  }
+ ],
+ "F106": [
+  {
+   "ley": "lsint",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley de Seguridad Interior', ley=Ley(nombre='Ley de Seguridad Interior', slug='lsint', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales",
+   "articulo": "11",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "invalido",
+   "motivo": "La Suprema Corte declaró inválida toda la LSINT (sentencia notificada el 15-11-2018). El texto se conserva sólo como referencia.",
+   "avisos": []
+  }
+ ],
+ "F107": [
+  {
+   "ley": "cpeum",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Constitución Federal', ley=Ley(nombre='Constitución Política de los Estados Unidos Mexicanos', slug='cpeum', nota=None, antes=None, vigor_desde=None, ambigua=False, e",
+   "articulo": "1",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 07-10-2026).",
+   "avisos": [
+    "El tercer párrafo no se verifica por separado; revisa el texto."
+   ]
+  },
+  {
+   "ley": null,
+   "ley_rep": "LeyCitada(tipo='sin_ley', escrito='', ley=None, motivo='La cita no dice de qué ley es.', aviso='')",
+   "articulo": "17",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "sin_ley",
+   "motivo": "La cita no dice de qué ley es.",
+   "avisos": []
+  },
+  {
+   "ley": null,
+   "ley_rep": "LeyCitada(tipo='sin_ley', escrito='', ley=None, motivo='La cita no dice de qué ley es.', aviso='')",
+   "articulo": "25",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "sin_ley",
+   "motivo": "La cita no dice de qué ley es.",
+   "avisos": []
+  }
+ ],
+ "F108": [
+  {
+   "ley": "cpeum",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='CPEUM', ley=Ley(nombre='Constitución Política de los Estados Unidos Mexicanos', slug='cpeum', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, d",
+   "articulo": "115",
+   "fraccion": "IV",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 07-10-2026).",
+   "avisos": []
+  }
+ ],
+ "F109": [
+  {
+   "ley": "cpeum",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Constitución Federal', ley=Ley(nombre='Constitución Política de los Estados Unidos Mexicanos', slug='cpeum', nota=None, antes=None, vigor_desde=None, ambigua=False, e",
+   "articulo": "142",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "no_existe",
+   "motivo": "La CPEUM no tiene artículo 142 en ninguna versión del archivo.",
+   "avisos": []
+  }
+ ],
+ "F110": [
+  {
+   "ley": "lgsmime",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley General del Sistema de Medios de Impugnación en Materia Electoral', ley=Ley(nombre='Ley General del Sistema de Medios de Impugnación en Materia Electoral', slug='",
+   "articulo": "79",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 02-03-2023).",
+   "avisos": [
+    "Hay reformas publicadas después de la versión más reciente del archivo (DOF 02-03-2023) que aún no están consolidadas: DOF 15-10-2024, 14-11-2025. El texto mostrado no las refleja."
+   ]
+  },
+  {
+   "ley": "lgsmime",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley General del Sistema de Medios de Impugnación en Materia Electoral', ley=Ley(nombre='Ley General del Sistema de Medios de Impugnación en Materia Electoral', slug='",
+   "articulo": "80",
+   "fraccion": null,
+   "inciso": "f",
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 02-03-2023).",
+   "avisos": [
+    "Hay reformas publicadas después de la versión más reciente del archivo (DOF 02-03-2023) que aún no están consolidadas: DOF 15-10-2024, 14-11-2025. El texto mostrado no las refleja."
+   ]
+  }
+ ],
+ "F111": [
+  {
+   "ley": "cpeum",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Constitución', ley=Ley(nombre='Constitución Política de los Estados Unidos Mexicanos', slug='cpeum', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=F",
+   "articulo": "134",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 07-10-2026).",
+   "avisos": [
+    "El párrafo octavo no se verifica por separado; revisa el texto."
+   ]
+  },
+  {
+   "ley": "lgipe",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley General de Instituciones y Procedimientos Electorales', ley=Ley(nombre='Ley General de Instituciones y Procedimientos Electorales', slug='lgipe', nota=None, antes",
+   "articulo": "449",
+   "fraccion": null,
+   "inciso": "d",
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 02-06-2026).",
+   "avisos": [
+    "La Suprema Corte declaró inválida una parte del artículo 449, según una nota del propio texto. Revisa si es la que citas."
+   ]
+  }
+ ],
+ "F112": [
+  {
+   "ley": "edomex_codigo_de_procedimientos_civiles",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código de Procedimientos Civiles del Estado de México', ley=Ley(nombre='Código de Procedimientos Civiles del Estado de México', slug='edomex_codigo_de_procedimientos_",
+   "articulo": "2.2",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (14-05-2021).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 13-10-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026.",
+    "El Código Nacional de Procedimientos Civiles y Familiares sustituye a este código cuando lo declare el congreso del estado y, a más tardar, el 01-04-2027. Confirma cuál rige."
+   ]
+  },
+  {
+   "ley": "edomex_codigo_civil",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil del Estado de México', ley=Ley(nombre='Código Civil del Estado de México', slug='edomex_codigo_civil', nota=None, antes=None, vigor_desde=None, ambigua=F",
+   "articulo": "5.65",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (09-11-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 18-11-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  },
+  {
+   "ley": "edomex_codigo_civil",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil del Estado de México', ley=Ley(nombre='Código Civil del Estado de México', slug='edomex_codigo_civil', nota=None, antes=None, vigor_desde=None, ambigua=F",
+   "articulo": "5.67",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (09-11-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 18-11-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  }
+ ],
+ "F113": [
+  {
+   "ley": "edomex_codigo_civil",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil del Estado de México', ley=Ley(nombre='Código Civil del Estado de México', slug='edomex_codigo_civil', nota=None, antes=None, vigor_desde=None, ambigua=F",
+   "articulo": "4.89",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (09-11-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 18-11-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  },
+  {
+   "ley": "edomex_codigo_civil",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil del Estado de México', ley=Ley(nombre='Código Civil del Estado de México', slug='edomex_codigo_civil', nota=None, antes=None, vigor_desde=None, ambigua=F",
+   "articulo": "4.91",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (09-11-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 18-11-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  }
+ ],
+ "F114": [
+  {
+   "ley": "edomex_codigo_penal",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Penal del Estado de México', ley=Ley(nombre='Código Penal del Estado de México', slug='edomex_codigo_penal', nota=None, antes=None, vigor_desde=None, ambigua=F",
+   "articulo": "308",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (24-11-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 07-12-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  }
+ ],
+ "F115": [
+  {
+   "ley": "jalisco_codigo_civil",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil del Estado de Jalisco', ley=Ley(nombre='Código Civil del Estado de Jalisco', slug='jalisco_codigo_civil', nota=None, antes=None, vigor_desde=None, ambigu",
+   "articulo": "1996",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (29-10-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 23-11-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  }
+ ],
+ "F116": [
+  {
+   "ley": "jalisco_codigo_penal",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Penal para el Estado Libre y Soberano de Jalisco', ley=Ley(nombre='Código Penal para el Estado Libre y Soberano de Jalisco', slug='jalisco_codigo_penal', nota=",
+   "articulo": "254",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (30-10-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 18-11-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  }
+ ],
+ "F117": [
+  {
+   "ley": "nl_codigo_civil",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil para el Estado de Nuevo León', ley=Ley(nombre='Código Civil para el Estado de Nuevo León', slug='nl_codigo_civil', nota=None, antes=None, vigor_desde=Non",
+   "articulo": "1148",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (26-06-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 13-10-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  },
+  {
+   "ley": "nl_codigo_civil",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil para el Estado de Nuevo León', ley=Ley(nombre='Código Civil para el Estado de Nuevo León', slug='nl_codigo_civil', nota=None, antes=None, vigor_desde=Non",
+   "articulo": "1149",
+   "fraccion": "I",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (26-06-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 13-10-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  }
+ ],
+ "F118": [
+  {
+   "ley": "puebla_codigo_penal",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Penal del Estado Libre y Soberano de Puebla', ley=Ley(nombre='Código Penal del Estado Libre y Soberano de Puebla', slug='puebla_codigo_penal', nota=None, antes",
+   "articulo": "284-bis",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (28-07-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 15-10-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  }
+ ],
+ "F119": [
+  {
+   "ley": "queretaro_codigo_civil",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil del Estado de Querétaro', ley=Ley(nombre='Código Civil del Estado de Querétaro', slug='queretaro_codigo_civil', nota=None, antes=None, vigor_desde=None, ",
+   "articulo": "2280",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (07-03-2025).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 15-10-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  },
+  {
+   "ley": "queretaro_codigo_civil",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil del Estado de Querétaro', ley=Ley(nombre='Código Civil del Estado de Querétaro', slug='queretaro_codigo_civil', nota=None, antes=None, vigor_desde=None, ",
+   "articulo": "2305",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (07-03-2025).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 15-10-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  }
+ ],
+ "F120": [
+  {
+   "ley": "guanajuato_codigo_civil",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil para el Estado de Guanajuato', ley=Ley(nombre='Código Civil para el Estado de Guanajuato', slug='guanajuato_codigo_civil', nota=None, antes=None, vigor_d",
+   "articulo": "1868",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (25-11-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 07-12-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  }
+ ],
+ "F121": [
+  {
+   "ley": "veracruz_codigo_civil",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil para el Estado de Veracruz de Ignacio de la Llave', ley=Ley(nombre='Código Civil para el Estado de Veracruz de Ignacio de la Llave', slug='veracruz_codig",
+   "articulo": "1168",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (08-10-2025).",
+   "avisos": [
+    "Texto estatal consolidado por el H. Congreso del Estado de Veracruz, con corte al 19-12-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  },
+  {
+   "ley": "veracruz_codigo_civil",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil para el Estado de Veracruz de Ignacio de la Llave', ley=Ley(nombre='Código Civil para el Estado de Veracruz de Ignacio de la Llave', slug='veracruz_codig",
+   "articulo": "1185",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (08-10-2025).",
+   "avisos": [
+    "Texto estatal consolidado por el H. Congreso del Estado de Veracruz, con corte al 19-12-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  }
+ ],
+ "F122": [
+  {
+   "ley": "veracruz_codigo_penal",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Penal para el Estado Libre y Soberano de Veracruz de Ignacio de la Llave', ley=Ley(nombre='Código Penal para el Estado Libre y Soberano de Veracruz de Ignacio ",
+   "articulo": "202",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (17-12-2026).",
+   "avisos": [
+    "Texto estatal consolidado por el H. Congreso del Estado de Veracruz, con corte al 19-12-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  }
+ ],
+ "F123": [
+  {
+   "ley": null,
+   "ley_rep": "LeyCitada(tipo='desconocida', escrito='Ley del Notariado del Estado de Yucatán', ley=None, motivo='Parece una ley o código local, y no es de los que tiene el corpus.', aviso='')",
+   "articulo": "57",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "no_cubierta",
+   "motivo": "«Ley del Notariado del Estado de Yucatán»: Parece una ley o código local, y no es de los que tiene el corpus.",
+   "avisos": []
+  }
+ ],
+ "F124": [
+  {
+   "ley": "quintana_roo_ley_de_condominio",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Ley de Propiedad en Condominio de Inmuebles del Estado de Quintana Roo', ley=Ley(nombre='Ley de Propiedad en Condominio de Inmuebles del Estado de Quintana Roo', slug",
+   "articulo": "8",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (12-11-2021).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 10-12-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  }
+ ],
+ "F125": [
+  {
+   "ley": "chihuahua_codigo_penal",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Penal del Estado de Chihuahua', ley=Ley(nombre='Código Penal del Estado de Chihuahua', slug='chihuahua_codigo_penal', nota=None, antes=None, vigor_desde=None, ",
+   "articulo": "204-bis",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "derogado",
+   "motivo": "El artículo 204 Bis del CP Chihuahua ya aparecía derogado en la versión más antigua del archivo (29-08-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 15-10-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Es más reciente que la versión que publicaba el congreso del estado el 19-12-2026.",
+    "Incluye una reforma posterior a la que muestra el congreso del estado en su propia versión."
+   ]
+  }
+ ],
+ "F126": [
+  {
+   "ley": "sinaloa_codigo_familiar",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Familiar del Estado de Sinaloa', ley=Ley(nombre='Código Familiar del Estado de Sinaloa', slug='sinaloa_codigo_familiar', nota=None, antes=None, vigor_desde=Non",
+   "articulo": "181",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (04-09-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 09-12-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  }
+ ],
+ "F127": [
+  {
+   "ley": "coahuila_codigo_penal",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Penal de Coahuila de Zaragoza', ley=Ley(nombre='Código Penal de Coahuila de Zaragoza', slug='coahuila_codigo_penal', nota=None, antes=None, vigor_desde=None, a",
+   "articulo": "196",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "invalido",
+   "motivo": "Según la nota del propio texto, la Suprema Corte declaró inválido el artículo 196 del CP Coahuila (26-11-2017). Revisa los efectos de la sentencia.",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 30-11-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Este texto aún no incluye reformas ya publicadas: decreto 548 (Periódico Oficial del Estado de Coahuila, 04-12-2026; rige desde el 05-12-2026); decreto 542 (Periódico Oficial del Estado de Coahuila, 15-12-2026; rige desde el 16-12-2026); decreto 543 (Periódico Oficial del Estado de Coahuila, 15-12-2026; rige desde el 16-12-2026); decreto 544 (Periódico Oficial del Estado de Coahuila, 15-12-2026; rige desde el 16-12-2026).",
+    "Los decretos no mencionan el artículo 196."
+   ]
+  }
+ ],
+ "F128": [
+  {
+   "ley": "tamaulipas_codigo_civil",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil para el Estado de Tamaulipas', ley=Ley(nombre='Código Civil para el Estado de Tamaulipas', slug='tamaulipas_codigo_civil', nota=None, antes=None, vigor_d",
+   "articulo": "1584",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (07-12-2026).",
+   "avisos": [
+    "Texto estatal consolidado por el H. Congreso del Estado de Tamaulipas, con corte al 19-12-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  },
+  {
+   "ley": "tamaulipas_codigo_civil",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil para el Estado de Tamaulipas', ley=Ley(nombre='Código Civil para el Estado de Tamaulipas', slug='tamaulipas_codigo_civil', nota=None, antes=None, vigor_d",
+   "articulo": "1673",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (07-12-2026).",
+   "avisos": [
+    "Texto estatal consolidado por el H. Congreso del Estado de Tamaulipas, con corte al 19-12-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  }
+ ],
+ "F129": [
+  {
+   "ley": "michoacan_codigo_penal",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Penal para el Estado de Michoacán de Ocampo', ley=Ley(nombre='Código Penal para el Estado de Michoacán de Ocampo', slug='michoacan_codigo_penal', nota=None, an",
+   "articulo": "217",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (07-10-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 18-11-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Es más reciente que la versión que publicaba el congreso del estado el 19-12-2026.",
+    "Incluye una reforma posterior a la que muestra el congreso del estado en su propia versión."
+   ]
+  }
+ ],
+ "F130": [
+  {
+   "ley": "oaxaca_codigo_civil",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil para el Estado Libre y Soberano de Oaxaca', ley=Ley(nombre='Código Civil para el Estado de Oaxaca', slug='oaxaca_codigo_civil', nota=None, antes=None, vi",
+   "articulo": "1714",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (05-09-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación y actualizado con el que publica el congreso del estado, con corte al 19-12-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  },
+  {
+   "ley": "oaxaca_codigo_civil",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil para el Estado Libre y Soberano de Oaxaca', ley=Ley(nombre='Código Civil para el Estado de Oaxaca', slug='oaxaca_codigo_civil', nota=None, antes=None, vi",
+   "articulo": "2184",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (05-09-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación y actualizado con el que publica el congreso del estado, con corte al 19-12-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  }
+ ],
+ "F131": [
+  {
+   "ley": "baja_california_codigo_penal",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Penal para el Estado de Baja California', ley=Ley(nombre='Código Penal para el Estado de Baja California', slug='baja_california_codigo_penal', nota=None, ante",
+   "articulo": "137",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (13-11-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 23-11-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  }
+ ],
+ "F132": [
+  {
+   "ley": "morelos_codigo_familiar",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Familiar para el Estado Libre y Soberano de Morelos', ley=Ley(nombre='Código Familiar para el Estado Libre y Soberano de Morelos', slug='morelos_codigo_familia",
+   "articulo": "65",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (18-11-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 09-12-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  }
+ ],
+ "F133": [
+  {
+   "ley": "cpeum",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='constitucional', ley=Ley(nombre='Constitución Política de los Estados Unidos Mexicanos', slug='cpeum', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal",
+   "articulo": "14",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 07-10-2026).",
+   "avisos": []
+  }
+ ],
+ "F134": [
+  {
+   "ley": "san_luis_potosi_codigo_penal",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Penal del Estado de San Luis Potosí', ley=Ley(nombre='Código Penal del Estado de San Luis Potosí', slug='san_luis_potosi_codigo_penal', nota=None, antes=None, ",
+   "articulo": "331",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "derogado",
+   "motivo": "El artículo 331 del CP San Luis Potosí ya aparecía derogado en la versión más antigua del archivo (01-12-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 10-12-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Este texto aún no incluye una reforma ya publicada: decreto 0702 (Periódico Oficial del Estado de San Luis Potosí, 17-12-2026; rige desde el 18-12-2026).",
+    "El decreto no menciona el artículo 331."
+   ]
+  }
+ ],
+ "F135": [
+  {
+   "ley": "tabasco_codigo_de_procedimientos_civiles",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código de Procedimientos Civiles para el Estado de Tabasco', ley=Ley(nombre='Código de Procedimientos Civiles para el Estado de Tabasco', slug='tabasco_codigo_de_proc",
+   "articulo": "114",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (16-10-2019).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 15-10-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026.",
+    "El Código Nacional de Procedimientos Civiles y Familiares sustituye a este código cuando lo declare el congreso del estado y, a más tardar, el 01-04-2027. Confirma cuál rige."
+   ]
+  }
+ ],
+ "F136": [
+  {
+   "ley": "aguascalientes_codigo_penal",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Penal para el Estado de Aguascalientes', ley=Ley(nombre='Código Penal para el Estado de Aguascalientes', slug='aguascalientes_codigo_penal', nota=None, antes=N",
+   "articulo": "101",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (07-12-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación y actualizado con el que publica el congreso del estado, con corte al 19-12-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026.",
+    "El congreso no publica en ese documento los transitorios de la última reforma."
+   ]
+  }
+ ],
+ "F137": [
+  {
+   "ley": "cpeum",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Constitución Federal', ley=Ley(nombre='Constitución Política de los Estados Unidos Mexicanos', slug='cpeum', nota=None, antes=None, vigor_desde=None, ambigua=False, e",
+   "articulo": "116",
+   "fraccion": "II",
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 07-10-2026).",
+   "avisos": []
+  },
+  {
+   "ley": "durango_constitucion",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Constitución Política del Estado Libre y Soberano de Durango', ley=Ley(nombre='Constitución Política del Estado Libre y Soberano de Durango', slug='durango_constituci",
+   "articulo": "40",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (31-05-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 10-12-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Este texto aún no incluye una reforma ya publicada: decreto 522 (Periódico Oficial del Estado de Durango, 26-11-2026; rige desde el 27-11-2026).",
+    "El decreto no menciona el artículo 40."
+   ]
+  },
+  {
+   "ley": "durango_constitucion",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Constitución Política del Estado Libre y Soberano de Durango', ley=Ley(nombre='Constitución Política del Estado Libre y Soberano de Durango', slug='durango_constituci",
+   "articulo": "57",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (31-05-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 10-12-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Este texto aún no incluye una reforma ya publicada: decreto 522 (Periódico Oficial del Estado de Durango, 26-11-2026; rige desde el 27-11-2026).",
+    "El decreto no menciona el artículo 57."
+   ]
+  }
+ ],
+ "F138": [
+  {
+   "ley": "cdmx_constitucion",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Constitución Política de la Ciudad de México', ley=Ley(nombre='Constitución Política de la Ciudad de México', slug='cdmx_constitucion', nota=None, antes=None, vigor_d",
+   "articulo": "7",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": "A",
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (08-10-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 09-12-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  },
+  {
+   "ley": "cdmx_constitucion",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='misma Constitución', ley=Ley(nombre='Constitución Política de la Ciudad de México', slug='cdmx_constitucion', nota=None, antes=None, vigor_desde=None, ambigua=False, ",
+   "articulo": "9",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": "E",
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (08-10-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 09-12-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  }
+ ],
+ "F139": [
+  {
+   "ley": null,
+   "ley_rep": "LeyCitada(tipo='desconocida', escrito='Ley de Justicia Administrativa de la Ciudad de México', ley=None, motivo='Parece una ley o código local, y no es de los que tiene el corpus.', aviso='')",
+   "articulo": "100",
+   "fraccion": "I",
+   "inciso": null,
+   "apartado": null,
+   "estado": "no_cubierta",
+   "motivo": "«Ley de Justicia Administrativa de la Ciudad de México»: Parece una ley o código local, y no es de los que tiene el corpus.",
+   "avisos": []
+  },
+  {
+   "ley": null,
+   "ley_rep": "LeyCitada(tipo='desconocida', escrito='Ley de Procedimiento Administrativo de la Ciudad de México', ley=None, motivo='Parece una ley o código local, y no es de los que tiene el corpus.', aviso='')",
+   "articulo": "6",
+   "fraccion": "I",
+   "inciso": null,
+   "apartado": null,
+   "estado": "no_cubierta",
+   "motivo": "«Ley de Procedimiento Administrativo de la Ciudad de México»: Parece una ley o código local, y no es de los que tiene el corpus.",
+   "avisos": []
+  }
+ ],
+ "F140": [
+  {
+   "ley": "cdmx_codigo_penal",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Penal para el Distrito Federal', ley=Ley(nombre='Código Penal para el Distrito Federal', slug='cdmx_codigo_penal', nota=None, antes=None, vigor_desde=None, amb",
+   "articulo": "230",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (21-08-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 13-10-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Este texto aún no incluye una reforma ya publicada: decreto (Gaceta Oficial de la Ciudad de México, 16-12-2026; rige desde el 17-12-2026).",
+    "El decreto no menciona el artículo 230."
+   ]
+  }
+ ],
+ "F141": [
+  {
+   "ley": null,
+   "ley_rep": "LeyCitada(tipo='desconocida', escrito='Ley de Desarrollo Urbano del Distrito Federal', ley=None, motivo='Parece una ley o código local, y no es de los que tiene el corpus.', aviso='')",
+   "articulo": "92",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "no_cubierta",
+   "motivo": "«Ley de Desarrollo Urbano del Distrito Federal»: Parece una ley o código local, y no es de los que tiene el corpus.",
+   "avisos": []
+  }
+ ],
+ "F142": [
+  {
+   "ley": "cdmx_codigo_fiscal",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Fiscal de la Ciudad de México', ley=Ley(nombre='Código Fiscal de la Ciudad de México', slug='cdmx_codigo_fiscal', nota=None, antes=None, vigor_desde=None, ambi",
+   "articulo": "126",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (08-10-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 03-11-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  },
+  {
+   "ley": "cdmx_codigo_fiscal",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Fiscal de la Ciudad de México', ley=Ley(nombre='Código Fiscal de la Ciudad de México', slug='cdmx_codigo_fiscal', nota=None, antes=None, vigor_desde=None, ambi",
+   "articulo": "127",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (08-10-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 03-11-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  },
+  {
+   "ley": "cdmx_codigo_fiscal",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Fiscal de la Ciudad de México', ley=Ley(nombre='Código Fiscal de la Ciudad de México', slug='cdmx_codigo_fiscal', nota=None, antes=None, vigor_desde=None, ambi",
+   "articulo": "130",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (08-10-2026).",
+   "avisos": [
+    "Texto estatal consolidado por la Suprema Corte de Justicia de la Nación, con corte al 03-11-2026. Confirma en el periódico oficial del estado que no haya reformas posteriores.",
+    "Su última reforma es la misma que publicaba el congreso del estado el 19-12-2026."
+   ]
+  }
+ ],
+ "F143": [
+  {
+   "ley": null,
+   "ley_rep": "LeyCitada(tipo='sin_ley', escrito='ley', ley=None, motivo='«ley» depende del documento; indica la ley por omisión para verificarla.', aviso='')",
+   "articulo": "13",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "sin_ley",
+   "motivo": "«ley» depende del documento; indica la ley por omisión para verificarla.",
+   "avisos": []
+  }
+ ],
+ "F144": [],
+ "F145": [],
+ "F146": [],
+ "F147": [],
+ "F148": [],
+ "F149": [],
+ "F150": [],
+ "F151": [],
+ "F152": [],
+ "F153": [],
+ "F154": [],
+ "F155": [],
+ "F156": [],
+ "F157": [],
+ "F158": [],
+ "F159": [
+  {
+   "ley": null,
+   "ley_rep": "LeyCitada(tipo='desconocida', escrito='Reglamento de Tránsito de la Ciudad de México', ley=None, motivo='Parece una ley o código local, y no es de los que tiene el corpus.', aviso='')",
+   "articulo": "45",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "no_cubierta",
+   "motivo": "«Reglamento de Tránsito de la Ciudad de México»: Parece una ley o código local, y no es de los que tiene el corpus.",
+   "avisos": []
+  }
+ ],
+ "F160": [
+  {
+   "ley": "ccf",
+   "ley_rep": "LeyCitada(tipo='corpus', escrito='Código Civil Federal', ley=Ley(nombre='Código Civil Federal', slug='ccf', nota=None, antes=None, vigor_desde=None, ambigua=False, estatal=False, decimales=False, avis",
+   "articulo": "2163",
+   "fraccion": null,
+   "inciso": null,
+   "apartado": null,
+   "estado": "vigente",
+   "motivo": "Existe en la versión vigente del archivo (DOF 14-11-2025).",
+   "avisos": []
+  }
+ ]
+}

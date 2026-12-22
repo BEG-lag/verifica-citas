@@ -1,0 +1,3657 @@
+{
+ "protocolo": "Fijado antes de correr el programa. Fecha de consulta 2026-12-22. Unidad: cita = ley + artículo + fracción; cada fracción de un mismo artículo es una cita.\nDetección: el programa devuelve una cita con el mismo artículo (clave normalizada) en ese fragmento. Una cita no detectada cuenta como fallo en todas las demás medidas.\nLey correcta: mismo slug; null si la ley está fuera del catálogo o no se dice. Estado correcto: mismo estado.\nUbicación exacta: además coinciden fracción, inciso y apartado.\nErrónea marcada: la cita debe_marcarse (no existe, derogada, inválida o de ley abrogada) y el programa la detecta y NO la da por vigente ni reformada.\nFalsa alarma: cita vigente que el programa declara no_existe, derogado o invalido. Se cuenta aparte la vigente que queda en no_cubierta o sin_ley.\nDetección de más: cita devuelta que no está en esperado ni en opcionales (artículos mencionados dentro del nombre de la propia ley).\nIntervalos: Wilson 95 %, y bootstrap por fragmento porque las citas de un mismo fragmento no son independientes.",
+ "fecha_consulta": "2026-12-22",
+ "casos": [
+  {
+   "id": "F001",
+   "materia": "amparo",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "Con fundamento en los artículos 103, fracción I, y 107, fracción IV, de la Constitución Política de los Estados Unidos Mexicanos, vengo a solicitar el amparo y protección de la Justicia Federal en contra de los actos de las autoridades que más adelante se señalan.",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "103",
+     "fraccion": "I",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "cpeum",
+     "articulo": "107",
+     "fraccion": "IV",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "materia": "amparo",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "Los actos reclamados violan en perjuicio de mi representada los derechos fundamentales de audiencia, legalidad y seguridad jurídica consagrados en los artículos 14 y 16 constitucionales.",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "14",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "cpeum",
+     "articulo": "16",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "materia": "amparo",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "La demanda se presenta dentro del plazo genérico de quince días previsto en el artículo 17 de la Ley de Amparo, pues la resolución se notificó el 3 de noviembre de 2026 y surtió efectos al día siguiente.",
+   "esperado": [
+    {
+     "ley": "lamp",
+     "articulo": "17",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "materia": "amparo",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "Solicito se conceda la suspensión provisional del acto reclamado, toda vez que se satisfacen los requisitos del artículo 128 de la Ley de Amparo: la solicita la quejosa y no se sigue perjuicio al interés social ni se contravienen disposiciones de orden público.",
+   "esperado": [
+    {
+     "ley": "lamp",
+     "articulo": "128",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "materia": "amparo",
+   "documento": "sentencia",
+   "grupo": "normal",
+   "texto": "Se sobresee en el juicio con apoyo en el artículo 63, fracción V, de la Ley de Amparo, en relación con el diverso 61, fracción XII, del mismo ordenamiento, porque los actos reclamados no afectan el interés jurídico ni legítimo de la parte quejosa.",
+   "esperado": [
+    {
+     "ley": "lamp",
+     "articulo": "63",
+     "fraccion": "V",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lamp",
+     "articulo": "61",
+     "fraccion": "XII",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "materia": "amparo",
+   "documento": "recurso",
+   "grupo": "normal",
+   "texto": "Inconforme con la resolución que negó la suspensión definitiva, interpongo recurso de revisión en términos del artículo 81, fracción I, inciso a), de la Ley de Amparo, dentro del plazo de diez días que señala el artículo 86 de ese cuerpo normativo.",
+   "esperado": [
+    {
+     "ley": "lamp",
+     "articulo": "81",
+     "fraccion": "I",
+     "inciso": "a",
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lamp",
+     "articulo": "86",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "materia": "amparo",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "Bajo protesta de decir verdad, manifiesto que los hechos narrados son ciertos y constituyen los antecedentes del acto reclamado. Autorizo en términos amplios del artículo 12 de la Ley de Amparo a los licenciados en derecho que se mencionan en el proemio.",
+   "esperado": [
+    {
+     "ley": "lamp",
+     "articulo": "12",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "materia": "amparo",
+   "documento": "recurso",
+   "grupo": "normal",
+   "texto": "Procede el recurso de queja previsto en el artículo 97, fracción I, inciso b), de la Ley Reglamentaria de los Artículos 103 y 107 de la Constitución Política de los Estados Unidos Mexicanos, en contra del auto que negó la suspensión provisional.",
+   "esperado": [
+    {
+     "ley": "lamp",
+     "articulo": "97",
+     "fraccion": "I",
+     "inciso": "b",
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ],
+   "opcionales": [
+    "103",
+    "107"
+   ]
+  },
+  {
+   "id": "F009",
+   "materia": "amparo",
+   "documento": "sentencia",
+   "grupo": "error_deliberado",
+   "texto": "No se surte la causal de improcedencia que invoca la autoridad responsable con apoyo en el artículo 61, fracción XXIX, de la Ley de Amparo, por lo que procede entrar al estudio de fondo.",
+   "esperado": [
+    {
+     "ley": "lamp",
+     "articulo": "61",
+     "fraccion": "XXIX",
+     "inciso": null,
+     "apartado": null,
+     "estado": "no_existe",
+     "debe_marcarse": true,
+     "nota": "La fracción XXIX no existe: el artículo llega a la XXIII"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "materia": "amparo",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "Al tratarse de un acto que importa peligro de privación de la vida, la demanda puede promoverse en cualquier tiempo y la suspensión debe decretarse de oficio y de plano, según ordenan los arts. 17, fr. IV, y 126 LA.",
+   "esperado": [
+    {
+     "ley": "lamp",
+     "articulo": "17",
+     "fraccion": "IV",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lamp",
+     "articulo": "126",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "materia": "fiscal",
+   "documento": "demanda",
+   "grupo": "error_deliberado",
+   "texto": "Se actualiza la causal de anulación prevista en el artículo 238, fracción II, del Código Fiscal de la Federación, por omisión de los requisitos formales exigidos por las leyes.",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "238",
+     "fraccion": "II",
+     "inciso": null,
+     "apartado": null,
+     "estado": "derogado",
+     "debe_marcarse": true,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "materia": "fiscal",
+   "documento": "recurso",
+   "grupo": "normal",
+   "texto": "La autoridad fiscalizadora excedió el plazo de doce meses para concluir la visita domiciliaria que establece el artículo 46-A del Código Fiscal de la Federación, por lo que la orden quedó sin efectos y con ella todas las actuaciones derivadas.",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "46-a",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "materia": "fiscal",
+   "documento": "correo",
+   "grupo": "normal",
+   "texto": "Te confirmo que el SAT ya publicó al proveedor en el listado definitivo del 69-B del CFF. Tenemos treinta días para acreditar la materialidad de las operaciones o corregir la situación fiscal.",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "69-b",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F014",
+   "materia": "fiscal",
+   "documento": "dictamen",
+   "grupo": "normal",
+   "texto": "En nuestra opinión, el dividendo pagado a la accionista residente en el extranjero causa el impuesto adicional del 10% previsto en los artículos 140 y 164 de la Ley del Impuesto sobre la Renta, salvo que resulte aplicable un tratado para evitar la doble tributación.",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "140",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lisr",
+     "articulo": "164",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F015",
+   "materia": "fiscal",
+   "documento": "dictamen",
+   "grupo": "normal",
+   "texto": "Las erogaciones por servicios intragrupo son deducibles siempre que cumplan con los requisitos del artículo 27, fracciones I, III y XVIII, de la LISR y no se ubiquen en los supuestos del artículo 28 del propio ordenamiento.",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "27",
+     "fraccion": "I",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lisr",
+     "articulo": "27",
+     "fraccion": "III",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lisr",
+     "articulo": "27",
+     "fraccion": "XVIII",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lisr",
+     "articulo": "28",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F016",
+   "materia": "fiscal",
+   "documento": "correo",
+   "grupo": "error_deliberado",
+   "texto": "Mi cliente tributaba en el Régimen de Incorporación Fiscal conforme al artículo 111 de la Ley del Impuesto sobre la Renta y quiere saber si puede seguir en ese esquema el próximo año. ¿Lo vemos mañana?",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "111",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "derogado",
+     "debe_marcarse": true,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F017",
+   "materia": "fiscal",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "La enajenación de alimentos en su estado natural está gravada a la tasa del 0%, según el artículo 2-A, fracción I, inciso b), de la Ley del Impuesto al Valor Agregado, por lo que la determinación de la autoridad es contraria a derecho.",
+   "esperado": [
+    {
+     "ley": "liva",
+     "articulo": "2-a",
+     "fraccion": "I",
+     "inciso": "b",
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F018",
+   "materia": "fiscal",
+   "documento": "recurso",
+   "grupo": "error_deliberado",
+   "texto": "El contribuyente aplicó correctamente la tasa del 11% por realizar actividades en la región fronteriza, conforme al artículo 2o. de la Ley del Impuesto al Valor Agregado.",
+   "esperado": [
+    {
+     "ley": "liva",
+     "articulo": "2",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "derogado",
+     "debe_marcarse": true,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F019",
+   "materia": "fiscal",
+   "documento": "recurso",
+   "grupo": "normal",
+   "texto": "Con fundamento en los artículos 116, 117, fracción I, inciso a), 121 y 122 del Código Fiscal de la Federación, comparezco a interponer recurso de revocación en contra de la liquidación contenida en el oficio 500-05-2026-11873.",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "116",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "cff",
+     "articulo": "117",
+     "fraccion": "I",
+     "inciso": "a",
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "cff",
+     "articulo": "121",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "cff",
+     "articulo": "122",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F020",
+   "materia": "fiscal",
+   "documento": "dictamen",
+   "grupo": "normal",
+   "texto": "La sociedad se ubica en el supuesto de responsabilidad solidaria del artículo 26, fracción III, tercer párrafo, inciso b), del Código Fiscal de la Federación, por no haber presentado el aviso de cambio de domicilio.",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "26",
+     "fraccion": "III",
+     "inciso": "b",
+     "apartado": null,
+     "estado": "no_existe",
+     "debe_marcarse": true,
+     "nota": "La fracción III vigente ya no tiene incisos propios; remite a los de la fracción X"
+    }
+   ]
+  },
+  {
+   "id": "F021",
+   "materia": "fiscal",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "Las facultades de la autoridad para determinar contribuciones omitidas se extinguieron por caducidad, al haber transcurrido en exceso el plazo de cinco años a que se refiere el artículo 67 del Código Tributario Federal.",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "67",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F022",
+   "materia": "fiscal",
+   "documento": "sentencia",
+   "grupo": "error_deliberado",
+   "texto": "Son fundados los conceptos de impugnación. En consecuencia, con apoyo en los artículos 51, fracción VI, 52, fracción II, y 57 de la Ley Federal de Procedimiento Contencioso Administrativo, se declara la nulidad lisa y llana de la resolución impugnada.",
+   "esperado": [
+    {
+     "ley": "lfpca",
+     "articulo": "51",
+     "fraccion": "VI",
+     "inciso": null,
+     "apartado": null,
+     "estado": "no_existe",
+     "debe_marcarse": true,
+     "nota": "La fracción VI no existe: llega a la V"
+    },
+    {
+     "ley": "lfpca",
+     "articulo": "52",
+     "fraccion": "II",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lfpca",
+     "articulo": "57",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F023",
+   "materia": "fiscal",
+   "documento": "correo",
+   "grupo": "normal",
+   "texto": "Adjunto el borrador de la consulta. Revisa por favor el fundamento: puse el 34 del Código Fiscal y el 8o constitucional, pero no sé si convenga agregar la regla de la Miscelánea.",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "34",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "cpeum",
+     "articulo": "8",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F024",
+   "materia": "fiscal",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "El crédito fiscal se encuentra prescrito conforme al artículo 146 del Código Fiscal de la Federación, pues desde que el pago pudo ser legalmente exigido han pasado más de cinco años sin gestión de cobro alguna.",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "146",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F025",
+   "materia": "fiscal",
+   "documento": "dictamen",
+   "grupo": "normal",
+   "texto": "Para efectos del estímulo a la inversión, la escisión no se considera enajenación si se cumplen los requisitos del artículo 14-B, fracción II, del Código Fiscal de la Federación, incluida la tenencia accionaria del 51% durante el periodo de tres años.",
+   "esperado": [
+    {
+     "ley": "cff",
+     "articulo": "14-b",
+     "fraccion": "II",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F026",
+   "materia": "fiscal",
+   "documento": "recurso",
+   "grupo": "normal",
+   "texto": "La autoridad aduanera omitió levantar el acta de inicio del procedimiento con las formalidades del artículo 150 de la Ley Aduanera, y por ello el embargo precautorio de la mercancía carece de sustento.",
+   "esperado": [
+    {
+     "ley": "ladua",
+     "articulo": "150",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F027",
+   "materia": "fiscal",
+   "documento": "dictamen",
+   "grupo": "error_deliberado",
+   "texto": "Respecto del ejercicio 2010, la sociedad debió enterar el impuesto conforme al artículo 1 de la Ley del Impuesto Empresarial a Tasa Única, el cual se acreditaba contra el impuesto sobre la renta propio.",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "1",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "no_cubierta",
+     "debe_marcarse": true,
+     "nota": "Ley del IETU, abrogada"
+    }
+   ]
+  },
+  {
+   "id": "F028",
+   "materia": "laboral",
+   "documento": "contestación",
+   "grupo": "normal",
+   "texto": "Se niega acción y derecho al actor para reclamar prima de antigüedad, ya que no cumple con los quince años de servicio que exige el artículo 162, fracción III, de la LFT al haberse separado voluntariamente.",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "162",
+     "fraccion": "III",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F029",
+   "materia": "laboral",
+   "documento": "contestación",
+   "grupo": "normal",
+   "texto": "El actor incurrió en las causales de rescisión previstas en las fracciones II y X del artículo 47 de la Ley Federal del Trabajo, al acumular cuatro faltas injustificadas en un periodo de treinta días.",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "47",
+     "fraccion": "II",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lft",
+     "articulo": "47",
+     "fraccion": "X",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F030",
+   "materia": "laboral",
+   "documento": "correo",
+   "grupo": "error_deliberado",
+   "texto": "Ojo: el contrato todavía habla de subcontratación en términos del artículo 15-A de la Ley Federal del Trabajo. Hay que cambiarlo por servicios especializados antes de que lo firme el cliente.",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "15-a",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "derogado",
+     "debe_marcarse": true,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F031",
+   "materia": "laboral",
+   "documento": "contrato",
+   "grupo": "normal",
+   "texto": "EL TRABAJADOR disfrutará de un periodo anual de vacaciones pagadas de conformidad con los artículos 76 y 78 de la Ley Federal del Trabajo, y percibirá una prima vacacional del 25% según el artículo 80 de la misma Ley.",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "76",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lft",
+     "articulo": "78",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lft",
+     "articulo": "80",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F032",
+   "materia": "laboral",
+   "documento": "sentencia",
+   "grupo": "normal",
+   "texto": "Correspondía al patrón la carga de probar la jornada ordinaria y el pago de los salarios, de acuerdo con el artículo 784, fracciones VIII y XII, de la Ley Federal del Trabajo, sin que en autos exista prueba alguna sobre el particular.",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "784",
+     "fraccion": "VIII",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lft",
+     "articulo": "784",
+     "fraccion": "XII",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F033",
+   "materia": "laboral",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "Previo a la presente demanda se agotó la etapa de conciliación prejudicial obligatoria del artículo 684-B de la ley laboral, como se acredita con la constancia de no conciliación expedida por el Centro Federal de Conciliación y Registro Laboral.",
+   "esperado": [
+    {
+     "ley": "lft",
+     "articulo": "684-b",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F034",
+   "materia": "laboral",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "El actor es trabajador de base al servicio del Estado y no puede ser cesado sino por justa causa, según el artículo 46 de la Ley Federal de los Trabajadores al Servicio del Estado, reglamentaria del apartado B del artículo 123 constitucional.",
+   "esperado": [
+    {
+     "ley": "lftse",
+     "articulo": "46",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ],
+   "opcionales": [
+    "123"
+   ]
+  },
+  {
+   "id": "F035",
+   "materia": "seguridad social",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "La asegurada reúne las semanas de cotización que exige el artículo 154 de la Ley del Seguro Social para obtener la pensión por cesantía en edad avanzada, por lo que la negativa del Instituto es ilegal.",
+   "esperado": [
+    {
+     "ley": "lss",
+     "articulo": "154",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F036",
+   "materia": "seguridad social",
+   "documento": "recurso",
+   "grupo": "normal",
+   "texto": "La cédula de liquidación viola el artículo 39-C de la Ley del Seguro Social, dado que el Instituto no expresó cómo obtuvo la información que sirvió de base para la determinación presuntiva de cuotas.",
+   "esperado": [
+    {
+     "ley": "lss",
+     "articulo": "39-c",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F037",
+   "materia": "seguridad social",
+   "documento": "correo",
+   "grupo": "normal",
+   "texto": "Buenas tardes, licenciada. El patrón no enteró las aportaciones del 5% al Infonavit que marca el artículo 29, fracción II, de la Ley del Instituto del Fondo Nacional de la Vivienda para los Trabajadores. ¿Conviene meter la denuncia ante el propio Instituto?",
+   "esperado": [
+    {
+     "ley": "lifnvt",
+     "articulo": "29",
+     "fraccion": "II",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F038",
+   "materia": "seguridad social",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "El derecho a la pensión del actor es imprescriptible, como lo reconoce el artículo 412 de la Ley del Seguro Social vigente, de modo que la excepción opuesta por el Instituto debe desestimarse.",
+   "esperado": [
+    {
+     "ley": "lss",
+     "articulo": "412",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "no_existe",
+     "debe_marcarse": true,
+     "nota": "La ley no llega a ese artículo"
+    }
+   ]
+  },
+  {
+   "id": "F039",
+   "materia": "civil",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "La validez y el cumplimiento de los contratos no puede dejarse al arbitrio de uno de los contratantes, principio que recoge el artículo 1797 del Código Civil para el Distrito Federal, hoy Ciudad de México.",
+   "esperado": [
+    {
+     "ley": "cdmx_codigo_civil",
+     "articulo": "1797",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F040",
+   "materia": "civil",
+   "documento": "contrato",
+   "grupo": "normal",
+   "texto": "El Arrendatario renuncia al derecho de preferencia y a la prórroga a que se refieren los artículos 2447 y 2448-C del Código Civil para la Ciudad de México, en lo que resulte legalmente renunciable.",
+   "esperado": [
+    {
+     "ley": "cdmx_codigo_civil",
+     "articulo": "2447",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "cdmx_codigo_civil",
+     "articulo": "2448-c",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F041",
+   "materia": "familiar",
+   "documento": "demanda",
+   "grupo": "error_deliberado",
+   "texto": "Solicito la disolución del vínculo matrimonial por la causal de incompatibilidad de caracteres prevista en el artículo 267, fracción XVII, del Código Civil para el Distrito Federal.",
+   "esperado": [
+    {
+     "ley": "cdmx_codigo_civil",
+     "articulo": "267",
+     "fraccion": "XVII",
+     "inciso": null,
+     "apartado": null,
+     "estado": "no_existe",
+     "debe_marcarse": true,
+     "nota": "La fracción XVII no existe: llega a la VI"
+    }
+   ]
+  },
+  {
+   "id": "F042",
+   "materia": "familiar",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "Al fijar la guarda y custodia debe atenderse al interés superior de la niñez, reconocido en el artículo 4o., párrafo noveno, de la Constitución Federal y en el artículo 3 de la Convención sobre los Derechos del Niño.",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "4",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": null,
+     "articulo": "3",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "no_cubierta",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F043",
+   "materia": "familiar",
+   "documento": "sentencia",
+   "grupo": "normal",
+   "texto": "De conformidad con el artículo 18 de la Ley General de los Derechos de Niñas, Niños y Adolescentes, en todas las medidas concernientes a menores se tomará en cuenta, como consideración primordial, su interés superior.",
+   "esperado": [
+    {
+     "ley": "lgdnna",
+     "articulo": "18",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F044",
+   "materia": "civil",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "La presente controversia se tramitará en la vía ordinaria civil oral, de acuerdo con el artículo 2 del Código Nacional de Procedimientos Civiles y Familiares, por haber entrado en vigor en esta entidad federativa.",
+   "esperado": [
+    {
+     "ley": "cnpcf",
+     "articulo": "2",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F045",
+   "materia": "civil",
+   "documento": "contestación",
+   "grupo": "normal",
+   "texto": "Se opone la excepción de prescripción negativa en términos del artículo 1159 del Código Civil Federal, por haber transcurrido con exceso el lapso de diez años contados desde que la obligación pudo exigirse.",
+   "esperado": [
+    {
+     "ley": "ccf",
+     "articulo": "1159",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F046",
+   "materia": "civil",
+   "documento": "dictamen",
+   "grupo": "error_deliberado",
+   "texto": "La hipoteca sobre el inmueble debe otorgarse en escritura pública e inscribirse para producir efectos contra tercero, como señala el artículo 2919 del Código Civil Federal; el artículo 3120 del mismo Código regula la cancelación registral.",
+   "esperado": [
+    {
+     "ley": "ccf",
+     "articulo": "2919",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "ccf",
+     "articulo": "3120",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "no_existe",
+     "debe_marcarse": true,
+     "nota": "El código termina en el 3074"
+    }
+   ]
+  },
+  {
+   "id": "F047",
+   "materia": "mercantil",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "Con apoyo en los artículos 1391, fracción IV, y 1392 del Código de Comercio, demando en la vía ejecutiva mercantil el pago de la cantidad de $1,850,000.00 como suerte principal, amparada por el pagaré base de la acción.",
+   "esperado": [
+    {
+     "ley": "ccom",
+     "articulo": "1391",
+     "fraccion": "IV",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "ccom",
+     "articulo": "1392",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F048",
+   "materia": "mercantil",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "El documento base reúne los requisitos del artículo 170 de la Ley General de Títulos y Operaciones de Crédito, por lo que trae aparejada ejecución y constituye prueba preconstituida de la acción.",
+   "esperado": [
+    {
+     "ley": "lgtoc",
+     "articulo": "170",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F049",
+   "materia": "mercantil",
+   "documento": "contestación",
+   "grupo": "normal",
+   "texto": "Contra la acción cambiaria opongo las excepciones a que se contraen las fracciones VI y XI del artículo 8o. de la LGTOC, dado que el pagaré fue llenado en contravención a lo pactado.",
+   "esperado": [
+    {
+     "ley": "lgtoc",
+     "articulo": "8",
+     "fraccion": "VI",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lgtoc",
+     "articulo": "8",
+     "fraccion": "XI",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F050",
+   "materia": "mercantil",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "Los intereses moratorios se generan conforme al artículo 362 del Código de Comercio y, a falta de tasa pactada, a razón del seis por ciento anual.",
+   "esperado": [
+    {
+     "ley": "ccom",
+     "articulo": "362",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F051",
+   "materia": "mercantil",
+   "documento": "sentencia",
+   "grupo": "normal",
+   "texto": "El plazo de tres años para el ejercicio de la acción cambiaria directa, previsto en el artículo 165 de la Ley General de Títulos y Operaciones de Crédito, no había fenecido cuando se presentó la demanda.",
+   "esperado": [
+    {
+     "ley": "lgtoc",
+     "articulo": "165",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F052",
+   "materia": "mercantil",
+   "documento": "recurso",
+   "grupo": "normal",
+   "texto": "Interpongo recurso de apelación en contra de la sentencia definitiva con fundamento en los artículos 1336, 1337, fracción I, 1339 y 1344 del Código de Comercio. Los agravios se expresan por separado.",
+   "esperado": [
+    {
+     "ley": "ccom",
+     "articulo": "1336",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "ccom",
+     "articulo": "1337",
+     "fraccion": "I",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "ccom",
+     "articulo": "1339",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "ccom",
+     "articulo": "1344",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F053",
+   "materia": "mercantil",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "Solicito que se requiera a la demandada la exhibición de su contabilidad en los términos del artículo 43 del Código de Comercio y que se le aperciba conforme a derecho.",
+   "esperado": [
+    {
+     "ley": "ccom",
+     "articulo": "43",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F054",
+   "materia": "mercantil",
+   "documento": "sentencia",
+   "grupo": "normal",
+   "texto": "Procede declarar en concurso mercantil a la comerciante, al ubicarse en los supuestos de los artículos 9, 10, fracción I, y 11 de la Ley de Concursos Mercantiles, con efectos de retroacción de doscientos setenta días naturales.",
+   "esperado": [
+    {
+     "ley": "lcm",
+     "articulo": "9",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lcm",
+     "articulo": "10",
+     "fraccion": "I",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lcm",
+     "articulo": "11",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F055",
+   "materia": "mercantil",
+   "documento": "dictamen",
+   "grupo": "normal",
+   "texto": "En la etapa de conciliación no podrá ejecutarse mandamiento de embargo contra los bienes de la concursada, según el artículo 65 de la LCM.",
+   "esperado": [
+    {
+     "ley": "lcm",
+     "articulo": "65",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F056",
+   "materia": "corporativo",
+   "documento": "dictamen",
+   "grupo": "normal",
+   "texto": "La asamblea general extraordinaria debe reunirse para acordar la reforma de estatutos y el aumento de capital fijo, de conformidad con el artículo 182, fracciones III y XI, de la Ley General de Sociedades Mercantiles.",
+   "esperado": [
+    {
+     "ley": "lgsm",
+     "articulo": "182",
+     "fraccion": "III",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lgsm",
+     "articulo": "182",
+     "fraccion": "XI",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F057",
+   "materia": "corporativo",
+   "documento": "dictamen",
+   "grupo": "normal",
+   "texto": "La convocatoria se publicó en el sistema electrónico de la Secretaría de Economía con la anticipación que señalan los artículos 183, 186 y 187 de la LGSM, y se expresó el orden del día completo.",
+   "esperado": [
+    {
+     "ley": "lgsm",
+     "articulo": "183",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lgsm",
+     "articulo": "186",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lgsm",
+     "articulo": "187",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F058",
+   "materia": "corporativo",
+   "documento": "dictamen",
+   "grupo": "normal",
+   "texto": "Hemos revisado la Ley General de Sociedades Mercantiles (en adelante, la \"LGSM\"), los estatutos y los libros corporativos. De acuerdo con el artículo 20 de la LGSM, la sociedad debe separar anualmente el cinco por ciento de las utilidades netas para formar el fondo de reserva.",
+   "esperado": [
+    {
+     "ley": "lgsm",
+     "articulo": "20",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F059",
+   "materia": "corporativo",
+   "documento": "dictamen",
+   "grupo": "normal",
+   "texto": "Los accionistas que votaron en contra podrán separarse de la sociedad y obtener el reembolso de sus acciones, derecho que prevé el artículo 206 de la Ley General de Sociedades Mercantiles para los casos de cambio de objeto, de nacionalidad y transformación.",
+   "esperado": [
+    {
+     "ley": "lgsm",
+     "articulo": "206",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F060",
+   "materia": "corporativo",
+   "documento": "dictamen",
+   "grupo": "normal",
+   "texto": "El convenio de accionistas se rige por los artículos 91, fracción VII, y 198 de la Ley General de Sociedades Mercantiles, y resulta oponible a la sociedad sólo cuando se le notifique o así lo establezca una resolución judicial.",
+   "esperado": [
+    {
+     "ley": "lgsm",
+     "articulo": "91",
+     "fraccion": "VII",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lgsm",
+     "articulo": "198",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F061",
+   "materia": "corporativo",
+   "documento": "dictamen",
+   "grupo": "normal",
+   "texto": "La disolución acordada se sujetará al procedimiento simplificado del artículo 249 Bis 1 de la Ley General de Sociedades Mercantiles; la liquidación deberá concluir en el plazo ahí señalado.",
+   "esperado": [
+    {
+     "ley": "lgsm",
+     "articulo": "249-bis-1",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F062",
+   "materia": "corporativo",
+   "documento": "dictamen",
+   "grupo": "error_deliberado",
+   "texto": "La sociedad deberá inscribir el aviso de beneficiario controlador en el sistema de la Secretaría de Economía conforme al artículo 312 de la Ley General de Sociedades Mercantiles, bajo pena de multa.",
+   "esperado": [
+    {
+     "ley": "lgsm",
+     "articulo": "312",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "no_existe",
+     "debe_marcarse": true,
+     "nota": "La ley termina en el 273"
+    }
+   ]
+  },
+  {
+   "id": "F063",
+   "materia": "corporativo",
+   "documento": "escritura",
+   "grupo": "normal",
+   "texto": "Los comparecientes convienen en que ninguna persona extranjera podrá tener participación social alguna sin sujetarse al convenio previsto en la fracción I del artículo 27 constitucional y en los artículos 15 y 16 de la Ley de Inversión Extranjera.",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "27",
+     "fraccion": "I",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lie",
+     "articulo": "15",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lie",
+     "articulo": "16",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F064",
+   "materia": "corporativo",
+   "documento": "dictamen",
+   "grupo": "normal",
+   "texto": "La emisora es una sociedad anónima bursátil, de modo que su consejo debe integrarse por un máximo de veintiún consejeros, de los cuales al menos el veinticinco por ciento serán independientes (artículo 24 de la Ley del Mercado de Valores).",
+   "esperado": [
+    {
+     "ley": "lmv",
+     "articulo": "24",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F065",
+   "materia": "corporativo",
+   "documento": "dictamen",
+   "grupo": "normal",
+   "texto": "La operación actualiza los umbrales del artículo 86 de la Ley Federal de Competencia Económica y requiere autorización previa. Mientras no se obtenga, las partes no pueden cerrar.",
+   "esperado": [
+    {
+     "ley": "lfce",
+     "articulo": "86",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F066",
+   "materia": "notarial",
+   "documento": "escritura",
+   "grupo": "normal",
+   "texto": "Yo, el notario, hago constar que advertí a los comparecientes de las penas en que incurren quienes declaran con falsedad, en términos del artículo 165 de la Ley del Notariado para la Ciudad de México y 311 del Código Penal para el Distrito Federal.",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "165",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "no_cubierta",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "cdmx_codigo_penal",
+     "articulo": "311",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F067",
+   "materia": "notarial",
+   "documento": "escritura",
+   "grupo": "normal",
+   "texto": "El poder se otorga con todas las facultades generales y aun las especiales que requieran cláusula especial conforme a la ley, en los términos del primer párrafo del artículo dos mil quinientos cincuenta y cuatro del Código Civil para el Distrito Federal y de sus correlativos en las demás entidades federativas.",
+   "esperado": [
+    {
+     "ley": "cdmx_codigo_civil",
+     "articulo": "2554",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F068",
+   "materia": "notarial",
+   "documento": "escritura",
+   "grupo": "normal",
+   "texto": "El apoderado gozará, de manera enunciativa y no limitativa, de las facultades a que se refiere el artículo 2587 del Código Civil Federal, y podrá otorgar y suscribir títulos de crédito en los términos del artículo noveno de la Ley General de Títulos y Operaciones de Crédito.",
+   "esperado": [
+    {
+     "ley": "ccf",
+     "articulo": "2587",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lgtoc",
+     "articulo": "9",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F069",
+   "materia": "notarial",
+   "documento": "escritura",
+   "grupo": "normal",
+   "texto": "Manifiesta la parte vendedora que el inmueble ha sido su casa habitación, por lo que solicita la exención del artículo noventa y tres, fracción diecinueve, inciso a), de la Ley del Impuesto sobre la Renta, y exhibe los comprobantes que se agregan al apéndice.",
+   "esperado": [
+    {
+     "ley": "lisr",
+     "articulo": "93",
+     "fraccion": "XIX",
+     "inciso": "a",
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F070",
+   "materia": "notarial",
+   "documento": "escritura",
+   "grupo": "normal",
+   "texto": "El suscrito notario identificó a los clientes y presentará el aviso correspondiente por tratarse de una actividad vulnerable, conforme al artículo 17, fracción XII, de la Ley Federal para la Prevención e Identificación de Operaciones con Recursos de Procedencia Ilícita.",
+   "esperado": [
+    {
+     "ley": "lfpiorpi",
+     "articulo": "17",
+     "fraccion": "XII",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F071",
+   "materia": "notarial",
+   "documento": "escritura",
+   "grupo": "sin_cita",
+   "texto": "ANTECEDENTES. I. Por escritura número 45,872, de fecha 14 de mayo de 2009, otorgada ante la fe del titular de la notaría 88, la parte vendedora adquirió el inmueble. II. El inmueble se encuentra al corriente en el pago del predial.",
+   "esperado": []
+  },
+  {
+   "id": "F072",
+   "materia": "penal",
+   "documento": "denuncia",
+   "grupo": "normal",
+   "texto": "Los hechos narrados son constitutivos del delito de fraude genérico previsto y sancionado en el artículo 386, fracción III, del Código Penal Federal, por lo que solicito se inicie la carpeta de investigación correspondiente.",
+   "esperado": [
+    {
+     "ley": "cpf",
+     "articulo": "386",
+     "fraccion": "III",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F073",
+   "materia": "penal",
+   "documento": "denuncia",
+   "grupo": "error_deliberado",
+   "texto": "Presento querella por el delito de difamación tipificado en el artículo 350 del Código Penal Federal, cometido en mi agravio a través de diversas publicaciones en redes sociales.",
+   "esperado": [
+    {
+     "ley": "cpf",
+     "articulo": "350",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "derogado",
+     "debe_marcarse": true,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F074",
+   "materia": "penal",
+   "documento": "denuncia",
+   "grupo": "normal",
+   "texto": "La persona denunciada se apropió de los fondos que se le entregaron en administración, conducta que encuadra en el delito de abuso de confianza del artículo 382 del Código Penal Federal, y solicito la reparación del daño en términos de los artículos 30 y 31 del mismo Código.",
+   "esperado": [
+    {
+     "ley": "cpf",
+     "articulo": "382",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "cpf",
+     "articulo": "30",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "cpf",
+     "articulo": "31",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F075",
+   "materia": "penal",
+   "documento": "sentencia",
+   "grupo": "normal",
+   "texto": "El juez de control calificó de legal la detención al actualizarse la flagrancia en los términos del artículo 146, fracción II, inciso a), del Código Nacional de Procedimientos Penales.",
+   "esperado": [
+    {
+     "ley": "cnpp",
+     "articulo": "146",
+     "fraccion": "II",
+     "inciso": "a",
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F076",
+   "materia": "penal",
+   "documento": "recurso",
+   "grupo": "normal",
+   "texto": "La defensa solicita la suspensión condicional del proceso en virtud de que se reúnen los requisitos del artículo 192 del Código Nacional de Procedimientos Penales y la víctima no se opone.",
+   "esperado": [
+    {
+     "ley": "cnpp",
+     "articulo": "192",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F077",
+   "materia": "penal",
+   "documento": "denuncia",
+   "grupo": "normal",
+   "texto": "El funcionario solicitó dinero para agilizar el trámite, conducta que configura el delito de cohecho previsto en el artículo 222, fracción I, del Código Penal Federal y la falta administrativa grave del artículo 52 de la Ley General de Responsabilidades Administrativas.",
+   "esperado": [
+    {
+     "ley": "cpf",
+     "articulo": "222",
+     "fraccion": "I",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lgra",
+     "articulo": "52",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F078",
+   "materia": "penal",
+   "documento": "denuncia",
+   "grupo": "normal",
+   "texto": "La operación con recursos de procedencia ilícita se acredita con el flujo de las cuentas, según el artículo 400 Bis del Código Penal Federal; el mismo hecho puede dar lugar a la acción de extinción de dominio del artículo 7 de la Ley Nacional de Extinción de Dominio.",
+   "esperado": [
+    {
+     "ley": "cpf",
+     "articulo": "400-bis",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lned",
+     "articulo": "7",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F079",
+   "materia": "penal",
+   "documento": "sentencia",
+   "grupo": "normal",
+   "texto": "El Tribunal de Enjuiciamiento dictará el fallo respetando el principio de presunción de inocencia y el estándar de más allá de toda duda razonable, según los artículos 13, 359 y 402 del Código Nacional de Procedimientos Penales.",
+   "esperado": [
+    {
+     "ley": "cnpp",
+     "articulo": "13",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "cnpp",
+     "articulo": "359",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "cnpp",
+     "articulo": "402",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F080",
+   "materia": "penal",
+   "documento": "recurso",
+   "grupo": "normal",
+   "texto": "El beneficio de libertad condicionada se solicita con base en el artículo 137 de la Ley Nacional de Ejecución Penal, ya que el sentenciado cumplió la mitad de la pena impuesta.",
+   "esperado": [
+    {
+     "ley": "lnep",
+     "articulo": "137",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F081",
+   "materia": "administrativo",
+   "documento": "recurso",
+   "grupo": "normal",
+   "texto": "El acto administrativo carece de los elementos de validez exigidos por las fracciones V y VII del artículo 3 de la Ley Federal de Procedimiento Administrativo, y por ello debe declararse su nulidad en términos del artículo 6 de la propia Ley.",
+   "esperado": [
+    {
+     "ley": "lfpa",
+     "articulo": "3",
+     "fraccion": "V",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lfpa",
+     "articulo": "3",
+     "fraccion": "VII",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lfpa",
+     "articulo": "6",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F082",
+   "materia": "administrativo",
+   "documento": "recurso",
+   "grupo": "normal",
+   "texto": "Con fundamento en los artículos 83, 85 y 86 de la LFPA, interpongo recurso de revisión en contra de la resolución que me impuso una multa de quinientas UMA.",
+   "esperado": [
+    {
+     "ley": "lfpa",
+     "articulo": "83",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lfpa",
+     "articulo": "85",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lfpa",
+     "articulo": "86",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F083",
+   "materia": "administrativo",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "La inhabilitación por tres años resulta desproporcionada frente a los elementos de individualización del artículo 80 de la Ley General de Responsabilidades Administrativas, que la autoridad resolutora ni siquiera mencionó.",
+   "esperado": [
+    {
+     "ley": "lgra",
+     "articulo": "80",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F084",
+   "materia": "administrativo",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "La reclamación por actividad administrativa irregular se presentó dentro del año que concede el artículo 25 de la Ley Federal de Responsabilidad Patrimonial del Estado.",
+   "esperado": [
+    {
+     "ley": "lfrpe",
+     "articulo": "25",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F085",
+   "materia": "administrativo",
+   "documento": "recurso",
+   "grupo": "error_deliberado",
+   "texto": "El sujeto obligado clasificó la información como reservada con base en el artículo 110, fracción VIII, de la Ley Federal de Transparencia y Acceso a la Información Pública, sin exhibir prueba de daño.",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "110",
+     "fraccion": "VIII",
+     "inciso": null,
+     "apartado": null,
+     "estado": "no_cubierta",
+     "debe_marcarse": true,
+     "nota": "LFTAIP, abrogada en 2025"
+    }
+   ]
+  },
+  {
+   "id": "F086",
+   "materia": "administrativo",
+   "documento": "contrato",
+   "grupo": "normal",
+   "texto": "LA DEPENDENCIA podrá rescindir administrativamente el contrato en caso de incumplimiento de EL PROVEEDOR, conforme al artículo 77 de la Ley de Adquisiciones, Arrendamientos y Servicios del Sector Público.",
+   "esperado": [
+    {
+     "ley": "laassp",
+     "articulo": "77",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F087",
+   "materia": "administrativo",
+   "documento": "contrato",
+   "grupo": "normal",
+   "texto": "El anticipo se amortizará en cada estimación y deberá garantizarse según los artículos 48, fracción I, y 50 de la Ley de Obras Públicas y Servicios Relacionados con las Mismas.",
+   "esperado": [
+    {
+     "ley": "lopsrm",
+     "articulo": "48",
+     "fraccion": "I",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lopsrm",
+     "articulo": "50",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F088",
+   "materia": "administrativo",
+   "documento": "dictamen",
+   "grupo": "error_deliberado",
+   "texto": "La concesión de radio de uso comercial se rige por los artículos 67, fracción I, y 75 de la Ley Federal de Telecomunicaciones y Radiodifusión, y su prórroga debe pedirse dentro del plazo que marca el título.",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "67",
+     "fraccion": "I",
+     "inciso": null,
+     "apartado": null,
+     "estado": "no_cubierta",
+     "debe_marcarse": true,
+     "nota": "LFTR, abrogada en 2025"
+    },
+    {
+     "ley": null,
+     "articulo": "75",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "no_cubierta",
+     "debe_marcarse": true,
+     "nota": "LFTR, abrogada en 2025"
+    }
+   ]
+  },
+  {
+   "id": "F089",
+   "materia": "administrativo",
+   "documento": "dictamen",
+   "grupo": "error_deliberado",
+   "texto": "El permiso de generación se otorgó con base en el artículo 17 de la Ley de la Industria Eléctrica. La cliente pregunta si su central sigue amparada por el mismo título.",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "17",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "no_cubierta",
+     "debe_marcarse": true,
+     "nota": "Ley de la Industria Eléctrica, abrogada en 2025"
+    }
+   ]
+  },
+  {
+   "id": "F090",
+   "materia": "administrativo",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "La autoridad laboral carece de facultades para clausurar el centro de trabajo, por lo que se viola el artículo 21 constitucional, que limita la sanción de los reglamentos gubernativos y de policía.",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "21",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F091",
+   "materia": "ambiental",
+   "documento": "dictamen",
+   "grupo": "normal",
+   "texto": "El proyecto requiere autorización en materia de impacto ambiental, por ubicarse en un ecosistema costero, de acuerdo con el artículo 28, fracciones IX y X, de la Ley General del Equilibrio Ecológico y la Protección al Ambiente.",
+   "esperado": [
+    {
+     "ley": "lgeepa",
+     "articulo": "28",
+     "fraccion": "IX",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lgeepa",
+     "articulo": "28",
+     "fraccion": "X",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F092",
+   "materia": "ambiental",
+   "documento": "denuncia",
+   "grupo": "normal",
+   "texto": "Se interpone denuncia popular en términos del artículo 189 de la LGEEPA por la descarga de aguas residuales sin tratamiento en el río. También se solicita la intervención de la Conagua conforme al artículo 86, fracción V, de la Ley de Aguas Nacionales.",
+   "esperado": [
+    {
+     "ley": "lgeepa",
+     "articulo": "189",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lan",
+     "articulo": "86",
+     "fraccion": "V",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F093",
+   "materia": "ambiental",
+   "documento": "dictamen",
+   "grupo": "normal",
+   "texto": "El cambio de uso de suelo en terrenos forestales sólo puede autorizarse por excepción, previa opinión técnica del Consejo Estatal Forestal, según lo ordena el artículo 93 de la Ley General de Desarrollo Forestal Sustentable.",
+   "esperado": [
+    {
+     "ley": "lgdfs",
+     "articulo": "93",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F094",
+   "materia": "agrario",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "El actor ha poseído la parcela de manera pacífica, continua y pública por más de diez años, y por ello solicita la prescripción adquisitiva del artículo 48 de la Ley Agraria ante el Tribunal Unitario Agrario competente, según el artículo 18, fracción X, de la Ley Orgánica de los Tribunales Agrarios.",
+   "esperado": [
+    {
+     "ley": "lagra",
+     "articulo": "48",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lota",
+     "articulo": "18",
+     "fraccion": "X",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F095",
+   "materia": "propiedad intelectual",
+   "documento": "dictamen",
+   "grupo": "normal",
+   "texto": "El signo propuesto incurre en la prohibición del artículo 173, fracción XVIII, de la Ley Federal de Protección a la Propiedad Industrial por ser semejante en grado de confusión a una marca registrada para los mismos servicios.",
+   "esperado": [
+    {
+     "ley": "lfppi",
+     "articulo": "173",
+     "fraccion": "XVIII",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F096",
+   "materia": "propiedad intelectual",
+   "documento": "demanda",
+   "grupo": "error_deliberado",
+   "texto": "El registro se otorgó en contravención del artículo 90, fracción XVI, de la Ley de la Propiedad Industrial, por lo que procede declarar su nulidad de acuerdo con el artículo 151, fracción I, de la misma ley.",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "90",
+     "fraccion": "XVI",
+     "inciso": null,
+     "apartado": null,
+     "estado": "no_cubierta",
+     "debe_marcarse": true,
+     "nota": "Ley de la Propiedad Industrial, abrogada en 2020"
+    },
+    {
+     "ley": null,
+     "articulo": "151",
+     "fraccion": "I",
+     "inciso": null,
+     "apartado": null,
+     "estado": "no_cubierta",
+     "debe_marcarse": true,
+     "nota": "Ley de la Propiedad Industrial, abrogada en 2020"
+    }
+   ]
+  },
+  {
+   "id": "F097",
+   "materia": "propiedad intelectual",
+   "documento": "contrato",
+   "grupo": "normal",
+   "texto": "El Autor transmite los derechos patrimoniales sobre la Obra por un plazo de quince años, de conformidad con los artículos 30, 31 y 33 de la Ley Federal del Derecho de Autor, a cambio de la remuneración pactada en la cláusula cuarta.",
+   "esperado": [
+    {
+     "ley": "lfda",
+     "articulo": "30",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lfda",
+     "articulo": "31",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lfda",
+     "articulo": "33",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F098",
+   "materia": "propiedad intelectual",
+   "documento": "contrato",
+   "grupo": "normal",
+   "texto": "La Obra se realiza por encargo y su titularidad patrimonial corresponde al Comitente en los términos del artículo 83 de la LFDA, con respeto al derecho del Autor a ser mencionado.",
+   "esperado": [
+    {
+     "ley": "lfda",
+     "articulo": "83",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F099",
+   "materia": "datos personales",
+   "documento": "contrato",
+   "grupo": "normal",
+   "texto": "El Encargado tratará los datos personales sólo conforme a las instrucciones del Responsable y guardará confidencialidad, según los artículos 13 y 20 de la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.",
+   "esperado": [
+    {
+     "ley": "lfpdppp",
+     "articulo": "13",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lfpdppp",
+     "articulo": "20",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F100",
+   "materia": "datos personales",
+   "documento": "correo",
+   "grupo": "normal",
+   "texto": "Revisé el aviso de privacidad. Le falta la cláusula sobre transferencias que pide el artículo 35 de la LFPDPPP y el medio para limitar el uso de los datos, además de que sigue mencionando al INAI, que ya no existe.",
+   "esperado": [
+    {
+     "ley": "lfpdppp",
+     "articulo": "35",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F101",
+   "materia": "consumidor",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "El proveedor está obligado a respetar los precios y las condiciones ofrecidas, según el artículo 7 de la Ley Federal de Protección al Consumidor. Al negarse, incurrió en la infracción que sanciona el artículo 128 del mismo ordenamiento.",
+   "esperado": [
+    {
+     "ley": "lfpc",
+     "articulo": "7",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lfpc",
+     "articulo": "128",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F102",
+   "materia": "consumidor",
+   "documento": "contrato",
+   "grupo": "normal",
+   "texto": "El consumidor contará con un plazo de cinco días hábiles para revocar su consentimiento sin responsabilidad alguna, conforme al artículo 56 de la LFPC.",
+   "esperado": [
+    {
+     "ley": "lfpc",
+     "articulo": "56",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F103",
+   "materia": "financiero",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "El estado de cuenta certificado por el contador facultado de la institución hace fe, salvo prueba en contrario, conforme al artículo 68 de la Ley de Instituciones de Crédito, y junto con el contrato constituye título ejecutivo.",
+   "esperado": [
+    {
+     "ley": "lic",
+     "articulo": "68",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F104",
+   "materia": "financiero",
+   "documento": "recurso",
+   "grupo": "normal",
+   "texto": "La aseguradora no justificó la negativa de pago dentro de los treinta días que concede el artículo 71 de la Ley sobre el Contrato de Seguro. Reclamo además la indemnización por mora del artículo 276 de la Ley de Instituciones de Seguros y de Fianzas.",
+   "esperado": [
+    {
+     "ley": "lcs",
+     "articulo": "71",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lisf",
+     "articulo": "276",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F105",
+   "materia": "salud",
+   "documento": "recurso",
+   "grupo": "normal",
+   "texto": "El aviso de funcionamiento se presentó oportunamente según los artículos 47 y 200 Bis de la Ley General de Salud, de manera que la clausura ordenada por la Cofepris no encuentra sustento.",
+   "esperado": [
+    {
+     "ley": "lgs",
+     "articulo": "47",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lgs",
+     "articulo": "200-bis",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F106",
+   "materia": "constitucional",
+   "documento": "dictamen",
+   "grupo": "error_deliberado",
+   "texto": "La fuerza pública federal actuó con base en el artículo 11 de la Ley de Seguridad Interior, sin que mediara declaratoria alguna publicada en el Diario Oficial.",
+   "esperado": [
+    {
+     "ley": "lsint",
+     "articulo": "11",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "invalido",
+     "debe_marcarse": true,
+     "nota": "Ley declarada inválida completa (vigencia.estado=invalida, 2018-11-15)"
+    }
+   ]
+  },
+  {
+   "id": "F107",
+   "materia": "constitucional",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "Se transgrede el principio de progresividad reconocido en el tercer párrafo del artículo 1o. de la Constitución Federal, así como el derecho a la tutela judicial efectiva del artículo 17 de la propia Carta Magna y del artículo 25 de la Convención Americana sobre Derechos Humanos.",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "1",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "cpeum",
+     "articulo": "17",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": null,
+     "articulo": "25",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "no_cubierta",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F108",
+   "materia": "constitucional",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "El municipio administra libremente su hacienda conforme a la fracción IV del artículo 115 de la CPEUM, y sólo el congreso local puede aprobar sus tablas de valores catastrales.",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "115",
+     "fraccion": "IV",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F109",
+   "materia": "constitucional",
+   "documento": "correo",
+   "grupo": "error_deliberado",
+   "texto": "En el escrito que nos mandaron citan el artículo 142 de la Constitución Federal para fundar la supremacía de los tratados. Hay que corregirlo antes de presentar la demanda.",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "142",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "no_existe",
+     "debe_marcarse": true,
+     "nota": "La Constitución termina en el 136"
+    }
+   ]
+  },
+  {
+   "id": "F110",
+   "materia": "electoral",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "El juicio para la protección de los derechos político-electorales es procedente con fundamento en los artículos 79 y 80, numeral 1, inciso f), de la Ley General del Sistema de Medios de Impugnación en Materia Electoral.",
+   "esperado": [
+    {
+     "ley": "lgsmime",
+     "articulo": "79",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lgsmime",
+     "articulo": "80",
+     "fraccion": null,
+     "inciso": "f",
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F111",
+   "materia": "electoral",
+   "documento": "denuncia",
+   "grupo": "normal",
+   "texto": "El servidor público difundió propaganda personalizada en contravención del artículo 134, párrafo octavo, de la Constitución y del artículo 449, numeral 1, inciso d), de la Ley General de Instituciones y Procedimientos Electorales.",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "134",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "lgipe",
+     "articulo": "449",
+     "fraccion": null,
+     "inciso": "d",
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F112",
+   "materia": "civil",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "Fundo la acción reivindicatoria en el artículo 2.2 del Código de Procedimientos Civiles del Estado de México y en los artículos 5.65 y 5.67 del Código Civil del Estado de México, por ser el actor propietario del inmueble que posee la demandada.",
+   "esperado": [
+    {
+     "ley": "edomex_codigo_de_procedimientos_civiles",
+     "articulo": "2.2",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "edomex_codigo_civil",
+     "articulo": "5.65",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "edomex_codigo_civil",
+     "articulo": "5.67",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F113",
+   "materia": "familiar",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "Se solicita el divorcio incausado en términos de los artículos 4.89 y 4.91 del Código Civil del Estado de México, para lo cual se acompaña la propuesta de convenio.",
+   "esperado": [
+    {
+     "ley": "edomex_codigo_civil",
+     "articulo": "4.89",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "edomex_codigo_civil",
+     "articulo": "4.91",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F114",
+   "materia": "penal",
+   "documento": "denuncia",
+   "grupo": "normal",
+   "texto": "Los hechos encuadran en el delito de despojo, previsto en el artículo 308 del Código Penal del Estado de México, pues los denunciados ocuparon el terreno por medio de la violencia.",
+   "esperado": [
+    {
+     "ley": "edomex_codigo_penal",
+     "articulo": "308",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F115",
+   "materia": "civil",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "El arrendatario debe pagar la renta en el lugar y plazo convenidos, como ordena el artículo 1996 del Código Civil del Estado de Jalisco. Ante su incumplimiento procede la rescisión y la desocupación.",
+   "esperado": [
+    {
+     "ley": "jalisco_codigo_civil",
+     "articulo": "1996",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F116",
+   "materia": "penal",
+   "documento": "denuncia",
+   "grupo": "normal",
+   "texto": "Solicito se ejerza acción penal por el delito de administración fraudulenta que sanciona el artículo 254 del Código Penal para el Estado Libre y Soberano de Jalisco.",
+   "esperado": [
+    {
+     "ley": "jalisco_codigo_penal",
+     "articulo": "254",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F117",
+   "materia": "civil",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "La prescripción positiva se consumó por posesión de buena fe durante más de cinco años, conforme a los artículos 1148 y 1149, fracción I, del Código Civil para el Estado de Nuevo León.",
+   "esperado": [
+    {
+     "ley": "nl_codigo_civil",
+     "articulo": "1148",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "nl_codigo_civil",
+     "articulo": "1149",
+     "fraccion": "I",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F118",
+   "materia": "penal",
+   "documento": "denuncia",
+   "grupo": "normal",
+   "texto": "El delito de violencia familiar se encuentra previsto en el artículo 284 Bis del Código Penal del Estado Libre y Soberano de Puebla y se persigue de oficio cuando la víctima es menor de edad.",
+   "esperado": [
+    {
+     "ley": "puebla_codigo_penal",
+     "articulo": "284-bis",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F119",
+   "materia": "civil",
+   "documento": "contrato",
+   "grupo": "normal",
+   "texto": "Para todo lo no previsto en este contrato de arrendamiento, las partes se sujetan a los artículos 2280 y 2305 del Código Civil del Estado de Querétaro y a la jurisdicción de los tribunales de la ciudad de Querétaro.",
+   "esperado": [
+    {
+     "ley": "queretaro_codigo_civil",
+     "articulo": "2280",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "queretaro_codigo_civil",
+     "articulo": "2305",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F120",
+   "materia": "civil",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "La donación es revocable por ingratitud del donatario en los términos del artículo 1868 del Código Civil para el Estado de Guanajuato, y la acción se intentó dentro del año siguiente al hecho.",
+   "esperado": [
+    {
+     "ley": "guanajuato_codigo_civil",
+     "articulo": "1868",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F121",
+   "materia": "civil",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "La posesión del actor reúne las condiciones de los artículos 1168 y 1185 del Código Civil para el Estado de Veracruz de Ignacio de la Llave, de modo que se ha convertido en propietario por usucapión.",
+   "esperado": [
+    {
+     "ley": "veracruz_codigo_civil",
+     "articulo": "1168",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "veracruz_codigo_civil",
+     "articulo": "1185",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F122",
+   "materia": "penal",
+   "documento": "denuncia",
+   "grupo": "normal",
+   "texto": "El denunciado sustrajo el vehículo sin consentimiento de su dueño, lo que constituye el delito de robo del artículo 202 del Código Penal para el Estado Libre y Soberano de Veracruz de Ignacio de la Llave.",
+   "esperado": [
+    {
+     "ley": "veracruz_codigo_penal",
+     "articulo": "202",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F123",
+   "materia": "notarial",
+   "documento": "escritura",
+   "grupo": "normal",
+   "texto": "Los comparecientes otorgan el presente testamento público abierto con las formalidades de ley, y el suscrito notario da fe de su capacidad en los términos del artículo 57 de la Ley del Notariado del Estado de Yucatán.",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "57",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "no_cubierta",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F124",
+   "materia": "civil",
+   "documento": "dictamen",
+   "grupo": "normal",
+   "texto": "El régimen de propiedad en condominio del desarrollo turístico deberá constituirse en escritura pública, de acuerdo con el artículo 8 de la Ley de Propiedad en Condominio de Inmuebles del Estado de Quintana Roo; las cuotas de mantenimiento siguen lo dispuesto por el Código Civil para el Estado de Quintana Roo.",
+   "esperado": [
+    {
+     "ley": "quintana_roo_ley_de_condominio",
+     "articulo": "8",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F125",
+   "materia": "penal",
+   "documento": "denuncia",
+   "grupo": "normal",
+   "texto": "En el Estado de Chihuahua, la extorsión se castiga con apoyo en el artículo 204 Bis del Código Penal del Estado de Chihuahua, precepto que agrava la pena cuando interviene un servidor público.",
+   "esperado": [
+    {
+     "ley": "chihuahua_codigo_penal",
+     "articulo": "204-bis",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "derogado",
+     "debe_marcarse": true,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F126",
+   "materia": "familiar",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "Procede decretar el divorcio sin expresión de causa conforme al artículo 181 del Código Familiar del Estado de Sinaloa, pues basta la voluntad de uno de los cónyuges.",
+   "esperado": [
+    {
+     "ley": "sinaloa_codigo_familiar",
+     "articulo": "181",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F127",
+   "materia": "penal",
+   "documento": "recurso",
+   "grupo": "error_deliberado",
+   "texto": "La recurrente fue sentenciada por el delito de aborto con base en el artículo 196 del Código Penal de Coahuila de Zaragoza, precepto cuya constitucionalidad ya fue analizada por la Suprema Corte de Justicia de la Nación.",
+   "esperado": [
+    {
+     "ley": "coahuila_codigo_penal",
+     "articulo": "196",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "invalido",
+     "debe_marcarse": true,
+     "nota": "Nota en el texto: A.I. 148/2017 declaró la invalidez de este artículo"
+    }
+   ]
+  },
+  {
+   "id": "F128",
+   "materia": "civil",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "El actor demanda el otorgamiento y firma de escritura con apoyo en los artículos 1584 y 1673 del Código Civil para el Estado de Tamaulipas, al haber cubierto la totalidad del precio.",
+   "esperado": [
+    {
+     "ley": "tamaulipas_codigo_civil",
+     "articulo": "1584",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "tamaulipas_codigo_civil",
+     "articulo": "1673",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F129",
+   "materia": "penal",
+   "documento": "denuncia",
+   "grupo": "normal",
+   "texto": "La conducta configura el delito de fraude del artículo 217 del Código Penal para el Estado de Michoacán de Ocampo, dado que los denunciados vendieron el mismo lote a dos personas distintas.",
+   "esperado": [
+    {
+     "ley": "michoacan_codigo_penal",
+     "articulo": "217",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F130",
+   "materia": "civil",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "El contrato es nulo por falta de forma, según los artículos 1714 y 2184 del Código Civil para el Estado Libre y Soberano de Oaxaca. La acción no ha prescrito.",
+   "esperado": [
+    {
+     "ley": "oaxaca_codigo_civil",
+     "articulo": "1714",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "oaxaca_codigo_civil",
+     "articulo": "2184",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F131",
+   "materia": "penal",
+   "documento": "denuncia",
+   "grupo": "normal",
+   "texto": "En Mexicali los hechos ocurrieron el 12 de agosto de 2026 y encuadran en el delito de lesiones previsto por el artículo 137 del Código Penal para el Estado de Baja California.",
+   "esperado": [
+    {
+     "ley": "baja_california_codigo_penal",
+     "articulo": "137",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F132",
+   "materia": "familiar",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "El concubinato quedó acreditado al haber procreado un hijo en común, supuesto que contempla el artículo 65 del Código Familiar para el Estado Libre y Soberano de Morelos.",
+   "esperado": [
+    {
+     "ley": "morelos_codigo_familiar",
+     "articulo": "65",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F133",
+   "materia": "administrativo",
+   "documento": "recurso",
+   "grupo": "normal",
+   "texto": "La revocación de la licencia de funcionamiento es nula, ya que el ayuntamiento no respetó la garantía de audiencia del artículo 14 constitucional ni el procedimiento de la Ley Orgánica Municipal del Estado de Hidalgo.",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "14",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F134",
+   "materia": "penal",
+   "documento": "denuncia",
+   "grupo": "normal",
+   "texto": "Los hechos son constitutivos del delito de abuso de autoridad, previsto en el artículo 331 del Código Penal del Estado de San Luis Potosí.",
+   "esperado": [
+    {
+     "ley": "san_luis_potosi_codigo_penal",
+     "articulo": "331",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "derogado",
+     "debe_marcarse": true,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F135",
+   "materia": "civil",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "La cosa juzgada opera entre las mismas partes y sobre las mismas cosas, según el artículo 114 del Código de Procedimientos Civiles para el Estado de Tabasco, por lo que la nueva demanda es improcedente.",
+   "esperado": [
+    {
+     "ley": "tabasco_codigo_de_procedimientos_civiles",
+     "articulo": "114",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F136",
+   "materia": "penal",
+   "documento": "recurso",
+   "grupo": "error_deliberado",
+   "texto": "El aborto dentro de las primeras doce semanas no puede sancionarse con base en el artículo 101 del Código Penal para el Estado de Aguascalientes, conforme al criterio reciente de la Suprema Corte.",
+   "esperado": [
+    {
+     "ley": "aguascalientes_codigo_penal",
+     "articulo": "101",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F137",
+   "materia": "constitucional",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "La reforma local contraviene el artículo 116, fracción II, de la Constitución Federal y los artículos 40 y 57 de la Constitución Política del Estado Libre y Soberano de Durango, por vicios graves en el procedimiento legislativo.",
+   "esperado": [
+    {
+     "ley": "cpeum",
+     "articulo": "116",
+     "fraccion": "II",
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "durango_constitucion",
+     "articulo": "40",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "durango_constitucion",
+     "articulo": "57",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F138",
+   "materia": "constitucional",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "El derecho a la buena administración pública está reconocido en el artículo 7, apartado A, de la Constitución Política de la Ciudad de México, y el derecho a la vivienda en el artículo 9, apartado E, de la misma Constitución.",
+   "esperado": [
+    {
+     "ley": "cdmx_constitucion",
+     "articulo": "7",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": "A",
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "cdmx_constitucion",
+     "articulo": "9",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": "E",
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F139",
+   "materia": "administrativo",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "El acto impugnado es nulo por provenir de autoridad incompetente, según el artículo 100, fracción I, de la Ley de Justicia Administrativa de la Ciudad de México y el artículo 6, fracción I, de la Ley de Procedimiento Administrativo de la Ciudad de México.",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "100",
+     "fraccion": "I",
+     "inciso": null,
+     "apartado": null,
+     "estado": "no_cubierta",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": null,
+     "articulo": "6",
+     "fraccion": "I",
+     "inciso": null,
+     "apartado": null,
+     "estado": "no_cubierta",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F140",
+   "materia": "penal",
+   "documento": "denuncia",
+   "grupo": "normal",
+   "texto": "La conducta configura el delito de fraude previsto en el artículo 230 del Código Penal para el Distrito Federal, aplicable en la Ciudad de México, con la agravante derivada del monto de lo defraudado.",
+   "esperado": [
+    {
+     "ley": "cdmx_codigo_penal",
+     "articulo": "230",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F141",
+   "materia": "inmobiliario",
+   "documento": "dictamen",
+   "grupo": "normal",
+   "texto": "El certificado de zonificación tiene una vigencia de un año, según el artículo 92 de la Ley de Desarrollo Urbano del Distrito Federal, y la manifestación de construcción debe tramitarse dentro de ese periodo.",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "92",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "no_cubierta",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F142",
+   "materia": "fiscal",
+   "documento": "recurso",
+   "grupo": "normal",
+   "texto": "El impuesto predial debe calcularse con base en el valor catastral declarado, conforme a los artículos 126, 127 y 130 del Código Fiscal de la Ciudad de México, y no con el avalúo que practicó la Tesorería.",
+   "esperado": [
+    {
+     "ley": "cdmx_codigo_fiscal",
+     "articulo": "126",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "cdmx_codigo_fiscal",
+     "articulo": "127",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "cdmx_codigo_fiscal",
+     "articulo": "130",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F143",
+   "materia": "laboral",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "El demandado es responsable solidario de las obligaciones laborales. Así lo establece el artículo 13 de la ley, al no contar la contratista con elementos propios y suficientes.",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "13",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "sin_ley",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F144",
+   "materia": "civil",
+   "documento": "contrato",
+   "grupo": "sin_cita",
+   "texto": "El presente contrato podrá darse por terminado de manera anticipada por cualquiera de las partes, mediante aviso por escrito con treinta días de anticipación, en los términos de la cláusula décima segunda y sin necesidad de declaración judicial.",
+   "esperado": []
+  },
+  {
+   "id": "F145",
+   "materia": "corporativo",
+   "documento": "escritura",
+   "grupo": "sin_cita",
+   "texto": "La administración de la sociedad estará a cargo de un administrador único, quien gozará de las facultades previstas en el artículo vigésimo tercero de los estatutos sociales, sin perjuicio de las que la asamblea decida otorgarle.",
+   "esperado": []
+  },
+  {
+   "id": "F146",
+   "materia": "mercantil",
+   "documento": "correo",
+   "grupo": "sin_cita",
+   "texto": "Estimado Lic. Robles: le envío la versión firmada del convenio modificatorio y el anexo técnico. El pago de la segunda parcialidad vence el 15 de enero de 2027. Saludos cordiales.",
+   "esperado": []
+  },
+  {
+   "id": "F147",
+   "materia": "amparo",
+   "documento": "sentencia",
+   "grupo": "sin_cita",
+   "texto": "Es aplicable al caso, por las razones que la informan, la jurisprudencia 2a./J. 58/2010 de la Segunda Sala de la Suprema Corte de Justicia de la Nación, de rubro: \"CONCEPTOS DE VIOLACIÓN O AGRAVIOS. PARA CUMPLIR CON LOS PRINCIPIOS DE CONGRUENCIA Y EXHAUSTIVIDAD EN LAS SENTENCIAS DE AMPARO ES INNECESARIA SU TRANSCRIPCIÓN\".",
+   "esperado": []
+  },
+  {
+   "id": "F148",
+   "materia": "laboral",
+   "documento": "contestación",
+   "grupo": "sin_cita",
+   "texto": "Es falso el despido que alega el actor. Lo cierto es que el 28 de febrero de 2026, a las 18:00 horas, presentó su renuncia voluntaria por escrito y recibió su finiquito a entera satisfacción, según consta en el recibo que se exhibe.",
+   "esperado": []
+  },
+  {
+   "id": "F149",
+   "materia": "corporativo",
+   "documento": "contrato",
+   "grupo": "sin_cita",
+   "texto": "Confidencialidad. La Parte Receptora se obliga a no divulgar la Información Confidencial durante la vigencia del Contrato y por los cinco años siguientes a su terminación, conforme a la sección 7.2 y al Anexo B.",
+   "esperado": []
+  },
+  {
+   "id": "F150",
+   "materia": "civil",
+   "documento": "contrato",
+   "grupo": "sin_cita",
+   "texto": "El Arrendador entrega el departamento 302 en buen estado de uso y conservación, y el Arrendatario se obliga a devolverlo en las mismas condiciones, salvo el deterioro por el uso normal.",
+   "esperado": []
+  },
+  {
+   "id": "F151",
+   "materia": "penal",
+   "documento": "denuncia",
+   "grupo": "sin_cita",
+   "texto": "El día 7 de octubre de 2026, alrededor de las 21:30 horas, dos sujetos a bordo de una motocicleta me despojaron de mi teléfono celular y de mi cartera sobre la avenida Insurgentes Sur, a la altura del número 1602.",
+   "esperado": []
+  },
+  {
+   "id": "F152",
+   "materia": "fiscal",
+   "documento": "correo",
+   "grupo": "sin_cita",
+   "texto": "Hola, equipo: el cliente ya subió la contabilidad electrónica de noviembre. Falta conciliar las facturas canceladas y preparar los papeles de trabajo antes del cierre. ¿Quién puede ayudarme el jueves?",
+   "esperado": []
+  },
+  {
+   "id": "F153",
+   "materia": "administrativo",
+   "documento": "recurso",
+   "grupo": "sin_cita",
+   "texto": "La autoridad no valoró las pruebas documentales exhibidas ni explicó por qué las consideraba insuficientes, lo que deja a la recurrente en estado de indefensión y obliga a reponer el procedimiento.",
+   "esperado": []
+  },
+  {
+   "id": "F154",
+   "materia": "corporativo",
+   "documento": "dictamen",
+   "grupo": "sin_cita",
+   "texto": "De la revisión de los libros se desprende que las acciones de la Serie B no han sido totalmente pagadas y que el libro de registro de accionistas no está actualizado. Recomendamos regularizar ambos puntos antes del cierre de la operación.",
+   "esperado": []
+  },
+  {
+   "id": "F155",
+   "materia": "propiedad intelectual",
+   "documento": "correo",
+   "grupo": "sin_cita",
+   "texto": "Marcela, el IMPI ya emitió el título de registro de la marca en clase 25 y la declaración de uso se debe presentar a los tres años. La agendé para que no se nos pase.",
+   "esperado": []
+  },
+  {
+   "id": "F156",
+   "materia": "notarial",
+   "documento": "escritura",
+   "grupo": "sin_cita",
+   "texto": "El compareciente manifiesta ser mexicano por nacimiento, originario de Mérida, casado bajo el régimen de separación de bienes, de cincuenta y dos años de edad, y se identifica con su credencial para votar vigente.",
+   "esperado": []
+  },
+  {
+   "id": "F157",
+   "materia": "mercantil",
+   "documento": "contrato",
+   "grupo": "sin_cita",
+   "texto": "Las penas convencionales no podrán exceder del diez por ciento del precio total. El Proveedor responderá por vicios ocultos durante doce meses, de acuerdo con la garantía descrita en el Anexo C y en el artículo quinto del Reglamento Interno de la Planta.",
+   "esperado": []
+  },
+  {
+   "id": "F158",
+   "materia": "civil",
+   "documento": "contrato",
+   "grupo": "sin_cita",
+   "texto": "LA ASOCIACIÓN se regirá por la Ley General de Cultura Física y Deporte y por el Código Civil Federal en lo que resulte aplicable, y sus asociados aportarán la cuota anual que fije la asamblea.",
+   "esperado": []
+  },
+  {
+   "id": "F159",
+   "materia": "administrativo",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "La sanción se impuso con apoyo en el artículo 45 del Reglamento de Tránsito de la Ciudad de México, sin que el agente se identificara ni entregara copia de la boleta de infracción.",
+   "esperado": [
+    {
+     "ley": null,
+     "articulo": "45",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "no_cubierta",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  },
+  {
+   "id": "F160",
+   "materia": "civil",
+   "documento": "demanda",
+   "grupo": "normal",
+   "texto": "La acción pauliana procede por haberse celebrado el acto en perjuicio del acreedor. El artículo 2163 del Código Civil Federal exige que del acto resulte la insolvencia del deudor, y el 2164 distingue entre actos onerosos y gratuitos.",
+   "esperado": [
+    {
+     "ley": "ccf",
+     "articulo": "2163",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    },
+    {
+     "ley": "ccf",
+     "articulo": "2164",
+     "fraccion": null,
+     "inciso": null,
+     "apartado": null,
+     "estado": "vigente",
+     "debe_marcarse": false,
+     "nota": null
+    }
+   ]
+  }
+ ]
+}

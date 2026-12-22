@@ -22,6 +22,7 @@ class Ley:
     antes: str | None = None  # para leyes del corpus: qué hubo antes de su primera versión
     vigor_desde: str | None = None  # si abrogó a una ley homónima: su entrada en vigor
     ambigua: bool = False  # varias leyes se llaman así: ``nota`` dice cuáles
+    estatal: bool = False
     decimales: bool = False  # numera «7.32»: sólo en estas leyes se lee así
     avisos_abreviatura: dict[str, str] = field(default_factory=dict, compare=False, hash=False)
 
@@ -138,9 +139,10 @@ class Catalogo:
             return None
         token = m[0]
         # Probar el token completo y luego sin el punto final ("CFF." al final de frase).
-        for candidato in (token, token.rstrip(".")):
+        for candidato in (token, token.rstrip("."), token.replace(".", "")):
             if candidato in self.abreviaturas:
-                return self.abreviaturas[candidato], pos + len(candidato), candidato
+                largo = len(token) if "." in token.rstrip(".") else len(candidato)
+                return self.abreviaturas[candidato], pos + largo, candidato
         return None
 
 
@@ -169,6 +171,7 @@ def catalogo_de(crudo: dict) -> Catalogo:
             slug=slug,
             antes=info.get("antes"),
             vigor_desde=info.get("vigor_desde"),
+            estatal=info.get("estatal", False),
             decimales=info.get("decimales", False),
             avisos_abreviatura=info.get("aviso_abreviatura", {}),
         )

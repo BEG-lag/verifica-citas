@@ -1,0 +1,4682 @@
+{
+ "casos": [
+  {
+   "texto": "Con fundamento en los artículos 1o., 14, 16 y 17 de la Constitución Política de los Estados Unidos Mexicanos; 103, fracción I, y 107, fracción IV, de la propia Constitución; 1o., fracción I, 107, fracción II, y 108 de la Ley de Amparo, vengo a solicitar el amparo y protección de la Justicia Federal.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "1",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "14",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "16",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "17",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "103",
+     null,
+     "I",
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "107",
+     null,
+     "IV",
+     null,
+     "vigente"
+    ],
+    [
+     "lamp",
+     "1",
+     null,
+     "I",
+     null,
+     "vigente"
+    ],
+    [
+     "lamp",
+     "107",
+     null,
+     "II",
+     null,
+     "vigente"
+    ],
+    [
+     "lamp",
+     "108",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "Se violan en perjuicio del quejoso los artículos 14 y 16 constitucionales, en relación con el diverso 8.1 de la Convención Americana sobre Derechos Humanos.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "14",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "16",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "El trabajador fue despedido injustificadamente, por lo que con fundamento en los artículos 47, último párrafo, 48 y 50, fracciones I y III, de la Ley Federal del Trabajo reclama:",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lft",
+     "47",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "48",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "50",
+     null,
+     "I",
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "50",
+     null,
+     "III",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "Lo anterior de conformidad con el artículo 123, apartado A, fracciones XXI y XXII, de la Constitución Federal.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "123",
+     "A",
+     "XXI",
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "123",
+     "A",
+     "XXII",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "con fundamento en el artículo 61, fracción XXIII, en relación con el 107, fracción V, ambos de la Ley de Amparo",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lamp",
+     "61",
+     null,
+     "XXIII",
+     null,
+     "vigente"
+    ],
+    [
+     "lamp",
+     "107",
+     null,
+     "V",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "según lo disponen los numerales 1194 y 1196 del Código de Comercio, el que afirma está obligado a probar.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "ccom",
+     "1194",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1196",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículos 1391, fracción IV, 1392 y 1401 del Código de Comercio, así como 5, 23, 150, fracción II, 170 y 174 de la Ley General de Títulos y Operaciones de Crédito",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "ccom",
+     "1391",
+     null,
+     "IV",
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1392",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1401",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lgtoc",
+     "5",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lgtoc",
+     "23",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lgtoc",
+     "150",
+     null,
+     "II",
+     null,
+     "vigente"
+    ],
+    [
+     "lgtoc",
+     "170",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lgtoc",
+     "174",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "El artículo 1390 Bis 1 del Código de Comercio establece la procedencia del juicio oral mercantil; véanse también los artículos 1390 Bis 11 y 1390 Bis 49 del mismo ordenamiento.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "ccom",
+     "1390-bis-1",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1390-bis-11",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1390-bis-49",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "con apoyo en el artículo 1168, fracción III, inciso a), del citado Código de Comercio",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "ccom",
+     "1168",
+     null,
+     "III",
+     "a",
+     "no_existe"
+    ]
+   ]
+  },
+  {
+   "texto": "de conformidad con el artículo 2o., fracción I, inciso A), de la Ley del Impuesto Especial sobre Producción y Servicios",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lieps",
+     "2",
+     null,
+     "I",
+     "a",
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "La autoridad demandada violó los artículos 38, fracción IV, y 42, fracción II, del Código Fiscal de la Federación, y el diverso 51, fracción IV, de la Ley Federal de Procedimiento Contencioso Administrativo.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cff",
+     "38",
+     null,
+     "IV",
+     null,
+     "vigente"
+    ],
+    [
+     "cff",
+     "42",
+     null,
+     "II",
+     null,
+     "vigente"
+    ],
+    [
+     "lfpca",
+     "51",
+     null,
+     "IV",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "procede el juicio de nulidad en términos del artículo 58-2 de la LFPCA",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lfpca",
+     "58-2",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "conforme a los artículos 58-1 a 58-15 de la LFPCA",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lfpca",
+     "58-1",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lfpca",
+     "58-15",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "los artículos 17-H Bis, 69-B y 69-B Bis del CFF",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cff",
+     "17-h-bis",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cff",
+     "69-b",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cff",
+     "69-b-bis",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "fracción XIII del artículo 27 de la Ley del Impuesto sobre la Renta",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lisr",
+     "27",
+     null,
+     "XIII",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "deducción prevista en los artículos 25, fracción III, 27, fracciones I, III y XVIII, y 103, fracción II, de la LISR",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lisr",
+     "25",
+     null,
+     "III",
+     null,
+     "vigente"
+    ],
+    [
+     "lisr",
+     "27",
+     null,
+     "I",
+     null,
+     "vigente"
+    ],
+    [
+     "lisr",
+     "27",
+     null,
+     "III",
+     null,
+     "vigente"
+    ],
+    [
+     "lisr",
+     "27",
+     null,
+     "XVIII",
+     null,
+     "reformado"
+    ],
+    [
+     "lisr",
+     "103",
+     null,
+     "II",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 1º de la Ley del Impuesto al Valor Agregado",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "liva",
+     "1",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 1o.-A, fracción IV, de la Ley del IVA",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "liva",
+     "1-a",
+     null,
+     "IV",
+     null,
+     "derogado"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 1-A BIS de la LIVA",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "liva",
+     "1-a-bis",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "Artículos 5o-D y 18-B de la Ley del Impuesto al Valor Agregado",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "liva",
+     "5-d",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "liva",
+     "18-b",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "el artículo 15-A de la Ley Federal del Trabajo definía la subcontratación",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lft",
+     "15-a",
+     null,
+     null,
+     null,
+     "derogado"
+    ]
+   ]
+  },
+  {
+   "texto": "violación a los arts. 804 y 805 L.F.T.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lft",
+     "804",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "805",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "Con fundamento en el artículo 685 Ter de la LFT, no procede la conciliación prejudicial",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lft",
+     "685-ter",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículos 684-A al 684-E de la Ley Federal del Trabajo",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lft",
+     "684-a",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "684-b",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "684-c",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "684-d",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "684-e",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 873-A, en relación con el 873-B, 873-C y 873-D, todos de la Ley Federal del Trabajo",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lft",
+     "873-a",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "873-b",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "873-c",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "873-d",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "LFT, artículos 76, 80 y 87",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lft",
+     "76",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "80",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "87",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "El aguinaldo (art. 87 LFT) y la prima vacacional (art. 80 LFT)",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lft",
+     "87",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "80",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "La Ley Federal del Trabajo, en sus artículos 82 a 89, regula el salario",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lft",
+     "82",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "83",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "84",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "85",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "86",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "87",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "88",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "89",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "Código de Comercio: artículos 75, fracción XXIV, y 1049.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "ccom",
+     "75",
+     null,
+     "XXIV",
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1049",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "El artículo 2 de la Ley General de Sociedades Mercantiles otorga personalidad jurídica. El diverso 10 del mismo ordenamiento prevé la representación.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lgsm",
+     "2",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lgsm",
+     "10",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "Conforme al artículo 10 de la LGSM y al 2554 del Código Civil Federal, así como el 2555 del mismo Código, el poder es válido.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lgsm",
+     "10",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccf",
+     "2554",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccf",
+     "2555",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 1916 del Código Civil Federal; artículo 1910 del ordenamiento legal en cita",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "ccf",
+     "1916",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccf",
+     "1910",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 210-A del Código Federal de Procedimientos Civiles y artículos 93 y 129 del código adjetivo en consulta",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cfpc",
+     "210-a",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cfpc",
+     "93",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cfpc",
+     "129",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "Los artículos 335 y 336 del Código Nacional de Procedimientos Penales. El artículo 340, fracción I, del referido Código exige que no haya oposición.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cnpp",
+     "335",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cnpp",
+     "336",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cnpp",
+     "340",
+     null,
+     "I",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 52 de la Ley del Notariado para la Ciudad de México, y artículo 2551, fracción I, del Código Civil para el Distrito Federal, y sus correlativos del Código Civil Federal",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "52",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ],
+    [
+     "cdmx_codigo_civil",
+     "2551",
+     null,
+     "I",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "el artículo 5 de la Ley Federal del Trabajo y 1o. de la Ley del Seguro Social",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lft",
+     "5",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lss",
+     "1",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "de los artículos 12, fracción I, 15, fracción III y 27 de la Ley del Seguro Social, en relación con los diversos 20 y 21 de la Ley Federal del Trabajo",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lss",
+     "12",
+     null,
+     "I",
+     null,
+     "vigente"
+    ],
+    [
+     "lss",
+     "15",
+     null,
+     "III",
+     null,
+     "vigente"
+    ],
+    [
+     "lss",
+     "27",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "20",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "21",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "(artículo 89, LGSM; artículo 1o., LFCE)",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lgsm",
+     "89",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lfce",
+     "1",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "arts. 6 LGSM y 27 CCF",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lgsm",
+     "6",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccf",
+     "27",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículos 29, 29-A CFF, 86 fracc. II LISR y 32 fracc. III LIVA",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cff",
+     "29",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cff",
+     "29-a",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lisr",
+     "86",
+     null,
+     "II",
+     null,
+     "vigente"
+    ],
+    [
+     "liva",
+     "32",
+     null,
+     "III",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "De acuerdo con la Ley Aduanera, artículo 36-A, fracción I, inciso a), y con la LIVA, artículo 25",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "ladua",
+     "36-a",
+     null,
+     "I",
+     "a",
+     "vigente"
+    ],
+    [
+     "liva",
+     "25",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "los artículos 40 y 41 de la Constitución, 2 de la Ley Orgánica de la Administración Pública Federal y 3 de la Ley Federal de Procedimiento Administrativo",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "40",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "41",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "loapf",
+     "2",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lfpa",
+     "3",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "Con fundamento en los artículos 8o. constitucional y 3, 15, 16, fracción X, y 17 de la LFPA",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "8",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lfpa",
+     "3",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lfpa",
+     "15",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lfpa",
+     "16",
+     null,
+     "X",
+     null,
+     "vigente"
+    ],
+    [
+     "lfpa",
+     "17",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 1796 del Código Civil para el Distrito Federal, hoy Ciudad de México",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cdmx_codigo_civil",
+     "1796",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 1796 Bis del Código Civil para la Ciudad de México",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cdmx_codigo_civil",
+     "1796-bis",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículos 95, 96 y 255 del Código de Procedimientos Civiles para la Ciudad de México",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cdmx_codigo_de_procedimientos_civiles",
+     "95",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cdmx_codigo_de_procedimientos_civiles",
+     "96",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cdmx_codigo_de_procedimientos_civiles",
+     "255",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 7.32 del Código Civil del Estado de México",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "edomex_codigo_civil",
+     "7.32",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículos 1.77, 2.100 y 2.108 del Código de Procedimientos Civiles del Estado de México",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "edomex_codigo_de_procedimientos_civiles",
+     "1.77",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "edomex_codigo_de_procedimientos_civiles",
+     "2.100",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "edomex_codigo_de_procedimientos_civiles",
+     "2.108",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 5 de la Constitución Política del Estado Libre y Soberano de México",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "edomex_constitucion",
+     "5",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 7 de la Constitución Política del Estado de Jalisco, en relación con el 1o. de la Constitución Federal",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "jalisco_constitucion",
+     "7",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "1",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 4 de la Constitución local y 4o. de la Constitución Federal",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "4",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ],
+    [
+     "cpeum",
+     "4",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 15 de la Constitución Política del Estado Libre y Soberano de Nuevo León. El artículo 16 de la misma Constitución prevé lo conducente.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "nl_constitucion",
+     "15",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "nl_constitucion",
+     "16",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "En el Estado de Jalisco se celebró el contrato. Conforme al artículo 1260 del Código Civil, el contrato existe.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "1260",
+     null,
+     null,
+     null,
+     "sin_ley"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 227 del Código Penal del Estado de Tamaulipas",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "tamaulipas_codigo_penal",
+     "227",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 45 del Código Fiscal del Estado de Nuevo León y 42 del Código Fiscal de la Federación",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "nl_codigo_fiscal",
+     "45",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cff",
+     "42",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 8 de la Ley de Hacienda del Estado de Jalisco",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "jalisco_ley_de_hacienda",
+     "8",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 5 de la Ley de Aguas del Estado de Chiapas",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "5",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 31 de la Ley de Obras Públicas del Estado de Jalisco y sus Municipios",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "31",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 1 de la Ley de Coordinación Fiscal del Estado de Nuevo León",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "1",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 12 de la Ley General de Salud del Estado",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "12",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 3 de la Ley de Adquisiciones, Arrendamientos y Servicios del Sector Público en el Estado de Oaxaca",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "3",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 5 de la Ley de Responsabilidades Administrativas de la Ciudad de México",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "5",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 8 de la Ley de Procedimiento Administrativo de la Ciudad de México",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "8",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 122, apartado A, fracción I, de la Constitución Política de los Estados Unidos Mexicanos y 29, apartado A, de la Constitución Política de la Ciudad de México",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "122",
+     "A",
+     "I",
+     null,
+     "vigente"
+    ],
+    [
+     "cdmx_constitucion",
+     "29",
+     "A",
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 2448-D del Código Civil para el Distrito Federal",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cdmx_codigo_civil",
+     "2448-d",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 7.1159 bis del Código Civil del Estado de México",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "edomex_codigo_civil",
+     "7.1159-bis",
+     null,
+     null,
+     null,
+     "no_existe"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 1 de la Ley de Extinción de Dominio del Distrito Federal",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "1",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 9 de la Ley de Expropiación del Estado de Yucatán",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "9",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 230 del Código Penal para el Distrito Federal",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cdmx_codigo_penal",
+     "230",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 209 Quáter del Código Penal para el Distrito Federal",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cdmx_codigo_penal",
+     "209-quater",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 1861 del Código Civil para el Estado de Coahuila de Zaragoza",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "coahuila_codigo_civil",
+     "1861",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 82 de la Ley Orgánica de los Municipios del Estado de Campeche",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "campeche_ley_organica_municipal",
+     "82",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 1 del Código Civil del Estado de Veracruz",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "veracruz_codigo_civil",
+     "1",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "PODER GENERAL PARA PLEITOS Y COBRANZAS, en términos del primer párrafo del artículo 2554 del Código Civil Federal y sus correlativos de los códigos civiles de las entidades federativas.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "ccf",
+     "2554",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "con las facultades a que se refieren los artículos 2,554 (dos mil quinientos cincuenta y cuatro) y 2,587 (dos mil quinientos ochenta y siete) del Código Civil para el Distrito Federal",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cdmx_codigo_civil",
+     "2554",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cdmx_codigo_civil",
+     "2587",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "de conformidad con el artículo 9o. (noveno) de la Ley General de Títulos y Operaciones de Crédito",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lgtoc",
+     "9",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "La sociedad se regirá por los artículos 87 a 91 de la Ley General de Sociedades Mercantiles.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lgsm",
+     "87",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lgsm",
+     "88",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lgsm",
+     "89",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lgsm",
+     "90",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lgsm",
+     "91",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "Las Partes renuncian a lo dispuesto en los artículos 2412, 2448-F y 2483 del Código Civil para el Distrito Federal, hoy Ciudad de México.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cdmx_codigo_civil",
+     "2412",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cdmx_codigo_civil",
+     "2448-f",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cdmx_codigo_civil",
+     "2483",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "El artículo 12 del presente Contrato y el artículo 5 de los Estatutos Sociales no requieren verificación.",
+   "fecha": "2026-12-22",
+   "esperado": []
+  },
+  {
+   "texto": "fideicomiso de garantía regulado por los artículos 381, 395 y 407 de la LGTOC",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lgtoc",
+     "381",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lgtoc",
+     "395",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lgtoc",
+     "407",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "En caso de controversia se estará a los artículos 1415 al 1463 del Código de Comercio.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "ccom",
+     "1415",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1416",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1417",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1418",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1419",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1420",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1421",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1422",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1423",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1424",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1425",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1426",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1427",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1428",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1429",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1430",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1431",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1432",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1433",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1434",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1435",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1436",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1437",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1438",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1439",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1440",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1441",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1442",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1443",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1444",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1445",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1446",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1447",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1448",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1449",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1450",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1451",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1452",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1453",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1454",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1455",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1456",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1457",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1458",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1459",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1460",
+     null,
+     null,
+     null,
+     "derogado"
+    ],
+    [
+     "ccom",
+     "1461",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1462",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1463",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "La firma electrónica tendrá los efectos del artículo 89 bis del Código de Comercio.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "ccom",
+     "89-bis",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "aviso de privacidad en términos de los artículos 14, 15 y 16, fracción II, de la Ley Federal de Protección de Datos Personales en Posesión de los Particulares",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lfpdppp",
+     "14",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lfpdppp",
+     "15",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lfpdppp",
+     "16",
+     null,
+     "II",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "El consumidor gozará de los derechos previstos en el artículo 76 BIS de la Ley Federal de Protección al Consumidor.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lfpc",
+     "76-bis",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "obra por encargo, conforme al artículo 83 de la Ley Federal del Derecho de Autor",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lfda",
+     "83",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "La marca incurre en la prohibición del artículo 173, fracción XVIII, de la Ley Federal de Protección a la Propiedad Industrial.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lfppi",
+     "173",
+     null,
+     "XVIII",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "La asociación en participación (art. 252 de la LGSM) y el art. 257 del propio ordenamiento.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lgsm",
+     "252",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lgsm",
+     "257",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "Los artículos 32-D y 69-B, primer párrafo, del Código Fiscal de la Federación.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cff",
+     "32-d",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cff",
+     "69-b",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 113-E de la Ley del Impuesto sobre la Renta (RESICO)",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lisr",
+     "113-e",
+     null,
+     null,
+     null,
+     "reformado"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 113-E de la Ley del Impuesto sobre la Renta",
+   "fecha": "2027-01-02",
+   "esperado": [
+    [
+     "lisr",
+     "113-e",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 28, fracción I, de la LISR",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lisr",
+     "28",
+     null,
+     "I",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "conforme al artículo 29-A, fracción IX, del CFF",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cff",
+     "29-a",
+     null,
+     "IX",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "según el art. 6o. del CFF, último párrafo",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cff",
+     "6",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "Las contribuciones se causan conforme al artículo 6, fracción III, del Código Fiscal de la Federación.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cff",
+     "6",
+     null,
+     "III",
+     null,
+     "derogado"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 151, fracción III, de la Ley Aduanera",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "ladua",
+     "151",
+     null,
+     "III",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículos 5, fracción I y 5-D de la LIVA",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "liva",
+     "5",
+     null,
+     "I",
+     null,
+     "vigente"
+    ],
+    [
+     "liva",
+     "5-d",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "la fracción XVIII del numeral 27 de la LISR y la fracción IV del numeral 32 de la LIVA",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lisr",
+     "27",
+     null,
+     "XVIII",
+     null,
+     "reformado"
+    ],
+    [
+     "liva",
+     "32",
+     null,
+     "IV",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 141, fracción III, en relación con el 142 del CFF",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cff",
+     "141",
+     null,
+     "III",
+     null,
+     "vigente"
+    ],
+    [
+     "cff",
+     "142",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "Artículo 15-A de la Ley del Seguro Social",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lss",
+     "15-a",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "El contratista cumplió el artículo 15-A de la LFT.",
+   "fecha": "2020-06-01",
+   "esperado": [
+    [
+     "lft",
+     "15-a",
+     null,
+     null,
+     null,
+     "reformado"
+    ]
+   ]
+  },
+  {
+   "texto": "El contratista cumplió el artículo 15-D de la LFT.",
+   "fecha": "2022-06-01",
+   "esperado": [
+    [
+     "lft",
+     "15-d",
+     null,
+     null,
+     null,
+     "derogado"
+    ]
+   ]
+  },
+  {
+   "texto": "El artículo 15-B de la LFT exigía contrato por escrito.",
+   "fecha": "2010-06-01",
+   "esperado": [
+    [
+     "lft",
+     "15-b",
+     null,
+     null,
+     null,
+     "no_existe"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 153-A de la LFT",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lft",
+     "153-a",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículos 487 y 513 de la Ley Federal del Trabajo",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lft",
+     "487",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "513",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 1010 de la Ley Federal del Trabajo",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lft",
+     "1010",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 516, en correlación con los artículos 518 y 519, fracción I, de la Ley Federal del Trabajo",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lft",
+     "516",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "518",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "519",
+     null,
+     "I",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "los artículos 5o., fracción XIII, 33 y 987 de la Ley Laboral",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lft",
+     "5",
+     null,
+     "XIII",
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "33",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "987",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 132, fracciones XXVII Bis, XXVIII y XXX, de la LFT",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lft",
+     "132",
+     null,
+     "XXVII Bis",
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "132",
+     null,
+     "XXVIII",
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "132",
+     null,
+     "XXX",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "ilícito previsto y sancionado en los artículos 386 y 387, fracción III, del Código Penal Federal",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpf",
+     "386",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cpf",
+     "387",
+     null,
+     "III",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 390 del Código Penal Federal",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpf",
+     "390",
+     null,
+     null,
+     null,
+     "derogado"
+    ]
+   ]
+  },
+  {
+   "texto": "extorsión, prevista en el artículo 390 del Código Penal Federal",
+   "fecha": "2025-01-15",
+   "esperado": [
+    [
+     "cpf",
+     "390",
+     null,
+     null,
+     null,
+     "reformado"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 400 Bis, fracciones I y II, del CPF",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpf",
+     "400-bis",
+     null,
+     "I",
+     null,
+     "vigente"
+    ],
+    [
+     "cpf",
+     "400-bis",
+     null,
+     "II",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "prisión preventiva oficiosa, artículo 19, párrafo segundo, constitucional, y 167 del Código Nacional de Procedimientos Penales",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "19",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cnpp",
+     "167",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 20, apartado B, fracción VIII, de la Constitución Política de los Estados Unidos Mexicanos",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "20",
+     "B",
+     "VIII",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículos 20, apartado A, fracciones I a X, constitucional",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "20",
+     "A",
+     "I",
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "20",
+     "A",
+     "II",
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "20",
+     "A",
+     "III",
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "20",
+     "A",
+     "IV",
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "20",
+     "A",
+     "V",
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "20",
+     "A",
+     "VI",
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "20",
+     "A",
+     "VII",
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "20",
+     "A",
+     "VIII",
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "20",
+     "A",
+     "IX",
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "20",
+     "A",
+     "X",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "la víctima tiene los derechos del artículo 20, inciso C, fracción I, de la Constitución",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "20",
+     "C",
+     "I",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 230 del Código Penal para el Distrito Federal, en relación con el 231, fracción III, del mismo cuerpo de leyes",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cdmx_codigo_penal",
+     "230",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cdmx_codigo_penal",
+     "231",
+     null,
+     "III",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "el recurso de revisión previsto en el artículo 83 de la Ley Federal de Procedimiento Administrativo",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lfpa",
+     "83",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículos 13, 14 y 15 de la LFPCA",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lfpca",
+     "13",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lfpca",
+     "14",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lfpca",
+     "15",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 49, fracción V, de la Ley General de Responsabilidades Administrativas",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lgra",
+     "49",
+     null,
+     "V",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "los artículos 74, fracción IX, y 134 constitucionales",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "74",
+     null,
+     "IX",
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "134",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "Artículos 1°, 6°, 8° y 133 de la C.P.E.U.M.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "1",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "6",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "8",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "133",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "procede el amparo directo (artículo 170, fracción I, Ley de Amparo)",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lamp",
+     "170",
+     null,
+     "I",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "según el artículo 217 de la Ley de Amparo la jurisprudencia es obligatoria; el diverso artículo 218 de la misma ley fija su contenido",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lamp",
+     "217",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lamp",
+     "218",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "conforme al artículo 192 de la Ley de Amparo vigente hasta el dos de abril de dos mil trece, la jurisprudencia obliga",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lamp",
+     "192",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 192 de la Ley de Amparo abrogada y 217 de la Ley de Amparo vigente",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "192",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ],
+    [
+     "lamp",
+     "217",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 114, fracción IV, de la anterior Ley de Amparo",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "114",
+     null,
+     "IV",
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo Tercero Transitorio de la Ley de Amparo, y artículo 5o., fracción II, del mismo ordenamiento",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lamp",
+     "5",
+     null,
+     "II",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 28, fracciones I, VII y XIII, de la Ley General del Equilibrio Ecológico y la Protección al Ambiente",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lgeepa",
+     "28",
+     null,
+     "I",
+     null,
+     "vigente"
+    ],
+    [
+     "lgeepa",
+     "28",
+     null,
+     "VII",
+     null,
+     "vigente"
+    ],
+    [
+     "lgeepa",
+     "28",
+     null,
+     "XIII",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "El artículo 36 de la Ley de Adquisiciones, Arrendamientos y Servicios del Sector Público y el diverso 27 de la Ley de Obras Públicas y Servicios Relacionados con las Mismas",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "laassp",
+     "36",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lopsrm",
+     "27",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "El artículo 134 de la Constitución, en su párrafo tercero, y el artículo 35, fracción III, de la LAASSP",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "134",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "laassp",
+     "35",
+     null,
+     "III",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "permiso otorgado conforme al artículo 12 de la Ley de la Industria Eléctrica",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "12",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 1927 del Código Civil Federal",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "ccf",
+     "1927",
+     null,
+     null,
+     null,
+     "derogado"
+    ]
+   ]
+  },
+  {
+   "texto": "responsabilidad del Estado, artículo 1927 del CCF",
+   "fecha": "2004-06-01",
+   "esperado": [
+    [
+     "ccf",
+     "1927",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "los artículos 1910, 1913, 1915 y 1916 del Código Civil Federal, de aplicación supletoria a la materia mercantil en términos del artículo 2o. del Código de Comercio",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "ccf",
+     "1910",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccf",
+     "1913",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccf",
+     "1915",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccf",
+     "1916",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "2",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 1339 del Código de Comercio, último párrafo; artículo 1340 del mismo Código",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "ccom",
+     "1339",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1340",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículos 79 y 93, fracciones II, III y VIII, del Código Federal de Procedimientos Civiles",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cfpc",
+     "79",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cfpc",
+     "93",
+     null,
+     "II",
+     null,
+     "vigente"
+    ],
+    [
+     "cfpc",
+     "93",
+     null,
+     "III",
+     null,
+     "vigente"
+    ],
+    [
+     "cfpc",
+     "93",
+     null,
+     "VIII",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "En el Código de Comercio, artículo 1069, se prevé la autorización de abogados.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "ccom",
+     "1069",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 1054 y 1063 del Código de Comercio",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "ccom",
+     "1054",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccom",
+     "1063",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 1390-Bis-8 del Código de Comercio",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "ccom",
+     "1390-bis-8",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 1414 bis 17, fracción II, inciso a), del Código de Comercio",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "ccom",
+     "1414-bis-17",
+     null,
+     "II",
+     "a",
+     "no_existe"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 12, fracción I, del Código Nacional de Procedimientos Civiles y Familiares",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cnpcf",
+     "12",
+     null,
+     "I",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 5000 del Código Civil Federal",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "ccf",
+     "5000",
+     null,
+     null,
+     null,
+     "no_existe"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 1916 Bis y 1916-Bis del Código Civil Federal",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "ccf",
+     "1916-bis",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccf",
+     "1916-bis",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 1260 del Código Civil del Estado de Jalisco",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "jalisco_codigo_civil",
+     "1260",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "los artículos 1440 y 1441 del Código Civil para el Estado Libre y Soberano de Puebla",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "puebla_codigo_civil",
+     "1440",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "puebla_codigo_civil",
+     "1441",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 410-A del Código Civil para el Distrito Federal",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cdmx_codigo_civil",
+     "410-a",
+     null,
+     null,
+     null,
+     "derogado"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 4.102, fracción I, y 7.30 del Código Civil del Estado de México",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "edomex_codigo_civil",
+     "4.102",
+     null,
+     "I",
+     null,
+     "vigente"
+    ],
+    [
+     "edomex_codigo_civil",
+     "7.30",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 21 de la Ley Orgánica de Alcaldías de la Ciudad de México",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cdmx_ley_organica_de_alcaldias",
+     "21",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículos 14 y 16 de la Constitución General, 6 de la Constitución Política del Estado de Yucatán",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "14",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "16",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "yucatan_constitucion",
+     "6",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 7 de la Constitución Particular del Estado",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "7",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 11, fracción III, de la Constitución Política Local, en relación con el 115, fracción II, de la Constitución Federal",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "11",
+     null,
+     "III",
+     null,
+     "no_cubierta"
+    ],
+    [
+     "cpeum",
+     "115",
+     null,
+     "II",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 4 de la Constitución Política del Estado de Veracruz de Ignacio de la Llave. El artículo 5 de la citada Constitución protege a los pueblos indígenas.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "veracruz_constitucion",
+     "4",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "veracruz_constitucion",
+     "5",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 3 de la Ley de Coordinación Fiscal del Estado",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "3",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 10 de la Ley de Planeación para el Desarrollo del Estado de Puebla",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "10",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 4 de la Ley de Expropiación, Ocupación Temporal y Limitación de Dominio del Estado de Quintana Roo",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "4",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 6 de la Ley de Asistencia Social y Privada para el Estado de Chihuahua",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "6",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 5 de la Ley Estatal de Asistencia Social",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "5",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 3 de la Ley de los Derechos de las Personas Adultas Mayores en el Estado de Nuevo León",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "3",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 8 de la Ley de Ingresos del Municipio de Guadalajara, Jalisco, para el ejercicio fiscal 2026",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "8",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 209 Quinquies del Código Penal para el Distrito Federal",
+   "fecha": "2026-12-01",
+   "esperado": [
+    [
+     "cdmx_codigo_penal",
+     "209-quinquies",
+     null,
+     null,
+     null,
+     "no_existe"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 102 del Código Municipal para el Estado de Coahuila de Zaragoza",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "coahuila_codigo_municipal",
+     "102",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  },
+  {
+   "texto": "artículos 47, 48 ó 50 de la LFT",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lft",
+     "47",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "48",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "50",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículos 47 y/o 51 de la LFT",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lft",
+     "47",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lft",
+     "51",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 42 , fracción III , del Codigo Fiscal de la Federacion",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cff",
+     "42",
+     null,
+     "III",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "articulos 14 y 16 constitucinales",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "14",
+     null,
+     null,
+     null,
+     "sin_ley"
+    ],
+    [
+     null,
+     "16",
+     null,
+     null,
+     null,
+     "sin_ley"
+    ]
+   ]
+  },
+  {
+   "texto": "art 107 fracc V de la ley de amparo",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lamp",
+     "107",
+     null,
+     "V",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 107, fraccs. I y V, de la Ley de Amparo",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lamp",
+     "107",
+     null,
+     "I",
+     null,
+     "vigente"
+    ],
+    [
+     "lamp",
+     "107",
+     null,
+     "V",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "Artículo 8.º de la Constitución",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "8",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 27, fracciones: I, II y VII, de la Constitución",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "27",
+     null,
+     "I",
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "27",
+     null,
+     "II",
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "27",
+     null,
+     "VII",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 27, párrafo noveno, fracción XX, segundo párrafo, de la CPEUM",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "27",
+     null,
+     "XX",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 73 fracción XXIX-A de la Constitución",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "73",
+     null,
+     "XXIX-A",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 73, fracción XXIX-H, constitucional",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "73",
+     null,
+     "XXIX-H",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "el inciso h) de la fracción II del artículo 105 de la Constitución",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "105",
+     null,
+     "II",
+     "h",
+     "derogado"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 5 LFDA, y artículo 13, fracción XI, LFDA",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lfda",
+     "5",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lfda",
+     "13",
+     null,
+     "XI",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "Expediente 123/2024, foja 47, del Código de barras; 27 de marzo de 2024.",
+   "fecha": "2026-12-22",
+   "esperado": []
+  },
+  {
+   "texto": "artículo 32 Bis 4, fracción IV, del Código de Comercio",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "ccom",
+     "32-bis-4",
+     null,
+     "IV",
+     null,
+     "derogado"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 58-18, fracción IV, de la Ley Federal de Procedimiento Contencioso Administrativo",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lfpca",
+     "58-18",
+     null,
+     "IV",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 275, fracción VIII, de la LFPPI",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lfppi",
+     "275",
+     null,
+     "VIII",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 27, fracción VII Quinquies, de la LOAPF",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "loapf",
+     "27",
+     null,
+     "VII Quinquies",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 3, fracción IV Bis 1, de la Ley General de Salud",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lgs",
+     "3",
+     null,
+     "IV Bis 1",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 7 de la Ley de Inversión Extranjera, fracción IV",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lie",
+     "7",
+     null,
+     "IV",
+     null,
+     "derogado"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 188 de la Constitución Política del Estado Libre y Soberano de Guerrero",
+   "fecha": "2026-06-01",
+   "esperado": [
+    [
+     "guerrero_constitucion",
+     "188",
+     null,
+     null,
+     null,
+     "reformado"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 4 de la Ley de Seguridad Interior",
+   "fecha": "2026-12-22",
+   "invalidez": true
+  },
+  {
+   "texto": "artículo 6 de la Ley General de los Medios de Impugnación en Materia Electoral",
+   "fecha": "2026-12-22",
+   "invalidez": true
+  },
+  {
+   "texto": "artículo 6 de la Ley para la Transparencia, Prevención y Combate de Prácticas Indebidas en Materia de Contratación de Publicidad",
+   "fecha": "2026-12-22",
+   "invalidez": true
+  },
+  {
+   "texto": "artículo 242 del Código Nacional de Procedimientos Penales",
+   "fecha": "2026-12-22",
+   "invalidez": true
+  },
+  {
+   "texto": "artículo 10 Bis de la Ley General de Salud",
+   "fecha": "2026-12-22",
+   "invalidez": true
+  },
+  {
+   "texto": "artículo 61 de la Ley General de Educación",
+   "fecha": "2026-12-22",
+   "invalidez": true
+  },
+  {
+   "texto": "artículo 9 de la Ley Nacional de Extinción de Dominio",
+   "fecha": "2026-12-22",
+   "invalidez": true
+  },
+  {
+   "texto": "artículo 158 Bis del Código Penal del Estado de San Luis Potosí",
+   "fecha": "2026-12-22",
+   "invalidez": true
+  },
+  {
+   "texto": "artículo 307 Ter del Código Penal para el Estado de Baja California",
+   "fecha": "2026-12-22",
+   "invalidez": true
+  },
+  {
+   "texto": "artículo 57 del Código Civil del Estado de Aguascalientes",
+   "fecha": "2026-12-22",
+   "invalidez": true
+  },
+  {
+   "texto": "artículo 496 del Código Federal de Procedimientos Civiles",
+   "fecha": "2026-12-22",
+   "invalidez": true
+  },
+  {
+   "texto": "conforme al artículo dos mil quinientos cincuenta y cuatro del Código Civil para el Distrito Federal",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cdmx_codigo_civil",
+     "2554",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo noventa y tres, fracción diecinueve, inciso a), de la Ley del Impuesto sobre la Renta",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lisr",
+     "93",
+     null,
+     "XIX",
+     "a",
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo primero del contrato y artículo segundo del decreto",
+   "fecha": "2026-12-22",
+   "esperado": []
+  },
+  {
+   "texto": "artículo 86 de la Ley de Amparo. El artículo 87 de ese cuerpo normativo",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lamp",
+     "86",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lamp",
+     "87",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 25 de la Convención Americana sobre Derechos Humanos",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     null,
+     "25",
+     null,
+     null,
+     null,
+     "no_cubierta"
+    ]
+   ]
+  }
+ ],
+ "pendientes": [
+  {
+   "texto": "en términos del artículo 123, apartado “B”, fracción XIII, segundo párrafo, constitucional",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "123",
+     "B",
+     "XIII",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "El artículo 78 del Código de Comercio consagra la libertad contractual; el artículo 1796 del Código Civil Federal, de aplicación supletoria, y el 1832 del citado cuerpo normativo, la fuerza obligatoria.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "ccom",
+     "78",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccf",
+     "1796",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "ccf",
+     "1832",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "Acorde al artículo 27 constitucional y al artículo 9 de la Ley Agraria. El artículo 76 de dicha Ley permite ceder el uso de la parcela; el 107 de la Carta Magna fija el juicio de amparo.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "27",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lagra",
+     "9",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lagra",
+     "76",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "107",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "El Código Penal Federal, en adelante el Código, tipifica el fraude. El artículo 386 del Código sanciona al que engañe.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpf",
+     "386",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "Se demanda con base en la Ley Federal de Protección al Consumidor (en adelante, la “Ley”). Según el artículo 92 de la Ley, el consumidor puede optar por la devolución.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lfpc",
+     "92",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "El artículo 113 de la LGSM limita el voto. Por su parte, el artículo 17 de la Ley del Mercado de Valores se aparta de esa regla. El artículo 178 de la primera de las leyes citadas permite resoluciones unánimes.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lgsm",
+     "113",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lmv",
+     "17",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lgsm",
+     "178",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "El artículo 5 de la Ley de Amparo define a las partes. El numeral 6 del propio ordenamiento reitera la regla de legitimación y el 13, tercer párrafo, de la misma Ley habla de la representación.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lamp",
+     "5",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lamp",
+     "6",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lamp",
+     "13",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "Conforme al artículo 194 de la LGSM se levantó el acta. En el artículo 10 de los estatutos sociales se fijó el quórum, y el artículo 12 del mismo ordenamiento regula la convocatoria.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lgsm",
+     "194",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "el 94, párrafo décimo segundo, constitucional",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "94",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 1695 del Código Civil vigente en el Estado de Nuevo León",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "nl_codigo_civil",
+     "1695",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "El artículo 4.102 del Código Civil del Estado de México y el 2.108 del Código de Procedimientos Civiles de la misma entidad",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "edomex_codigo_civil",
+     "4.102",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "edomex_codigo_de_procedimientos_civiles",
+     "2.108",
+     null,
+     null,
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "incisos a) y b) de la fracción V del artículo 107 constitucional",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "cpeum",
+     "107",
+     null,
+     "V",
+     "a",
+     "vigente"
+    ],
+    [
+     "cpeum",
+     "107",
+     null,
+     "V",
+     "b",
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "Véase nota 3: arts. 2o., 3o. y 4o. de la LFDA; art. 27, fr. I, ibidem.",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lfda",
+     "2",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lfda",
+     "3",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lfda",
+     "4",
+     null,
+     null,
+     null,
+     "vigente"
+    ],
+    [
+     "lfda",
+     "27",
+     null,
+     "I",
+     null,
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 29-B, fracción I, inciso a), de la Ley Federal de Derechos",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "lfd",
+     "29-b",
+     null,
+     "I",
+     "a",
+     "vigente"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 208 Bis del Código Penal para el Estado de Nuevo León",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "nl_codigo_penal",
+     "208-bis",
+     null,
+     null,
+     null,
+     "derogado"
+    ]
+   ]
+  },
+  {
+   "texto": "artículo 376 del Código Penal del Estado de San Luis Potosí",
+   "fecha": "2026-12-22",
+   "esperado": [
+    [
+     "san_luis_potosi_codigo_penal",
+     "376",
+     null,
+     null,
+     null,
+     "derogado"
+    ]
+   ]
+  }
+ ]
+}

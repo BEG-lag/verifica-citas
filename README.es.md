@@ -37,7 +37,7 @@ Gratis, sin cuenta y sin subir nada: tu texto no sale del navegador.
 | Con la ley y el estado correctos | 88.9% | 79.8% |
 | De lo que marca, cuánto sí es una cita | 97.3% | 97.1% |
 
-Conoce **318 leyes federales**, 242 con versiones anteriores, 138 reglamentos y 349 códigos y leyes de los 32 estados; estos dos últimos se agregaron después y todavía no se miden. Lo que no marca no está comprobado: úsala como segunda lectura, no como la última. [Método y fallas conocidas](https://beg-lag.github.io/verifica-citas/exactitud.html).
+Conoce **320 leyes federales**, 245 con versiones anteriores, 138 reglamentos y 349 códigos y leyes de los 32 estados; estos dos últimos sólo se han medido en una prueba pequeña. Lo que no marca no está comprobado: úsala como segunda lectura, no como la última. [Método y fallas conocidas](https://beg-lag.github.io/verifica-citas/exactitud.html).
 <!-- cifras:fin -->
 
 <!-- demo:start -->
@@ -59,15 +59,16 @@ Conoce **318 leyes federales**, 242 con versiones anteriores, 138 reglamentos y 
 | **Existe y vigente** | El artículo (o la fracción, inciso o apartado citado) existe en la fecha y su texto no ha cambiado desde entonces. |
 | **Reformado después de la fecha** | Existía en la fecha, pero una versión posterior lo cambió o lo derogó. Quizá debas actualizar la cita. |
 | **Derogado** | En la fecha dice «Se deroga» o ya no aparece en la ley. |
+| **Invalidado por la Suprema Corte** | Una nota del propio texto dice que la Corte declaró inválido el artículo o la ley completa. Si fue una parte, sale como aviso. |
 | **No existe** | La ley no tiene ese artículo o esa fracción en la fecha. Suele ser una errata de número o de ley. |
-| **Ley no cubierta** | No es una de las leyes federales que conoce (por ejemplo, un código local o una NOM) o no hay versión archivada para esa fecha. |
+| **No cubierta** | No es una de las leyes que conoce (por ejemplo, una NOM), no hay versión archivada para esa fecha o el artículo es de una reforma estatal ya publicada que el texto aún no incluye. |
 | **Ley no identificada** | La cita no dice de qué ley es («de esta Ley»). Indica una ley por omisión. |
 
 Lee las fechas como las escribe un abogado: `artículo 47 de la LFT vigente hasta el 30 de
 noviembre de 2012` se verifica en esa fecha y no en la del documento, y
 `de la Ley del Impuesto sobre la Renta que se abroga` se reporta como la ley abrogada, no como la
 vigente. En las leyes que sustituyeron a otra del mismo nombre (LISR 2014, Ley de Amparo 2013,
-LFCE 2014, LFPDPPP 2025), una fecha anterior a la entrada en vigor de la nueva sale como *ley no
+LFCE 2014, LFPDPPP 2025), una fecha anterior a la entrada en vigor de la nueva sale como *no
 cubierta*, porque entonces la cita se refiere a la ley anterior.
 
 También avisa cuando entre la versión archivada que usó y tu fecha se publicaron reformas sin
@@ -143,7 +144,7 @@ imprime el texto del artículo; `--estricto` sale con código 1 si alguna cita e
 reformada o no existe, para usarlo en CI sobre un repositorio de contratos o formatos. Con `-`
 lee la entrada estándar.
 
-El índice se administra con `verifica-citas datos descargar` (todo, unos 202 MB),
+El índice se administra con `verifica-citas datos descargar` (todo, unos 211 MB),
 `verifica-citas datos construir --leyes-mx ../leyes-mx` (constrúyelo tú desde una copia o la URL
 git de leyes-mx) y `verifica-citas datos estado`.
 
@@ -191,6 +192,8 @@ El CI recalcula estas cifras en cada cambio y falla si esta tabla quedó vieja.
 **Tercera medición a ciegas.** 75 frases al azar y 165 citas, con el protocolo, la semilla y los commits congelados escritos antes de ver las frases ([`evaluacion/reservado3/PROTOCOLO.md`](evaluacion/reservado3/PROTOCOLO.md)), anotadas a mano antes de correr la herramienta y medidas una sola vez: **139 de 165 detectadas (84.2%, IC 95% 77.9 a 89.0)**, precisión 95.9%, y **130 con ley y estado correctos (78.8%, IC 95% 71.9 a 84.3)**. Después de medir aparecieron cinco errores de anotación: dos artículos del CPF que dicen «Derogado.» (la herramienta tenía razón) y tres de la LISR cuya reforma ya se publicó pero no está en vigor (la herramienta también se equivocaba); corregidos, 129 (78.2%). La cifra oficial es la medida. Fallas: listas separadas por punto y coma en decretos de reforma, rangos con letra («87-B a 87-Ñ»), «381 con las fracciones XI a XV», citas a «el presente Decreto» o a otra ley que sólo se nombra al final de la lista, y rótulos de artículos de decretos («ARTICULO 2o.-») tomados como citas. Se corrigieron después de medir; la fila de la tabla muestra el código actual y la cifra a ciegas queda como se midió.
 <!-- evaluacion:fin -->
 
+**Sexta medición a ciegas (22-12-2026), con estilo de escrito.** 160 fragmentos de demandas, amparos, contratos, escrituras y dictámenes, escritos sin ver el programa y sellados antes de correrlo ([`evaluacion/ciega-2026-12-22`](evaluacion/ciega-2026-12-22/README.md)): **216 de 222 citas detectadas (97.3%, IC 95% 94.2 a 98.8)** y **208 con el estado correcto (93.7%, IC 95% 89.7 a 96.2)**. Marcó las 24 citas erróneas (IC 95% 86.2 a 100) y no dio por falsa ninguna de las 189 vigentes. Incluye 45 citas a leyes de 21 estados. Los fragmentos los redactó un modelo de IA, no son escritos reales, y no se comparan con las mediciones anteriores, que usan frases de leyes.
+
 Detalle y método en la [página de exactitud](https://beg-lag.github.io/verifica-citas/exactitud.html).
 
 ## Remisiones rotas en la ley federal
@@ -219,7 +222,7 @@ coincidió en 20,390 citas extraídas de nueve códigos completos.
 ```mermaid
 flowchart LR
     T["Tu texto<br/>.docx · .md · .txt · pegado"] --> X["Extractor<br/>expresiones regulares sobre una copia doblada<br/>(minúsculas, sin acentos, misma longitud)"]
-    N["Nombres y abreviaturas<br/>318 leyes y 138 reglamentos<br/>+ 30 conocidos fuera del corpus"] --> X
+    N["Nombres y abreviaturas<br/>320 leyes y 138 reglamentos<br/>+ 35 conocidos fuera del corpus"] --> X
     X --> C["Citas<br/>ley · artículo · apartado · fracción · inciso"]
     L[("leyes-mx<br/>un commit por reforma,<br/>fechado en su publicación en el DOF")] -->|"indice.py: cada versión,<br/>dividida en artículos"| I["Índice por ley (JSON)<br/>versiones · tramos de cada artículo · textos distintos"]
     C --> V{"Verificador<br/>versión aplicable en la fecha<br/>contra la versión más reciente"}
@@ -231,7 +234,7 @@ flowchart LR
   fechado en la publicación en el DOF de la reforma que refleja), divide cada versión en
   artículos con las mismas convenciones de encabezados que
   [mcp-leyes](https://github.com/BEG-lag/mcp-leyes) y guarda, por artículo, los tramos de
-  versiones en que tuvo cada texto. 318 leyes y 138 reglamentos, 1,922 versiones, unos 202 MB de JSON, un archivo por
+  versiones en que tuvo cada texto. 320 leyes y 138 reglamentos, 1,931 versiones, unos 95 MB de JSON, un archivo por
   ordenamiento, más los 349 estatales.
 - **Extractor.** Busca sobre una copia *doblada* del texto (minúsculas, sin acentos, misma
   longitud) para que las posiciones correspondan al original; las abreviaturas se comparan
@@ -251,10 +254,12 @@ flowchart LR
 
 ## Límites
 
-- **La cobertura es la de leyes-mx:** 318 leyes y códigos federales, y 138 reglamentos de esas leyes. 242 leyes tienen historial, donde el
+- **La cobertura es la de leyes-mx:** 320 leyes y códigos federales, y 138 reglamentos de esas leyes. 245 leyes tienen historial, donde el
   Internet Archive guardó copias; del resto hay únicamente el texto vigente. También tiene 349 códigos y
   leyes de los 32 estados, con el texto que consolida la
-  Suprema Corte: de 9 a 13 por estado y sólo el más reciente. No incluye las demás leyes estatales, NOM ni reglamentos interiores: esas citas salen como *ley no cubierta*, nunca como válidas. Las tesis se
+  Suprema Corte: de 9 a 13 por estado y sólo el más reciente. No incluye las demás leyes estatales, NOM ni reglamentos interiores: esas citas salen como *no cubierta*. Si una ley local se llama igual que una federal y la cita no dice el estado, se lee como la federal.
+- Las invalideces que declara la Suprema Corte se avisan sólo si el propio texto las anota.
+- Las tesis se
   reconocen y se enlazan al SJF, pero no se verifica su contenido (ver *Tesis del SJF*).
 - **Las fechas son de publicación en el DOF.** Si un decreto difiere su entrada en vigor a una fecha
   fija («el 1 de enero de 2027»), hasta ese día se verifica contra el texto anterior. Los plazos en

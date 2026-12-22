@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import subprocess
 from pathlib import Path
 
@@ -502,7 +503,7 @@ def test_numeraciones_estatales():
     [c] = extraer("artículo 2448 Z del Código Civil para el Distrito Federal")
     assert verificar(c, datos).estado == "no_existe"
     # Los juicios de la justicia de paz vuelven a numerar desde el 1: se avisa.
-    [c] = extraer("artículo 8 del Código de Procedimientos Civiles para el Distrito Federal")
+    [c] = extraer("artículo 30 del Código de Procedimientos Civiles para el Distrito Federal")
     assert any("más de un artículo" in a for a in verificar(c, datos).avisos)
 
 
@@ -568,3 +569,219 @@ def test_leyes_estatales_que_no_se_adivinan():
     assert r.estado == "sin_ley" and "Indica la entidad" in r.motivo
     [c] = extraer("artículo 5 del Código Fiscal del Distrito Federal")
     assert any("«Distrito Federal»" in a for a in verificar(c, datos).avisos)
+
+
+def test_derogado_con_su_decreto():
+    from verifica_citas.articulos import esta_derogado
+
+    for si in (
+        "Se deroga.",
+        "Derogado. (Decreto No. LXII-256, P.O. No. 82, del 9 de julio de 2014).",
+        "Derogado. (Según Decreto No. 613 de 26 de julio de 2016, publicado en el Periódico Oficial "
+        "“El Estado de Sinaloa” No. 101 de 19 de agosto de 2016).",
+        "Derogado.\n\n*REFORMA VIGENTE.- Derogado por artículo segundo del Decreto No. 2498*",
+        "(DEROGADO, P.O. 29 DE DICIEMBRE DE 2000)\n\nC A P I T U L O I V\n\nPOR CERTIFICACIONES",
+        "(DEROGADO POR EL ARTÍCULO CUARTO TRANSITORIO DEL CÓDIGO DE PROCEDIMIENTOS ADMINISTRATIVOS, G.G. 7 DE FEBRERO DE 1997)",
+        "·(DEROGADO, B.O. 31 DE MAYO DE 2026)",
+        "(DEROGADO, G.G. 19 DE FEBRERO DE 2009)\n\nNombramiento de perito",
+        "(DEROGADO, P.O. 15 DE DICIEMBRE DE 2015)\n\nN. DE E. EN RELACIÓN CON LA ENTRADA EN VIGOR DE LA "
+        "PRESENTE DEROGACIÓN, VÉASE TRANSITORIO PRIMERO.\n\nCAPÍTULO II\n\nDe la prelación",
+        "*Artículo reformado POG 5 de julio de 1997 (Decreto 179), y derogado 1 de junio de 2016*",
+        "…\n\n*Artículo derogado POG 17 de agosto de 2022 (Decreto 114*",
+        "*Derogado POG 15-07-2017*",
+        "*Adicionado POG 03-12-2014*\n\n*Derogado POG 27-01-2018*",
+        "Derogado.\n\n*NOTAS:*\n\n*REFORMA VIGENTE.- Derogado por artículo primero del Decreto No. 1962. "
+        "Antes decía:*\n\nLos partidos políticos tendrán derecho a un representante.",
+        "[Derogados mediante Decreto No. 1030-98 II P.O. publicado en el P.O.E. No. 51 del 27 de junio de 1998]",
+        "(Se deroga). (Decreto No. LIX-916, P.O. No. 80, del 04 julio de 2007).",
+        "1\\. Derogado.",
+        "Derogado. I. Derogada. II. Derogada.",
+        "Se deroga.\n\nC A P Í T U L O I V\n\nD E L C E N T R O",
+        "Integración\n\nSe deroga.\n\n*Artículo adicionado DO 19-12-2023/ derogado 28-08-2025*",
+        "Consejo de Trasplantes. Comisiones. Se deroga.",
+        "Causas de divorcio necesario\n\nDerogado",
+        "Se deroda.",
+        "S e d e r o g a",
+        "SE SUPRIME",
+    ):
+        assert esta_derogado(si), si
+    for no in (
+        "(DEROGADO PRIMER PÁRRAFO, P.O. 12 DE MARZO DE 2024)\n\nEl ajuar del hogar conyugal es de ambos.",
+        "Derogado el segundo párrafo por el decreto 12, publicado en el Periódico Oficial del 3 de mayo.",
+        "Se derogan las disposiciones que se opongan a esta ley, salvo las de carácter fiscal y penal.",
+        "(DEROGADO, P.O. 1 DE MAYO DE 2012)\n\nEl juez oirá a las partes.",
+        "Los poderes se tendrán por derogados cuando lo pida el mandante.",
+        "*Artículo reformado DOF 01-05-2019*",
+        "*Fracción derogada DOF 01-05-2019*",
+        "Derogado P.O. 7005 Spto. L 24-Oct-2009\n\nLa estructura tarifaria debe establecer criterios de "
+        "equidad.\n\n*Reformado P.O. 7005 Spto. L 24-Oct-2009*",
+        "Al asignar responsabilidades a los Secretarios, el Presidente deberá hacerlo de manera "
+        "equitativa.\n\nDerogado.",
+        "1\\. Derogado.\n\n2\\. Los juicios electorales se resolverán antes del día quince.",
+        "Derogado. En los casos previstos por esta ley, el juez resolverá de plano.",
+        "",
+    ):
+        assert not esta_derogado(no), no
+
+
+def test_derogacion_dudosa():
+    """El texto se contradice: no se afirma que esté derogado, pero se avisa."""
+    from verifica_citas.articulos import derogacion_dudosa
+
+    for si in (
+        "(DEROGADO, P.O. 1 DE MAYO DE 2012)\n\nEl juez oirá a las partes.",
+        "La Secretaría tendrá las siguientes atribuciones.\n\n*ARTÍCULO DEROGADO P.O. 27 DE DICIEMBRE DE 2024*",
+    ):
+        assert derogacion_dudosa(si), si
+    for no in (
+        "Se deroga.",
+        "Se derogan todas las leyes expedidas con anterioridad sobre división territorial.",
+        "El juez oirá a las partes.\n\n*Artículo derogado DOF 20-04-1943. Adicionado DOF 22-07-1993*",
+        "El juez oirá a las partes.\n\n*Párrafo derogado DOF 20-04-1943*",
+    ):
+        assert not derogacion_dudosa(no), no
+
+
+def test_derogados_de_cada_entidad():
+    """Una muestra de las 32: un artículo derogado nunca sale vigente, diga como lo diga su congreso."""
+    from verifica_citas.articulos import esta_derogado, quitar_notas
+    from verifica_citas.extraer import Cita, LeyCitada
+    from verifica_citas.leyes import catalogo
+    from verifica_citas.verificar import Datos, verificar
+
+    raiz = Path(__file__).resolve().parents[1]
+    datos, cat = Datos(raiz / "docs" / "data"), catalogo()
+    muestra = json.loads((raiz / "tests/fixtures/derogados.json").read_text("utf-8"))
+    assert len({m["estado"] for m in muestra}) == 32
+    for m in muestra:
+        ley = LeyCitada(tipo="corpus", ley=cat.por_slug[m["ley"]])
+        clave = m["articulo"]
+        cita = Cita(inicio=0, fin=1, texto="", articulo=clave, etiqueta=clave, ley=ley)
+        assert verificar(cita, datos).estado == "derogado", m
+    # Y en todo el acervo: lo que empieza con «derogado» y no se reconoce debe ser excepcional.
+    dudosos = total = 0
+    for x in datos.catalogo["leyes"]:
+        if x["tipo"] != "estatal":
+            continue
+        ley = datos.ley(x["slug"])
+        for art in ley["articulos"].values():
+            texto = ley["textos"][art["t"][-1][2]]
+            if re.match(r"\W*(?:se )?derog", quitar_notas(texto), re.IGNORECASE):
+                total += 1
+                dudosos += not esta_derogado(texto)
+    assert total > 10_000 and dudosos < 30, (total, dudosos)
+
+
+def test_reforma_estatal_publicada_que_falta():
+    """El periódico oficial ya la publicó y el congreso aún no la incorpora (pending_reforms)."""
+    from verifica_citas.extraer import extraer
+    from verifica_citas.indice import _auditoria
+    from verifica_citas.verificar import Datos, verificar
+
+    datos = Datos(Path(__file__).resolve().parents[1] / "docs" / "data")
+    slug = "cdmx_codigo_penal"
+    reforma = {
+        "published": "2026-12-16",
+        "gazette": "Gaceta Oficial de la Ciudad de México",
+        "in_force": "2026-12-17",
+        "articles": ["125", "209 Quáter"],
+    }
+
+    def revisar(articulo, fecha="2026-12-20", **cambios):
+        pendientes = [{k: v for k, v in {**reforma, **cambios}.items() if v is not None}]
+        front = {"audit": "atrasado", "captured": "2026-12-19", "pending_reforms": pendientes}
+        datos._leyes[slug] = {**datos.ley(slug), "auditoria": _auditoria(front)}
+        [cita] = extraer(f"artículo {articulo} del Código Penal para el Distrito Federal")
+        r = verificar(cita, datos, fecha)
+        return r, " ".join(r.avisos)
+
+    r, avisos = revisar("125")
+    assert r.estado == "no_cubierta" and r.comentar and r.texto_fecha
+    assert "(Gaceta Oficial de la Ciudad de México, 16-12-2026; rige desde el 17-12-2026)" in avisos
+    assert "ATENCIÓN: el decreto del 16-12-2026 cambia o agrega el artículo 125. " in avisos
+    # El decreto no lo toca: se avisa, pero no se comenta en Word.
+    r, avisos = revisar("1")
+    assert not r.comentar and "aún no incluye" in avisos
+    assert "El decreto no menciona el artículo 1." in avisos and "ATENCIÓN" not in avisos
+    # Lo agregó la reforma: no se dice que no existe, salvo que aún no rija en esa fecha.
+    r, avisos = revisar("209 Quáter")
+    assert r.estado == "no_cubierta" and r.comentar and "aún no la incluye" in r.motivo
+    r, avisos = revisar("125", in_force="2027-01-01")
+    assert r.estado == "vigente" and r.comentar and "desde el 01-01-2027" in avisos
+    r, avisos = revisar("209 Quáter", in_force="2027-01-01", decree="410")
+    assert r.estado == "no_existe" and "el decreto 410 del 16-12-2026" in avisos
+    assert "desde el 01-01-2027. Lee" in avisos
+    # Sin el decreto completo no se afirma qué toca ni desde cuándo.
+    r, avisos = revisar("1", in_force=None, articles=None)
+    assert r.comentar and "confirma desde cuándo rige" in avisos
+    assert "no menciona" not in avisos
+
+
+def test_el_aviso_de_reforma_sale_aunque_haya_otro():
+    """El 47 de esa ley está repetido en el texto y además lo toca la reforma."""
+    from verifica_citas.extraer import extraer
+    from verifica_citas.verificar import Datos, verificar
+
+    datos = Datos(Path(__file__).resolve().parents[1] / "docs" / "data")
+    [cita] = extraer("artículo 47 de la Ley General de Hacienda del Estado de Yucatán")
+    avisos = " ".join(verificar(cita, datos, "2026-12-20").avisos)
+    assert "más de un artículo con el número 47" in avisos
+    assert "ATENCIÓN: el decreto 263/2026" in avisos
+
+
+def test_donde_se_aplica_ya_el_codigo_nacional():
+    from verifica_citas.indice import _auditoria
+
+    front = {"audit": "coincide", "captured": "2026-12-19", "last_reform": "2024-09-20"}
+    front["superseded_by"] = "CNPCF"
+    avisos = _auditoria({**front, "superseded_note": "En Querétaro, desde el 10-09-2026."})[
+        "avisos"
+    ]
+    assert avisos == [*_auditoria(front)["avisos"], "En Querétaro, desde el 10-09-2026."]
+
+
+def test_casos_de_la_auditoria():
+    """Formas de citar de escritos reales y normas invalidadas (auditoría del 22-12-2026).
+
+    ``pendientes`` guarda los que el programa todavía no resuelve: no se exigen.
+    """
+    from verifica_citas.extraer import extraer
+    from verifica_citas.verificar import Datos, verificar
+
+    raiz = Path(__file__).resolve().parents[1]
+    datos = Datos(raiz / "docs" / "data")
+    casos = json.loads((raiz / "tests/fixtures/auditoria.json").read_text("utf-8"))["casos"]
+    for caso in casos:
+        res = [verificar(c, datos, caso["fecha"]) for c in extraer(caso["texto"])]
+        if caso.get("invalidez"):
+            for r in res:
+                avisa = any("Suprema Corte declar" in a or "Cámara" in a for a in r.avisos)
+                assert r.estado != "vigente" or avisa, caso["texto"]
+            continue
+        obtenido = [
+            [
+                r.cita.ley.slug,
+                r.cita.articulo,
+                r.cita.apartado,
+                r.cita.fraccion,
+                r.cita.inciso,
+                r.estado,
+            ]
+            for r in res
+        ]
+        assert sorted(map(str, obtenido)) == sorted(map(str, caso["esperado"])), caso["texto"]
+
+
+def test_acentos_separados_conservan_la_posicion():
+    import unicodedata
+
+    from verifica_citas.extraer import extraer
+
+    texto = unicodedata.normalize("NFD", "Según el artículo 5 de la Constitución, así es.")
+    [cita] = extraer(texto)
+    assert cita.ley.slug == "cpeum"
+    assert (
+        texto[cita.inicio : cita.fin]
+        == cita.texto
+        == unicodedata.normalize("NFD", "artículo 5 de la Constitución")
+    )

@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <title>verifica-citas · Revisa las citas legales de tu escrito</title>
-<meta name="description" content="Abre tu demanda, dictamen o contrato y te dice qué artículo sigue vigente, cuál cambió y cuál no existe. 318 leyes federales de México. Gratis, abierta y sin subir tu texto.">
+<meta name="description" content="Abre tu demanda, dictamen o contrato y te dice qué artículo sigue vigente, cuál cambió y cuál no existe. 320 leyes federales de México. Gratis, abierta y sin subir tu texto.">
 <link rel="canonical" href="https://beg-lag.github.io/verifica-citas/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
@@ -34,7 +34,7 @@
     <!-- portada:inicio -->
     <ul class="datos">
       <li><a href="#exactitud"><b>94.7% y 84.2%</b> de las citas detectadas, en dos pruebas a ciegas</a></li>
-      <li><b>318 leyes federales</b>, 242 con versiones anteriores, 138 reglamentos y 349 textos de los 32 estados</li>
+      <li><b>320 leyes federales</b>, 245 con versiones anteriores, 138 reglamentos y 349 textos de los 32 estados</li>
       <li><b>Tu texto no sale de tu navegador.</b> La página bloquea cualquier envío a otro sitio</li>
     </ul>
     <!-- portada:fin -->
@@ -42,6 +42,7 @@
 </header>
 
 <main class="wrap">
+  <p class="aviso correccion"><b>Corrección del 22-12-2026.</b> Hasta hoy, esta página mostraba como vigentes algunos artículos derogados o invalidados por la Suprema Corte, y leía ciertas citas a leyes locales como si fueran federales. Ya corregimos los casos que detectamos y agregamos avisos cuando a una ley estatal le falta una reforma ya publicada que hayamos localizado. Si verificaste citas antes de esta fecha, vuelve a revisarlas.</p>
   <section class="entrada" aria-label="Texto a revisar">
     <div class="barra">
       <label class="archivo">
@@ -110,12 +111,13 @@
       <div class="cifra"><span class="etiqueta">En las 36 leyes con las que empezó</span><span class="valor">94.7%</span><span class="etiqueta">de las citas detectadas (180 de 190)</span><span class="detalle">88.9% con la ley y el estado correctos · 97.3% de lo que marca sí es una cita</span></div>
       <div class="cifra"><span class="etiqueta">En las otras 282 leyes</span><span class="valor">84.2%</span><span class="etiqueta">de las citas detectadas (271 de 322)</span><span class="detalle">79.8% con la ley y el estado correctos · 97.1% de lo que marca sí es una cita</span></div>
     </div>
-    <p>Los reglamentos y los textos estatales se agregaron después y todavía no se miden. Úsala como segunda lectura, no como la última: lo que no marca no está comprobado. <a href="exactitud.html">Método, intervalos y lista de fallas →</a></p>
+    <p>Esas frases salen de leyes. En 160 fragmentos con estilo de demanda, contrato o escritura, redactados por una IA que no vio el programa, detectó 216 de 222 citas y acertó el estado de 208 (93.7%). Los textos estatales sólo se han medido ahí, con 45 citas; los reglamentos, todavía no. Úsala como segunda lectura, no como la última: lo que no marca no está comprobado. <a href="exactitud.html">Método, intervalos y lista de fallas →</a></p>
     <!-- exacta:fin -->
 
     <h2>Lo que no hace</h2>
     <ul>
-      <li><b>No revisa todo.</b> Conoce leyes y códigos federales, y los reglamentos de esas leyes. De cada estado tiene la constitución, los códigos y algunas leyes, sólo con su texto más reciente. Lo demás, las NOM y los reglamentos interiores salen como «ley no cubierta», nunca como válidos.</li>
+      <li><b>No revisa todo.</b> Conoce leyes y códigos federales, y los reglamentos de esas leyes. De cada estado tiene la constitución, los códigos y algunas leyes, sólo con su texto más reciente. Lo demás, las NOM y los reglamentos interiores salen como «no cubierta». Escribe siempre el estado: si una ley local se llama igual que una federal y la cita no dice de dónde es, se lee como la federal.</li>
+      <li><b>No sigue a la Suprema Corte.</b> Avisa de las invalideces que el propio texto anota. No revisa sentencias que la fuente todavía no haya anotado, ni jurisprudencia.</li>
       <li><b>No comprueba las tesis.</b> Reconoce su clave y enlaza la ficha del Semanario Judicial, pero no confirma que exista ni lo que dice.</li>
       <li><b>No lee el sentido.</b> Te dice si el artículo existe y si cambió, no si sirve para tu argumento.</li>
       <li><b>No tiene todas las versiones.</b> Las anteriores vienen de copias que guardó el Internet Archive. Si entre dos copias hubo reformas, te avisa.</li>
@@ -130,8 +132,9 @@
       <div><dt><span class="chip vigente">Existe y vigente</span></dt><dd>El artículo (o la fracción citada) existe en la fecha y su texto no ha cambiado desde entonces.</dd></div>
       <div><dt><span class="chip reformado">Reformado después</span></dt><dd>Existía en la fecha, pero una versión posterior cambió su texto o lo derogó. Revisa si tu cita debe actualizarse.</dd></div>
       <div><dt><span class="chip derogado">Derogado</span></dt><dd>En la fecha dice «Se deroga» o ya no aparece en la ley.</dd></div>
+      <div><dt><span class="chip invalido">Invalidado</span></dt><dd>Una nota del propio texto dice que la Suprema Corte declaró inválido el artículo o la ley completa. Si sólo fue una parte, sale como aviso.</dd></div>
       <div><dt><span class="chip no_existe">No existe</span></dt><dd>La ley no tiene ese artículo, apartado o fracción en la fecha. Suele ser una errata de número o de ley.</dd></div>
-      <div><dt><span class="chip no_cubierta">Ley no cubierta</span></dt><dd>No es una de las leyes federales que conoce la herramienta, o no hay una versión guardada de esa fecha.</dd></div>
+      <div><dt><span class="chip no_cubierta">No cubierta</span></dt><dd>No es una de las leyes que conoce la herramienta, no hay una versión guardada de esa fecha o el artículo es de una reforma estatal que el texto aún no incluye.</dd></div>
       <div><dt><span class="chip sin_ley">Ley no identificada</span></dt><dd>La cita no dice de qué ley es («de esta Ley», «del artículo 5»). Elige una ley por omisión.</dd></div>
       <div><dt><span class="chip t-enlazada">Tesis con registro digital</span></dt><dd>La tesis trae su registro digital (5 a 7 dígitos) y se enlaza su ficha en el SJF. Ábrela: aquí no se comprueba que exista ni lo que dice.</dd></div>
       <div><dt><span class="chip t-sin_registro">Tesis sin registro digital</span></dt><dd>Se reconoció la clave (por ejemplo <code>2a./J. 58/2010</code>) pero no su registro. Agrégalo para que el lector la abra directo.</dd></div>
