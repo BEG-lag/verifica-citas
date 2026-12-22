@@ -6046,7 +6046,7 @@
    "ultima": "2026-07-22",
    "pendientes": [],
    "articulos": 180,
-   "bytes": 172325
+   "bytes": 172312
   },
   {
    "slug": "campeche_ley_de_vialidad",
@@ -6228,7 +6228,7 @@
    "ultima": "2017-02-22",
    "pendientes": [],
    "articulos": 671,
-   "bytes": 400438
+   "bytes": 400425
   },
   {
    "slug": "chihuahua_codigo_fiscal",
@@ -6241,7 +6241,7 @@
    "ultima": "2026-01-07",
    "pendientes": [],
    "articulos": 271,
-   "bytes": 398698
+   "bytes": 398685
   },
   {
    "slug": "chihuahua_codigo_municipal",
@@ -6306,7 +6306,7 @@
    "ultima": "2024-01-10",
    "pendientes": [],
    "articulos": 187,
-   "bytes": 162257
+   "bytes": 162544
   },
   {
    "slug": "chihuahua_ley_de_vialidad",
@@ -6332,7 +6332,7 @@
    "ultima": "2026-08-20",
    "pendientes": [],
    "articulos": 3197,
-   "bytes": 1044808
+   "bytes": 1044795
   },
   {
    "slug": "cdmx_codigo_de_procedimientos_civiles",
@@ -6358,7 +6358,7 @@
    "ultima": "2026-10-08",
    "pendientes": [],
    "articulos": 624,
-   "bytes": 1081299
+   "bytes": 1081286
   },
   {
    "slug": "cdmx_codigo_penal",
@@ -6384,7 +6384,7 @@
    "ultima": "2026-10-08",
    "pendientes": [],
    "articulos": 71,
-   "bytes": 440767
+   "bytes": 440754
   },
   {
    "slug": "cdmx_ley_de_condominio",
@@ -6553,7 +6553,7 @@
    "ultima": "2025-06-27",
    "pendientes": [],
    "articulos": 146,
-   "bytes": 134407
+   "bytes": 134424
   },
   {
    "slug": "coahuila_ley_de_transporte_y_movilidad",
@@ -6982,7 +6982,7 @@
    "ultima": "2026-12-11",
    "pendientes": [],
    "articulos": 246,
-   "bytes": 239596
+   "bytes": 239677
   },
   {
    "slug": "guanajuato_codigo_civil",
@@ -7229,7 +7229,7 @@
    "ultima": "2024-03-12",
    "pendientes": [],
    "articulos": 228,
-   "bytes": 224980
+   "bytes": 225269
   },
   {
    "slug": "guerrero_ley_de_transporte",
@@ -7541,7 +7541,7 @@
    "ultima": "2023-08-03",
    "pendientes": [],
    "articulos": 149,
-   "bytes": 246354
+   "bytes": 246643
   },
   {
    "slug": "jalisco_ley_municipal",
@@ -7567,7 +7567,7 @@
    "ultima": "2026-04-27",
    "pendientes": [],
    "articulos": 2191,
-   "bytes": 623672
+   "bytes": 623773
   },
   {
    "slug": "michoacan_codigo_de_procedimientos_civiles",
@@ -7580,7 +7580,7 @@
    "ultima": "2022-09-26",
    "pendientes": [],
    "articulos": 1189,
-   "bytes": 481822
+   "bytes": 481923
   },
   {
    "slug": "michoacan_codigo_familiar",
@@ -7723,7 +7723,7 @@
    "ultima": "2026-05-13",
    "pendientes": [],
    "articulos": 2571,
-   "bytes": 752224
+   "bytes": 752211
   },
   {
    "slug": "morelos_codigo_de_procedimientos_civiles",
@@ -7736,7 +7736,7 @@
    "ultima": "2024-09-04",
    "pendientes": [],
    "articulos": 1066,
-   "bytes": 594036
+   "bytes": 594023
   },
   {
    "slug": "morelos_codigo_familiar",
@@ -7801,7 +7801,7 @@
    "ultima": "2015-04-01",
    "pendientes": [],
    "articulos": 58,
-   "bytes": 57223
+   "bytes": 57210
   },
   {
    "slug": "morelos_ley_de_hacienda",
@@ -7827,7 +7827,7 @@
    "ultima": "2026-02-06",
    "pendientes": [],
    "articulos": 276,
-   "bytes": 121271
+   "bytes": 121258
   },
   {
    "slug": "morelos_ley_de_movilidad",
@@ -7840,7 +7840,7 @@
    "ultima": "2026-04-23",
    "pendientes": [],
    "articulos": 215,
-   "bytes": 170712
+   "bytes": 170699
   },
   {
    "slug": "morelos_ley_de_transito",
@@ -7853,7 +7853,7 @@
    "ultima": "2017-03-01",
    "pendientes": [],
    "articulos": 17,
-   "bytes": 13103
+   "bytes": 13090
   },
   {
    "slug": "morelos_ley_de_transparencia",
@@ -8009,7 +8009,7 @@
    "ultima": "2026-01-28",
    "pendientes": [],
    "articulos": 172,
-   "bytes": 173177
+   "bytes": 173164
   },
   {
    "slug": "nayarit_ley_municipal",
@@ -8122,8 +8122,8 @@
    "tipo": "estatal",
    "estado": "Nuevo León",
    "versiones": 1,
-   "primera": "2026-12-03",
-   "ultima": "2026-12-03",
+   "primera": "2026-12-08",
+   "ultima": "2026-12-08",
    "pendientes": [],
    "articulos": 172,
    "bytes": 195278
@@ -8152,7 +8152,7 @@
    "ultima": "2022-04-15",
    "pendientes": [],
    "articulos": 210,
-   "bytes": 216525
+   "bytes": 216814
   },
   {
    "slug": "nl_ley_municipal",
@@ -8295,7 +8295,7 @@
    "ultima": "2026-05-23",
    "pendientes": [],
    "articulos": 277,
-   "bytes": 242036
+   "bytes": 242023
   },
   {
    "slug": "oaxaca_ley_de_transito",
@@ -8581,7 +8581,7 @@
    "ultima": "2021-10-08",
    "pendientes": [],
    "articulos": 173,
-   "bytes": 144664
+   "bytes": 144953
   },
   {
    "slug": "queretaro_ley_organica_municipal",

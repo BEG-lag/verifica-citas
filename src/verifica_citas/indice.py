@@ -351,6 +351,8 @@ def _auditoria(front: dict) -> dict:
             salida.append(str(front["superseded_note"]))
     if front.get("audit_note"):
         salida.append(str(front["audit_note"]))
+    if front.get("source_note"):
+        salida.append(str(front["source_note"]))
     if not (front.get("last_reform") or front.get("published")):
         salida.append(
             f"El documento oficial no dice cuándo se reformó por última vez: la fecha {dia} es la "
