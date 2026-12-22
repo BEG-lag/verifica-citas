@@ -51,6 +51,9 @@ ESTADOS = {
     "sin_ley": "Ley no identificada",
 }
 
+# «Ley de Ingresos de la Federación para el Ejercicio Fiscal de 2027»
+EJERCICIO = re.compile(r"ejercicio\s+fiscal\s+(?:del?\s+)?(?:a[ñn]o\s+)?(20\d\d)", re.IGNORECASE)
+
 REPO_LEYES = "https://github.com/BEG-lag/leyes-mx"
 
 
@@ -550,6 +553,12 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
             f"Una nota del propio texto dice que el artículo {cita.etiqueta} se derogó, pero el "
             "texto sigue ahí. Confírmalo en la fuente oficial antes de citarlo."
         )
+    if (anual := EJERCICIO.search(ley["titulo"])) and anual[1] != f[:4]:
+        r.motivo = f"Es la ley del ejercicio fiscal {anual[1]} y se consulta al {dof(f)}: " + (
+            "todavía no rige." if anual[1] > f[:4] else "ese ejercicio ya terminó."
+        )
+        r.comentar = True
+        return r
     general = ley.get("vigencia") or {}
     if general.get("estado") == "invalida" and general.get("desde", "") <= f:
         r.estado = "invalido"

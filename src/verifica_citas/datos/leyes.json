@@ -8368,7 +8368,8 @@
       "abreviaturas": [
         "CC"
       ],
-      "nota": "Sin más datos, «Código Civil» puede ser el Código Civil Federal o un código local. Escribe «Código Civil Federal» o «CCF» para verificarlo."
+      "nota": "hay un Código Civil Federal y uno en cada estado. Di de cuál se trata: «Código Civil Federal» o «Código Civil del Estado de …».",
+      "ambigua": true
     },
     {
       "nombres": [
@@ -8377,7 +8378,8 @@
       "abreviaturas": [
         "CP"
       ],
-      "nota": "Sin más datos, «Código Penal» puede ser el Código Penal Federal o un código local. Escribe «Código Penal Federal» o «CPF» para verificarlo."
+      "nota": "hay un Código Penal Federal y uno en cada estado. Di de cuál se trata: «Código Penal Federal» o «Código Penal del Estado de …».",
+      "ambigua": true
     },
     {
       "nombres": [

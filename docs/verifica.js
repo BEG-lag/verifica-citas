@@ -1085,6 +1085,9 @@ export const ESTADOS = {
   sin_ley: "Ley no identificada",
 };
 
+// «Ley de Ingresos de la Federación para el Ejercicio Fiscal de 2027»
+const EJERCICIO = /ejercicio\s+fiscal\s+(?:del?\s+)?(?:a[ñn]o\s+)?(20\d\d)/iu;
+
 const REPO_LEYES = "https://github.com/BEG-lag/leyes-mx";
 
 export function dof(fecha) {
@@ -1381,6 +1384,12 @@ function verificarSinLimpiar(cita, datos, fecha) {
   if (derogacionDudosa(texto)) {
     r.comentar = true;
     r.avisos.push(`Una nota del propio texto dice que el artículo ${cita.etiqueta} se derogó, pero el texto sigue ahí. Confírmalo en la fuente oficial antes de citarlo.`);
+  }
+  const anual = EJERCICIO.exec(ley.titulo);
+  if (anual && anual[1] !== f.slice(0, 4)) {
+    r.motivo = `Es la ley del ejercicio fiscal ${anual[1]} y se consulta al ${dof(f)}: ${anual[1] > f.slice(0, 4) ? "todavía no rige." : "ese ejercicio ya terminó."}`;
+    r.comentar = true;
+    return r;
   }
   const general = ley.vigencia ?? {};
   if (general.estado === "invalida" && (general.desde ?? "") <= f) {
