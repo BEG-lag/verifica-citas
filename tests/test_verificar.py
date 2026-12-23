@@ -10,7 +10,7 @@ import pytest
 
 from verifica_citas.extraer import extraer
 from verifica_citas.indice import construir
-from verifica_citas.verificar import Datos, verificar, verificar_texto
+from verifica_citas.verificar import ESTADOS, Datos, verificar, verificar_texto
 
 FRONT = """---
 title: Ley Federal del Trabajo
@@ -698,7 +698,7 @@ def test_reforma_estatal_publicada_que_falta():
     r, avisos = revisar("125")
     assert r.estado == "no_cubierta" and r.comentar and r.texto_fecha
     assert "(Gaceta Oficial de la Ciudad de México, 16-12-2026; rige desde el 17-12-2026)" in avisos
-    assert "ATENCIÓN: el decreto del 16-12-2026 cambia o agrega el artículo 125. " in avisos
+    assert "ATENCIÓN: el decreto del 16-12-2026 cambia, agrega o deroga el artículo 125. " in avisos
     # El decreto no lo toca: se avisa, pero no se comenta en Word.
     r, avisos = revisar("1")
     assert not r.comentar and "aún no incluye" in avisos
@@ -710,7 +710,7 @@ def test_reforma_estatal_publicada_que_falta():
     assert r.estado == "vigente" and r.comentar and "desde el 01-01-2027" in avisos
     r, avisos = revisar("209 Quáter", in_force="2027-01-01", decree="410")
     assert r.estado == "no_existe" and "el decreto 410 del 16-12-2026" in avisos
-    assert "desde el 01-01-2027. Lee" in avisos
+    assert "desde el 01-01-2027. Léelo" in avisos
     # Sin el decreto completo no se afirma qué toca ni desde cuándo.
     r, avisos = revisar("1", in_force=None, articles=None)
     assert r.comentar and "confirma desde cuándo rige" in avisos
@@ -785,3 +785,97 @@ def test_acentos_separados_conservan_la_posicion():
         == cita.texto
         == unicodedata.normalize("NFD", "artículo 5 de la Constitución")
     )
+
+
+def test_etiqueta_no_calla_una_reforma_pendiente():
+    """Si se sabe de una reforma sin incorporar, la etiqueta no puede decir que no hay."""
+    datos = Datos(Path(__file__).resolve().parents[1] / "docs" / "data")
+    vistas = 0
+    for ley in datos.catalogo["leyes"]:
+        auditoria = datos.ley(ley["slug"]).get("auditoria") or {}
+        for reforma in auditoria.get("reformas") or []:
+            for clave in reforma.get("articulos", [])[:3]:
+                [r] = [
+                    x
+                    for x in verificar_texto(
+                        f"Conforme al artículo {clave} de {ley['titulo']}.", datos, "2026-12-23"
+                    )
+                    if x.cita.articulo == clave
+                ][:1] or [None]
+                if r is None or r.cita.ley.slug != ley["slug"]:
+                    continue
+                vistas += 1
+                assert r.etiqueta_estado != ESTADOS["vigente"], (ley["slug"], clave, r.motivo)
+    assert vistas > 20
+
+
+@pytest.mark.parametrize(
+    ("cita", "rotulo"),
+    [
+        (
+            "artículo 97 de la Constitución Política del Estado Libre y Soberano de Tlaxcala",
+            "Hay más de un artículo con ese número",
+        ),
+        (
+            "artículo 108 del Código de Familia para el Estado de Sonora",
+            "Una nota dice que se derogó",
+        ),
+    ],
+)
+def test_etiqueta_dice_si_el_propio_texto_deja_dudas(cita, rotulo):
+    datos = Datos(Path(__file__).resolve().parents[1] / "docs" / "data")
+    [r] = verificar_texto(f"Conforme al {cita}.", datos, "2026-12-23")
+    assert (r.estado, r.etiqueta_estado) == ("vigente", rotulo)
+
+
+@pytest.fixture(scope="module")
+def publicados():
+    return Datos(Path(__file__).resolve().parents[1] / "docs" / "data")
+
+
+def _revisar(datos, texto, fecha):
+    [cita] = extraer(texto)
+    r = verificar(cita, datos, fecha)
+    return r, " ".join(r.avisos)
+
+
+def test_reforma_federal_que_la_camara_aun_no_consolida(publicados, monkeypatch):
+    lgs = publicados.ley("lgs")
+    reforma = {"decreto": "del DOF 22-12-2026", "publicada": "2026-12-22", "rige": "2026-12-23"}
+    reforma |= {
+        "nota": "Lo financiero, desde el 01-01-2027.",
+        "articulos": ["77-bis-5", "77-bis-35-k"],
+    }
+    versiones = [v for v in lgs["versiones"] if v["dof"] < "2026-12-22"]
+    ley = {**lgs, "versiones": versiones, "por_consolidar": [reforma]}
+    monkeypatch.setitem(publicados._leyes, "lgs", ley)
+
+    r, avisos = _revisar(publicados, "artículo 77 bis 5 de la Ley General de Salud", "2026-12-23")
+    assert (r.estado, r.rotulo) == ("no_cubierta", "Hay una reforma que este texto no incluye")
+    assert r.comentar and "Lo financiero" in avisos
+    # Un artículo que agrega el decreto no se da por inexistente.
+    r, _ = _revisar(publicados, "artículo 77 bis 35 K de la Ley General de Salud", "2026-12-23")
+    assert r.estado == "no_cubierta"
+    # Los demás quedan igual, y se dice que el decreto no los menciona.
+    r, avisos = _revisar(publicados, "artículo 2 de la Ley General de Salud", "2026-12-23")
+    assert r.estado == "vigente" and not r.rotulo and not r.comentar
+    assert "reforma esta ley y no menciona el artículo 2." in avisos
+    # Si todavía no rige, el texto del archivo es el que aplica.
+    monkeypatch.setitem(
+        publicados._leyes, "lgs", {**ley, "por_consolidar": [reforma | {"rige": "2099-01-01"}]}
+    )
+    r, _ = _revisar(publicados, "artículo 77 bis 5 de la Ley General de Salud", "2026-12-23")
+    assert (r.estado, r.rotulo) == ("vigente", "Una reforma lo cambia el 01-01-2099")
+
+
+def test_ley_nueva_que_todavia_no_rige(publicados):
+    texto = (
+        "artículo 3 de la Ley General en materia de Bienestar, Cuidado y Protección de los Animales"
+    )
+    r, avisos = _revisar(publicados, texto, "2026-12-23")
+    assert (r.estado, r.rotulo) == ("vigente", "Entra en vigor el 20-02-2027")
+    assert "el 23-12-2026 todavía no regía" in avisos and "ya incluye reformas" not in avisos
+    r, _ = _revisar(publicados, texto, "2027-02-20")
+    assert r.estado == "vigente" and not r.rotulo
+    r, _ = _revisar(publicados, texto, "2026-12-01")
+    assert r.estado == "no_cubierta"

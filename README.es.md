@@ -37,8 +37,10 @@ Gratis, sin cuenta y sin subir nada: tu texto no sale del navegador.
 | Con la ley y el estado correctos | 88.9% | 79.8% |
 | De lo que marca, cuánto sí es una cita | 97.3% | 97.1% |
 
-Conoce **320 leyes federales**, 245 con versiones anteriores, 138 reglamentos y 349 códigos y leyes de los 32 estados; estos dos últimos sólo se han medido en una prueba pequeña. Lo que no marca no está comprobado: úsala como segunda lectura, no como la última. [Método y fallas conocidas](https://beg-lag.github.io/verifica-citas/exactitud.html).
+Conoce **322 leyes federales**, 245 con versiones anteriores, 138 reglamentos y 349 códigos y leyes de los 32 estados; estos dos últimos sólo se han medido en una prueba pequeña. Lo que no marca no está comprobado: úsala como segunda lectura, no como la última. [Método y fallas conocidas](https://beg-lag.github.io/verifica-citas/exactitud.html).
 <!-- cifras:fin -->
+
+**En la web son dos verificadores.** El [federal](https://beg-lag.github.io/verifica-citas/) y el [estatal](https://beg-lag.github.io/verifica-citas/estatal.html), que está en prueba: sólo tiene el texto más reciente de cada ley, no es una fuente oficial y puede faltarle una reforma reciente. Cada uno manda al otro las citas que no le tocan. El programa de terminal revisa las dos clases a la vez.
 
 <!-- demo:start -->
 <p align="center">
@@ -56,20 +58,24 @@ Conoce **320 leyes federales**, 245 con versiones anteriores, 138 reglamentos y 
 
 | Estado | Significado |
 | --- | --- |
-| **Existe y vigente** | El artículo (o la fracción, inciso o apartado citado) existe en la fecha y su texto no ha cambiado desde entonces. |
-| **Reformado después de la fecha** | Existía en la fecha, pero una versión posterior lo cambió o lo derogó. Quizá debas actualizar la cita. |
-| **Derogado** | En la fecha dice «Se deroga» o ya no aparece en la ley. |
+| **Sin reforma posterior registrada** | El artículo (o la fracción, inciso o apartado citado) está en el texto de la fecha y el archivo no registra cambios desde entonces. No equivale a «vigente»: confírmalo en la fuente oficial. |
+| **Al texto le falta una reforma** | El artículo está en el texto, pero al archivo le falta una reforma ya publicada y no se sabe si toca ese artículo. |
+| **Una reforma lo cambia el [fecha]** | Está en el texto, pero un decreto ya publicado lo cambia a partir de esa fecha, que todavía no llega. |
+| **Entra en vigor el [fecha]** | La ley es nueva y todavía no regía en la fecha elegida. |
+| **Reformado después de la fecha** | Estaba en el texto de la fecha, pero una versión posterior lo cambió o lo derogó. Quizá debas actualizar la cita. |
+| **Aparece como derogado** | En la fecha dice «Se deroga». Si dejó de estar, dice «Ya no aparece en el texto»; si es la ley completa, «Aparece como abrogado». |
 | **Invalidado por la Suprema Corte** | Una nota del propio texto dice que la Corte declaró inválido el artículo o la ley completa. Si fue una parte, sale como aviso. |
-| **No existe** | La ley no tiene ese artículo o esa fracción en la fecha. Suele ser una errata de número o de ley. |
-| **No cubierta** | No es una de las leyes que conoce (por ejemplo, una NOM), no hay versión archivada para esa fecha o el artículo es de una reforma estatal ya publicada que el texto aún no incluye. |
+| **No está en el texto consultado** | El texto del archivo no tiene ese artículo o esa fracción en la fecha. Suele ser una errata de número o de ley. |
+| **Hay una reforma que este texto no incluye** | Un decreto ya publicado cambia, agrega o deroga ese artículo y el archivo aún no lo tiene. La cita no se verificó. |
+| **Fuera del archivo** | No es una de las leyes que conoce (por ejemplo, una NOM) o no hay versión archivada para esa fecha. La cita no se verificó. |
 | **Ley no identificada** | La cita no dice de qué ley es («de esta Ley»). Indica una ley por omisión. |
 
 Lee las fechas como las escribe un abogado: `artículo 47 de la LFT vigente hasta el 30 de
 noviembre de 2012` se verifica en esa fecha y no en la del documento, y
 `de la Ley del Impuesto sobre la Renta que se abroga` se reporta como la ley abrogada, no como la
 vigente. En las leyes que sustituyeron a otra del mismo nombre (LISR 2014, Ley de Amparo 2013,
-LFCE 2014, LFPDPPP 2025), una fecha anterior a la entrada en vigor de la nueva sale como *no
-cubierta*, porque entonces la cita se refiere a la ley anterior.
+LFCE 2014, LFPDPPP 2025), una fecha anterior a la entrada en vigor de la nueva sale como *fuera
+del archivo*, porque entonces la cita se refiere a la ley anterior.
 
 También avisa cuando entre la versión archivada que usó y tu fecha se publicaron reformas sin
 copia propia, cuando una abreviatura es ambigua (`LIE` hoy es la *Ley de Inversión Extranjera*,
@@ -114,21 +120,21 @@ uvx --from git+https://github.com/BEG-lag/verifica-citas verifica-citas revisar 
 ```console
 $ verifica-citas revisar escrito.md --fecha 2025-06-01
 escrito.md:1:23  OK     art. 14 · CPEUM
-    Existe y vigente. Existe el 01-06-2025 (versión DOF 15-04-2025) y su texto no ha cambiado hasta la versión más reciente (DOF 07-10-2026).
+    Sin reforma posterior registrada. Está en el texto del 01-06-2025 (versión DOF 15-04-2025) y no se registra cambio hasta la versión más reciente (DOF 07-10-2026).
 escrito.md:1:23  OK     art. 16 · CPEUM
-    Existe y vigente. Existe el 01-06-2025 (versión DOF 15-04-2025) y su texto no ha cambiado hasta la versión más reciente (DOF 07-10-2026).
+    Sin reforma posterior registrada. Está en el texto del 01-06-2025 (versión DOF 15-04-2025) y no se registra cambio hasta la versión más reciente (DOF 07-10-2026).
 escrito.md:1:71  OK     art. 17-A · CFF
-    Existe y vigente. Existe el 01-06-2025 (versión DOF 29-12-2023) y su texto no ha cambiado hasta la versión más reciente (DOF 09-04-2026).
+    Sin reforma posterior registrada. Está en el texto del 01-06-2025 (versión DOF 29-12-2023) y no se registra cambio hasta la versión más reciente (DOF 09-04-2026).
 escrito.md:1:176  DER    art. 15-A · LFT
-    Derogado. El artículo 15-A de la LFT está derogado (dice «Se deroga») desde el DOF 23-04-2021.
+    Aparece como derogado. El artículo 15-A de la LFT está derogado (dice «Se deroga») desde el DOF 23-04-2021.
 escrito.md:3:23  REF    art. 123, apartado A, fr. IV · CPEUM
-    Reformado después de la fecha. Vigente el 01-06-2025, pero la fracción IV cambió en la versión DOF 03-03-2026.
+    Reformado después de la fecha. Estaba en el texto del 01-06-2025, pero la fracción IV cambió en la versión DOF 03-03-2026.
 escrito.md:3:113  NOEX   art. 1011 · LFT
-    No existe. La LFT no tiene artículo 1011 en ninguna versión del archivo.
+    No está en el texto consultado. La LFT no tiene artículo 1011 en ninguna versión del archivo.
 escrito.md:3:181  NOEX   art. 14, fr. XI · LFDA
-    No existe. El artículo 14 de la LFDA no tiene fracción XI el 01-06-2025 (tiene fracciones I a X).
+    No está en el texto consultado. El artículo 14 de la LFDA no tiene fracción XI el 01-06-2025 (tiene fracciones I a X).
 
-escrito.md: 7 cita(s) al 01-06-2025. existe y vigente: 3, derogado: 1, reformado después de la fecha: 1, no existe: 2.
+escrito.md: 7 cita(s) al 01-06-2025. Sin reforma posterior registrada: 3, Aparece como derogado: 1, Reformado después de la fecha: 1, No está en el texto consultado: 2.
 ```
 <!-- salida:fin -->
 
@@ -136,7 +142,7 @@ escrito.md: 7 cita(s) al 01-06-2025. existe y vigente: 3, derogado: 1, reformado
 un comentario de Word anclado exactamente en cada cita reformada, derogada, inexistente o no
 verificable (estado, motivo, avisos y, si se reformó o derogó, el texto vigente), más un
 comentario de resumen al inicio. El resto del documento queda intacto, byte por byte. Con
-`--anotar-todas` comenta también las citas vigentes. El sitio hace lo mismo en tu navegador.
+`--anotar-todas` comenta también las citas sin reforma registrada. El sitio hace lo mismo en tu navegador.
 
 Otras opciones: `--ley LFT` resuelve «esta Ley» y las citas sin ley; `--formato json` o
 `--formato markdown` para reportes; `--solo-problemas` oculta las citas válidas; `--texto`
@@ -222,7 +228,7 @@ coincidió en 20,390 citas extraídas de nueve códigos completos.
 ```mermaid
 flowchart LR
     T["Tu texto<br/>.docx · .md · .txt · pegado"] --> X["Extractor<br/>expresiones regulares sobre una copia doblada<br/>(minúsculas, sin acentos, misma longitud)"]
-    N["Nombres y abreviaturas<br/>320 leyes y 138 reglamentos<br/>+ 35 conocidos fuera del corpus"] --> X
+    N["Nombres y abreviaturas<br/>322 leyes y 138 reglamentos<br/>+ 35 conocidos fuera del archivo"] --> X
     X --> C["Citas<br/>ley · artículo · apartado · fracción · inciso"]
     L[("leyes-mx<br/>un commit por reforma,<br/>fechado en su publicación en el DOF")] -->|"indice.py: cada versión,<br/>dividida en artículos"| I["Índice por ley (JSON)<br/>versiones · tramos de cada artículo · textos distintos"]
     C --> V{"Verificador<br/>versión aplicable en la fecha<br/>contra la versión más reciente"}
@@ -234,7 +240,7 @@ flowchart LR
   fechado en la publicación en el DOF de la reforma que refleja), divide cada versión en
   artículos con las mismas convenciones de encabezados que
   [mcp-leyes](https://github.com/BEG-lag/mcp-leyes) y guarda, por artículo, los tramos de
-  versiones en que tuvo cada texto. 320 leyes y 138 reglamentos, 1,931 versiones, unos 95 MB de JSON, un archivo por
+  versiones en que tuvo cada texto. 322 leyes y 138 reglamentos, 1,933 versiones, unos 95 MB de JSON, un archivo por
   ordenamiento, más los 349 estatales.
 - **Extractor.** Busca sobre una copia *doblada* del texto (minúsculas, sin acentos, misma
   longitud) para que las posiciones correspondan al original; las abreviaturas se comparan
@@ -254,16 +260,16 @@ flowchart LR
 
 ## Límites
 
-- **La cobertura es la de leyes-mx:** 320 leyes y códigos federales, y 138 reglamentos de esas leyes. 245 leyes tienen historial, donde el
+- **La cobertura es la de leyes-mx:** 322 leyes y códigos federales, y 138 reglamentos de esas leyes. 245 leyes tienen historial, donde el
   Internet Archive guardó copias; del resto hay únicamente el texto vigente. También tiene 349 códigos y
   leyes de los 32 estados, con el texto que consolida la
-  Suprema Corte: de 9 a 13 por estado y sólo el más reciente. No incluye las demás leyes estatales, NOM ni reglamentos interiores: esas citas salen como *no cubierta*. Si una ley local se llama igual que una federal y la cita no dice el estado, se lee como la federal.
+  Suprema Corte: de 9 a 13 por estado y sólo el más reciente. No incluye las demás leyes estatales, NOM ni reglamentos interiores: esas citas salen como *fuera del archivo*. Si una ley local se llama igual que una federal y la cita no dice el estado, se lee como la federal.
 - Las invalideces que declara la Suprema Corte se avisan sólo si el propio texto las anota.
 - Las tesis se
   reconocen y se enlazan al SJF, pero no se verifica su contenido (ver *Tesis del SJF*).
 - **Las fechas son de publicación en el DOF.** Si un decreto difiere su entrada en vigor a una fecha
   fija («el 1 de enero de 2027»), hasta ese día se verifica contra el texto anterior. Los plazos en
-  días y las excepciones de los transitorios no se calculan. Entre dos versiones archivadas puede haber reformas sin copia
+  días y las excepciones de los transitorios no se calculan, salvo los que contamos a mano: el resultado lo dice. Entre dos versiones archivadas puede haber reformas sin copia
   propia; la herramienta lo avisa.
 - **Los párrafos no se verifican por separado**; las fracciones, incisos y apartados sí.
 - **Los comentarios de Word** se anclan en el cuerpo del documento; las citas en notas al pie se

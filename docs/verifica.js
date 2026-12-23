@@ -787,8 +787,8 @@ function encaja(sustantivo, cita) {
 }
 
 const MOTIVOS = {
-  local: "Parece una ley o código local, y no es de los que tiene el corpus.",
-  reglamento: "No es uno de los reglamentos de leyes federales que tiene el corpus.",
+  local: "Parece una ley o código local, y no es de los que tiene el archivo.",
+  reglamento: "No es uno de los reglamentos de leyes federales que tiene el archivo.",
   desconocida: "Ley no reconocida.",
   abreviatura: "Abreviatura no reconocida.",
   otro_anio: "Es la ley de otro año; el archivo sólo tiene la más reciente.",
@@ -869,7 +869,7 @@ function crearContexto(omision, menciones, f = "") {
         return { tipo: "sin_ley", escrito, ley: null, motivo: `«${escrito}» depende del documento; indica la ley por omisión para verificarla.`, aviso: "" };
       }
       if (tipo === "decreto") {
-        return { tipo: "desconocida", escrito, ley: null, motivo: "Se refiere al propio decreto, no a una ley del corpus.", aviso: "" };
+        return { tipo: "desconocida", escrito, ley: null, motivo: "Se refiere al propio decreto, no a una ley del archivo.", aviso: "" };
       }
       const r = { tipo: "desconocida", escrito, ley: null, motivo: MOTIVOS[tipo], aviso: "" };
       historia.push([finG, r]);
@@ -918,7 +918,7 @@ export function extraer(texto, cat, { leyPorOmision = null } = {}) {
   const ctx = crearContexto(omision, menciones(f, texto, cat), f);
   for (const m of f.matchAll(P.ESTATUTOS_g)) {
     const escrito = texto.slice(m.index + 1, fin(m)).replace(/^[ ,]+|[ ,]+$/g, "");
-    ctx.historia.push([fin(m), { tipo: "desconocida", escrito, ley: null, motivo: `«${escrito}» no es una ley del corpus.`, aviso: "" }]);
+    ctx.historia.push([fin(m), { tipo: "desconocida", escrito, ley: null, motivo: `«${escrito}» no es una ley del archivo.`, aviso: "" }]);
   }
   const grupos = [];
   let ocupado = -1;
@@ -1021,7 +1021,7 @@ export function extraer(texto, cat, { leyPorOmision = null } = {}) {
       ley = { tipo: "desconocida", escrito: `${grupo.ley[2]} (transitorio)`, ley: null, motivo: "Artículo transitorio: los transitorios no se verifican.", aviso: "" };
     } else if (grupo.abrogada) {
       const escrito = grupo.ley ? grupo.ley[2] : "";
-      ley = { tipo: "desconocida", escrito: `${escrito} (abrogada)`, ley: null, motivo: "Se refiere a la ley abrogada; el corpus sólo tiene la ley vigente del mismo nombre.", aviso: "" };
+      ley = { tipo: "desconocida", escrito: `${escrito} (abrogada)`, ley: null, motivo: "Se refiere a la ley abrogada; el archivo sólo tiene la ley vigente del mismo nombre.", aviso: "" };
       ctx.historia.push([grupo.fin, ley]);
     } else {
       ley = ctx.resolver(grupo.ley, grupo.inicio, grupo.fin);
@@ -1096,14 +1096,25 @@ export function describir(c) {
 // ------------------------------------------------------------- verificador
 
 export const ESTADOS = {
-  vigente: "Existe y vigente",
+  vigente: "Sin reforma posterior registrada",
   reformado: "Reformado después de la fecha",
-  derogado: "Derogado",
+  derogado: "Aparece como derogado",
   invalido: "Invalidado por la Suprema Corte",
-  no_existe: "No existe",
-  no_cubierta: "No cubierta",
+  no_existe: "No está en el texto consultado",
+  no_cubierta: "Fuera del archivo",
   sin_ley: "Ley no identificada",
 };
+
+// El artículo está, pero el texto no incluye una reforma ya publicada que pudo cambiarlo.
+const FALTA_REFORMA = "Al texto le falta una reforma";
+// Avisos que ponen en duda el propio texto: la etiqueta también lo dice.
+const DUDAS = [
+  ["El texto del archivo trae más de un artículo", "Hay más de un artículo con ese número"],
+  ["Una nota del propio texto dice que el artículo", "Una nota dice que se derogó"],
+];
+
+// La etiqueta de un resultado: la suya, si es más precisa que la de su estado.
+export const rotuloDe = (r) => r.rotulo ?? ESTADOS[r.estado];
 
 // «Ley de Ingresos de la Federación para el Ejercicio Fiscal de 2027»
 const EJERCICIO = /ejercicio\s+fiscal\s+(?:del?\s+)?(?:a[ñn]o\s+)?(20\d\d)/iu;
@@ -1175,6 +1186,29 @@ function rangoFracciones(texto) {
   return `tiene fracciones ${claves[0].toUpperCase()} a ${claves[claves.length - 1].toUpperCase()}`;
 }
 
+// Hay dos verificadores, el federal y el estatal. Cada uno revisa lo suyo y manda al otro
+// lo que no le toca, para no dar por inexistente una cita que sólo es de otra clase.
+export const esEstatal = (cita) => Boolean(cita.ley.ley?.estatal) || cita.ley.motivo === MOTIVOS.local;
+
+export function leToca(cita, modo) {
+  if (modo === "federal") return !esEstatal(cita);
+  if (modo === "estatal") return esEstatal(cita) || !cita.ley.ley || Boolean(cita.ley.ley.ambigua);
+  return true;
+}
+
+export function paraElOtro(cita, modo, fecha) {
+  const federal = modo === "federal";
+  return {
+    ...resultadoVacio(cita, cita.fecha || fecha || hoyMx()),
+    estado: "otro",
+    estatal: federal,
+    rotulo: federal ? (cita.ley.ley ? "Es ley estatal" : "Parece ley estatal") : "Es ley federal",
+    motivo: federal
+      ? "Este verificador sólo revisa leyes federales. La cita no se verificó: revísala en el de leyes estatales."
+      : `Se leyó como ley federal (${cita.ley.ley.nombre}). La cita no se verificó: revísala en el de leyes federales. Si es una ley de un estado, escribe su nombre completo, con el del estado.`,
+  };
+}
+
 // datos: { ley(slug) -> índice ya cargado }
 // Índice de la versión que regía en `fecha`: cuenta la entrada en vigor cuando los
 // transitorios la difieren a una fecha fija.
@@ -1193,7 +1227,13 @@ export function verificar(cita, datos, fecha) {
   if (confirmado) r.avisos = r.avisos.filter((a) => !a.startsWith("Entre la versión DOF"));
   const slug = cita.ley.ley && cita.ley.ley.slug;
   const ley = slug ? datos.ley(slug) : null;
+  if (r.estado === "vigente" && !r.rotulo) {
+    for (const [inicio, rotulo] of DUDAS) if (r.avisos.some((a) => a.startsWith(inicio))) r.rotulo = rotulo;
+  }
   if (ley && ley.fuente) comoEstatal(r, ley.fuente, ley.auditoria);
+  else if (r.estado === "vigente" && r.avisos.some((a) => a.startsWith("Hay reformas publicadas"))) r.rotulo = FALTA_REFORMA;
+  if (ley) recienPublicado(r, ley);
+  if (r.estado === "no_cubierta") r.motivo += " La cita no se verificó.";
   return r;
 }
 
@@ -1202,12 +1242,15 @@ const conArticulo = (p) => (/^(?:Suprema|Secretaría|Consejería|Gaceta|Direcci�
 // Si a un texto atrasado le falta una reforma que toca lo citado, y el aviso que lo dice.
 function puedeHaberCambiado(r, auditoria) {
   const reformas = auditoria.reformas ?? [];
-  if (!reformas.length) return auditoria.estado === "atrasado";
+  if (!reformas.length) {
+    if (auditoria.estado === "atrasado" && r.estado === "vigente") r.rotulo = FALTA_REFORMA;
+    return auditoria.estado === "atrasado";
+  }
   const etiqueta = r.cita.etiqueta;
   const tocan = reformas.filter((x) => x.articulos?.includes(r.cita.articulo));
   for (const x of tocan) {
     const desde = (x.rige ?? "") > r.fecha ? `, desde el ${dof(x.rige)}` : "";
-    r.avisos.push(`ATENCIÓN: el decreto ${x.decreto} cambia o agrega el artículo ${etiqueta}${desde}. Lee ahí el texto nuevo antes de citarlo.`);
+    r.avisos.push(`ATENCIÓN: el decreto ${x.decreto} cambia, agrega o deroga el artículo ${etiqueta}${desde}. Léelo ahí antes de citarlo.`);
   }
   // Sin fecha de entrada en vigor, cuenta la de publicación.
   const rige = tocan.map((x) => x.rige ?? x.publicada).sort()[0] ?? "";
@@ -1215,23 +1258,51 @@ function puedeHaberCambiado(r, auditoria) {
     if (rige <= r.fecha) {
       // El texto que rige en esa fecha no está en el archivo: ni vigente ni inexistente.
       r.estado = "no_cubierta";
-      r.motivo += " Una reforma ya publicada lo cambia o agrega, y este texto aún no la incluye.";
+      r.motivo += " Una reforma ya publicada lo cambia, agrega o deroga, y este texto aún no la incluye.";
+      r.rotulo = "Hay una reforma que este texto no incluye";
     } else if (r.estado === "vigente" && rige <= hoyMx()) {
       r.estado = "reformado";
-      r.motivo = `Vigente el ${dof(r.fecha)}, pero una reforma ya publicada lo cambia desde el ${dof(rige)}.`;
+      r.motivo = `Estaba en el texto del ${dof(r.fecha)}, pero una reforma ya publicada lo cambia desde el ${dof(rige)}.`;
+    } else if (r.estado === "vigente") {
+      r.rotulo = `Una reforma lo cambia el ${dof(rige)}`;
     }
   }
   if (!tocan.length && reformas.every((x) => x.articulos)) {
     r.avisos.push(`${reformas.length === 1 ? "El decreto no menciona" : "Los decretos no mencionan"} el artículo ${etiqueta}.`);
     return false;
   }
+  if (r.estado === "vigente" && !tocan.length) r.rotulo = FALTA_REFORMA;
   return true;
+}
+
+// Una ley federal nueva, o una reforma que la Cámara de Diputados aún no consolida (ver verificar.py).
+function recienPublicado(r, ley) {
+  if (!r.versionFecha) return;
+  const primera = ley.versiones[0];
+  const rige = primera.vigor ?? "";
+  if (r.versionFecha === primera.dof && r.fecha < rige) {
+    r.avisos.unshift(`La ley se publicó el ${dof(primera.dof)} y entra en vigor el ${dof(rige)}: el ${dof(r.fecha)} todavía no regía.`);
+    if (r.estado === "vigente") r.rotulo = `Entra en vigor el ${dof(rige)}`;
+  }
+  if (ley.nota_vigor && r.versionFecha === primera.dof) r.avisos.push(ley.nota_vigor);
+  if (ley.publicador) r.avisos.push(`Texto tomado del ${ley.publicador}: la Cámara de Diputados todavía no publica el suyo.`);
+  const reformas = ley.por_consolidar ?? [];
+  const tocan = reformas.filter((x) => x.articulos.includes(r.cita.articulo));
+  if (tocan.length) {
+    r.comentar = puedeHaberCambiado(r, { estado: "atrasado", reformas: tocan });
+    r.avisos.push(...tocan.filter((x) => x.nota).map((x) => x.nota));
+  } else {
+    r.avisos.push(...reformas.map((x) => `El decreto ${x.decreto} reforma esta ley y no menciona el artículo ${r.cita.etiqueta}.`));
+  }
 }
 
 // Un texto estatal sale en el periódico oficial de su estado, no en el DOF (ver verificar.py).
 function comoEstatal(r, fuente, auditoria) {
   const sinDof = (t) => t.replaceAll("versión DOF ", "versión del ").replaceAll("(DOF ", "(");
-  r.motivo = sinDof(r.motivo.replace("El archivo de leyes-mx tiene", "El archivo tiene"));
+  r.motivo = sinDof(r.motivo.replace("El archivo de leyes-mx tiene", "El archivo tiene"))
+    // Sólo hay una versión de cada texto estatal.
+    .replace("en ninguna versión del archivo", "en el texto del archivo")
+    .replace(/ya aparecía (derogad[oa]) en la versión más antigua del archivo/, "aparece $1 en el texto del archivo");
   r.avisos = r.avisos.map(sinDof);
   r.avisos.push(
     `Texto estatal consolidado por ${conArticulo(fuente.texto)}, con corte al ${dof(fuente.consultada)}. `
@@ -1241,6 +1312,7 @@ function comoEstatal(r, fuente, auditoria) {
   if (auditoria.estado === "abrogado" && ["vigente", "reformado"].includes(r.estado)) {
     r.estado = "derogado";
     r.motivo = "El ordenamiento completo está abrogado.";
+    r.rotulo = "Aparece como abrogado";
   }
   if (auditoria.estado === "invalidado" && ["vigente", "reformado"].includes(r.estado)) {
     r.estado = "invalido";
@@ -1260,14 +1332,16 @@ function elegirRepetido(ley, art, ti, vi, cita) {
   return [elegido, elegido === ti ? art : { e: art.e, t: tramos.filter((t) => t[2] === elegido) }, vivos.length];
 }
 
+const resultadoVacio = (cita, fecha) => ({ cita, estado: "no_cubierta", rotulo: null, motivo: "", avisos: [], fecha, versionFecha: null, versionVigente: null, vigorVigente: null, derogadoDesde: null, derogadoVersion: null, textoFecha: null, textoVigente: null, etiquetaLey: null, enlace: null, sugerencias: [] });
+
 function verificarSinLimpiar(cita, datos, fecha) {
   let f = cita.fecha || fecha || hoyMx();
-  const r = { cita, estado: "no_cubierta", motivo: "", avisos: [], fecha: f, versionFecha: null, versionVigente: null, vigorVigente: null, derogadoDesde: null, derogadoVersion: null, textoFecha: null, textoVigente: null, etiquetaLey: null, enlace: null, sugerencias: [] };
+  const r = resultadoVacio(cita, f);
   const tipo = cita.ley.tipo;
   if (tipo === "sin_ley") { r.estado = "sin_ley"; r.motivo = cita.ley.motivo; return r; }
   if (tipo === "fuera" && cita.ley.ley.ambigua) { r.estado = "sin_ley"; r.motivo = `«${cita.ley.escrito}»: ${cita.ley.ley.nota}`; return r; }
   if (tipo === "fuera") {
-    r.motivo = `${cita.ley.ley.nombre}: no está en el corpus de leyes-mx.`;
+    r.motivo = `${cita.ley.ley.nombre}: no está en el archivo.`;
     if (cita.ley.ley.nota) r.motivo += " " + cita.ley.ley.nota;
     return r;
   }
@@ -1324,7 +1398,7 @@ function verificarSinLimpiar(cita, datos, fecha) {
   const vi = versionEn(ley.versiones, f);
   r.versionFecha = versiones[vi];
   const diferidos = ley.versiones.slice(0, vi + 1)
-    .flatMap((v) => [...(v.diferidos ?? []), ...(v.vigor ? [v] : [])])
+    .flatMap((v, i) => [...(v.diferidos ?? []), ...(i && v.vigor ? [v] : [])])
     .filter((d) => d.vigor > f);
   if (diferidos.length) r.avisos.push(`El texto usado ya incluye reformas que el ${dof(f)} no estaban en vigor: ${diferidos.map((d) => `DOF ${dof(d.dof)} (en vigor desde el ${dof(d.vigor)})`).join(", ")}.`);
   if (ley.versiones.slice(vi + 1, publicada + 1).some((v) => v.excepciones)) r.avisos.push(`La reforma publicada en el DOF ${dof(versiones[publicada])} difiere su entrada en vigor con excepciones; revisa sus transitorios.`);
@@ -1375,6 +1449,7 @@ function verificarSinLimpiar(cita, datos, fecha) {
     } else {
       const finT = Math.max(...art.t.map(([, h]) => h));
       r.estado = "derogado";
+      r.rotulo = "Ya no aparece en el texto";
       r.motivo = `El artículo ${cita.etiqueta} ${deLey} dejó de aparecer en la versión DOF ${dof(versiones[finT + 1])}.`;
     }
     return r;
@@ -1412,6 +1487,7 @@ function verificarSinLimpiar(cita, datos, fecha) {
   const anual = EJERCICIO.exec(ley.titulo);
   if (anual && anual[1] !== f.slice(0, 4)) {
     r.motivo = `Es la ley del ejercicio fiscal ${anual[1]} y se consulta al ${dof(f)}: ${anual[1] > f.slice(0, 4) ? "todavía no rige." : "ese ejercicio ya terminó."}`;
+    r.rotulo = "Es de otro ejercicio fiscal";
     r.comentar = true;
     return r;
   }
@@ -1491,25 +1567,25 @@ function verificarSinLimpiar(cita, datos, fecha) {
         return r;
       }
       r.estado = "reformado";
-      r.motivo = `Vigente el ${dof(f)}, pero ${que(cita)} se derogó o dejó de aparecer en la versión DOF ${vdof(desde)}.`;
+      r.motivo = `Estaba en el texto del ${dof(f)}, pero ${que(cita)} se derogó o dejó de aparecer en la versión DOF ${vdof(desde)}.`;
       return r;
     }
     if (quitarNotas(nueva) !== base) {
       r.estado = "reformado";
-      r.motivo = `Vigente el ${dof(f)}, pero ${que(cita)} cambió en la versión DOF ${vdof(desde)}.`;
+      r.motivo = `Estaba en el texto del ${dof(f)}, pero ${que(cita)} cambió en la versión DOF ${vdof(desde)}.`;
       return r;
     }
   }
   const ultimoTramo = Math.max(...art.t.map(([, h]) => h));
   if (ultimoTramo < ultima) {
     r.estado = "reformado";
-    r.motivo = `Vigente el ${dof(f)}, pero el artículo dejó de aparecer en la versión DOF ${vdof(ultimoTramo + 1)}.`;
+    r.motivo = `Estaba en el texto del ${dof(f)}, pero el artículo dejó de aparecer en la versión DOF ${vdof(ultimoTramo + 1)}.`;
     return r;
   }
   r.estado = "vigente";
   r.motivo = vi === ultima
-    ? `Existe en la versión vigente del archivo (DOF ${dof(versiones[ultima])}).`
-    : `Existe el ${dof(f)} (versión DOF ${dof(versiones[vi])}) y su texto no ha cambiado hasta la versión más reciente (DOF ${dof(versiones[ultima])}).`;
+    ? `Está en la versión más reciente del archivo (DOF ${dof(versiones[ultima])}).`
+    : `Está en el texto del ${dof(f)} (versión DOF ${dof(versiones[vi])}) y no se registra cambio hasta la versión más reciente (DOF ${dof(versiones[ultima])}).`;
   return r;
 }
 

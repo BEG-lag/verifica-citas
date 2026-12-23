@@ -49,8 +49,8 @@ def _patron_etiqueta(numero_guion: str, numero: str = r"\d{1,4}") -> re.Pattern:
         # «47-AA»: dos letras sólo con el guion pegado.
         + r"(?:(?:\s?-\s?(?=(?:ll|[a-zñ])(?![a-zñ0-9]))|-(?=[a-zñ]{2}(?![a-zñ0-9])))"
         r"(ll|[a-zñ]{1,2})(?![a-zñ0-9])(?:-(\d{1,2})(?!\d))?)?"
-        # «17 Bis», «17-Bis», «21 Bis 1», «21 Bis II», «29 Bis-L».
-        rf"((?:(?:\s+|\s?-\s?)(?:{_SUF})(?:\s?-?\s?\d{{1,2}}(?!\d)|[\s-][ivx]{{1,5}}(?![a-zñ0-9)])"
+        # «17 Bis», «17-Bis», «21 Bis 1», «21 Bis II», «29 Bis-L», «77 Bis 35-K».
+        rf"((?:(?:\s+|\s?-\s?)(?:{_SUF})(?:\s?-?\s?\d{{1,2}}(?!\d)(?:-[a-zñ](?![a-zñ0-9)]))?|[\s-][ivx]{{1,5}}(?![a-zñ0-9)])"
         r"|-[a-zñ](?![a-zñ0-9)]))?(?![a-zñ]))*)(?!\s*%|[a-zñ/])\.?"
     )
 
@@ -1127,11 +1127,11 @@ class _Contexto:
             return LeyCitada(
                 tipo="desconocida",
                 escrito=escrito,
-                motivo="Se refiere al propio decreto, no a una ley del corpus.",
+                motivo="Se refiere al propio decreto, no a una ley del archivo.",
             )
         motivos = {
-            "local": "Parece una ley o código local, y no es de los que tiene el corpus.",
-            "reglamento": "No es uno de los reglamentos de leyes federales que tiene el corpus.",
+            "local": "Parece una ley o código local, y no es de los que tiene el archivo.",
+            "reglamento": "No es uno de los reglamentos de leyes federales que tiene el archivo.",
             "desconocida": "Ley no reconocida.",
             "abreviatura": "Abreviatura no reconocida.",
             "otro_anio": "Es la ley de otro año; el archivo sólo tiene la más reciente.",
@@ -1198,7 +1198,7 @@ def extraer(
     ctx = _Contexto(omision, _menciones(f, texto, cat), f)
     for m in ESTATUTOS.finditer(f):
         escrito = texto[m.start() + 1 : m.end()].strip(" ,")
-        motivo = f"«{escrito}» no es una ley del corpus."
+        motivo = f"«{escrito}» no es una ley del archivo."
         ctx.historia.append((m.end(), LeyCitada("desconocida", escrito, motivo=motivo)))
     grupos: list[tuple[int, _Grupo, _Detalles, int]] = []  # (inicio visible, grupo, previos, ...)
     ocupado_hasta = -1
@@ -1324,7 +1324,7 @@ def extraer(
             ley = LeyCitada(
                 tipo="desconocida",
                 escrito=f"{escrito} (abrogada)",
-                motivo="Se refiere a la ley abrogada; el corpus sólo tiene la ley vigente del mismo nombre.",
+                motivo="Se refiere a la ley abrogada; el archivo sólo tiene la ley vigente del mismo nombre.",
             )
             ctx.historia.append((grupo.fin, ley))
         else:

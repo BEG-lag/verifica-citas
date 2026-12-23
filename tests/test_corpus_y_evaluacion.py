@@ -112,7 +112,8 @@ def test_la_portada_dice_lo_que_se_midio():
     r5 = json.loads((RAIZ / "evaluacion/reservado5/medicion.json").read_text("utf-8"))["actual"]
     esperado = [
         f"{len(catalogo)} leyes federales</b>, {sum(x['versiones'] > 1 for x in catalogo)} con",
-        f"{r4['tasas']['deteccion']}% y {r5['tasas']['deteccion']}%",
+        f"De {r5['tasas']['ley_y_estado_correctos']}% a 93.2% de las citas con la ley",
+        *(f"{m['tasas']['deteccion']}%" for m in (r4, r5)),
         *(f"{m['tasas'][k]}%" for m in (r4, r5) for k in ("precision", "ley_y_estado_correctos")),
     ]
     for valor in esperado:
@@ -124,6 +125,18 @@ def test_la_portada_dice_lo_que_se_midio():
             f"{nombre}: corre scripts/actualizar_readme.py"
         )
         assert f"**{r4['tasas']['deteccion']}%** | **{r5['tasas']['deteccion']}%**" in bloque
+
+
+def test_la_pagina_estatal_no_usa_las_cifras_federales():
+    pagina = (RAIZ / "docs" / "estatal.html").read_text("utf-8")
+    todo = json.loads((RAIZ / "docs/data/catalogo.json").read_text("utf-8"))["leyes"]
+    estatales = [x for x in todo if x["tipo"] == "estatal"]
+    assert f"{len(estatales)} textos de {len({x['estado'] for x in estatales})} estados" in pagina
+    r4 = json.loads((RAIZ / "evaluacion/reservado4/medicion.json").read_text("utf-8"))["actual-A"]
+    r5 = json.loads((RAIZ / "evaluacion/reservado5/medicion.json").read_text("utf-8"))["actual"]
+    for m in (r4, r5):
+        assert not any(f"{v}%" in pagina for v in m["tasas"].values())
+    assert "En prueba" in pagina and "periódico oficial del estado" in pagina
 
 
 def test_docx(tmp_path):

@@ -6,7 +6,7 @@
 // vuelve a comprimir con CompressionStream("deflate-raw"), que traen los
 // navegadores actuales y Node 18+.
 
-import { ESTADOS, ESTADOS_TESIS, describir, describirTesis, dof } from "./verifica.js";
+import { ESTADOS_TESIS, describir, describirTesis, dof, rotuloDe } from "./verifica.js";
 
 // ------------------------------------------------------------------ ZIP
 
@@ -315,15 +315,15 @@ export function notasDeResultados(resultados, abreviaturas, largoCuerpo, { todas
   for (const rs of grupos.values()) {
     const parrafos = [];
     for (const r of rs) {
-      parrafos.push(`${ESTADOS[r.estado].toUpperCase()} · ${describir(r.cita)} · ${nombreLey(r.cita)}`);
+      parrafos.push(`${rotuloDe(r).toUpperCase()} · ${describir(r.cita)} · ${nombreLey(r.cita)}`);
       parrafos.push(r.motivo);
       for (const a of r.avisos) parrafos.push(`Aviso: ${a}`);
       if (r.textoVigente && (r.estado === "reformado" || r.estado === "derogado")) {
-        const cual = r.vigorVigente && r.textoFecha !== r.textoVigente ? `Texto que entra en vigor el ${dof(r.vigorVigente)}` : "Texto vigente";
+        const cual = r.vigorVigente && r.textoFecha !== r.textoVigente ? `Texto que entra en vigor el ${dof(r.vigorVigente)}` : "Texto más reciente del archivo";
         parrafos.push(`${cual} (versión ${r.estatal ? "del" : "DOF"} ${dof(r.versionVigente)}): ${recortarTexto(r.textoVigente)}`);
       }
     }
-    parrafos.push("verifica-citas con leyes-mx. No constituye opinión legal; sólo el DOF es fuente auténtica.");
+    parrafos.push(`Revisado con verifica-citas. No constituye opinión legal; sólo ${rs.some((r) => r.estatal) ? "el periódico oficial del estado" : "el DOF"} es fuente auténtica.`);
     notas.push({ inicio: rs[0].cita.inicio, fin: rs[0].cita.fin, parrafos });
   }
   const tesisFuera = [];
@@ -344,10 +344,10 @@ export function notasDeResultados(resultados, abreviaturas, largoCuerpo, { todas
     const resumen = [];
     if (resultados.length) {
       const conteo = new Map();
-      for (const r of resultados) conteo.set(r.estado, (conteo.get(r.estado) || 0) + 1);
+      for (const r of resultados) conteo.set(rotuloDe(r), (conteo.get(rotuloDe(r)) || 0) + 1);
       resumen.push(
-        `verifica-citas: ${resultados.length} cita(s) revisadas al ${dof((resultados.find((r) => !r.cita.fecha) ?? resultados[0]).fecha)}.`,
-        [...conteo].map(([k, v]) => `${ESTADOS[k]}: ${v}`).join("; ") + ".",
+        `verifica-citas: ${resultados.length} cita(s) encontradas. Fecha de referencia: ${dof((resultados.find((r) => !r.cita.fecha) ?? resultados[0]).fecha)}.`,
+        [...conteo].map(([k, v]) => `${k}: ${v}`).join("; ") + ".",
       );
     }
     if (tesis.length) {
@@ -356,7 +356,7 @@ export function notasDeResultados(resultados, abreviaturas, largoCuerpo, { todas
       resumen.push(`Tesis del SJF: ${tesis.length}; ` + [...conteoT].map(([k, v]) => `${ESTADOS_TESIS[k]}: ${v}`).join("; ") + ".");
     }
     if (fuera.length) {
-      resumen.push("En notas al pie (no se anotan ahí): " + fuera.map((r) => `${describir(r.cita)} ${abreviaturas[r.cita.ley.ley?.slug ?? ""] || ""}: ${ESTADOS[r.estado]}`).join("; ") + ".");
+      resumen.push("En notas al pie (no se anotan ahí): " + fuera.map((r) => `${describir(r.cita)} ${abreviaturas[r.cita.ley.ley?.slug ?? ""] || ""}: ${rotuloDe(r)}`).join("; ") + ".");
     }
     if (tesisFuera.length) {
       resumen.push("Tesis en notas al pie (no se anotan ahí): " + tesisFuera.map((t) => `${describirTesis(t)}: ${ESTADOS_TESIS[t.estado]}`).join("; ") + ".");

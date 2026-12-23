@@ -309,7 +309,7 @@ def notas_de_resultados(
     Devuelve las notas y los resultados que caen fuera del cuerpo (notas al pie).
     """
     from .tesis import ESTADOS_TESIS
-    from .verificar import ESTADOS, dof
+    from .verificar import dof
 
     grupos: dict[tuple[int, int], list] = {}
     fuera = []
@@ -329,21 +329,23 @@ def notas_de_resultados(
             ley = abreviaturas.get(c.ley.slug or "", "") or (
                 c.ley.ley.nombre if c.ley.ley else c.ley.escrito
             )
-            parrafos.append(f"{ESTADOS[r.estado].upper()} · {c.describir()} · {ley}")
+            parrafos.append(f"{r.etiqueta_estado.upper()} · {c.describir()} · {ley}")
             parrafos.append(r.motivo)
             parrafos += [f"Aviso: {a}" for a in r.avisos]
             if r.texto_vigente and r.estado in ("reformado", "derogado"):
                 cual = (
                     f"Texto que entra en vigor el {dof(r.vigor_vigente)}"
                     if r.vigor_vigente and r.texto_fecha != r.texto_vigente
-                    else "Texto vigente"
+                    else "Texto más reciente del archivo"
                 )
                 parrafos.append(
                     f"{cual} (versión {'del' if r.estatal else 'DOF'} {dof(r.version_vigente)}): "
                     f"{_recortar(r.texto_vigente)}"
                 )
         parrafos.append(
-            "verifica-citas con leyes-mx. No constituye opinión legal; sólo el DOF es fuente auténtica."
+            "Revisado con verifica-citas. No constituye opinión legal; sólo "
+            + ("el periódico oficial del estado" if any(r.estatal for r in rs) else "el DOF")
+            + " es fuente auténtica."
         )
         notas.append(Nota(inicio, fin, parrafos))
     tesis_fuera = []
@@ -373,12 +375,12 @@ def notas_de_resultados(
         if resultados:
             conteo: dict[str, int] = {}
             for r in resultados:
-                conteo[r.estado] = conteo.get(r.estado, 0) + 1
+                conteo[r.etiqueta_estado] = conteo.get(r.etiqueta_estado, 0) + 1
             resumen += [
-                f"verifica-citas: {len(resultados)} cita(s) revisadas al "
+                f"verifica-citas: {len(resultados)} cita(s) encontradas. Fecha de referencia: "
                 + dof(next((r for r in resultados if not r.cita.fecha), resultados[0]).fecha)
                 + ".",
-                "; ".join(f"{ESTADOS[k]}: {v}" for k, v in conteo.items()) + ".",
+                "; ".join(f"{k}: {v}" for k, v in conteo.items()) + ".",
             ]
         if tesis:
             conteo_t: dict[str, int] = {}
@@ -393,7 +395,7 @@ def notas_de_resultados(
             resumen.append(
                 "En notas al pie (no se anotan ahí): "
                 + "; ".join(
-                    f"{r.cita.describir()} {abreviaturas.get(r.cita.ley.slug or '', '')}: {ESTADOS[r.estado]}"
+                    f"{r.cita.describir()} {abreviaturas.get(r.cita.ley.slug or '', '')}: {r.etiqueta_estado}"
                     for r in fuera
                 )
                 + "."

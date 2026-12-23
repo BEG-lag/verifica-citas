@@ -2499,6 +2499,29 @@
         "LUPDECR"
       ]
     },
+    "lssimssb": {
+      "nombres": [
+        "Ley de Servicios de Salud del Instituto Mexicano del Seguro Social para el Bienestar",
+        "Ley de Servicios de Salud del IMSS para el Bienestar",
+        "Ley de Servicios de Salud del IMSS-Bienestar",
+        "Ley del IMSS-Bienestar",
+        "Ley de IMSS-Bienestar"
+      ],
+      "abreviaturas": [
+        "LSSIMSSB"
+      ]
+    },
+    "lgbcpa": {
+      "nombres": [
+        "Ley General en materia de Bienestar, Cuidado y Protección de los Animales",
+        "Ley General en materia de Bienestar, Cuidado y Protección de Animales",
+        "Ley General de Bienestar, Cuidado y Protección de los Animales",
+        "Ley General de Bienestar Animal"
+      ],
+      "abreviaturas": [
+        "LGBCPA"
+      ]
+    },
     "lvgc": {
       "nombres": [
         "Ley de Vías Generales de Comunicación"

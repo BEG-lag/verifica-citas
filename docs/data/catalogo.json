@@ -1,9 +1,9 @@
 {
  "formato": 1,
- "generado": "2026-12-22",
+ "generado": "2026-12-23",
  "leyes_mx": {
-  "commit": "a9da903cf261db614cccf9e045f29c76667c70a7",
-  "fecha": "2026-12-22"
+  "commit": "5e5435c8259f0118006743f0c5aaaf3a16d833eb",
+  "fecha": "2026-12-23"
  },
  "leyes": [
   {
@@ -182,9 +182,11 @@
    "versiones": 21,
    "primera": "2006-05-23",
    "ultima": "2026-01-19",
-   "pendientes": [],
+   "pendientes": [
+    "2026-12-22"
+   ],
    "articulos": 270,
-   "bytes": 639146
+   "bytes": 639521
   },
   {
    "slug": "lagra",
@@ -674,9 +676,11 @@
    "versiones": 37,
    "primera": "2006-06-06",
    "ultima": "2026-01-15",
-   "pendientes": [],
+   "pendientes": [
+    "2026-12-22"
+   ],
    "articulos": 733,
-   "bytes": 1764318
+   "bytes": 1764788
   },
   {
    "slug": "lbogm",
@@ -736,7 +740,7 @@
    "ultima": "2025-12-19",
    "pendientes": [],
    "articulos": 85,
-   "bytes": 61965
+   "bytes": 61986
   },
   {
    "slug": "ldsca",
@@ -830,9 +834,11 @@
    "versiones": 5,
    "primera": "2007-07-25",
    "ultima": "2024-05-21",
-   "pendientes": [],
+   "pendientes": [
+    "2026-12-22"
+   ],
    "articulos": 177,
-   "bytes": 238658
+   "bytes": 239132
   },
   {
    "slug": "lfsv",
@@ -1022,9 +1028,11 @@
    "versiones": 15,
    "primera": "2006-06-26",
    "ultima": "2025-07-16",
-   "pendientes": [],
+   "pendientes": [
+    "2026-12-22"
+   ],
    "articulos": 143,
-   "bytes": 233277
+   "bytes": 233749
   },
   {
    "slug": "lgpgir",
@@ -1588,7 +1596,7 @@
    "ultima": "2026-11-13",
    "pendientes": [],
    "articulos": 34,
-   "bytes": 168952
+   "bytes": 168973
   },
   {
    "slug": "lif_2026",
@@ -1600,7 +1608,7 @@
    "ultima": "2025-11-07",
    "pendientes": [],
    "articulos": 34,
-   "bytes": 140872
+   "bytes": 140893
   },
   {
    "slug": "lhheum",
@@ -1960,7 +1968,7 @@
    "ultima": "2026-11-27",
    "pendientes": [],
    "articulos": 41,
-   "bytes": 141113
+   "bytes": 141134
   },
   {
    "slug": "pef_2026",
@@ -1972,7 +1980,7 @@
    "ultima": "2025-11-21",
    "pendientes": [],
    "articulos": 39,
-   "bytes": 133604
+   "bytes": 133625
   },
   {
    "slug": "lacp",
@@ -2419,6 +2427,30 @@
    "bytes": 17233
   },
   {
+   "slug": "lssimssb",
+   "titulo": "Ley de Servicios de Salud del Instituto Mexicano del Seguro Social para el Bienestar",
+   "abreviatura": "LSSIMSSB",
+   "tipo": "ley",
+   "versiones": 1,
+   "primera": "2026-12-22",
+   "ultima": "2026-12-22",
+   "pendientes": [],
+   "articulos": 79,
+   "bytes": 65484
+  },
+  {
+   "slug": "lgbcpa",
+   "titulo": "Ley General en materia de Bienestar, Cuidado y Protección de los Animales",
+   "abreviatura": "LGBCPA",
+   "tipo": "ley",
+   "versiones": 1,
+   "primera": "2026-12-22",
+   "ultima": "2026-12-22",
+   "pendientes": [],
+   "articulos": 125,
+   "bytes": 129263
+  },
+  {
    "slug": "lamn",
    "titulo": "Ley de Amnistía",
    "abreviatura": "LAmn",
@@ -2798,9 +2830,11 @@
    "versiones": 1,
    "primera": "2026-05-22",
    "ultima": "2026-05-22",
-   "pendientes": [],
+   "pendientes": [
+    "2026-12-22"
+   ],
    "articulos": 68,
-   "bytes": 66482
+   "bytes": 66850
   },
   {
    "slug": "lfmzaah",
@@ -3410,9 +3444,11 @@
    "versiones": 9,
    "primera": "2012-06-06",
    "ultima": "2023-12-21",
-   "pendientes": [],
+   "pendientes": [
+    "2026-12-22"
+   ],
    "articulos": 94,
-   "bytes": 252818
+   "bytes": 253187
   },
   {
    "slug": "lgsnsp",
