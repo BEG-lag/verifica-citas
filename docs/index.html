@@ -127,7 +127,7 @@
       <li><b>No comprueba las tesis.</b> Reconoce su clave y enlaza la ficha del Semanario Judicial, pero no confirma que exista ni lo que dice.</li>
       <li><b>No lee el sentido.</b> Te dice si el artículo está en la ley y si cambió, no si sirve para tu argumento.</li>
       <li><b>No tiene todas las versiones.</b> Las anteriores vienen de copias que guardó el Internet Archive. Si entre dos copias hubo reformas, te avisa.</li>
-      <li><b>No calcula plazos de entrada en vigor.</b> Usa la fecha de publicación en el DOF y respeta las fechas fijas («el 1 de enero de 2027»), pero no los plazos en días ni las excepciones de los transitorios.</li>
+      <li><b>No calcula solo los plazos de entrada en vigor.</b> Usa la fecha de publicación en el DOF y respeta las fechas fijas («el 1 de enero de 2027»), pero no los plazos en días ni las excepciones de los transitorios. Si contamos un plazo a mano, el resultado lo dice.</li>
       <li><b>No separa párrafos.</b> Los muestra; lo que sí revisa son fracciones, incisos y apartados.</li>
     </ul>
 
@@ -137,8 +137,10 @@
     <dl class="leyenda">
       <div><dt><span class="chip vigente">Sin reforma posterior registrada</span></dt><dd>El artículo (o la fracción citada) está en el texto de esa fecha y el archivo no registra cambios desde entonces. Confírmalo en el DOF antes de citarlo.</dd></div>
       <div><dt><span class="chip reformado">Reformado después de la fecha</span></dt><dd>Estaba en el texto de la fecha, pero una versión posterior cambió su texto o lo derogó. Revisa si tu cita debe actualizarse.</dd></div>
-      <div><dt><span class="chip no_cubierta">Hay una reforma que este texto no incluye</span></dt><dd>Un decreto ya publicado en el DOF cambia, agrega o deroga ese artículo, y la Cámara de Diputados todavía no lo incorpora a su texto. La cita no se verificó: lee el decreto.</dd></div>
-      <div><dt><span class="chip reformado">Al texto le falta una reforma</span></dt><dd>El artículo está en el texto, pero hay una reforma ya publicada que el archivo no incluye y pudo cambiarlo. Si se sabe la fecha, la etiqueta dice «Una reforma lo cambia el…». Si toda la ley es nueva y todavía no rige, dice «Entra en vigor el…». Si el propio texto deja dudas, dice «Hay más de un artículo con ese número» o «Una nota dice que se derogó». Revisa el DOF.</dd></div>
+      <div><dt><span class="chip no_cubierta">Hay una reforma que este texto no incluye</span></dt><dd>Sabemos que un decreto ya publicado cambia, agrega o deroga ese mismo artículo, y el texto del archivo todavía no lo incorpora. La cita no se verificó: lee el decreto.</dd></div>
+      <div><dt><span class="chip reformado">Al texto le falta una reforma</span></dt><dd>El artículo está en el texto, pero al archivo le falta una reforma ya publicada y no sabemos si toca ese artículo. Revisa el DOF. Si el propio texto deja dudas, la etiqueta dice «Hay más de un artículo con ese número» o «Una nota dice que se derogó».</dd></div>
+      <div><dt><span class="chip reformado">Una reforma lo cambia el [fecha]</span></dt><dd>Está en el texto, pero un decreto ya publicado lo cambia a partir de esa fecha, que todavía no llega. Lee el decreto antes de citarlo.</dd></div>
+      <div><dt><span class="chip reformado">Entra en vigor el [fecha]</span></dt><dd>La ley es nueva y todavía no regía en la fecha que elegiste. Si la fecha la calculamos nosotros, el resultado lo dice.</dd></div>
       <div><dt><span class="chip derogado">Aparece como derogado</span></dt><dd>En la fecha dice «Se deroga». Si simplemente dejó de estar, dice «Ya no aparece en el texto».</dd></div>
       <div><dt><span class="chip invalido">Invalidado</span></dt><dd>Una nota del propio texto dice que la Suprema Corte declaró inválido el artículo o la ley completa. Si sólo fue una parte, sale como aviso.</dd></div>
       <div><dt><span class="chip no_existe">No está en el texto consultado</span></dt><dd>El texto del archivo no tiene ese artículo, apartado o fracción en la fecha. Suele ser una errata de número o de ley.</dd></div>

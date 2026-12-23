@@ -57,7 +57,9 @@ It knows **322 federal laws**, 245 of them with earlier versions, 138 regulation
 | Status | Meaning |
 | --- | --- |
 | **Sin reforma posterior registrada** | No later reform on record. The article (or the cited *fracción*, *inciso* or *apartado*) is in the text for that date and the archive records no change since. It does not mean "in force": confirm it in the official source. |
-| **Al texto le falta una reforma** | The article is in the text, but a published reform that the archive does not include may have changed it. When the date is known, it reads «Una reforma lo cambia el…». When the law is new and not yet in force, «Entra en vigor el…». |
+| **Al texto le falta una reforma** | The article is in the text, but the archive lacks a published reform and it is not known whether it touches that article. |
+| **Una reforma lo cambia el [fecha]** | It is in the text, but a published decree changes it from that date, which has not come yet. |
+| **Entra en vigor el [fecha]** | The law is new and was not yet in force on the chosen date. |
 | **Reformado después de la fecha** | It was in the text on that date, but a later version changed or repealed it. Your citation may need updating. |
 | **Aparece como derogado** | On the date it reads «Se deroga». If it simply dropped out, it reads «Ya no aparece en el texto»; if the whole law was repealed, «Aparece como abrogado». |
 | **Invalidado por la Suprema Corte** | A note in the text itself says the Supreme Court struck down the article or the whole law. A partial ruling shows as a warning. |
@@ -262,7 +264,7 @@ flowchart LR
   linked to the SJF, but their content is not checked (see *SJF case law*).
 - **Dates are DOF publication dates.** When a decree defers its entry into force to a fixed date («el
   1 de enero de 2027»), the previous text is used until that day. Periods in days and exceptions in
-  the transitory articles are not computed. Between two archived versions there may be reforms without their
+  the transitory articles are not computed, except those we counted by hand: the result says so. Between two archived versions there may be reforms without their
   own copy; the tool says so.
 - **Paragraphs are not checked separately**; *fracciones*, *incisos* and *apartados* are.
 - **Word comments** are anchored in the body of the document; citations in footnotes are listed

@@ -59,7 +59,9 @@ Conoce **322 leyes federales**, 245 con versiones anteriores, 138 reglamentos y 
 | Estado | Significado |
 | --- | --- |
 | **Sin reforma posterior registrada** | El artículo (o la fracción, inciso o apartado citado) está en el texto de la fecha y el archivo no registra cambios desde entonces. No equivale a «vigente»: confírmalo en la fuente oficial. |
-| **Al texto le falta una reforma** | El artículo está en el texto, pero hay una reforma ya publicada que el archivo no incluye y pudo cambiarlo. Si se sabe la fecha, dice «Una reforma lo cambia el…». Si la ley es nueva y todavía no rige, «Entra en vigor el…». |
+| **Al texto le falta una reforma** | El artículo está en el texto, pero al archivo le falta una reforma ya publicada y no se sabe si toca ese artículo. |
+| **Una reforma lo cambia el [fecha]** | Está en el texto, pero un decreto ya publicado lo cambia a partir de esa fecha, que todavía no llega. |
+| **Entra en vigor el [fecha]** | La ley es nueva y todavía no regía en la fecha elegida. |
 | **Reformado después de la fecha** | Estaba en el texto de la fecha, pero una versión posterior lo cambió o lo derogó. Quizá debas actualizar la cita. |
 | **Aparece como derogado** | En la fecha dice «Se deroga». Si dejó de estar, dice «Ya no aparece en el texto»; si es la ley completa, «Aparece como abrogado». |
 | **Invalidado por la Suprema Corte** | Una nota del propio texto dice que la Corte declaró inválido el artículo o la ley completa. Si fue una parte, sale como aviso. |
@@ -267,7 +269,7 @@ flowchart LR
   reconocen y se enlazan al SJF, pero no se verifica su contenido (ver *Tesis del SJF*).
 - **Las fechas son de publicación en el DOF.** Si un decreto difiere su entrada en vigor a una fecha
   fija («el 1 de enero de 2027»), hasta ese día se verifica contra el texto anterior. Los plazos en
-  días y las excepciones de los transitorios no se calculan. Entre dos versiones archivadas puede haber reformas sin copia
+  días y las excepciones de los transitorios no se calculan, salvo los que contamos a mano: el resultado lo dice. Entre dos versiones archivadas puede haber reformas sin copia
   propia; la herramienta lo avisa.
 - **Los párrafos no se verifican por separado**; las fracciones, incisos y apartados sí.
 - **Los comentarios de Word** se anclan en el cuerpo del documento; las citas en notas al pie se
