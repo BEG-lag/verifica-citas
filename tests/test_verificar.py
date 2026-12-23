@@ -807,3 +807,22 @@ def test_etiqueta_no_calla_una_reforma_pendiente():
                 vistas += 1
                 assert r.etiqueta_estado != ESTADOS["vigente"], (ley["slug"], clave, r.motivo)
     assert vistas > 20
+
+
+@pytest.mark.parametrize(
+    ("cita", "rotulo"),
+    [
+        (
+            "artículo 97 de la Constitución Política del Estado Libre y Soberano de Tlaxcala",
+            "Hay más de un artículo con ese número",
+        ),
+        (
+            "artículo 108 del Código de Familia para el Estado de Sonora",
+            "Una nota dice que se derogó",
+        ),
+    ],
+)
+def test_etiqueta_dice_si_el_propio_texto_deja_dudas(cita, rotulo):
+    datos = Datos(Path(__file__).resolve().parents[1] / "docs" / "data")
+    [r] = verificar_texto(f"Conforme al {cita}.", datos, "2026-12-23")
+    assert (r.estado, r.etiqueta_estado) == ("vigente", rotulo)

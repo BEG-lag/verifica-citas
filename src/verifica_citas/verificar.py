@@ -53,6 +53,11 @@ ESTADOS = {
 
 # El artículo está, pero el texto no incluye una reforma ya publicada que pudo cambiarlo.
 FALTA_REFORMA = "Al texto le falta una reforma"
+# Avisos que ponen en duda el propio texto: la etiqueta también lo dice.
+DUDAS = (
+    ("El texto del archivo trae más de un artículo", "Hay más de un artículo con ese número"),
+    ("Una nota del propio texto dice que el artículo", "Una nota dice que se derogó"),
+)
 
 # «Ley de Ingresos de la Federación para el Ejercicio Fiscal de 2027»
 EJERCICIO = re.compile(r"ejercicio\s+fiscal\s+(?:del?\s+)?(?:a[ñn]o\s+)?(20\d\d)", re.IGNORECASE)
@@ -263,6 +268,10 @@ def verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Resu
     if confirmado:
         r.avisos = [a for a in r.avisos if not a.startswith("Entre la versión DOF")]
     slug = cita.ley.slug
+    if r.estado == "vigente" and not r.rotulo:
+        for inicio, rotulo in DUDAS:
+            if any(a.startswith(inicio) for a in r.avisos):
+                r.rotulo = rotulo
     if slug and datos.tiene(slug) and (fuente := datos.ley(slug).get("fuente")):
         _como_estatal(r, fuente, datos.ley(slug)["auditoria"])
     elif r.estado == "vigente" and any(a.startswith("Hay reformas publicadas") for a in r.avisos):

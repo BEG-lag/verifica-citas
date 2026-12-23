@@ -1107,6 +1107,11 @@ export const ESTADOS = {
 
 // El artículo está, pero el texto no incluye una reforma ya publicada que pudo cambiarlo.
 const FALTA_REFORMA = "Al texto le falta una reforma";
+// Avisos que ponen en duda el propio texto: la etiqueta también lo dice.
+const DUDAS = [
+  ["El texto del archivo trae más de un artículo", "Hay más de un artículo con ese número"],
+  ["Una nota del propio texto dice que el artículo", "Una nota dice que se derogó"],
+];
 
 // La etiqueta de un resultado: la suya, si es más precisa que la de su estado.
 export const rotuloDe = (r) => r.rotulo ?? ESTADOS[r.estado];
@@ -1222,6 +1227,9 @@ export function verificar(cita, datos, fecha) {
   if (confirmado) r.avisos = r.avisos.filter((a) => !a.startsWith("Entre la versión DOF"));
   const slug = cita.ley.ley && cita.ley.ley.slug;
   const ley = slug ? datos.ley(slug) : null;
+  if (r.estado === "vigente" && !r.rotulo) {
+    for (const [inicio, rotulo] of DUDAS) if (r.avisos.some((a) => a.startsWith(inicio))) r.rotulo = rotulo;
+  }
   if (ley && ley.fuente) comoEstatal(r, ley.fuente, ley.auditoria);
   else if (r.estado === "vigente" && r.avisos.some((a) => a.startsWith("Hay reformas publicadas"))) r.rotulo = FALTA_REFORMA;
   if (r.estado === "no_cubierta") r.motivo += " La cita no se verificó.";

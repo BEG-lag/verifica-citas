@@ -57,6 +57,23 @@
 <tr class=""><td><b>Negativos</b><br><small>Números y cláusulas, sin citas</small></td><td>desarrollo</td><td>3</td><td>0</td><td>0 (n/a)</td><td>0 (n/a)</td></tr>
 </tbody></table></div>
 <p class="nota">En total, 190 casos y 347 citas: detección 97.7%, precisión 98.5%, ley y estado correctos 96.0%. Las cifras de los conjuntos de desarrollo son optimistas: el extractor se ajustó con ellos. Las de los conjuntos a ciegas son las que valen para texto nuevo. Los conjuntos a ciegas incluyen las dos correcciones de anotación.</p>
+<h2 id="sexta">La sexta medición: escritos simulados</h2>
+<p class="nota">22-12-2026. 160 fragmentos con estilo de demanda, amparo, contrato, escritura o dictamen, redactados por una IA que no vio el programa y sellados antes de correrlo. No son escritos reales. Se midió la versión <code>5abc23f</code>, anterior a la actual: después cambiaron el programa y algunos textos, y un número nuevo necesita fragmentos nuevos.</p>
+<div class="tabla"><table><thead><tr><th>Citas a</th><th>Citas</th><th>Detectadas</th><th>Con el estado correcto</th></tr></thead><tbody>
+<tr><td>Leyes federales</td><td>161</td><td>156 (96.9%; IC 95% 92.9 a 98.7)</td><td>150 (93.2%; IC 95% 88.2 a 96.1)</td></tr>
+<tr><td>Leyes estatales</td><td>45</td><td>44 (97.8%; IC 95% 88.4 a 99.6)</td><td>44 (97.8%; IC 95% 88.4 a 99.6)</td></tr>
+<tr><td>Fuera del archivo o sin ley</td><td>16</td><td>16 (100.0%; IC 95% 80.6 a 100.0)</td><td>14 (87.5%; IC 95% 64.0 a 96.5)</td></tr>
+<tr><td>Total</td><td>222</td><td>216 (97.3%; IC 95% 94.2 a 98.8)</td><td>208 (93.7%; IC 95% 89.7 a 96.2)</td></tr>
+</tbody></table></div>
+<p class="nota">Las 45 citas estatales son muy pocas para dar una cifra del verificador estatal: por eso no se anuncia. Los reglamentos no se midieron. Ninguna de estas pruebas mide si el texto del archivo está al día.</p>
+<ul class="fallas">
+<li><b>Artículo sin la palabra «artículo»</b> <span class='chip reformado'>3</span> <span class='chip no_cubierta'>pendiente</span> «el 69-B del CFF», «el 34 del Código Fiscal» o «y el 2164» no se detectan. <small>(F013, F023, F160)</small></li>
+<li><b>Artículo escrito con letra</b> <span class='chip reformado'>3</span> <span class='chip vigente'>corregido</span> «artículo dos mil quinientos cincuenta y cuatro» o «artículo noveno» no se detectaban. <small>(F067, F068, F069)</small></li>
+<li><b>La ley no se reconocía por su otro nombre</b> <span class='chip reformado'>3</span> <span class='chip vigente'>corregido</span> «ese cuerpo normativo», «Código Tributario Federal» o el nombre largo de la Ley de Amparo. <small>(F006, F008, F021)</small></li>
+<li><b>Tratados internacionales</b> <span class='chip reformado'>2</span> <span class='chip vigente'>corregido</span> Salían como ley no identificada y debían salir como fuera del archivo. <small>(F042, F107)</small></li>
+<li><b>Abreviaturas y nombres poco usuales</b> <span class='chip reformado'>3</span> <span class='chip no_cubierta'>pendiente</span> «LA» por Ley de Amparo y «la propia Carta Magna» salen como ley no identificada. <small>(F010, F107)</small></li>
+</ul>
+<p class="nota">Casos y resultados en <a href="https://github.com/BEG-lag/verifica-citas/tree/main/evaluacion/ciega-2026-12-22">evaluacion/ciega-2026-12-22</a>.</p>
 <h2>Dónde falló la quinta medición</h2>
 <ul class="fallas">
 <li><b>Artículos «del Capítulo…»</b> <span class='chip reformado'>17</span> <span class='chip no_cubierta'>pendiente</span> «los artículos 24 a 38, del Capítulo II Bis…»: al no seguir el nombre de una ley, se descarta la cita completa. <small>(res5-023)</small></li>

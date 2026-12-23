@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import html
 import json
+import math
 import re
 from pathlib import Path
 
@@ -290,7 +291,9 @@ def sin_frase(m: dict, frase: str, anotadas: int) -> tuple[int, int]:
     return c["detectadas"] - (anotadas - perdidas), c["esperadas"] - anotadas
 
 
-def bloque(reporte: dict, ciega3: dict, ciega4: dict, anotadas4: dict, ciega5: dict) -> str:
+def bloque(
+    reporte: dict, ciega3: dict, ciega4: dict, anotadas4: dict, ciega5: dict, catalogo: dict
+) -> str:
     r3, t3 = ciega3["reservado3"], ciega3["tasas"]
     corr = ciega3["correcciones_posteriores"]
     a4, b4 = ciega4["actual-A"], ciega4["actual-B"]
@@ -339,6 +342,7 @@ def bloque(reporte: dict, ciega3: dict, ciega4: dict, anotadas4: dict, ciega5: d
         f"{t['estado_correcto']}%. Las cifras de los conjuntos de desarrollo son optimistas: "
         "el extractor se ajustó con ellos. Las de los conjuntos a ciegas son las que valen para "
         "texto nuevo. Los conjuntos a ciegas incluyen las dos correcciones de anotación.</p>",
+        *sexta(catalogo),
         "<h2>Dónde falló la quinta medición</h2>",
         '<ul class="fallas">',
     ]
@@ -396,6 +400,99 @@ def bloque(reporte: dict, ciega3: dict, ciega4: dict, anotadas4: dict, ciega5: d
     return "\n".join(partes)
 
 
+def wilson(k: int, n: int) -> str:
+    """Intervalo de Wilson al 95 %, en porcentaje."""
+    z = 1.959964
+    p, d = k / n, 1 + z * z / n
+    centro = (p + z * z / (2 * n)) / d
+    margen = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return f"{100 * (centro - margen):.1f} a {min(100, 100 * (centro + margen)):.1f}"
+
+
+# Fallas de la sexta medición: título, (fragmento, artículo), explicación y qué pasó después.
+GRUPOS6 = [
+    (
+        "Artículo sin la palabra «artículo»",
+        [("F013", "69-b"), ("F023", "34"), ("F160", "2164")],
+        "«el 69-B del CFF», «el 34 del Código Fiscal» o «y el 2164» no se detectan.",
+        "pendiente",
+    ),
+    (
+        "Artículo escrito con letra",
+        [("F067", "2554"), ("F068", "9"), ("F069", "93")],
+        "«artículo dos mil quinientos cincuenta y cuatro» o «artículo noveno» no se detectaban.",
+        "corregido",
+    ),
+    (
+        "La ley no se reconocía por su otro nombre",
+        [("F006", "86"), ("F008", "97"), ("F021", "67")],
+        "«ese cuerpo normativo», «Código Tributario Federal» o el nombre largo de la Ley de Amparo.",
+        "corregido",
+    ),
+    (
+        "Tratados internacionales",
+        [("F042", "3"), ("F107", "25")],
+        "Salían como ley no identificada y debían salir como fuera del archivo.",
+        "corregido",
+    ),
+    (
+        "Abreviaturas y nombres poco usuales",
+        [("F010", "17"), ("F010", "126"), ("F107", "17")],
+        "«LA» por Ley de Amparo y «la propia Carta Magna» salen como ley no identificada.",
+        "pendiente",
+    ),
+]
+
+
+def sexta(catalogo: dict) -> list[str]:
+    """La medición del 22-12-2026, con lo federal y lo estatal por separado."""
+    cuentas = fragmentos(catalogo)
+    total = [sum(x) for x in zip(*cuentas.values(), strict=True)]
+    filas = [
+        ("Leyes federales", cuentas["ley"]),
+        ("Leyes estatales", cuentas["estatal"]),
+        ("Fuera del archivo o sin ley", cuentas["otras"]),
+        ("Total", total),
+    ]
+    partes = [
+        '<h2 id="sexta">La sexta medición: escritos simulados</h2>',
+        '<p class="nota">22-12-2026. 160 fragmentos con estilo de demanda, amparo, contrato, escritura '
+        "o dictamen, redactados por una IA que no vio el programa y sellados antes de correrlo. No son "
+        "escritos reales. Se midió la versión <code>5abc23f</code>, anterior a la actual: después "
+        "cambiaron el programa y algunos textos, y un número nuevo necesita fragmentos nuevos.</p>",
+        '<div class="tabla"><table><thead><tr><th>Citas a</th><th>Citas</th><th>Detectadas</th>'
+        "<th>Con el estado correcto</th></tr></thead><tbody>",
+    ]
+    for titulo, (n, detectadas, bien) in filas:
+        partes.append(
+            f"<tr><td>{titulo}</td><td>{n}</td>"
+            f"<td>{detectadas} ({pct(detectadas, n)}; IC 95% {wilson(detectadas, n)})</td>"
+            f"<td>{bien} ({pct(bien, n)}; IC 95% {wilson(bien, n)})</td></tr>"
+        )
+    partes += [
+        "</tbody></table></div>",
+        f'<p class="nota">Las {cuentas["estatal"][0]} citas estatales son muy pocas para dar una cifra '
+        "del verificador estatal: por eso no se anuncia. Los reglamentos no se midieron. Ninguna de "
+        "estas pruebas mide si el texto del archivo está al día.</p>",
+        '<ul class="fallas">',
+    ]
+    for titulo, casos, texto, estado in GRUPOS6:
+        clase = "vigente" if estado == "corregido" else "no_cubierta"
+        ids = ", ".join(dict.fromkeys(c for c, _ in casos))
+        partes.append(
+            f"<li><b>{e(titulo)}</b> <span class='chip reformado'>{len(casos)}</span> "
+            f"<span class='chip {clase}'>{e(estado)}</span> {e(texto)} <small>({ids})</small></li>"
+        )
+    if sum(len(g[1]) for g in GRUPOS6) != total[0] - total[2]:
+        raise SystemExit("Hay fallos de la sexta medición sin grupo")
+    return [
+        *partes,
+        "</ul>",
+        '<p class="nota">Casos y resultados en <a href="https://github.com/BEG-lag/verifica-citas/'
+        'tree/main/evaluacion/ciega-2026-12-22">evaluacion/ciega-2026-12-22</a>.</p>',
+    ]
+
+
 def fragmentos(catalogo: dict) -> dict[str, list[int]]:
     """La prueba con 160 fragmentos, separada: [citas, detectadas, con estado correcto]."""
     carpeta = RAIZ / "evaluacion" / "ciega-2026-12-22"
@@ -449,9 +546,9 @@ def portada_estatal(catalogo: dict) -> str:
 
 
 def exacta_estatal(catalogo: dict) -> str:
-    citas, detectadas, correctas = fragmentos(catalogo)["estatal"]
-    return f"""    <p>Todavía no lo sabemos bien. En una prueba con fragmentos redactados por una IA que no vio el programa había {citas} citas a leyes estatales: detectó {detectadas} y dio la etiqueta correcta en {correctas}. Son pocas y no son escritos reales, así que no prometemos un porcentaje. Las cifras del verificador federal no aplican a éste.</p>
-    <p>Esa prueba compara contra el texto del archivo. No mide si ese texto está al día. Lo que no marca no está comprobado. <a href="https://github.com/BEG-lag/verifica-citas/tree/main/evaluacion/ciega-2026-12-22">Método y casos →</a></p>"""
+    citas = fragmentos(catalogo)["estatal"][0]
+    return f"""    <p>Todavía no tiene una cifra. La única prueba a ciegas (22-12-2026) tenía sólo {citas} citas estatales, no eran escritos reales y se hizo con una versión anterior del programa, así que no la usamos para prometer un porcentaje. Las cifras del verificador federal no aplican a éste, y ninguna prueba mide si el texto del archivo está al día.</p>
+    <p>Lo que no marca no está comprobado. <a href="exactitud.html#sexta">Ver esa prueba →</a></p>"""
 
 
 def exacta(catalogo: dict, ciega4: dict, ciega5: dict) -> str:
@@ -475,7 +572,7 @@ def exacta(catalogo: dict, ciega4: dict, ciega5: dict) -> str:
     <div class="cifras">
       {cifras}
     </div>
-    <p>Esas frases salen de leyes. En 160 fragmentos con estilo de demanda, contrato o escritura, redactados por una IA que no vio el programa, había {citas} citas a leyes federales: detectó {detectadas} y dio la etiqueta correcta en {correctas} ({100 * correctas / citas:.1f}%). Los reglamentos todavía no se han medido. Úsala como segunda lectura, no como la última: lo que no marca no está comprobado. <a href="exactitud.html">Método, intervalos y lista de fallas →</a></p>"""
+    <p>Esas frases salen de leyes. El 22-12-2026 se hizo otra prueba a ciegas, con la versión de ese día, anterior a la actual: 160 fragmentos con estilo de demanda, contrato o escritura, redactados por una IA que no vio el programa. Había {citas} citas a leyes federales: detectó {detectadas} y dio la etiqueta correcta en {correctas} ({100 * correctas / citas:.1f}%). <a href="exactitud.html#sexta">Ver el desglose</a>. Los reglamentos todavía no se han medido. Úsala como segunda lectura, no como la última: lo que no marca no está comprobado. <a href="exactitud.html">Método, intervalos y lista de fallas →</a></p>"""
 
 
 def entre(texto: str, marca: str, contenido: str) -> str:
@@ -497,16 +594,18 @@ def main() -> None:
     ciega5 = json.loads((RAIZ / "evaluacion" / "reservado5" / "medicion.json").read_text("utf-8"))
     ciega4 = json.loads((r4 / "medicion.json").read_text("utf-8"))
     anotadas4 = json.loads((r4 / "anotaciones.json").read_text("utf-8"))
+    catalogo = json.loads((RAIZ / "docs" / "data" / "catalogo.json").read_text("utf-8"))
     texto = PAGINA.read_text("utf-8")
     nuevo = re.sub(
         r"(<!-- exactitud:inicio -->).*?(<!-- exactitud:fin -->)",
-        lambda m: m[1] + "\n" + bloque(reporte, ciega3, ciega4, anotadas4, ciega5) + "\n" + m[2],
+        lambda m: (
+            m[1] + "\n" + bloque(reporte, ciega3, ciega4, anotadas4, ciega5, catalogo) + "\n" + m[2]
+        ),
         texto,
         flags=re.S,
     )
     PAGINA.write_text(nuevo, encoding="utf-8")
     print(f"{PAGINA.name}: actualizado")
-    catalogo = json.loads((RAIZ / "docs" / "data" / "catalogo.json").read_text("utf-8"))
     inicio = INICIO.read_text("utf-8")
     inicio = entre(inicio, "portada", portada(catalogo, ciega4, ciega5))
     inicio = entre(inicio, "exacta", exacta(catalogo, ciega4, ciega5))
