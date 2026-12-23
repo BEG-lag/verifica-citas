@@ -1,6 +1,6 @@
 :root {
   --papel: #EDE6DA; --papel-claro: #F6F1E8; --navy: #1F2A44; --tinta: #232833; --claro: #C9D0DC;
-  --oro: #C9A227; --oro-texto: #735909; --salvia: #3A6349; --alerta: #9C4A3C;
+  --oro: #C9A227; --oro-texto: #7A5F10; --salvia: #3A6349; --alerta: #9C4A3C;
   --ink: #fff; --ink-2: var(--papel-claro); --ink-3: #fff;
   --paper: var(--tinta); --muted: #4E5C6E;
   --lime: var(--navy); --amber: var(--oro-texto); --coral: var(--alerta); --cyan: #2F5F76; --violet: #6A4C7D;
@@ -129,7 +129,7 @@ textarea:focus, select:focus, input:focus, button:focus-visible { outline: 3px s
 .leyenda dd { margin: 0; color: var(--muted); font-size: 13.5px; }
 .ayuda ul { color: var(--muted); padding-left: 20px; }
 .ayuda li { margin: 4px 0; }
-.aviso { border: 1px solid rgba(115,89,9,.45); background: #FBF3DA; border-radius: 10px; padding: 10px 12px; font-size: 13.5px; }
+.aviso { border: 1px solid rgba(122,95,16,.45); background: #FBF3DA; border-radius: 10px; padding: 10px 12px; font-size: 13.5px; }
 .aviso b { color: var(--amber); }
 .correccion { margin: 0 0 22px; }
 
@@ -148,7 +148,7 @@ textarea:focus, select:focus, input:focus, button:focus-visible { outline: 3px s
 .descarga { margin-top: 16px; background: var(--ink-2); border: 1px solid rgba(31,42,68,.45); border-radius: 12px; padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
 .descarga .nota { width: 100%; margin: 0; }
 .cita .enlace, .cita a { color: var(--paper); }
-.hallazgo { max-width: 760px; margin: 0 0 12px; font-size: 14px; color: var(--paper); background: #FBF3DA; border: 1px solid rgba(115,89,9,.45); border-radius: 8px; padding: 9px 12px; }
+.hallazgo { max-width: 760px; margin: 0 0 12px; font-size: 14px; color: var(--paper); background: #FBF3DA; border: 1px solid rgba(122,95,16,.45); border-radius: 8px; padding: 9px 12px; }
 .hallazgo b { color: var(--amber); }
 .hallazgo a { color: var(--amber); white-space: nowrap; }
 
