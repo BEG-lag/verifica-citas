@@ -1232,6 +1232,7 @@ export function verificar(cita, datos, fecha) {
   }
   if (ley && ley.fuente) comoEstatal(r, ley.fuente, ley.auditoria);
   else if (r.estado === "vigente" && r.avisos.some((a) => a.startsWith("Hay reformas publicadas"))) r.rotulo = FALTA_REFORMA;
+  if (ley) recienPublicado(r, ley);
   if (r.estado === "no_cubierta") r.motivo += " La cita no se verificó.";
   return r;
 }
@@ -1249,7 +1250,7 @@ function puedeHaberCambiado(r, auditoria) {
   const tocan = reformas.filter((x) => x.articulos?.includes(r.cita.articulo));
   for (const x of tocan) {
     const desde = (x.rige ?? "") > r.fecha ? `, desde el ${dof(x.rige)}` : "";
-    r.avisos.push(`ATENCIÓN: el decreto ${x.decreto} cambia o agrega el artículo ${etiqueta}${desde}. Lee ahí el texto nuevo antes de citarlo.`);
+    r.avisos.push(`ATENCIÓN: el decreto ${x.decreto} cambia, agrega o deroga el artículo ${etiqueta}${desde}. Léelo ahí antes de citarlo.`);
   }
   // Sin fecha de entrada en vigor, cuenta la de publicación.
   const rige = tocan.map((x) => x.rige ?? x.publicada).sort()[0] ?? "";
@@ -1257,7 +1258,7 @@ function puedeHaberCambiado(r, auditoria) {
     if (rige <= r.fecha) {
       // El texto que rige en esa fecha no está en el archivo: ni vigente ni inexistente.
       r.estado = "no_cubierta";
-      r.motivo += " Una reforma ya publicada lo cambia o agrega, y este texto aún no la incluye.";
+      r.motivo += " Una reforma ya publicada lo cambia, agrega o deroga, y este texto aún no la incluye.";
       r.rotulo = "Hay una reforma que este texto no incluye";
     } else if (r.estado === "vigente" && rige <= hoyMx()) {
       r.estado = "reformado";
@@ -1272,6 +1273,27 @@ function puedeHaberCambiado(r, auditoria) {
   }
   if (r.estado === "vigente" && !tocan.length) r.rotulo = FALTA_REFORMA;
   return true;
+}
+
+// Una ley federal nueva, o una reforma que la Cámara de Diputados aún no consolida (ver verificar.py).
+function recienPublicado(r, ley) {
+  if (!r.versionFecha) return;
+  const primera = ley.versiones[0];
+  const rige = primera.vigor ?? "";
+  if (r.versionFecha === primera.dof && r.fecha < rige) {
+    r.avisos.unshift(`La ley se publicó el ${dof(primera.dof)} y entra en vigor el ${dof(rige)}: el ${dof(r.fecha)} todavía no regía.`);
+    if (r.estado === "vigente") r.rotulo = `Entra en vigor el ${dof(rige)}`;
+  }
+  if (ley.nota_vigor && r.versionFecha === primera.dof) r.avisos.push(ley.nota_vigor);
+  if (ley.publicador) r.avisos.push(`Texto tomado del ${ley.publicador}: la Cámara de Diputados todavía no publica el suyo.`);
+  const reformas = ley.por_consolidar ?? [];
+  const tocan = reformas.filter((x) => x.articulos.includes(r.cita.articulo));
+  if (tocan.length) {
+    r.comentar = puedeHaberCambiado(r, { estado: "atrasado", reformas: tocan });
+    r.avisos.push(...tocan.filter((x) => x.nota).map((x) => x.nota));
+  } else {
+    r.avisos.push(...reformas.map((x) => `El decreto ${x.decreto} reforma esta ley y no menciona el artículo ${r.cita.etiqueta}.`));
+  }
 }
 
 // Un texto estatal sale en el periódico oficial de su estado, no en el DOF (ver verificar.py).
@@ -1376,7 +1398,7 @@ function verificarSinLimpiar(cita, datos, fecha) {
   const vi = versionEn(ley.versiones, f);
   r.versionFecha = versiones[vi];
   const diferidos = ley.versiones.slice(0, vi + 1)
-    .flatMap((v) => [...(v.diferidos ?? []), ...(v.vigor ? [v] : [])])
+    .flatMap((v, i) => [...(v.diferidos ?? []), ...(i && v.vigor ? [v] : [])])
     .filter((d) => d.vigor > f);
   if (diferidos.length) r.avisos.push(`El texto usado ya incluye reformas que el ${dof(f)} no estaban en vigor: ${diferidos.map((d) => `DOF ${dof(d.dof)} (en vigor desde el ${dof(d.vigor)})`).join(", ")}.`);
   if (ley.versiones.slice(vi + 1, publicada + 1).some((v) => v.excepciones)) r.avisos.push(`La reforma publicada en el DOF ${dof(versiones[publicada])} difiere su entrada en vigor con excepciones; revisa sus transitorios.`);

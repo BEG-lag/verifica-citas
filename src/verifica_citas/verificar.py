@@ -188,7 +188,10 @@ def version_en(versiones: list[dict], fecha: str) -> int:
 
     Cuenta la entrada en vigor cuando los transitorios la difieren a una fecha fija.
     """
-    return max(i for i, v in enumerate(versiones) if max(v["dof"], v.get("vigor", "")) <= fecha)
+    return max(
+        (i for i, v in enumerate(versiones) if max(v["dof"], v.get("vigor", "")) <= fecha),
+        default=0,
+    )
 
 
 def _recortar(texto: str, cita: Cita, apartado_primero: bool) -> tuple[str | None, str | None]:
@@ -276,6 +279,8 @@ def verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Resu
         _como_estatal(r, fuente, datos.ley(slug)["auditoria"])
     elif r.estado == "vigente" and any(a.startswith("Hay reformas publicadas") for a in r.avisos):
         r.rotulo = FALTA_REFORMA
+    if slug and datos.tiene(slug):
+        _recien_publicado(r, datos.ley(slug))
     if r.estado == "no_cubierta":
         r.motivo += " La cita no se verificó."
     return r
@@ -300,8 +305,8 @@ def _puede_haber_cambiado(r: Resultado, auditoria: dict) -> bool:
     for x in tocan:
         desde = f", desde el {dof(x['rige'])}" if x.get("rige", "") > r.fecha else ""
         r.avisos.append(
-            f"ATENCIÓN: el decreto {x['decreto']} cambia o agrega el artículo {etiqueta}{desde}. "
-            "Lee ahí el texto nuevo antes de citarlo."
+            f"ATENCIÓN: el decreto {x['decreto']} cambia, agrega o deroga el artículo {etiqueta}{desde}. "
+            "Léelo ahí antes de citarlo."
         )
     # Sin fecha de entrada en vigor, cuenta la de publicación.
     rige = min((x.get("rige") or x["publicada"] for x in tocan), default="")
@@ -309,9 +314,7 @@ def _puede_haber_cambiado(r: Resultado, auditoria: dict) -> bool:
         if rige <= r.fecha:
             # El texto que rige en esa fecha no está en el archivo: ni vigente ni inexistente.
             r.estado = "no_cubierta"
-            r.motivo += (
-                " Una reforma ya publicada lo cambia o agrega, y este texto aún no la incluye."
-            )
+            r.motivo += " Una reforma ya publicada lo cambia, agrega o deroga, y este texto aún no la incluye."
             r.rotulo = "Hay una reforma que este texto no incluye"
         elif r.estado == "vigente" and rige <= hoy_mx().isoformat():
             r.estado = "reformado"
@@ -328,6 +331,37 @@ def _puede_haber_cambiado(r: Resultado, auditoria: dict) -> bool:
     if r.estado == "vigente" and not tocan:
         r.rotulo = FALTA_REFORMA
     return True
+
+
+def _recien_publicado(r: Resultado, ley: dict) -> None:
+    """Una ley federal nueva, o una reforma que la Cámara de Diputados aún no consolida."""
+    if not r.version_fecha:
+        return
+    primera = ley["versiones"][0]
+    rige = primera.get("vigor", "")
+    if r.version_fecha == primera["dof"] and r.fecha < rige:
+        r.avisos.insert(
+            0,
+            f"La ley se publicó el {dof(primera['dof'])} y entra en vigor el {dof(rige)}: el "
+            f"{dof(r.fecha)} todavía no regía.",
+        )
+        if r.estado == "vigente":
+            r.rotulo = f"Entra en vigor el {dof(rige)}"
+    if ley.get("nota_vigor") and r.version_fecha == primera["dof"]:
+        r.avisos.append(ley["nota_vigor"])
+    if ley.get("publicador"):
+        r.avisos.append(
+            f"Texto tomado del {ley['publicador']}: la Cámara de Diputados todavía no publica el suyo."
+        )
+    reformas = ley.get("por_consolidar", [])
+    if tocan := [x for x in reformas if r.cita.articulo in x["articulos"]]:
+        r.comentar = _puede_haber_cambiado(r, {"estado": "atrasado", "reformas": tocan})
+        r.avisos += [x["nota"] for x in tocan if x.get("nota")]
+    elif reformas:
+        r.avisos += [
+            f"El decreto {x['decreto']} reforma esta ley y no menciona el artículo {r.cita.etiqueta}."
+            for x in reformas
+        ]
 
 
 def _como_estatal(r: Resultado, fuente: dict, auditoria: dict) -> None:
@@ -457,8 +491,8 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
     r.version_fecha = versiones[vi]
     diferidos = [
         (d["dof"], d["vigor"])
-        for v in ley["versiones"][: vi + 1]
-        for d in [*v.get("diferidos", []), *([v] if v.get("vigor") else [])]
+        for i, v in enumerate(ley["versiones"][: vi + 1])
+        for d in [*v.get("diferidos", []), *([v] if i and v.get("vigor") else [])]
         if d["vigor"] > f
     ]
     if diferidos:

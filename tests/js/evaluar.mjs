@@ -20,13 +20,13 @@ const datos = {
   },
 };
 
-const casos = [...leer(join(raiz, "evaluacion", "casos.json")).casos, ...leer(join(raiz, "tests", "fixtures", "estatales.json"))];
+const casos = [...leer(join(raiz, "evaluacion", "casos.json")).casos, ...["estatales", "recientes"].flatMap((f) => leer(join(raiz, "tests", "fixtures", `${f}.json`)))];
 const salida = {};
 for (const caso of casos) {
   const citas = extraer(caso.texto, cat, { leyPorOmision: caso.ley_por_omision ?? null });
   salida[caso.id] = citas.map((c) => {
     const r = verificar(c, datos, caso.fecha);
-    return { ley: c.ley.ley ? c.ley.ley.slug : null, articulo: c.articulo, fraccion: c.fraccion, estado: r.estado, inicio: c.inicio, fin: c.fin, motivo: r.motivo, avisos: r.avisos, enlace: r.enlace };
+    return { ley: c.ley.ley ? c.ley.ley.slug : null, articulo: c.articulo, fraccion: c.fraccion, estado: r.estado, inicio: c.inicio, fin: c.fin, motivo: r.motivo, avisos: r.avisos, rotulo: r.rotulo ?? null, comentar: Boolean(r.comentar), enlace: r.enlace };
   });
 }
 const i = process.argv.indexOf("--escribir");

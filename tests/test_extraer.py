@@ -350,3 +350,9 @@ def test_ley_que_sigue_a_al_o_lleva_una_o_en_el_nombre():
             "fracciones VIII y IX, de la Ley del Impuesto Especial sobre Producción y Servicios"
         )
     ] == ["17", "19", "19"]
+
+
+def test_letra_despues_de_un_bis_con_numero():
+    for texto in ("artículo 77 bis 35 K de la LGS", "artículo 77 bis 35-K de la LGS"):
+        assert [(c.articulo, c.ley.slug) for c in extraer(texto)] == [("77-bis-35-k", "lgs")]
+    assert [c.articulo for c in extraer("artículo 77 bis 35 de la LGS")] == ["77-bis-35"]

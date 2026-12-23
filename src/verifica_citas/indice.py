@@ -250,6 +250,19 @@ def indexar_ley(repo: Path, slug: str) -> dict:
         raise ErrorIndice(f"leyes/{slug}.md no tiene versiones en {repo}")
     contenidos = _blobs(repo, [v.blob for v in versiones])
     datos = _indexar(slug, versiones, contenidos, _reformas(repo, slug))
+    if por_consolidar := _por_consolidar(repo, slug, versiones[-1].dof):
+        datos["por_consolidar"] = por_consolidar
+        # De éstos se sabe qué artículos cambian: no hace falta el aviso para toda la ley.
+        sabidos = {d["publicada"] for d in por_consolidar}
+        datos["decretos"] = [d for d in datos["decretos"] if d not in sabidos]
+    primera = articulos_de_ley(contenidos[0])[0]
+    rige = str(primera.get("in_force") or "")
+    if not primera.get("last_reform_dof") and rige > versiones[0].dof:
+        datos["versiones"][0]["vigor"] = rige
+    if nota := primera.get("in_force_note"):
+        datos["nota_vigor"] = str(nota)
+    if publicador := articulos_de_ley(contenidos[-1])[0].get("publisher"):
+        datos["publicador"] = str(publicador)
     if vigencia := _vigencia_de_ley(contenidos[-1]):
         datos["vigencia"] = vigencia
     return datos
@@ -442,6 +455,33 @@ def _reformas(repo: Path, slug: str) -> list[str]:
     return fechas
 
 
+def _por_consolidar(repo: Path, slug: str, ultima: str) -> list[dict]:
+    """Decretos ya publicados que el texto aún no incluye, con los artículos que cambian.
+
+    Están en ``data/pendientes.yml`` de leyes-mx. En cuanto hay una versión de esa fecha, el
+    decreto deja de contar.
+    """
+    try:
+        crudo = _git(repo, "show", "HEAD:data/pendientes.yml")
+    except ErrorIndice:
+        return []
+    salida = []
+    for d in yaml.safe_load(crudo) or []:
+        publicada = str(d["published"])
+        if slug not in d["laws"] or publicada <= ultima:
+            continue
+        salida.append(
+            {
+                "decreto": f"del DOF {'-'.join(reversed(publicada.split('-')))}",
+                "publicada": publicada,
+                "rige": str(d["in_force"]),
+                **({"nota": d["in_force_note"]} if d.get("in_force_note") else {}),
+                "articulos": [clave_de(f"Artículo {a}") for a in d["laws"][slug]],
+            }
+        )
+    return salida
+
+
 def leyes_del_catalogo(repo: Path) -> list[str]:
     datos = yaml.safe_load(_git(repo, "show", "HEAD:catalog.yml")) or {}
     return [ley["slug"] for ley in datos.get("laws", [])]
@@ -469,7 +509,10 @@ def construir(
             json.dumps(datos, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
         )
         ultima = datos["versiones"][-1]["dof"]
-        pendientes = [d for d in datos["decretos"] if d > ultima]
+        pendientes = sorted(
+            {d for d in datos["decretos"] if d > ultima}
+            | {d["publicada"] for d in datos.get("por_consolidar", [])}
+        )
         leyes.append(
             {
                 "slug": slug,

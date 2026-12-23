@@ -36,7 +36,7 @@ Free, no account and nothing is uploaded: your text never leaves the browser.
 | With the right law and status | 88.9% | 79.8% |
 | Of what it flags, how much is a real citation | 97.3% | 97.1% |
 
-It knows **320 federal laws**, 245 of them with earlier versions, 138 regulations and 349 codes and laws of the 32 states; the last two have only been measured in one small test. What it does not flag has not been verified: use it as a second read, not as the last one. [Method and known failures](https://beg-lag.github.io/verifica-citas/exactitud.html).
+It knows **322 federal laws**, 245 of them with earlier versions, 138 regulations and 349 codes and laws of the 32 states; the last two have only been measured in one small test. What it does not flag has not been verified: use it as a second read, not as the last one. [Method and known failures](https://beg-lag.github.io/verifica-citas/exactitud.html).
 <!-- cifras:fin -->
 
 **On the web there are two checkers.** The [federal one](https://beg-lag.github.io/verifica-citas/) and the [state one](https://beg-lag.github.io/verifica-citas/estatal.html), which is in testing: it only has the latest text of each law, it is not an official source and it may miss a recent reform. Each one points to the other for the citations it does not cover. The command-line tool checks both kinds at once.
@@ -57,12 +57,12 @@ It knows **320 federal laws**, 245 of them with earlier versions, 138 regulation
 | Status | Meaning |
 | --- | --- |
 | **Sin reforma posterior registrada** | No later reform on record. The article (or the cited *fracción*, *inciso* or *apartado*) is in the text for that date and the archive records no change since. It does not mean "in force": confirm it in the official source. |
-| **Al texto le falta una reforma** | The article is in the text, but a published reform that the archive does not include may have changed it. When the date is known, it reads «Una reforma lo cambia el…». |
+| **Al texto le falta una reforma** | The article is in the text, but a published reform that the archive does not include may have changed it. When the date is known, it reads «Una reforma lo cambia el…». When the law is new and not yet in force, «Entra en vigor el…». |
 | **Reformado después de la fecha** | It was in the text on that date, but a later version changed or repealed it. Your citation may need updating. |
 | **Aparece como derogado** | On the date it reads «Se deroga». If it simply dropped out, it reads «Ya no aparece en el texto»; if the whole law was repealed, «Aparece como abrogado». |
 | **Invalidado por la Suprema Corte** | A note in the text itself says the Supreme Court struck down the article or the whole law. A partial ruling shows as a warning. |
 | **No está en el texto consultado** | The archived text has no such article or fraction on that date. Usually a typo in the number or the law. |
-| **Hay una reforma que este texto no incluye** | A published state decree changes or adds that article and the archive does not have it yet. The citation was not checked. |
+| **Hay una reforma que este texto no incluye** | A published decree changes, adds or repeals that article and the archive does not have it yet. The citation was not checked. |
 | **Fuera del archivo** | Not one of the laws it knows (a NOM, for example), or there is no archived version for that date. The citation was not checked. |
 | **Ley no identificada** | The citation does not say which law («de esta Ley»). Set a default law. |
 
@@ -223,7 +223,7 @@ matched on 20,390 citations extracted from nine full codes.
 ```mermaid
 flowchart LR
     T["Your text<br/>.docx · .md · .txt · paste"] --> X["Extractor<br/>regular expressions on a folded copy<br/>(lowercase, no accents, same length)"]
-    N["Names and abbreviations<br/>320 laws and 138 regulations<br/>+ 35 known ones outside the archive"] --> X
+    N["Names and abbreviations<br/>322 laws and 138 regulations<br/>+ 35 known ones outside the archive"] --> X
     X --> C["Citations<br/>law · article · apartado · fracción · inciso"]
     L[("leyes-mx<br/>one git commit per reform,<br/>dated on its DOF publication")] -->|"indice.py: every version,<br/>split into articles"| I["Index per law (JSON)<br/>versions · spans of each article · distinct texts"]
     C --> V{"Verifier<br/>version in force on the date<br/>vs. latest version"}
@@ -234,7 +234,7 @@ flowchart LR
 - **Index.** `indice.py` walks the commits of each `leyes/<slug>.md` in leyes-mx (each one dated
   on the DOF publication of the reform it reflects), splits every version into articles using the
   same heading conventions as [mcp-leyes](https://github.com/BEG-lag/mcp-leyes), and stores for
-  each article the spans of versions in which it had each text. 320 laws and 138 regulations, 1,931 versions, about 95 MB
+  each article the spans of versions in which it had each text. 322 laws and 138 regulations, 1,933 versions, about 95 MB
   of JSON, one file per law.
 - **Extractor.** Searches a *folded* copy of the text (lowercase, no accents, same length) so
   that positions map back to the original; abbreviations are matched on the original because
@@ -253,7 +253,7 @@ flowchart LR
 
 ## Limits
 
-- **Coverage is leyes-mx's:** 320 federal laws and codes, and 138 regulations of those laws. 245 laws have history, where the
+- **Coverage is leyes-mx's:** 322 federal laws and codes, and 138 regulations of those laws. 245 laws have history, where the
   Internet Archive kept copies; the rest have their current text only. It also has 349 codes and laws
   of the 32 states, in the text consolidated by the
   Supreme Court: 9 to 13 per state and only the latest one. No other state laws, NOMs or internal regulations: those citations are reported as *fuera del archivo*. When a state law shares its name with a federal one and the citation does not name the state, it is read as the federal law.

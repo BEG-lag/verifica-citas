@@ -49,8 +49,8 @@ def _patron_etiqueta(numero_guion: str, numero: str = r"\d{1,4}") -> re.Pattern:
         # «47-AA»: dos letras sólo con el guion pegado.
         + r"(?:(?:\s?-\s?(?=(?:ll|[a-zñ])(?![a-zñ0-9]))|-(?=[a-zñ]{2}(?![a-zñ0-9])))"
         r"(ll|[a-zñ]{1,2})(?![a-zñ0-9])(?:-(\d{1,2})(?!\d))?)?"
-        # «17 Bis», «17-Bis», «21 Bis 1», «21 Bis II», «29 Bis-L».
-        rf"((?:(?:\s+|\s?-\s?)(?:{_SUF})(?:\s?-?\s?\d{{1,2}}(?!\d)|[\s-][ivx]{{1,5}}(?![a-zñ0-9)])"
+        # «17 Bis», «17-Bis», «21 Bis 1», «21 Bis II», «29 Bis-L», «77 Bis 35-K».
+        rf"((?:(?:\s+|\s?-\s?)(?:{_SUF})(?:\s?-?\s?\d{{1,2}}(?!\d)(?:-[a-zñ](?![a-zñ0-9)]))?|[\s-][ivx]{{1,5}}(?![a-zñ0-9)])"
         r"|-[a-zñ](?![a-zñ0-9)]))?(?![a-zñ]))*)(?!\s*%|[a-zñ/])\.?"
     )
 
