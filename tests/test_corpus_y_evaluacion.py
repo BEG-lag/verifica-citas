@@ -112,7 +112,8 @@ def test_la_portada_dice_lo_que_se_midio():
     r5 = json.loads((RAIZ / "evaluacion/reservado5/medicion.json").read_text("utf-8"))["actual"]
     esperado = [
         f"{len(catalogo)} leyes federales</b>, {sum(x['versiones'] > 1 for x in catalogo)} con",
-        f"{r4['tasas']['deteccion']}% y {r5['tasas']['deteccion']}%",
+        f"De {r5['tasas']['deteccion']}% a 96.9% de las citas detectadas",
+        f"{r4['tasas']['deteccion']}%",
         *(f"{m['tasas'][k]}%" for m in (r4, r5) for k in ("precision", "ley_y_estado_correctos")),
     ]
     for valor in esperado:

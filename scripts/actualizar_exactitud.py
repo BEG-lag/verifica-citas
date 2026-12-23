@@ -527,9 +527,15 @@ def portada(catalogo: dict, ciega4: dict, ciega5: dict) -> str:
     leyes = [x for x in catalogo["leyes"] if x["tipo"] == "ley"]
     reglamentos = sum(x["tipo"] == "reglamento" for x in catalogo["leyes"])
     con_historial = sum(ley["versiones"] > 1 for ley in leyes)
-    a, b = ciega4["actual-A"]["tasas"], ciega5["actual"]["tasas"]
+    citas, detectadas, _ = fragmentos(catalogo)["ley"]
+    # El rango completo: la prueba más reciente no debe esconder la cifra más baja.
+    tasas = [
+        ciega4["actual-A"]["tasas"]["deteccion"],
+        ciega5["actual"]["tasas"]["deteccion"],
+        round(100 * detectadas / citas, 1),
+    ]
     return f"""    <ul class="datos">
-      <li><a href="#exactitud"><b>{a["deteccion"]}% y {b["deteccion"]}%</b> de las citas detectadas, en dos pruebas a ciegas</a></li>
+      <li><a href="#exactitud"><b>De {min(tasas)}% a {max(tasas)}% de las citas detectadas</b>, en tres pruebas a ciegas de diciembre de 2026 con versiones anteriores</a></li>
       <li><b>{len(leyes)} leyes federales</b>, {con_historial} con versiones anteriores, y {reglamentos} reglamentos</li>
       <li><b>Tu texto no sale de tu navegador.</b> La página bloquea cualquier envío a otro sitio</li>
     </ul>"""
