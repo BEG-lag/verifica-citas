@@ -461,7 +461,7 @@ def sexta(catalogo: dict) -> list[str]:
         "escritos reales. Se midió la versión <code>5abc23f</code>, anterior a la actual: después "
         "cambiaron el programa y algunos textos, y un número nuevo necesita fragmentos nuevos.</p>",
         '<div class="tabla"><table><thead><tr><th>Citas a</th><th>Citas</th><th>Detectadas</th>'
-        "<th>Con el estado correcto</th></tr></thead><tbody>",
+        "<th>Con ley y estado correctos</th></tr></thead><tbody>",
     ]
     for titulo, (n, detectadas, bien) in filas:
         partes.append(
@@ -494,7 +494,7 @@ def sexta(catalogo: dict) -> list[str]:
 
 
 def fragmentos(catalogo: dict) -> dict[str, list[int]]:
-    """La prueba con 160 fragmentos, separada: [citas, detectadas, con estado correcto]."""
+    """La prueba con 160 fragmentos, separada: [citas, detectadas, con ley y estado correctos]."""
     carpeta = RAIZ / "evaluacion" / "ciega-2026-12-22"
     casos = json.loads((carpeta / "casos_corregidos.json").read_text("utf-8"))["casos"]
     salida = json.loads((carpeta / "salida.json").read_text("utf-8"))
@@ -518,7 +518,7 @@ def fragmentos(catalogo: dict) -> dict[str, list[int]]:
                     x["fraccion"] == esperada["fraccion"],
                 ),
             )
-            cuenta[2] += mejor["estado"] == esperada["estado"]
+            cuenta[2] += (mejor["ley"], mejor["estado"]) == (esperada["ley"], esperada["estado"])
     return cuentas
 
 
@@ -527,15 +527,15 @@ def portada(catalogo: dict, ciega4: dict, ciega5: dict) -> str:
     leyes = [x for x in catalogo["leyes"] if x["tipo"] == "ley"]
     reglamentos = sum(x["tipo"] == "reglamento" for x in catalogo["leyes"])
     con_historial = sum(ley["versiones"] > 1 for ley in leyes)
-    citas, detectadas, _ = fragmentos(catalogo)["ley"]
-    # El rango completo: la prueba más reciente no debe esconder la cifra más baja.
+    citas, _, correctas = fragmentos(catalogo)["ley"]
+    # La medida más exigente y el rango completo: la prueba más reciente no debe esconder la cifra más baja.
     tasas = [
-        ciega4["actual-A"]["tasas"]["deteccion"],
-        ciega5["actual"]["tasas"]["deteccion"],
-        round(100 * detectadas / citas, 1),
+        ciega4["actual-A"]["tasas"]["ley_y_estado_correctos"],
+        ciega5["actual"]["tasas"]["ley_y_estado_correctos"],
+        round(100 * correctas / citas, 1),
     ]
     return f"""    <ul class="datos">
-      <li><a href="#exactitud"><b>De {min(tasas)}% a {max(tasas)}% de las citas detectadas</b>, en tres pruebas a ciegas de diciembre de 2026 con versiones anteriores</a></li>
+      <li><a href="#exactitud"><b>De {min(tasas)}% a {max(tasas)}% de las citas con la ley y la etiqueta correctas</b>, en tres pruebas a ciegas de diciembre de 2026 con versiones anteriores</a></li>
       <li><b>{len(leyes)} leyes federales</b>, {con_historial} con versiones anteriores, y {reglamentos} reglamentos</li>
       <li><b>Tu texto no sale de tu navegador.</b> La página bloquea cualquier envío a otro sitio</li>
     </ul>"""
