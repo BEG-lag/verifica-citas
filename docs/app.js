@@ -11,6 +11,8 @@ const ORDEN = ["no_existe", "invalido", "derogado", "reformado", "sin_ley", "no_
 const leyes = new Map(); // slug -> índice cargado
 let catalogo = null;
 let cat = null;
+let cargando = null; // promesa de la carga inicial
+let falla = ""; // por qué no se pudo cargar
 let abreviaturas = {}; // de las dos clases: el Word también nombra las citas del otro verificador
 let docxCargado = null; // { nombre, texto, largoCuerpo, zip } del último .docx abierto
 let ultimos = null; // resultados de la última verificación
@@ -61,7 +63,8 @@ async function json(ruta) {
   return r.json();
 }
 
-async function iniciar() {
+// Los botones responden desde el principio: correr() espera a que termine esta carga.
+async function cargar() {
   try {
     const [patrones, nombres, cata] = await Promise.all([json("data/patrones.json"), json("data/nombres.json"), json("data/catalogo.json")]);
     configurar(patrones);
@@ -69,10 +72,10 @@ async function iniciar() {
     abreviaturas = Object.fromEntries(cata.leyes.map((l) => [l.slug, l.abreviatura]));
     catalogo = { ...cata, leyes: cata.leyes.filter((l) => (l.tipo === "estatal") === (MODO === "estatal")) };
   } catch (e) {
-    aviso(e.message, true);
+    falla = e.message;
+    aviso(falla, true);
     return;
   }
-  $("fecha").value = hoyMx();
   const sel = $("omision");
   const grupos = new Map(); // las estatales van agrupadas por estado
   for (const l of [...catalogo.leyes].sort((a, b) => (a.estado ?? "").localeCompare(b.estado ?? "") || a.abreviatura.localeCompare(b.abreviatura))) {
@@ -91,12 +94,17 @@ async function iniciar() {
   const lm = catalogo.leyes_mx;
   $("datos-info").textContent = `Índice de ${catalogo.leyes.length} ordenamientos ${MODO === "estatal" ? "estatales" : "federales"} construido el ${dof(catalogo.generado)} desde leyes-mx (commit ${lm.commit.slice(0, 7)}, ${dof(lm.fecha)}).`;
   mostrarHallazgo();
+}
+
+function iniciar() {
+  $("fecha").value = hoyMx();
   $("verificar").addEventListener("click", correr);
   $("ejemplo").addEventListener("click", () => { $("texto").value = EJEMPLO.texto; $("fecha").value = EJEMPLO.fecha ?? hoyMx(); correr(); });
   $("limpiar").addEventListener("click", () => { $("texto").value = ""; $("resultados").hidden = true; aviso(""); });
   $("archivo").addEventListener("change", abrirArchivo);
   $("descargar").addEventListener("click", descargarDocx);
   $("texto").addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") correr(); });
+  cargando = cargar();
   recibirTexto();
 }
 
@@ -190,6 +198,9 @@ async function correr() {
   if (!texto.trim()) { aviso("Pega un texto o abre un archivo."); return; }
   boton.disabled = true;
   try {
+    if (!catalogo && !falla) aviso("Cargando las leyes…");
+    await cargando;
+    if (falla) throw new Error(falla);
     const fecha = $("fecha").value || hoyMx();
     const citas = extraer(texto, cat, { leyPorOmision: $("omision").value || null });
     const slugs = [...new Set(citas.filter((c) => leToca(c, MODO)).map((c) => c.ley.ley && c.ley.ley.slug).filter(Boolean))];
