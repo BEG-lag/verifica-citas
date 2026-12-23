@@ -19,30 +19,24 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="verifica-citas: revisa las citas legales de tu escrito">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="dark">
-<link rel="icon" href="assets/pivotek-isotipo-naranja.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/concriterio.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilo.css">
 <script type="module" src="app.js"></script>
 </head>
 <body>
-<header>
+<div class="oscuro">
+<header class="encabezado"><div class="envoltura">
+  <a class="marca" href="https://concriterio.mx/"><svg class="marca-logo" viewBox="591 597 1198 853" aria-hidden="true"><path class="n" fill="#1F2A44" d="M 592.235 597.493 L 1457.73 597.577 L 1457.63 733.123 C 1366.25 734.195 1273.07 733.161 1181.47 733.221 L 591.57 733.19 L 591.574 642.608 C 591.572 632.762 590.982 605.965 592.235 597.493 z"/><path class="n" fill="#1F2A44" d="M 591.546 781.471 L 1457.69 781.578 L 1457.74 910.026 C 1457.56 911.476 1457.82 910.677 1456.52 912.231 C 1425.37 912.967 1391.6 912.238 1360.25 912.234 L 1172.13 912.301 L 591.576 912.251 L 591.546 781.471 z"/><path class="n" fill="#1F2A44" d="M 591.73 956.992 L 820.488 956.993 C 820.258 1001.28 820.264 1045.56 820.505 1089.84 L 591.609 1089.79 L 591.73 956.992 z"/><path class="n" fill="#1F2A44" d="M 591.535 1137.79 L 1457.75 1137.83 C 1457.76 1178.43 1459.3 1229.61 1457.5 1269.26 C 1455.16 1271.15 1455.05 1270.47 1451.25 1270.55 L 591.69 1270.34 L 591.535 1137.79 z"/><path class="n" fill="#1F2A44" d="M 591.796 1316.38 L 1457.85 1316.29 L 1457.84 1446.25 L 1457.62 1449.02 C 1454.96 1450.86 1442.15 1450.14 1438.07 1450.14 C 1389.44 1450.08 1340.8 1450.02 1292.17 1450.01 L 591.608 1450.09 L 591.796 1316.38 z"/><path class="o" fill="#C9A227" d="M 865.548 956.618 L 1788.54 956.676 C 1788.16 1000.74 1788.83 1045.53 1788.76 1089.7 L 865.58 1089.62 L 865.548 956.618 z"/></svg><span>Con Criterio</span></a>
+  <nav class="menu" aria-label="Principal"><a href="https://concriterio.mx/#herramientas">Herramientas</a><a href="https://concriterio.mx/#guias">Guías</a><a href="https://concriterio.mx/acerca/">Acerca</a></nav>
+</div></header>
+</div>
+<div class="cinta" role="complementary" aria-label="Guías a la venta"><div class="envoltura"><span>Guías prácticas de IA, desde MXN 499</span><a href="https://concriterio.mx/herramientas/verifica-citas/#guias">Ver guías</a></div></div>
+<div class="oscuro mesa">
   <div class="wrap">
-    <div class="kicker"><b>verifica-citas</b><a class="pvk" href="https://pivotek.mx" title="PIVOTEK"><img class="pvk-logo" src="assets/pivotek-logotipo-naranja.svg" alt="PIVOTEK" width="90" height="34"><img class="pvk-iso" src="assets/pivotek-isotipo-naranja.svg" alt="PIVOTEK" width="21" height="24"></a><span class="kicker-txt">· abierta y gratuita</span></div>
-    <h1>Revisa las citas de tu escrito<span>.</span></h1>
+    <h1>Revisa las citas de tu escrito</h1>
     <p class="tag">Qué artículo sigue vigente, cuál cambió y cuál no existe.</p>
     <p class="lede">Abre tu demanda, dictamen o contrato. verifica-citas busca cada cita a una ley federal mexicana, la compara con el texto que había en la fecha que elijas y te devuelve el documento con un comentario de Word en cada cita que debes revisar.</p>
-    <!-- portada:inicio -->
-    <ul class="datos">
-      <li><a href="#exactitud"><b>94.7% y 84.2%</b> de las citas detectadas, en dos pruebas a ciegas</a></li>
-      <li><b>320 leyes federales</b>, 245 con versiones anteriores, 138 reglamentos y 349 textos de los 32 estados</li>
-      <li><b>Tu texto no sale de tu navegador.</b> La página bloquea cualquier envío a otro sitio</li>
-    </ul>
-    <!-- portada:fin -->
-  </div>
-</header>
-
-<main class="wrap">
-  <p class="aviso correccion"><b>Corrección del 22-12-2026.</b> Hasta hoy, esta página mostraba como vigentes algunos artículos derogados o invalidados por la Suprema Corte, y leía ciertas citas a leyes locales como si fueran federales. Ya corregimos los casos que detectamos y agregamos avisos cuando a una ley estatal le falta una reforma ya publicada que hayamos localizado. Si verificaste citas antes de esta fecha, vuelve a revisarlas.</p>
   <section class="entrada" aria-label="Texto a revisar">
     <div class="barra">
       <label class="archivo">
@@ -65,7 +59,18 @@
     </div>
     <p id="estado-carga" class="nota" role="status" aria-live="polite"></p>
   </section>
+    <!-- portada:inicio -->
+    <ul class="datos">
+      <li><a href="#exactitud"><b>94.7% y 84.2%</b> de las citas detectadas, en dos pruebas a ciegas</a></li>
+      <li><b>320 leyes federales</b>, 245 con versiones anteriores, 138 reglamentos y 349 textos de los 32 estados</li>
+      <li><b>Tu texto no sale de tu navegador.</b> La página bloquea cualquier envío a otro sitio</li>
+    </ul>
+    <!-- portada:fin -->
+  </div>
+</div>
 
+<main class="wrap">
+  <p class="aviso correccion"><b>Corrección del 22-12-2026.</b> Hasta hoy, esta página mostraba como vigentes algunos artículos derogados o invalidados por la Suprema Corte, y leía ciertas citas a leyes locales como si fueran federales. Ya corregimos los casos que detectamos y agregamos avisos cuando a una ley estatal le falta una reforma ya publicada que hayamos localizado. Si verificaste citas antes de esta fecha, vuelve a revisarlas.</p>
   <section id="resultados" class="resultados" aria-label="Resultados" hidden>
     <div id="resumen" class="resumen"></div>
     <div id="descarga" class="descarga" hidden>
@@ -144,12 +149,14 @@
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
+<footer class="pie"><div class="envoltura">
     <p id="datos-info">Datos de leyes-mx.</p>
     <p>Las leyes salen de <a href="https://github.com/BEG-lag/leyes-mx">leyes-mx</a>, que copia los textos de la Cámara de Diputados. Los textos estatales son los que consolida la Suprema Corte. Para usarlas desde Claude u otro agente: <a href="https://github.com/BEG-lag/mcp-leyes">mcp-leyes</a>.</p>
-    <p><a href="https://github.com/BEG-lag/verifica-citas">Código en GitHub</a> (MIT) · también como librería y CLI en Python · hecho por <a href="https://pivotek.mx">PIVOTEK</a> · Benjamín Esponda García</p>
-  </div>
-</footer>
+    <p><a href="https://github.com/BEG-lag/verifica-citas">Código en GitHub</a> (MIT) · también como librería y CLI en Python</p>
+  
+  <p>Verificador hecho por <a href="https://pivotek.mx" rel="noopener">PIVOTEK</a>, la consultoría de Benjamín Esponda García. <span class="marcador">[texto por aprobar]</span> Con Criterio no es una fuente oficial: cada texto dice de dónde sale.</p>
+  <p class="pie-legal"><a href="https://concriterio.mx/herramientas/terminos/">Términos de uso de las herramientas</a> <span class="marcador">[dirección por confirmar]</span><a href="https://concriterio.mx/privacidad/">Aviso de privacidad</a><a href="https://concriterio.mx/herramientas/verifica-citas/">Cómo funciona</a></p>
+  <p>Con Criterio es el nombre comercial de <a href="https://pivotek.mx" rel="noopener">Benjamín Esponda García</a>. Correo: <a href="mailto:hola@concriterio.mx">hola@concriterio.mx</a>.</p>
+</div></footer>
 </body>
 </html>
