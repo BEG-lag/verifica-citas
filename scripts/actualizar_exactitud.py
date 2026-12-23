@@ -20,6 +20,7 @@ from verifica_citas.verificar import Datos
 RAIZ = Path(__file__).resolve().parents[1]
 PAGINA = RAIZ / "docs" / "exactitud.html"
 INICIO = RAIZ / "docs" / "index.html"
+ESTATAL = RAIZ / "docs" / "estatal.html"
 
 CONJUNTOS = {
     "real": ("Reales", "Frases de leyes federales que citan otra ley", "desarrollo"),
@@ -395,22 +396,67 @@ def bloque(reporte: dict, ciega3: dict, ciega4: dict, anotadas4: dict, ciega5: d
     return "\n".join(partes)
 
 
+def fragmentos(catalogo: dict) -> dict[str, list[int]]:
+    """La prueba con 160 fragmentos, separada: [citas, detectadas, con estado correcto]."""
+    carpeta = RAIZ / "evaluacion" / "ciega-2026-12-22"
+    casos = json.loads((carpeta / "casos_corregidos.json").read_text("utf-8"))["casos"]
+    salida = json.loads((carpeta / "salida.json").read_text("utf-8"))
+    tipos = {x["slug"]: x["tipo"] for x in catalogo["leyes"]}
+    cuentas = {"ley": [0, 0, 0], "estatal": [0, 0, 0], "otras": [0, 0, 0]}
+    for caso in casos:
+        for esperada in caso["esperado"]:
+            cuenta = cuentas[tipos.get(esperada["ley"], "otras")]
+            cuenta[0] += 1
+            halladas = [
+                x for x in salida[caso["id"]] if x["articulo"] == str(esperada["articulo"]).lower()
+            ]
+            if not halladas:
+                continue
+            cuenta[1] += 1
+            # La que mejor coincide: misma ley y, si se puede, misma fracción.
+            mejor = max(
+                halladas,
+                key=lambda x: (
+                    x["ley"] == esperada["ley"],
+                    x["fraccion"] == esperada["fraccion"],
+                ),
+            )
+            cuenta[2] += mejor["estado"] == esperada["estado"]
+    return cuentas
+
+
 def portada(catalogo: dict, ciega4: dict, ciega5: dict) -> str:
-    """Los tres datos que van arriba de la herramienta."""
+    """Los tres datos que van arriba del verificador federal."""
     leyes = [x for x in catalogo["leyes"] if x["tipo"] == "ley"]
     reglamentos = sum(x["tipo"] == "reglamento" for x in catalogo["leyes"])
-    estatales = sum(x["tipo"] == "estatal" for x in catalogo["leyes"])
     con_historial = sum(ley["versiones"] > 1 for ley in leyes)
     a, b = ciega4["actual-A"]["tasas"], ciega5["actual"]["tasas"]
     return f"""    <ul class="datos">
       <li><a href="#exactitud"><b>{a["deteccion"]}% y {b["deteccion"]}%</b> de las citas detectadas, en dos pruebas a ciegas</a></li>
-      <li><b>{len(leyes)} leyes federales</b>, {con_historial} con versiones anteriores, {reglamentos} reglamentos y {estatales} textos de los 32 estados</li>
+      <li><b>{len(leyes)} leyes federales</b>, {con_historial} con versiones anteriores, y {reglamentos} reglamentos</li>
       <li><b>Tu texto no sale de tu navegador.</b> La página bloquea cualquier envío a otro sitio</li>
     </ul>"""
 
 
+def portada_estatal(catalogo: dict) -> str:
+    estatales = [x for x in catalogo["leyes"] if x["tipo"] == "estatal"]
+    estados = {x["estado"] for x in estatales}
+    return f"""    <ul class="datos">
+      <li><a href="#leyes"><b>{len(estatales)} textos de {len(estados)} estados</b>, sólo con su versión más reciente</a></li>
+      <li><a href="#exactitud"><b>En prueba.</b> Medido con pocas citas: aún no hay una cifra confiable de exactitud</a></li>
+      <li><b>Tu texto no sale de tu navegador.</b> La página bloquea cualquier envío a otro sitio</li>
+    </ul>"""
+
+
+def exacta_estatal(catalogo: dict) -> str:
+    citas, detectadas, correctas = fragmentos(catalogo)["estatal"]
+    return f"""    <p>Todavía no lo sabemos bien. En una prueba con fragmentos redactados por una IA que no vio el programa había {citas} citas a leyes estatales: detectó {detectadas} y dio la etiqueta correcta en {correctas}. Son pocas y no son escritos reales, así que no prometemos un porcentaje. Las cifras del verificador federal no aplican a éste.</p>
+    <p>Esa prueba compara contra el texto del archivo. No mide si ese texto está al día. Lo que no marca no está comprobado. <a href="https://github.com/BEG-lag/verifica-citas/tree/main/evaluacion/ciega-2026-12-22">Método y casos →</a></p>"""
+
+
 def exacta(catalogo: dict, ciega4: dict, ciega5: dict) -> str:
     """Las dos mediciones de referencia, en palabras de quien va a usar la herramienta."""
+    citas, detectadas, correctas = fragmentos(catalogo)["ley"]
     filas = []
     for titulo, m in (
         ("En las 36 leyes con las que empezó", ciega4["actual-A"]),
@@ -421,7 +467,7 @@ def exacta(catalogo: dict, ciega4: dict, ciega5: dict) -> str:
             f'<div class="cifra"><span class="etiqueta">{e(titulo)}</span>'
             f'<span class="valor">{t["deteccion"]}%</span>'
             f'<span class="etiqueta">de las citas detectadas ({c["detectadas"]} de {c["esperadas"]})</span>'
-            f'<span class="detalle">{t["ley_y_estado_correctos"]}% con la ley y el estado correctos · '
+            f'<span class="detalle">{t["ley_y_estado_correctos"]}% con la ley y la etiqueta correctas · '
             f"{t['precision']}% de lo que marca sí es una cita</span></div>"
         )
     cifras = "\n      ".join(filas)
@@ -429,7 +475,7 @@ def exacta(catalogo: dict, ciega4: dict, ciega5: dict) -> str:
     <div class="cifras">
       {cifras}
     </div>
-    <p>Esas frases salen de leyes. En 160 fragmentos con estilo de demanda, contrato o escritura, redactados por una IA que no vio el programa, detectó 216 de 222 citas y acertó el estado de 208 (93.7%). Los textos estatales sólo se han medido ahí, con 45 citas; los reglamentos, todavía no. Úsala como segunda lectura, no como la última: lo que no marca no está comprobado. <a href="exactitud.html">Método, intervalos y lista de fallas →</a></p>"""
+    <p>Esas frases salen de leyes. En 160 fragmentos con estilo de demanda, contrato o escritura, redactados por una IA que no vio el programa, había {citas} citas a leyes federales: detectó {detectadas} y dio la etiqueta correcta en {correctas} ({100 * correctas / citas:.1f}%). Los reglamentos todavía no se han medido. Úsala como segunda lectura, no como la última: lo que no marca no está comprobado. <a href="exactitud.html">Método, intervalos y lista de fallas →</a></p>"""
 
 
 def entre(texto: str, marca: str, contenido: str) -> str:
@@ -440,7 +486,7 @@ def entre(texto: str, marca: str, contenido: str) -> str:
         flags=re.S,
     )
     if n != 1:
-        raise SystemExit(f"docs/index.html: falta la marca {marca}")
+        raise SystemExit(f"Falta la marca {marca}")
     return nuevo
 
 
@@ -466,6 +512,11 @@ def main() -> None:
     inicio = entre(inicio, "exacta", exacta(catalogo, ciega4, ciega5))
     INICIO.write_text(inicio, encoding="utf-8")
     print(f"{INICIO.name}: actualizado")
+    estatal = ESTATAL.read_text("utf-8")
+    estatal = entre(estatal, "portada", portada_estatal(catalogo))
+    estatal = entre(estatal, "exacta", exacta_estatal(catalogo))
+    ESTATAL.write_text(estatal, encoding="utf-8")
+    print(f"{ESTATAL.name}: actualizado")
 
 
 if __name__ == "__main__":

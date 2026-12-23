@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Verificador de citas a leyes estatales (en prueba) · Con Criterio</title>
+<meta name="description" content="Revisa las citas a constituciones, códigos y leyes de los 32 estados: si el artículo está en el texto consultado y de cuándo es ese texto. En prueba. Gratis y sin subir tu escrito.">
+<link rel="canonical" href="https://beg-lag.github.io/verifica-citas/estatal.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="verifica-citas">
+<meta property="og:url" content="https://beg-lag.github.io/verifica-citas/estatal.html">
+<meta property="og:title" content="Revisa las citas a leyes estatales (en prueba)">
+<meta property="og:description" content="Si el artículo está en el texto consultado, de cuándo es y de dónde salió. Tu texto no sale de tu navegador.">
+<meta property="og:image" content="https://beg-lag.github.io/verifica-citas/assets/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="verifica-citas: revisa las citas legales de tu escrito">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/concriterio.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<script type="module" src="app.js"></script>
+</head>
+<body data-modo="estatal">
+<div class="oscuro">
+<header class="encabezado"><div class="envoltura">
+  <a class="marca" href="https://concriterio.mx/"><svg class="marca-logo" viewBox="591 597 1198 853" aria-hidden="true"><path class="n" fill="#1F2A44" d="M 592.235 597.493 L 1457.73 597.577 L 1457.63 733.123 C 1366.25 734.195 1273.07 733.161 1181.47 733.221 L 591.57 733.19 L 591.574 642.608 C 591.572 632.762 590.982 605.965 592.235 597.493 z"/><path class="n" fill="#1F2A44" d="M 591.546 781.471 L 1457.69 781.578 L 1457.74 910.026 C 1457.56 911.476 1457.82 910.677 1456.52 912.231 C 1425.37 912.967 1391.6 912.238 1360.25 912.234 L 1172.13 912.301 L 591.576 912.251 L 591.546 781.471 z"/><path class="n" fill="#1F2A44" d="M 591.73 956.992 L 820.488 956.993 C 820.258 1001.28 820.264 1045.56 820.505 1089.84 L 591.609 1089.79 L 591.73 956.992 z"/><path class="n" fill="#1F2A44" d="M 591.535 1137.79 L 1457.75 1137.83 C 1457.76 1178.43 1459.3 1229.61 1457.5 1269.26 C 1455.16 1271.15 1455.05 1270.47 1451.25 1270.55 L 591.69 1270.34 L 591.535 1137.79 z"/><path class="n" fill="#1F2A44" d="M 591.796 1316.38 L 1457.85 1316.29 L 1457.84 1446.25 L 1457.62 1449.02 C 1454.96 1450.86 1442.15 1450.14 1438.07 1450.14 C 1389.44 1450.08 1340.8 1450.02 1292.17 1450.01 L 591.608 1450.09 L 591.796 1316.38 z"/><path class="o" fill="#C9A227" d="M 865.548 956.618 L 1788.54 956.676 C 1788.16 1000.74 1788.83 1045.53 1788.76 1089.7 L 865.58 1089.62 L 865.548 956.618 z"/></svg><span>Con Criterio</span></a>
+  <nav class="menu" aria-label="Principal"><a href="https://concriterio.mx/#herramientas">Herramientas</a><a href="https://concriterio.mx/#guias">Guías</a><a href="https://concriterio.mx/acerca/">Acerca</a></nav>
+</div></header>
+</div>
+<div class="oscuro mesa">
+  <div class="wrap">
+    <nav class="tipos" aria-label="Clase de leyes"><a href="./">Leyes federales</a><a href="estatal.html" aria-current="page">Leyes estatales <small>en prueba</small></a></nav>
+    <h1>Revisa las citas a leyes estatales</h1>
+    <p class="tag">En prueba. Si el artículo está en el texto consultado, de cuándo es ese texto y de dónde salió.</p>
+    <p class="lede">Abre tu demanda, dictamen o contrato. El verificador busca cada cita a una constitución, un código o una ley de los 32 estados que tenga en su archivo, la compara con el texto más reciente que tiene y te devuelve el documento con comentarios de Word.</p>
+  <section class="entrada" aria-label="Texto a revisar">
+    <div class="barra">
+      <label class="archivo">
+        <input type="file" id="archivo" accept=".txt,.md,.docx,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+        <span>Abrir .docx, .md o .txt</span>
+      </label>
+      <button type="button" id="ejemplo" class="sec">Cargar ejemplo</button>
+      <button type="button" id="limpiar" class="sec">Limpiar</button>
+    </div>
+    <label for="texto" class="sr">Texto</label>
+    <textarea id="texto" spellcheck="false" placeholder="Pega aquí tu escrito. Por ejemplo: Con fundamento en el artículo 5 del Código Civil del Estado de Jalisco…"></textarea>
+    <div class="opciones">
+      <label>Fecha de referencia
+        <input type="date" id="fecha">
+      </label>
+      <label>Ley por omisión <small>(para «esta Ley»)</small>
+        <select id="omision"><option value="">Ninguna</option></select>
+      </label>
+      <button type="button" id="verificar" class="pri">Verificar citas</button>
+    </div>
+    <p id="estado-carga" class="nota" role="status" aria-live="polite"></p>
+  </section>
+    <!-- portada:inicio -->
+    <ul class="datos">
+      <li><a href="#leyes"><b>349 textos de 32 estados</b>, sólo con su versión más reciente</a></li>
+      <li><a href="#exactitud"><b>En prueba.</b> Medido con pocas citas: aún no hay una cifra confiable de exactitud</a></li>
+      <li><b>Tu texto no sale de tu navegador.</b> La página bloquea cualquier envío a otro sitio</li>
+    </ul>
+    <!-- portada:fin -->
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="aviso notas-estatal">
+    <p><b>Antes de usarlo.</b> Este verificador está en prueba y tiene límites que el federal no tiene:</p>
+    <ul>
+      <li><b>No es un texto oficial.</b> La mayoría de los textos son los que consolida la Suprema Corte; algunos vienen de los congresos de los estados. Cada resultado dice cuál es su fuente. Sólo el periódico oficial del estado es fuente auténtica.</li>
+      <li><b>Puede faltar una reforma reciente.</b> Cada resultado dice de cuándo es el texto. Si sabemos que le falta una reforma ya publicada, lo avisa, pero no las detectamos todas.</li>
+      <li><b>Sólo tiene el texto más reciente.</b> No sirve para saber qué decía la ley en una fecha anterior.</li>
+      <li><b>No tiene todas las leyes.</b> De cada estado tiene la constitución, los códigos y algunas leyes. <a href="#leyes">Ver cuáles</a>.</li>
+    </ul>
+    <p>Úsalo para detectar errores y confirma siempre en el periódico oficial del estado.</p>
+  </div>
+  <section id="resultados" class="resultados" aria-label="Resultados" hidden>
+    <div id="resumen" class="resumen"></div>
+    <div id="descarga" class="descarga" hidden>
+      <button type="button" id="descargar" class="pri">Descargar .docx con comentarios</button>
+      <label class="casilla"><input type="checkbox" id="anotar-todas"> Comentar también las citas sin reforma registrada</label>
+      <p class="nota">Copia de <b id="descarga-nombre"></b> con un comentario de Word en cada cita que debes revisar y un resumen al inicio. Se arma en tu navegador; el original no cambia.</p>
+    </div>
+    <p id="pase" class="aviso pase" hidden></p>
+    <div class="vista">
+      <div>
+        <h2>Texto con citas marcadas</h2>
+        <div id="marcado" class="marcado"></div>
+      </div>
+      <div>
+        <h2>Citas</h2>
+        <ol id="lista" class="lista"></ol>
+        <div id="bloque-tesis" hidden>
+          <h2>Tesis del SJF</h2>
+          <p class="nota">Se revisa el formato y se enlaza la ficha del Semanario Judicial por registro digital. No se comprueba que la tesis exista ni lo que dice: ábrela antes de citarla.</p>
+          <ol id="lista-tesis" class="lista"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ayuda">
+    <h2 id="leyes">Qué leyes tiene de cada estado</h2>
+    <div id="cobertura" class="cobertura"></div>
+
+    <h2 id="exactitud">Qué tan exacta es</h2>
+    <!-- exacta:inicio -->
+    <p>Todavía no lo sabemos bien. En una prueba con fragmentos redactados por una IA que no vio el programa había 45 citas a leyes estatales: detectó 44 y dio la etiqueta correcta en 44. Son pocas y no son escritos reales, así que no prometemos un porcentaje. Las cifras del verificador federal no aplican a éste.</p>
+    <p>Esa prueba compara contra el texto del archivo. No mide si ese texto está al día. Lo que no marca no está comprobado. <a href="https://github.com/BEG-lag/verifica-citas/tree/main/evaluacion/ciega-2026-12-22">Método y casos →</a></p>
+    <!-- exacta:fin -->
+
+    <h2>Lo que no hace</h2>
+    <ul>
+      <li><b>No revisa leyes federales.</b> Ésas van en <a href="./">su propio verificador</a>. Escribe siempre el nombre completo de la ley, con el del estado: «Código Civil», a secas, se lee como el federal.</li>
+      <li><b>No revisa reglamentos ni normas municipales.</b> Salen como «Fuera del archivo».</li>
+      <li><b>No sigue a la Suprema Corte.</b> Avisa de las invalideces que el propio texto anota, no de sentencias que la fuente todavía no haya anotado.</li>
+      <li><b>No comprueba las tesis.</b> Reconoce su clave y enlaza la ficha del Semanario Judicial, pero no confirma que exista ni lo que dice.</li>
+      <li><b>No lee el sentido.</b> Te dice si el artículo está en la ley, no si sirve para tu argumento.</li>
+    </ul>
+
+    <h2>Qué significa cada etiqueta</h2>
+    <dl class="leyenda">
+      <div><dt><span class="chip vigente">Sin reforma posterior registrada</span></dt><dd>El artículo (o la fracción citada) está en el texto más reciente del archivo. No significa que esté vigente: confírmalo en el periódico oficial del estado.</dd></div>
+      <div><dt><span class="chip reformado">Reformado después de la fecha</span></dt><dd>Estaba en el texto, pero una reforma ya publicada lo cambia. El aviso dice cuál es el decreto.</dd></div>
+      <div><dt><span class="chip no_cubierta">Hay una reforma que este texto no incluye</span></dt><dd>Un decreto ya publicado cambia o agrega ese artículo y el archivo aún no lo tiene. La cita no se verificó: lee el decreto.</dd></div>
+      <div><dt><span class="chip reformado">Al texto le falta una reforma</span></dt><dd>El artículo está en el texto, pero hay una reforma ya publicada que el archivo no incluye y pudo cambiarlo. Si se sabe la fecha, la etiqueta dice «Una reforma lo cambia el…». Revisa el periódico oficial del estado.</dd></div>
+      <div><dt><span class="chip derogado">Aparece como derogado</span></dt><dd>El texto dice «Se deroga». Si simplemente dejó de estar, dice «Ya no aparece en el texto».</dd></div>
+      <div><dt><span class="chip invalido">Invalidado</span></dt><dd>Una nota del propio texto dice que la Suprema Corte declaró inválido el artículo o la ley completa. Si sólo fue una parte, sale como aviso.</dd></div>
+      <div><dt><span class="chip no_existe">No está en el texto consultado</span></dt><dd>El texto del archivo no tiene ese artículo, apartado o fracción que citas. Suele ser una errata de número o de ley.</dd></div>
+      <div><dt><span class="chip no_cubierta">Fuera del archivo</span></dt><dd>No es una de las leyes que tiene de ese estado, o la fecha es anterior al texto que tiene. La cita no se verificó.</dd></div>
+      <div><dt><span class="chip otro">Es ley federal</span></dt><dd>Aquí sólo se revisan leyes estatales. La cita no se verificó: revísala en el <a href="./">verificador de leyes federales</a>.</dd></div>
+      <div><dt><span class="chip sin_ley">Ley no identificada</span></dt><dd>La cita no dice de qué ley es («de esta Ley», «del artículo 5»). Elige una ley por omisión.</dd></div>
+      <div><dt><span class="chip t-enlazada">Tesis con registro digital</span></dt><dd>La tesis trae su registro digital (5 a 7 dígitos) y se enlaza su ficha en el SJF. Ábrela: aquí no se comprueba que exista ni lo que dice.</dd></div>
+      <div><dt><span class="chip t-sin_registro">Tesis sin registro digital</span></dt><dd>Se reconoció la clave (por ejemplo <code>2a./J. 58/2010</code>) pero no su registro. Agrégalo para que el lector la abra directo.</dd></div>
+      <div><dt><span class="chip t-registro_invalido">Registro no válido</span></dt><dd>El número que acompaña a «registro» no tiene el formato del SJF. Suele ser una errata.</dd></div>
+    </dl>
+    <p class="aviso"><b>Aviso.</b> No oficial. No constituye opinión legal ni asesoría de ningún tipo. Sólo el periódico oficial de cada estado es fuente auténtica; valida cualquier conclusión contra la publicación oficial y con la autoridad competente.</p>
+  </section>
+</main>
+
+<footer class="pie"><div class="envoltura">
+    <p id="datos-info">Datos de leyes-mx.</p>
+    <p>La mayoría de los textos estatales son los que consolida la Suprema Corte de Justicia de la Nación; los demás, los que publican los congresos de los estados. Ninguna de esas instituciones respalda ni revisó esta herramienta.</p>
+    <p><a href="https://github.com/BEG-lag/verifica-citas">Código en GitHub</a> (MIT) · también como librería y CLI en Python</p>
+  
+  <p>Verificador hecho por <a href="https://pivotek.mx" rel="noopener">PIVOTEK</a>, la consultoría de Benjamín Esponda García. <span class="marcador">[texto por aprobar]</span> Con Criterio no es una fuente oficial: cada texto dice de dónde sale.</p>
+  <p class="pie-legal"><a href="https://concriterio.mx/herramientas/terminos/">Términos de uso de las herramientas</a> <span class="marcador">[dirección por confirmar]</span><a href="https://concriterio.mx/privacidad/">Aviso de privacidad</a><a href="https://concriterio.mx/herramientas/verifica-citas/">Cómo funciona</a></p>
+  <p>Con Criterio es el nombre comercial de <a href="https://pivotek.mx" rel="noopener">Benjamín Esponda García</a>. Correo: <a href="mailto:hola@concriterio.mx">hola@concriterio.mx</a>.</p>
+</div></footer>
+</body>
+</html>

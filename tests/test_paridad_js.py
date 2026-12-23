@@ -62,3 +62,39 @@ def test_mismo_resultado_que_python(tmp_path):
 def test_mismo_tope_de_rango_que_python():
     js = (RAIZ / "docs" / "verifica.js").read_text("utf-8")
     assert f"b.numero - a.numero <= {RANGO_MAXIMO})" in js
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="Node no está instalado")
+def test_cada_verificador_manda_al_otro_lo_que_no_le_toca():
+    texto = (
+        "Con base en el artículo 17 constitucional. También el artículo 5 del Código Civil del "
+        "Estado de Jalisco. También el artículo 8 de la Ley de Fomento Apícola del Estado de "
+        "Jalisco. También el artículo 3 de la Ley de Ingresos de la Federación."
+    )
+    p = subprocess.run(
+        ["node", str(RAIZ / "tests" / "js" / "modos.mjs")],
+        input=texto,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    salida = json.loads(p.stdout)
+    federal = [r[1:3] for r in salida["federal"]["resultados"]]
+    estatal = [r[1:3] for r in salida["estatal"]["resultados"]]
+    assert federal == [
+        ["vigente", "Sin reforma posterior registrada"],
+        ["otro", "Es ley estatal"],
+        ["otro", "Parece ley estatal"],
+        ["no_cubierta", "Fuera del archivo"],
+    ]
+    assert estatal == [
+        ["otro", "Es ley federal"],
+        ["vigente", "Sin reforma posterior registrada"],
+        ["no_cubierta", "Fuera del archivo"],
+        ["otro", "Es ley federal"],
+    ]
+    # Ninguno abre los textos del otro.
+    assert not any(s.startswith("jalisco") for s in salida["federal"]["cargadas"])
+    assert "cpeum" not in salida["estatal"]["cargadas"]
+    for modo in salida.values():
+        assert all("no se verificó" in r[3] for r in modo["resultados"] if r[1] != "vigente")

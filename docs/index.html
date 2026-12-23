@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
-<title>verifica-citas · Revisa las citas legales de tu escrito</title>
-<meta name="description" content="Abre tu demanda, dictamen o contrato y te dice qué artículo sigue vigente, cuál cambió y cuál no existe. 320 leyes federales de México. Gratis, abierta y sin subir tu texto.">
+<title>Verificador de citas a leyes federales · Con Criterio</title>
+<meta name="description" content="Abre tu demanda, dictamen o contrato y te dice qué artículo cambió, cuál aparece derogado y cuál no está en la ley. 320 leyes federales de México. Gratis, abierta y sin subir tu texto.">
 <link rel="canonical" href="https://beg-lag.github.io/verifica-citas/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="verifica-citas">
 <meta property="og:url" content="https://beg-lag.github.io/verifica-citas/">
 <meta property="og:title" content="Revisa las citas legales de tu escrito">
-<meta property="og:description" content="Qué artículo sigue vigente, cuál cambió y cuál no existe. Y qué tan seguido se equivoca la herramienta. Tu texto no sale de tu navegador.">
+<meta property="og:description" content="Qué artículo cambió, cuál aparece derogado y cuál no está en la ley. Y qué tan seguido se equivoca la herramienta. Tu texto no sale de tu navegador.">
 <meta property="og:image" content="https://beg-lag.github.io/verifica-citas/assets/compartir.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,18 +24,18 @@
 <link rel="stylesheet" href="estilo.css">
 <script type="module" src="app.js"></script>
 </head>
-<body>
+<body data-modo="federal">
 <div class="oscuro">
 <header class="encabezado"><div class="envoltura">
   <a class="marca" href="https://concriterio.mx/"><svg class="marca-logo" viewBox="591 597 1198 853" aria-hidden="true"><path class="n" fill="#1F2A44" d="M 592.235 597.493 L 1457.73 597.577 L 1457.63 733.123 C 1366.25 734.195 1273.07 733.161 1181.47 733.221 L 591.57 733.19 L 591.574 642.608 C 591.572 632.762 590.982 605.965 592.235 597.493 z"/><path class="n" fill="#1F2A44" d="M 591.546 781.471 L 1457.69 781.578 L 1457.74 910.026 C 1457.56 911.476 1457.82 910.677 1456.52 912.231 C 1425.37 912.967 1391.6 912.238 1360.25 912.234 L 1172.13 912.301 L 591.576 912.251 L 591.546 781.471 z"/><path class="n" fill="#1F2A44" d="M 591.73 956.992 L 820.488 956.993 C 820.258 1001.28 820.264 1045.56 820.505 1089.84 L 591.609 1089.79 L 591.73 956.992 z"/><path class="n" fill="#1F2A44" d="M 591.535 1137.79 L 1457.75 1137.83 C 1457.76 1178.43 1459.3 1229.61 1457.5 1269.26 C 1455.16 1271.15 1455.05 1270.47 1451.25 1270.55 L 591.69 1270.34 L 591.535 1137.79 z"/><path class="n" fill="#1F2A44" d="M 591.796 1316.38 L 1457.85 1316.29 L 1457.84 1446.25 L 1457.62 1449.02 C 1454.96 1450.86 1442.15 1450.14 1438.07 1450.14 C 1389.44 1450.08 1340.8 1450.02 1292.17 1450.01 L 591.608 1450.09 L 591.796 1316.38 z"/><path class="o" fill="#C9A227" d="M 865.548 956.618 L 1788.54 956.676 C 1788.16 1000.74 1788.83 1045.53 1788.76 1089.7 L 865.58 1089.62 L 865.548 956.618 z"/></svg><span>Con Criterio</span></a>
   <nav class="menu" aria-label="Principal"><a href="https://concriterio.mx/#herramientas">Herramientas</a><a href="https://concriterio.mx/#guias">Guías</a><a href="https://concriterio.mx/acerca/">Acerca</a></nav>
 </div></header>
 </div>
-<div class="cinta" role="complementary" aria-label="Guías a la venta"><div class="envoltura"><span>Guías prácticas de IA, desde MXN 499</span><a href="https://concriterio.mx/herramientas/verifica-citas/#guias">Ver guías</a></div></div>
 <div class="oscuro mesa">
   <div class="wrap">
-    <h1>Revisa las citas de tu escrito</h1>
-    <p class="tag">Qué artículo sigue vigente, cuál cambió y cuál no existe.</p>
+    <nav class="tipos" aria-label="Clase de leyes"><a href="./" aria-current="page">Leyes federales</a><a href="estatal.html">Leyes estatales <small>en prueba</small></a></nav>
+    <h1>Revisa las citas a leyes federales</h1>
+    <p class="tag">Qué artículo cambió, cuál aparece derogado y cuál no está en la ley.</p>
     <p class="lede">Abre tu demanda, dictamen o contrato. verifica-citas busca cada cita a una ley federal mexicana, la compara con el texto que había en la fecha que elijas y te devuelve el documento con un comentario de Word en cada cita que debes revisar.</p>
   <section class="entrada" aria-label="Texto a revisar">
     <div class="barra">
@@ -62,7 +62,7 @@
     <!-- portada:inicio -->
     <ul class="datos">
       <li><a href="#exactitud"><b>94.7% y 84.2%</b> de las citas detectadas, en dos pruebas a ciegas</a></li>
-      <li><b>320 leyes federales</b>, 245 con versiones anteriores, 138 reglamentos y 349 textos de los 32 estados</li>
+      <li><b>320 leyes federales</b>, 245 con versiones anteriores, y 138 reglamentos</li>
       <li><b>Tu texto no sale de tu navegador.</b> La página bloquea cualquier envío a otro sitio</li>
     </ul>
     <!-- portada:fin -->
@@ -70,14 +70,15 @@
 </div>
 
 <main class="wrap">
-  <p class="aviso correccion"><b>Corrección del 22-12-2026.</b> Hasta hoy, esta página mostraba como vigentes algunos artículos derogados o invalidados por la Suprema Corte, y leía ciertas citas a leyes locales como si fueran federales. Ya corregimos los casos que detectamos y agregamos avisos cuando a una ley estatal le falta una reforma ya publicada que hayamos localizado. Si verificaste citas antes de esta fecha, vuelve a revisarlas.</p>
+  <p class="aviso correccion"><b>Corrección del 22-12-2026.</b> Hasta hoy, esta página mostraba como vigentes algunos artículos derogados o invalidados por la Suprema Corte, y leía ciertas citas a leyes locales como si fueran federales. Ya corregimos los casos que detectamos. Si verificaste citas antes de esta fecha, vuelve a revisarlas.</p>
   <section id="resultados" class="resultados" aria-label="Resultados" hidden>
     <div id="resumen" class="resumen"></div>
     <div id="descarga" class="descarga" hidden>
       <button type="button" id="descargar" class="pri">Descargar .docx con comentarios</button>
-      <label class="casilla"><input type="checkbox" id="anotar-todas"> Comentar también las citas vigentes</label>
-      <p class="nota">Copia de <b id="descarga-nombre"></b> con un comentario de Word en cada cita reformada, derogada, inexistente o no verificable, y un resumen al inicio. Se arma en tu navegador; el original no cambia.</p>
+      <label class="casilla"><input type="checkbox" id="anotar-todas"> Comentar también las citas sin reforma registrada</label>
+      <p class="nota">Copia de <b id="descarga-nombre"></b> con un comentario de Word en cada cita que debes revisar y un resumen al inicio. Se arma en tu navegador; el original no cambia.</p>
     </div>
+    <p id="pase" class="aviso pase" hidden></p>
     <div class="vista">
       <div>
         <h2>Texto con citas marcadas</h2>
@@ -113,18 +114,18 @@
     <!-- exacta:inicio -->
     <p>Ninguna revisión automática encuentra todo, así que aquí está medido. Se tomaron frases al azar que el programa nunca había visto, se anotaron antes de correrlo y se midió una sola vez. Las cifras se publican como salieron.</p>
     <div class="cifras">
-      <div class="cifra"><span class="etiqueta">En las 36 leyes con las que empezó</span><span class="valor">94.7%</span><span class="etiqueta">de las citas detectadas (180 de 190)</span><span class="detalle">88.9% con la ley y el estado correctos · 97.3% de lo que marca sí es una cita</span></div>
-      <div class="cifra"><span class="etiqueta">En las otras 282 leyes</span><span class="valor">84.2%</span><span class="etiqueta">de las citas detectadas (271 de 322)</span><span class="detalle">79.8% con la ley y el estado correctos · 97.1% de lo que marca sí es una cita</span></div>
+      <div class="cifra"><span class="etiqueta">En las 36 leyes con las que empezó</span><span class="valor">94.7%</span><span class="etiqueta">de las citas detectadas (180 de 190)</span><span class="detalle">88.9% con la ley y la etiqueta correctas · 97.3% de lo que marca sí es una cita</span></div>
+      <div class="cifra"><span class="etiqueta">En las otras 282 leyes</span><span class="valor">84.2%</span><span class="etiqueta">de las citas detectadas (271 de 322)</span><span class="detalle">79.8% con la ley y la etiqueta correctas · 97.1% de lo que marca sí es una cita</span></div>
     </div>
-    <p>Esas frases salen de leyes. En 160 fragmentos con estilo de demanda, contrato o escritura, redactados por una IA que no vio el programa, detectó 216 de 222 citas y acertó el estado de 208 (93.7%). Los textos estatales sólo se han medido ahí, con 45 citas; los reglamentos, todavía no. Úsala como segunda lectura, no como la última: lo que no marca no está comprobado. <a href="exactitud.html">Método, intervalos y lista de fallas →</a></p>
+    <p>Esas frases salen de leyes. En 160 fragmentos con estilo de demanda, contrato o escritura, redactados por una IA que no vio el programa, había 161 citas a leyes federales: detectó 156 y dio la etiqueta correcta en 150 (93.2%). Los reglamentos todavía no se han medido. Úsala como segunda lectura, no como la última: lo que no marca no está comprobado. <a href="exactitud.html">Método, intervalos y lista de fallas →</a></p>
     <!-- exacta:fin -->
 
     <h2>Lo que no hace</h2>
     <ul>
-      <li><b>No revisa todo.</b> Conoce leyes y códigos federales, y los reglamentos de esas leyes. De cada estado tiene la constitución, los códigos y algunas leyes, sólo con su texto más reciente. Lo demás, las NOM y los reglamentos interiores salen como «no cubierta». Escribe siempre el estado: si una ley local se llama igual que una federal y la cita no dice de dónde es, se lee como la federal.</li>
+      <li><b>No revisa todo.</b> Conoce leyes y códigos federales, y los reglamentos de esas leyes. Las NOM, los reglamentos interiores y lo demás salen como «Fuera del archivo». Las leyes estatales se revisan en <a href="estatal.html">su propio verificador</a>. Escribe siempre el estado: si una ley local se llama igual que una federal y la cita no dice de dónde es, se lee como la federal.</li>
       <li><b>No sigue a la Suprema Corte.</b> Avisa de las invalideces que el propio texto anota. No revisa sentencias que la fuente todavía no haya anotado, ni jurisprudencia.</li>
       <li><b>No comprueba las tesis.</b> Reconoce su clave y enlaza la ficha del Semanario Judicial, pero no confirma que exista ni lo que dice.</li>
-      <li><b>No lee el sentido.</b> Te dice si el artículo existe y si cambió, no si sirve para tu argumento.</li>
+      <li><b>No lee el sentido.</b> Te dice si el artículo está en la ley y si cambió, no si sirve para tu argumento.</li>
       <li><b>No tiene todas las versiones.</b> Las anteriores vienen de copias que guardó el Internet Archive. Si entre dos copias hubo reformas, te avisa.</li>
       <li><b>No calcula plazos de entrada en vigor.</b> Usa la fecha de publicación en el DOF y respeta las fechas fijas («el 1 de enero de 2027»), pero no los plazos en días ni las excepciones de los transitorios.</li>
       <li><b>No separa párrafos.</b> Los muestra; lo que sí revisa son fracciones, incisos y apartados.</li>
@@ -132,14 +133,16 @@
 
     <p class="hallazgo" id="hallazgo" hidden></p>
 
-    <h2>Qué significa cada estado</h2>
+    <h2>Qué significa cada etiqueta</h2>
     <dl class="leyenda">
-      <div><dt><span class="chip vigente">Existe y vigente</span></dt><dd>El artículo (o la fracción citada) existe en la fecha y su texto no ha cambiado desde entonces.</dd></div>
-      <div><dt><span class="chip reformado">Reformado después</span></dt><dd>Existía en la fecha, pero una versión posterior cambió su texto o lo derogó. Revisa si tu cita debe actualizarse.</dd></div>
-      <div><dt><span class="chip derogado">Derogado</span></dt><dd>En la fecha dice «Se deroga» o ya no aparece en la ley.</dd></div>
+      <div><dt><span class="chip vigente">Sin reforma posterior registrada</span></dt><dd>El artículo (o la fracción citada) está en el texto de esa fecha y el archivo no registra cambios desde entonces. Confírmalo en el DOF antes de citarlo.</dd></div>
+      <div><dt><span class="chip reformado">Reformado después de la fecha</span></dt><dd>Estaba en el texto de la fecha, pero una versión posterior cambió su texto o lo derogó. Revisa si tu cita debe actualizarse.</dd></div>
+      <div><dt><span class="chip reformado">Al texto le falta una reforma</span></dt><dd>El artículo está en el texto, pero hay una reforma ya publicada que el archivo no incluye y pudo cambiarlo. Si se sabe la fecha, la etiqueta dice «Una reforma lo cambia el…». Revisa el DOF.</dd></div>
+      <div><dt><span class="chip derogado">Aparece como derogado</span></dt><dd>En la fecha dice «Se deroga». Si simplemente dejó de estar, dice «Ya no aparece en el texto».</dd></div>
       <div><dt><span class="chip invalido">Invalidado</span></dt><dd>Una nota del propio texto dice que la Suprema Corte declaró inválido el artículo o la ley completa. Si sólo fue una parte, sale como aviso.</dd></div>
-      <div><dt><span class="chip no_existe">No existe</span></dt><dd>La ley no tiene ese artículo, apartado o fracción en la fecha. Suele ser una errata de número o de ley.</dd></div>
-      <div><dt><span class="chip no_cubierta">No cubierta</span></dt><dd>No es una de las leyes que conoce la herramienta, no hay una versión guardada de esa fecha o el artículo es de una reforma estatal que el texto aún no incluye.</dd></div>
+      <div><dt><span class="chip no_existe">No está en el texto consultado</span></dt><dd>El texto del archivo no tiene ese artículo, apartado o fracción en la fecha. Suele ser una errata de número o de ley.</dd></div>
+      <div><dt><span class="chip no_cubierta">Fuera del archivo</span></dt><dd>No es una de las leyes que conoce la herramienta o no hay una versión guardada de esa fecha. Si es una ley de ingresos de otro año, lo dice. La cita no se verificó.</dd></div>
+      <div><dt><span class="chip otro">Es ley estatal</span></dt><dd>Aquí sólo se revisan leyes federales. La cita no se verificó: revísala en el <a href="estatal.html">verificador de leyes estatales</a>.</dd></div>
       <div><dt><span class="chip sin_ley">Ley no identificada</span></dt><dd>La cita no dice de qué ley es («de esta Ley», «del artículo 5»). Elige una ley por omisión.</dd></div>
       <div><dt><span class="chip t-enlazada">Tesis con registro digital</span></dt><dd>La tesis trae su registro digital (5 a 7 dígitos) y se enlaza su ficha en el SJF. Ábrela: aquí no se comprueba que exista ni lo que dice.</dd></div>
       <div><dt><span class="chip t-sin_registro">Tesis sin registro digital</span></dt><dd>Se reconoció la clave (por ejemplo <code>2a./J. 58/2010</code>) pero no su registro. Agrégalo para que el lector la abra directo.</dd></div>
@@ -151,7 +154,7 @@
 
 <footer class="pie"><div class="envoltura">
     <p id="datos-info">Datos de leyes-mx.</p>
-    <p>Las leyes salen de <a href="https://github.com/BEG-lag/leyes-mx">leyes-mx</a>, que copia los textos de la Cámara de Diputados. Los textos estatales son los que consolida la Suprema Corte. Para usarlas desde Claude u otro agente: <a href="https://github.com/BEG-lag/mcp-leyes">mcp-leyes</a>.</p>
+    <p>Las leyes salen de <a href="https://github.com/BEG-lag/leyes-mx">leyes-mx</a>, que copia los textos de la Cámara de Diputados. Para usarlas desde Claude u otro agente: <a href="https://github.com/BEG-lag/mcp-leyes">mcp-leyes</a>.</p>
     <p><a href="https://github.com/BEG-lag/verifica-citas">Código en GitHub</a> (MIT) · también como librería y CLI en Python</p>
   
   <p>Verificador hecho por <a href="https://pivotek.mx" rel="noopener">PIVOTEK</a>, la consultoría de Benjamín Esponda García. <span class="marcador">[texto por aprobar]</span> Con Criterio no es una fuente oficial: cada texto dice de dónde sale.</p>

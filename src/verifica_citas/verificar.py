@@ -42,14 +42,17 @@ from .extraer import Cita
 from .texto import doblar, romano_a_entero
 
 ESTADOS = {
-    "vigente": "Existe y vigente",
+    "vigente": "Sin reforma posterior registrada",
     "reformado": "Reformado después de la fecha",
-    "derogado": "Derogado",
+    "derogado": "Aparece como derogado",
     "invalido": "Invalidado por la Suprema Corte",
-    "no_existe": "No existe",
-    "no_cubierta": "No cubierta",
+    "no_existe": "No está en el texto consultado",
+    "no_cubierta": "Fuera del archivo",
     "sin_ley": "Ley no identificada",
 }
+
+# El artículo está, pero el texto no incluye una reforma ya publicada que pudo cambiarlo.
+FALTA_REFORMA = "Al texto le falta una reforma"
 
 # «Ley de Ingresos de la Federación para el Ejercicio Fiscal de 2027»
 EJERCICIO = re.compile(r"ejercicio\s+fiscal\s+(?:del?\s+)?(?:a[ñn]o\s+)?(20\d\d)", re.IGNORECASE)
@@ -97,6 +100,7 @@ class Resultado:
     estado: str
     motivo: str
     avisos: list[str] = field(default_factory=list)
+    rotulo: str | None = None  # etiqueta más precisa que la del estado
     comentar: bool = False  # en Word, aunque esté vigente
     estatal: bool = False  # sale en el periódico oficial de su estado, no en el DOF
     fecha: str = ""  # fecha de la verificación (AAAA-MM-DD)
@@ -113,7 +117,7 @@ class Resultado:
 
     @property
     def etiqueta_estado(self) -> str:
-        return ESTADOS[self.estado]
+        return self.rotulo or ESTADOS[self.estado]
 
     def como_dict(self) -> dict:
         c = self.cita
@@ -261,6 +265,10 @@ def verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Resu
     slug = cita.ley.slug
     if slug and datos.tiene(slug) and (fuente := datos.ley(slug).get("fuente")):
         _como_estatal(r, fuente, datos.ley(slug)["auditoria"])
+    elif r.estado == "vigente" and any(a.startswith("Hay reformas publicadas") for a in r.avisos):
+        r.rotulo = FALTA_REFORMA
+    if r.estado == "no_cubierta":
+        r.motivo += " La cita no se verificó."
     return r
 
 
@@ -275,6 +283,8 @@ def _puede_haber_cambiado(r: Resultado, auditoria: dict) -> bool:
     """Si a un texto atrasado le falta una reforma que toca lo citado, y el aviso que lo dice."""
     reformas = auditoria.get("reformas")
     if not reformas:
+        if auditoria["estado"] == "atrasado" and r.estado == "vigente":
+            r.rotulo = FALTA_REFORMA
         return auditoria["estado"] == "atrasado"
     etiqueta = r.cita.etiqueta
     tocan = [x for x in reformas if r.cita.articulo in x.get("articulos", [])]
@@ -293,16 +303,21 @@ def _puede_haber_cambiado(r: Resultado, auditoria: dict) -> bool:
             r.motivo += (
                 " Una reforma ya publicada lo cambia o agrega, y este texto aún no la incluye."
             )
+            r.rotulo = "Hay una reforma que este texto no incluye"
         elif r.estado == "vigente" and rige <= hoy_mx().isoformat():
             r.estado = "reformado"
             r.motivo = (
-                f"Vigente el {dof(r.fecha)}, pero una reforma ya publicada lo cambia desde el "
+                f"Estaba en el texto del {dof(r.fecha)}, pero una reforma ya publicada lo cambia desde el "
                 f"{dof(rige)}."
             )
+        elif r.estado == "vigente":
+            r.rotulo = f"Una reforma lo cambia el {dof(rige)}"
     if not tocan and all("articulos" in x for x in reformas):
         decretos = "El decreto no menciona" if len(reformas) == 1 else "Los decretos no mencionan"
         r.avisos.append(f"{decretos} el artículo {etiqueta}.")
         return False
+    if r.estado == "vigente" and not tocan:
+        r.rotulo = FALTA_REFORMA
     return True
 
 
@@ -311,6 +326,13 @@ def _como_estatal(r: Resultado, fuente: dict, auditoria: dict) -> None:
     historial. Se dice de dónde viene en cada cita."""
     r.motivo = r.motivo.replace("El archivo de leyes-mx tiene", "El archivo tiene")
     r.motivo = r.motivo.replace("versión DOF ", "versión del ").replace("(DOF ", "(")
+    # Sólo hay una versión de cada texto estatal.
+    r.motivo = r.motivo.replace("en ninguna versión del archivo", "en el texto del archivo")
+    r.motivo = re.sub(
+        r"ya aparecía (derogad[oa]) en la versión más antigua del archivo",
+        r"aparece \1 en el texto del archivo",
+        r.motivo,
+    )
     r.avisos = [a.replace("versión DOF ", "versión del ").replace("(DOF ", "(") for a in r.avisos]
     r.avisos.append(
         f"Texto estatal consolidado por {_con_articulo(fuente['texto'])}, con corte al "
@@ -321,6 +343,7 @@ def _como_estatal(r: Resultado, fuente: dict, auditoria: dict) -> None:
     if auditoria["estado"] == "abrogado" and r.estado in ("vigente", "reformado"):
         r.estado = "derogado"
         r.motivo = "El ordenamiento completo está abrogado."
+        r.rotulo = "Aparece como abrogado"
     if auditoria["estado"] == "invalidado" and r.estado in ("vigente", "reformado"):
         r.estado = "invalido"
         r.motivo = "La Suprema Corte declaró inválido el ordenamiento completo."
@@ -349,7 +372,7 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
         r.estado, r.motivo = "sin_ley", f"«{cita.ley.escrito}»: {cita.ley.ley.nota}"
         return r
     if tipo == "fuera":
-        r.motivo = f"{cita.ley.ley.nombre}: no está en el corpus de leyes-mx."
+        r.motivo = f"{cita.ley.ley.nombre}: no está en el archivo."
         if cita.ley.ley.nota:
             r.motivo += " " + cita.ley.ley.nota
         return r
@@ -513,6 +536,7 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
         else:
             fin = max(h for _, h, _ in art["t"])
             r.estado = "derogado"
+            r.rotulo = "Ya no aparece en el texto"
             r.motivo = (
                 f"El artículo {cita.etiqueta} {de_ley} dejó de aparecer en la versión "
                 f"DOF {dof(versiones[fin + 1])}."
@@ -560,6 +584,7 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
         r.motivo = f"Es la ley del ejercicio fiscal {anual[1]} y se consulta al {dof(f)}: " + (
             "todavía no rige." if anual[1] > f[:4] else "ese ejercicio ya terminó."
         )
+        r.rotulo = "Es de otro ejercicio fiscal"
         r.comentar = True
         return r
     general = ley.get("vigencia") or {}
@@ -659,31 +684,29 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
                 return r
             r.estado = "reformado"
             r.motivo = (
-                f"Vigente el {dof(f)}, pero {_que(cita)} se derogó o dejó de aparecer en la "
+                f"Estaba en el texto del {dof(f)}, pero {_que(cita)} se derogó o dejó de aparecer en la "
                 f"versión DOF {vdof(desde)}."
             )
             return r
         if quitar_notas(nueva) != base:
             r.estado = "reformado"
-            r.motivo = (
-                f"Vigente el {dof(f)}, pero {_que(cita)} cambió en la versión DOF {vdof(desde)}."
-            )
+            r.motivo = f"Estaba en el texto del {dof(f)}, pero {_que(cita)} cambió en la versión DOF {vdof(desde)}."
             return r
     # ¿Desapareció después (hueco entre tramos)?
     ultimo_tramo = max(h for _, h, _ in art["t"])
     if ultimo_tramo < ultima:
         r.estado = "reformado"
         r.motivo = (
-            f"Vigente el {dof(f)}, pero el artículo dejó de aparecer en la versión "
+            f"Estaba en el texto del {dof(f)}, pero el artículo dejó de aparecer en la versión "
             f"DOF {vdof(ultimo_tramo + 1)}."
         )
         return r
     r.estado = "vigente"
     if vi == ultima:
-        r.motivo = f"Existe en la versión vigente del archivo (DOF {dof(versiones[ultima])})."
+        r.motivo = f"Está en la versión más reciente del archivo (DOF {dof(versiones[ultima])})."
     else:
         r.motivo = (
-            f"Existe el {dof(f)} (versión DOF {dof(versiones[vi])}) y su texto no ha cambiado "
+            f"Está en el texto del {dof(f)} (versión DOF {dof(versiones[vi])}) y no se registra cambio "
             f"hasta la versión más reciente (DOF {dof(versiones[ultima])})."
         )
     return r

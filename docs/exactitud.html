@@ -18,7 +18,6 @@
   <nav class="menu" aria-label="Principal"><a href="https://concriterio.mx/#herramientas">Herramientas</a><a href="https://concriterio.mx/#guias">Guías</a><a href="https://concriterio.mx/acerca/">Acerca</a></nav>
 </div></header>
 </div>
-<div class="cinta" role="complementary" aria-label="Guías a la venta"><div class="envoltura"><span>Guías prácticas de IA, desde MXN 499</span><a href="https://concriterio.mx/herramientas/verifica-citas/#guias">Ver guías</a></div></div>
 <div class="oscuro mesa">
   <div class="wrap">
     <p class="volver"><a href="./">Verificador de citas</a></p>
@@ -105,7 +104,7 @@
     <dl class="leyenda">
       <div><dt>Detección</dt><dd>De las citas a artículos que hay en el texto, cuántas reconoce. Una cita no detectada es una cita que el linter no revisa.</dd></div>
       <div><dt>Precisión</dt><dd>De lo que el linter marca como cita, cuánto lo es de verdad. Una precisión alta quiere decir pocas falsas citas.</dd></div>
-      <div><dt>Ley y estado correctos</dt><dd>De todas las citas del texto, cuántas reconoce con la ley correcta y con el estado correcto (vigente, derogada, inexistente, ley fuera del corpus). Es la cifra más exigente.</dd></div>
+      <div><dt>Ley y estado correctos</dt><dd>De todas las citas del texto, cuántas reconoce con la ley correcta y con el estado correcto (sin reforma registrada, derogada, no está en el texto, ley fuera del archivo). Es la cifra más exigente.</dd></div>
       <div><dt>Intervalo de confianza</dt><dd>El rango donde probablemente está la cifra real, dado el tamaño de la muestra (método de Wilson, 95%). Supone que las citas son independientes; como varias vienen de la misma frase, el margen real es algo mayor.</dd></div>
     </dl>
   </section>
@@ -146,7 +145,7 @@
     <ul>
       <li>Los párrafos: se muestran, pero no se verifican por separado.</li>
       <li>Los transitorios: sólo se toma en cuenta la entrada en vigor cuando el decreto la difiere a una fecha fija; los plazos en días y las excepciones, no.</li>
-      <li>Las leyes fuera de las 320 del corpus: salen como «no cubierta», nunca como válidas.</li>
+      <li>Las leyes fuera de las 320 del archivo: salen como «Fuera del archivo», nunca como válidas.</li>
       <li>Texto de escritos reales de abogados: la muestra a ciegas sale de las propias leyes. Los conjuntos «redactados» imitan escritos, pero los escribió el autor.</li>
     </ul>
   </section>
@@ -158,7 +157,7 @@ cd verifica-citas
 uv sync
 uv run verifica-citas evaluar --datos docs/data</pre>
     <p class="nota">Para rehacer el sorteo y la comprobación de estados hace falta además una copia de <a href="https://github.com/BEG-lag/leyes-mx">leyes-mx</a> junto a esta carpeta: <code>uv run python evaluacion/reservado4/muestra_ciega.py</code> y <code>uv run python evaluacion/reservado4/comprobar_estados.py</code>. Las pruebas exigen que esta página coincida con la evaluación y con el registro de la medición.</p>
-    <p class="aviso"><b>Aviso.</b> No oficial. No constituye opinión legal ni asesoría de ningún tipo. Una cita marcada como vigente no garantiza que sea la aplicable al caso. Sólo el Diario Oficial de la Federación es fuente auténtica; valida cualquier conclusión contra la publicación oficial y con la autoridad competente.</p>
+    <p class="aviso"><b>Aviso.</b> No oficial. No constituye opinión legal ni asesoría de ningún tipo. Una cita «sin reforma posterior registrada» no garantiza que siga vigente ni que sea la aplicable al caso. Sólo el Diario Oficial de la Federación es fuente auténtica; valida cualquier conclusión contra la publicación oficial y con la autoridad competente.</p>
   </section>
 </main>
 

@@ -20,7 +20,7 @@ from .fuentes import (
     directorio_por_omision,
 )
 from .tesis import ESTADOS_TESIS, CitaTesis, extraer_tesis
-from .verificar import ESTADOS, Resultado, dof, hoy_mx, verificar
+from .verificar import Resultado, dof, hoy_mx, verificar
 
 MARCAS = {
     "vigente": "OK",
@@ -58,7 +58,7 @@ def _linea(nombre: str, texto: str, r: Resultado, abrev: dict[str, str]) -> str:
         ley = abrev.get(c.ley.slug, ley)
     return (
         f"{nombre}:{ln}:{col}  {MARCAS[r.estado]:<6} {c.describir()} · {ley}\n"
-        f"    {ESTADOS[r.estado]}. {r.motivo}" + "".join(f"\n    Aviso: {a}" for a in r.avisos)
+        f"    {r.etiqueta_estado}. {r.motivo}" + "".join(f"\n    Aviso: {a}" for a in r.avisos)
     )
 
 
@@ -110,7 +110,7 @@ def _markdown(nombre: str, resultados: list[Resultado], fecha: str) -> str:
         ley = c.ley.ley.nombre if c.ley.ley else (c.ley.escrito or "?")
         detalle = r.motivo + "".join(f" Aviso: {a}" for a in r.avisos)
         filas.append(
-            f"| {i} | {c.describir()} | {ley} | {ESTADOS[r.estado]} | {detalle.replace('|', '/')} |"
+            f"| {i} | {c.describir()} | {ley} | {r.etiqueta_estado} | {detalle.replace('|', '/')} |"
         )
     return "\n".join(filas) + "\n"
 
@@ -179,13 +179,16 @@ def cmd_revisar(args: argparse.Namespace) -> int:
         for r in mostrar:
             print(_linea(nombre, texto, r, abrev))
             if args.texto and r.texto_vigente:
-                print("    Texto vigente:\n      " + r.texto_vigente.replace("\n", "\n      "))
+                print(
+                    f"    Texto más reciente del archivo ({dof(r.version_vigente)}):\n      "
+                    + r.texto_vigente.replace("\n", "\n      ")
+                )
         conteo: dict[str, int] = {}
         for r in resultados:
-            conteo[r.estado] = conteo.get(r.estado, 0) + 1
+            conteo[r.etiqueta_estado] = conteo.get(r.etiqueta_estado, 0) + 1
         for t in tesis_mostrar:
             print(_linea_tesis(nombre, texto, t))
-        resumen = ", ".join(f"{ESTADOS[k].lower()}: {v}" for k, v in conteo.items()) or "ninguna"
+        resumen = ", ".join(f"{k}: {v}" for k, v in conteo.items()) or "ninguna"
         linea = f"\n{nombre}: {len(resultados)} cita(s) al {dof(fecha)}. {resumen}."
         if tesis:
             conteo_t: dict[str, int] = {}

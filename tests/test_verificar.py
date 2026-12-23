@@ -10,7 +10,7 @@ import pytest
 
 from verifica_citas.extraer import extraer
 from verifica_citas.indice import construir
-from verifica_citas.verificar import Datos, verificar, verificar_texto
+from verifica_citas.verificar import ESTADOS, Datos, verificar, verificar_texto
 
 FRONT = """---
 title: Ley Federal del Trabajo
@@ -785,3 +785,25 @@ def test_acentos_separados_conservan_la_posicion():
         == cita.texto
         == unicodedata.normalize("NFD", "artículo 5 de la Constitución")
     )
+
+
+def test_etiqueta_no_calla_una_reforma_pendiente():
+    """Si se sabe de una reforma sin incorporar, la etiqueta no puede decir que no hay."""
+    datos = Datos(Path(__file__).resolve().parents[1] / "docs" / "data")
+    vistas = 0
+    for ley in datos.catalogo["leyes"]:
+        auditoria = datos.ley(ley["slug"]).get("auditoria") or {}
+        for reforma in auditoria.get("reformas") or []:
+            for clave in reforma.get("articulos", [])[:3]:
+                [r] = [
+                    x
+                    for x in verificar_texto(
+                        f"Conforme al artículo {clave} de {ley['titulo']}.", datos, "2026-12-23"
+                    )
+                    if x.cita.articulo == clave
+                ][:1] or [None]
+                if r is None or r.cita.ley.slug != ley["slug"]:
+                    continue
+                vistas += 1
+                assert r.etiqueta_estado != ESTADOS["vigente"], (ley["slug"], clave, r.motivo)
+    assert vistas > 20

@@ -39,6 +39,8 @@ Free, no account and nothing is uploaded: your text never leaves the browser.
 It knows **320 federal laws**, 245 of them with earlier versions, 138 regulations and 349 codes and laws of the 32 states; the last two have only been measured in one small test. What it does not flag has not been verified: use it as a second read, not as the last one. [Method and known failures](https://beg-lag.github.io/verifica-citas/exactitud.html).
 <!-- cifras:fin -->
 
+**On the web there are two checkers.** The [federal one](https://beg-lag.github.io/verifica-citas/) and the [state one](https://beg-lag.github.io/verifica-citas/estatal.html), which is in testing: it only has the latest text of each law, it is not an official source and it may miss a recent reform. Each one points to the other for the citations it does not cover. The command-line tool checks both kinds at once.
+
 <!-- demo:start -->
 <p align="center">
   <img src="assets/demo.gif" alt="Animation of the web app: a labor complaint in .docx is opened in the browser and checked as of 01-06-2020; each citation gets a status, article 123, section A, fraction IV of the Constitution shows the 2020 text next to the text in force since the 40-hour work week reform of 03-03-2026, the .docx is downloaded with comments, and Word shows each comment anchored on its citation." width="100%">
@@ -54,20 +56,22 @@ It knows **320 federal laws**, 245 of them with earlier versions, 138 regulation
 
 | Status | Meaning |
 | --- | --- |
-| **Existe y vigente** | The article (or the cited *fracción*, *inciso* or *apartado*) exists on the date and its text has not changed since. |
-| **Reformado después de la fecha** | It existed on the date, but a later version changed or repealed it. Your citation may need updating. |
-| **Derogado** | On the date it reads «Se deroga», or it no longer appears in the law. |
+| **Sin reforma posterior registrada** | No later reform on record. The article (or the cited *fracción*, *inciso* or *apartado*) is in the text for that date and the archive records no change since. It does not mean "in force": confirm it in the official source. |
+| **Al texto le falta una reforma** | The article is in the text, but a published reform that the archive does not include may have changed it. When the date is known, it reads «Una reforma lo cambia el…». |
+| **Reformado después de la fecha** | It was in the text on that date, but a later version changed or repealed it. Your citation may need updating. |
+| **Aparece como derogado** | On the date it reads «Se deroga». If it simply dropped out, it reads «Ya no aparece en el texto»; if the whole law was repealed, «Aparece como abrogado». |
 | **Invalidado por la Suprema Corte** | A note in the text itself says the Supreme Court struck down the article or the whole law. A partial ruling shows as a warning. |
-| **No existe** | The law has no such article or fraction on that date. Usually a typo in the number or the law. |
-| **No cubierta** | Not one of the laws it knows (a NOM, for example), there is no archived version for that date, or the article belongs to a published state reform the text does not include yet. |
+| **No está en el texto consultado** | The archived text has no such article or fraction on that date. Usually a typo in the number or the law. |
+| **Hay una reforma que este texto no incluye** | A published state decree changes or adds that article and the archive does not have it yet. The citation was not checked. |
+| **Fuera del archivo** | Not one of the laws it knows (a NOM, for example), or there is no archived version for that date. The citation was not checked. |
 | **Ley no identificada** | The citation does not say which law («de esta Ley»). Set a default law. |
 
 It reads date qualifiers the way a lawyer writes them: `artículo 47 de la LFT vigente hasta el 30
 de noviembre de 2012` is checked on that date, not on the date of your document, and
 `de la Ley del Impuesto sobre la Renta que se abroga` is reported as the repealed law, not the
 current one. For laws that replaced a law with the same name (LISR 2014, Ley de Amparo 2013,
-LFCE 2014, LFPDPPP 2025), a date before the new law took effect is reported as *no
-cubierta*, because the citation then refers to the old law.
+LFCE 2014, LFPDPPP 2025), a date before the new law took effect is reported as *fuera
+del archivo*, because the citation then refers to the old law.
 
 It also warns when reforms were published between the archived version it used and your date,
 when an abbreviation is ambiguous (`LIE` is today the *Ley de Inversión Extranjera*, but used to
@@ -112,21 +116,21 @@ uvx --from git+https://github.com/BEG-lag/verifica-citas verifica-citas revisar 
 ```console
 $ verifica-citas revisar escrito.md --fecha 2025-06-01
 escrito.md:1:23  OK     art. 14 · CPEUM
-    Existe y vigente. Existe el 01-06-2025 (versión DOF 15-04-2025) y su texto no ha cambiado hasta la versión más reciente (DOF 07-10-2026).
+    Sin reforma posterior registrada. Está en el texto del 01-06-2025 (versión DOF 15-04-2025) y no se registra cambio hasta la versión más reciente (DOF 07-10-2026).
 escrito.md:1:23  OK     art. 16 · CPEUM
-    Existe y vigente. Existe el 01-06-2025 (versión DOF 15-04-2025) y su texto no ha cambiado hasta la versión más reciente (DOF 07-10-2026).
+    Sin reforma posterior registrada. Está en el texto del 01-06-2025 (versión DOF 15-04-2025) y no se registra cambio hasta la versión más reciente (DOF 07-10-2026).
 escrito.md:1:71  OK     art. 17-A · CFF
-    Existe y vigente. Existe el 01-06-2025 (versión DOF 29-12-2023) y su texto no ha cambiado hasta la versión más reciente (DOF 09-04-2026).
+    Sin reforma posterior registrada. Está en el texto del 01-06-2025 (versión DOF 29-12-2023) y no se registra cambio hasta la versión más reciente (DOF 09-04-2026).
 escrito.md:1:176  DER    art. 15-A · LFT
-    Derogado. El artículo 15-A de la LFT está derogado (dice «Se deroga») desde el DOF 23-04-2021.
+    Aparece como derogado. El artículo 15-A de la LFT está derogado (dice «Se deroga») desde el DOF 23-04-2021.
 escrito.md:3:23  REF    art. 123, apartado A, fr. IV · CPEUM
-    Reformado después de la fecha. Vigente el 01-06-2025, pero la fracción IV cambió en la versión DOF 03-03-2026.
+    Reformado después de la fecha. Estaba en el texto del 01-06-2025, pero la fracción IV cambió en la versión DOF 03-03-2026.
 escrito.md:3:113  NOEX   art. 1011 · LFT
-    No existe. La LFT no tiene artículo 1011 en ninguna versión del archivo.
+    No está en el texto consultado. La LFT no tiene artículo 1011 en ninguna versión del archivo.
 escrito.md:3:181  NOEX   art. 14, fr. XI · LFDA
-    No existe. El artículo 14 de la LFDA no tiene fracción XI el 01-06-2025 (tiene fracciones I a X).
+    No está en el texto consultado. El artículo 14 de la LFDA no tiene fracción XI el 01-06-2025 (tiene fracciones I a X).
 
-escrito.md: 7 cita(s) al 01-06-2025. existe y vigente: 3, derogado: 1, reformado después de la fecha: 1, no existe: 2.
+escrito.md: 7 cita(s) al 01-06-2025. Sin reforma posterior registrada: 3, Aparece como derogado: 1, Reformado después de la fecha: 1, No está en el texto consultado: 2.
 ```
 <!-- salida:fin -->
 
@@ -219,7 +223,7 @@ matched on 20,390 citations extracted from nine full codes.
 ```mermaid
 flowchart LR
     T["Your text<br/>.docx · .md · .txt · paste"] --> X["Extractor<br/>regular expressions on a folded copy<br/>(lowercase, no accents, same length)"]
-    N["Names and abbreviations<br/>320 laws and 138 regulations<br/>+ 35 known ones outside the corpus"] --> X
+    N["Names and abbreviations<br/>320 laws and 138 regulations<br/>+ 35 known ones outside the archive"] --> X
     X --> C["Citations<br/>law · article · apartado · fracción · inciso"]
     L[("leyes-mx<br/>one git commit per reform,<br/>dated on its DOF publication")] -->|"indice.py: every version,<br/>split into articles"| I["Index per law (JSON)<br/>versions · spans of each article · distinct texts"]
     C --> V{"Verifier<br/>version in force on the date<br/>vs. latest version"}
@@ -252,7 +256,7 @@ flowchart LR
 - **Coverage is leyes-mx's:** 320 federal laws and codes, and 138 regulations of those laws. 245 laws have history, where the
   Internet Archive kept copies; the rest have their current text only. It also has 349 codes and laws
   of the 32 states, in the text consolidated by the
-  Supreme Court: 9 to 13 per state and only the latest one. No other state laws, NOMs or internal regulations: those citations are reported as *no cubierta*. When a state law shares its name with a federal one and the citation does not name the state, it is read as the federal law.
+  Supreme Court: 9 to 13 per state and only the latest one. No other state laws, NOMs or internal regulations: those citations are reported as *fuera del archivo*. When a state law shares its name with a federal one and the citation does not name the state, it is read as the federal law.
 - Supreme Court rulings that strike down a provision are flagged only when the text itself carries the note.
 - Tesis are recognized and
   linked to the SJF, but their content is not checked (see *SJF case law*).
