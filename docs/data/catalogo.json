@@ -2,7 +2,7 @@
  "formato": 1,
  "generado": "2026-12-23",
  "leyes_mx": {
-  "commit": "78e0dc4b0553ba8895e0cbb00466366b1f897d55",
+  "commit": "5e5435c8259f0118006743f0c5aaaf3a16d833eb",
   "fecha": "2026-12-23"
  },
  "leyes": [
@@ -186,7 +186,7 @@
     "2026-12-22"
    ],
    "articulos": 270,
-   "bytes": 639384
+   "bytes": 639521
   },
   {
    "slug": "lagra",
@@ -838,7 +838,7 @@
     "2026-12-22"
    ],
    "articulos": 177,
-   "bytes": 238995
+   "bytes": 239132
   },
   {
    "slug": "lfsv",
@@ -1032,7 +1032,7 @@
     "2026-12-22"
    ],
    "articulos": 143,
-   "bytes": 233612
+   "bytes": 233749
   },
   {
    "slug": "lgpgir",
@@ -2448,7 +2448,7 @@
    "ultima": "2026-12-22",
    "pendientes": [],
    "articulos": 125,
-   "bytes": 129136
+   "bytes": 129263
   },
   {
    "slug": "lamn",
@@ -2834,7 +2834,7 @@
     "2026-12-22"
    ],
    "articulos": 68,
-   "bytes": 66713
+   "bytes": 66850
   },
   {
    "slug": "lfmzaah",
@@ -3448,7 +3448,7 @@
     "2026-12-22"
    ],
    "articulos": 94,
-   "bytes": 253050
+   "bytes": 253187
   },
   {
    "slug": "lgsnsp",
