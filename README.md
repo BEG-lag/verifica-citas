@@ -205,7 +205,7 @@ Running the linter over every article of the 36 laws reviewed by hand finds this
 ([Markdown](informes/remisiones-rotas.md), [JSON](docs/data/remisiones.json)):
 
 <!-- remisiones:inicio -->
-**[17 articles in force, in 7 laws](https://beg-lag.github.io/verifica-citas/remisiones.html)** cite, by name of the law, an article, *fracción* or *inciso* that is repealed or does not exist today (19 references). Another 4 will break when amendments already published enter into force.
+**[18 articles in force, in 8 laws](https://beg-lag.github.io/verifica-citas/remisiones.html)** cite, by name of the law, an article, *fracción* or *inciso* that is repealed or does not exist today (20 references). Another 4 will break when amendments already published enter into force.
 <!-- remisiones:fin -->
 
 For example, article 23 of the *Código Civil Federal* has cited article 435 since 27-03-2020, after it
@@ -257,8 +257,8 @@ flowchart LR
 
 - **Coverage is leyes-mx's:** 322 federal laws and codes, and 138 regulations of those laws. 245 laws have history, where the
   Internet Archive kept copies; the rest have their current text only. It also has 349 codes and laws
-  of the 32 states, in the text consolidated by the
-  Supreme Court: 9 to 13 per state and only the latest one. No other state laws, NOMs or internal regulations: those citations are reported as *fuera del archivo*. When a state law shares its name with a federal one and the citation does not name the state, it is read as the federal law.
+  of the 32 states: 157 in the text published by each state congress and 192 in the text consolidated by the
+  Supreme Court, 9 to 13 per state and only the latest one. No other state laws, NOMs or internal regulations: those citations are reported as *fuera del archivo*. When a state law shares its name with a federal one and the citation does not name the state, it is read as the federal law.
 - Supreme Court rulings that strike down a provision are flagged only when the text itself carries the note.
 - Tesis are recognized and
   linked to the SJF, but their content is not checked (see *SJF case law*).
