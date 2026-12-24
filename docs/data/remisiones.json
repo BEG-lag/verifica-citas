@@ -1,12 +1,12 @@
 {
- "fecha": "2026-12-19",
+ "fecha": "2026-12-23",
  "leyes_mx": {
-  "commit": "e089df2e6913acf66279eb30adeec962b5794ca3",
-  "fecha": "2026-12-19"
+  "commit": "f47f33a821c0b0568eaf405a23b2e7daf01ac16c",
+  "fecha": "2026-12-23"
  },
- "total": 19,
- "articulos": 17,
- "leyes": 7,
+ "total": 20,
+ "articulos": 18,
+ "leyes": 8,
  "descartes": {
   "fracción dentro de un rango": 10,
   "sin ley escrita en la cita": 53
@@ -28,7 +28,7 @@
    "motivo": "El artículo 435 del CCF está derogado (dice «Se deroga») desde el DOF 03-06-2019.",
    "derogado_desde": "2019-06-03",
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/ccf.md#artículo-435",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/cb26790378704b2c8ad2d4d9fd10bcad96189908/leyes/ccf.md#artículo-435",
    "posterior": true
   },
   {
@@ -47,7 +47,26 @@
    "motivo": "El artículo 1927 del CCF ya aparecía derogado en la versión más antigua del archivo (DOF 31-12-2004).",
    "derogado_desde": null,
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/ccf.md#artículo-1927",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/cb26790378704b2c8ad2d4d9fd10bcad96189908/leyes/ccf.md#artículo-1927",
+   "posterior": false
+  },
+  {
+   "ley": "ccom",
+   "abreviatura": "CCom",
+   "articulo": "1100",
+   "etiqueta": "Artículo 1100",
+   "escrita_desde": "2006-06-06",
+   "destino": "cpeum:art. 104, fr. I-A",
+   "destino_ley": "cpeum",
+   "destino_abreviatura": "CPEUM",
+   "cita": "art. 104, fr. I-A",
+   "fragmento": "la fracción I-A del artículo 104 de la Constitución",
+   "contexto": "…jurisdicción sobre él, al igual que con aquellos de fuero federal, cuando se esté en el caso de jurisdicción concurrente en los términos de la fracción I-A del artículo 104 de la Constitución.",
+   "estado": "no_existe",
+   "motivo": "El artículo 104 de la CPEUM no tiene fracción I-A el 23-12-2026 (tiene fracciones I a VIII).",
+   "derogado_desde": null,
+   "rota_desde": null,
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/cb26790378704b2c8ad2d4d9fd10bcad96189908/leyes/cpeum.md#artículo-104",
    "posterior": false
   },
   {
@@ -63,10 +82,10 @@
    "fragmento": "artículos 41, fracciones I y III, 78, 79 y 81, fracciones I, II y VI de este Código",
    "contexto": "…fiscales dentro de un plazo de seis días siguientes a aquél en que haya surtido efectos la notificación de las resoluciones a que se refieren los artículos 41, fracciones I y III, 78, 79 y 81, fracciones I, II y VI de este Código, así como en los casos en que la autoridad fiscal determine…",
    "estado": "no_existe",
-   "motivo": "El artículo 41 del CFF no tiene fracción III el 19-12-2026 (tiene fracciones I a II).",
+   "motivo": "El artículo 41 del CFF no tiene fracción III el 23-12-2026 (tiene fracciones I a II).",
    "derogado_desde": null,
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/eba78e319f3e985c714f400e96efffcac414629a/leyes/cff.md#artículo-41",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/cb26790378704b2c8ad2d4d9fd10bcad96189908/leyes/cff.md#artículo-41",
    "posterior": false
   },
   {
@@ -85,7 +104,7 @@
    "motivo": "El artículo 59 de la LISR está derogado (dice «Se deroga») desde el DOF 13-11-2026 (en vigor desde el 01-01-2027).",
    "derogado_desde": "2026-11-13",
    "rota_desde": "2027-01-01",
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/eba78e319f3e985c714f400e96efffcac414629a/leyes/lisr.md#artículo-59",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/cb26790378704b2c8ad2d4d9fd10bcad96189908/leyes/lisr.md#artículo-59",
    "posterior": false
   },
   {
@@ -101,10 +120,10 @@
    "fragmento": "artículos 32, fracción V, 32-B Bis, 32-B Ter, 32-B Quáter y 32-B Quinquies de este Código",
    "contexto": "…proporcionen los datos, otros documentos o informes que se les requieran, a efecto de llevar a cabo su revisión para verificar el cumplimiento de los artículos 32, fracción V, 32-B Bis, 32-B Ter, 32-B Quáter y 32-B Quinquies de este Código. El ejercicio de la facultad a que se refiere esta fracción…",
    "estado": "no_existe",
-   "motivo": "El artículo 32 del CFF no tiene fracción V el 19-12-2026 (tiene fracciones I a IV).",
+   "motivo": "El artículo 32 del CFF no tiene fracción V el 23-12-2026 (tiene fracciones I a IV).",
    "derogado_desde": null,
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/eba78e319f3e985c714f400e96efffcac414629a/leyes/cff.md#artículo-32",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/cb26790378704b2c8ad2d4d9fd10bcad96189908/leyes/cff.md#artículo-32",
    "posterior": false
   },
   {
@@ -123,7 +142,7 @@
    "motivo": "El artículo 63 de la LISR está derogado (dice «Se deroga») desde el DOF 13-11-2026 (en vigor desde el 01-01-2027).",
    "derogado_desde": "2026-11-13",
    "rota_desde": "2027-01-01",
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/eba78e319f3e985c714f400e96efffcac414629a/leyes/lisr.md#artículo-63",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/cb26790378704b2c8ad2d4d9fd10bcad96189908/leyes/lisr.md#artículo-63",
    "posterior": false
   },
   {
@@ -142,7 +161,7 @@
    "motivo": "El artículo 66 de la LISR está derogado (dice «Se deroga») desde el DOF 13-11-2026 (en vigor desde el 01-01-2027).",
    "derogado_desde": "2026-11-13",
    "rota_desde": "2027-01-01",
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/eba78e319f3e985c714f400e96efffcac414629a/leyes/lisr.md#artículo-66",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/cb26790378704b2c8ad2d4d9fd10bcad96189908/leyes/lisr.md#artículo-66",
    "posterior": false
   },
   {
@@ -161,7 +180,7 @@
    "motivo": "El artículo 68 de la LISR está derogado (dice «Se deroga») desde el DOF 13-11-2026 (en vigor desde el 01-01-2027).",
    "derogado_desde": "2026-11-13",
    "rota_desde": "2027-01-01",
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/eba78e319f3e985c714f400e96efffcac414629a/leyes/lisr.md#artículo-68",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/cb26790378704b2c8ad2d4d9fd10bcad96189908/leyes/lisr.md#artículo-68",
    "posterior": false
   },
   {
@@ -180,7 +199,7 @@
    "motivo": "El artículo 84 de la LISR está derogado (dice «Se deroga») desde el DOF 08-12-2020 (en vigor desde el 01-01-2021).",
    "derogado_desde": "2020-12-08",
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/eba78e319f3e985c714f400e96efffcac414629a/leyes/lisr.md#artículo-84",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/cb26790378704b2c8ad2d4d9fd10bcad96189908/leyes/lisr.md#artículo-84",
    "posterior": false
   },
   {
@@ -199,7 +218,7 @@
    "motivo": "El artículo 84 de la LISR está derogado (dice «Se deroga») desde el DOF 08-12-2020 (en vigor desde el 01-01-2021).",
    "derogado_desde": "2020-12-08",
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/eba78e319f3e985c714f400e96efffcac414629a/leyes/lisr.md#artículo-84",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/cb26790378704b2c8ad2d4d9fd10bcad96189908/leyes/lisr.md#artículo-84",
    "posterior": false
   },
   {
@@ -218,7 +237,7 @@
    "motivo": "La fracción II del artículo 95 de la CPEUM está derogada desde el DOF 15-09-2024.",
    "derogado_desde": "2024-09-15",
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/cpeum.md#artículo-95",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/cb26790378704b2c8ad2d4d9fd10bcad96189908/leyes/cpeum.md#artículo-95",
    "posterior": false
   },
   {
@@ -237,7 +256,7 @@
    "motivo": "La fracción XII del artículo 12 de la LFCE está derogada desde el DOF 16-07-2025.",
    "derogado_desde": "2025-07-16",
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lfce.md#artículo-12",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/cb26790378704b2c8ad2d4d9fd10bcad96189908/leyes/lfce.md#artículo-12",
    "posterior": false
   },
   {
@@ -256,7 +275,7 @@
    "motivo": "La fracción XIV del artículo 12 de la LFCE está derogada desde el DOF 16-07-2025.",
    "derogado_desde": "2025-07-16",
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lfce.md#artículo-12",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/cb26790378704b2c8ad2d4d9fd10bcad96189908/leyes/lfce.md#artículo-12",
    "posterior": false
   },
   {
@@ -275,7 +294,7 @@
    "motivo": "La fracción XV del artículo 12 de la LFCE está derogada desde el DOF 16-07-2025.",
    "derogado_desde": "2025-07-16",
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lfce.md#artículo-12",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/cb26790378704b2c8ad2d4d9fd10bcad96189908/leyes/lfce.md#artículo-12",
    "posterior": false
   },
   {
@@ -294,7 +313,7 @@
    "motivo": "El artículo 101 de la LFCE está derogado (dice «Se deroga») desde el DOF 16-07-2025.",
    "derogado_desde": "2025-07-16",
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lfce.md#artículo-101",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/cb26790378704b2c8ad2d4d9fd10bcad96189908/leyes/lfce.md#artículo-101",
    "posterior": false
   },
   {
@@ -313,7 +332,7 @@
    "motivo": "La fracción XXII del artículo 12 de la LFCE está derogada desde el DOF 16-07-2025.",
    "derogado_desde": "2025-07-16",
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lfce.md#artículo-12",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/cb26790378704b2c8ad2d4d9fd10bcad96189908/leyes/lfce.md#artículo-12",
    "posterior": false
   },
   {
@@ -332,7 +351,7 @@
    "motivo": "El artículo 884 de la LFT está derogado (dice «Se deroga») desde el DOF 01-05-2019.",
    "derogado_desde": "2019-05-01",
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lft.md#artículo-884",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/cb26790378704b2c8ad2d4d9fd10bcad96189908/leyes/lft.md#artículo-884",
    "posterior": false
   },
   {
@@ -348,10 +367,10 @@
    "fragmento": "artículo 390 Bis, fracción II, incisos c) a j), de la presente Ley",
    "contexto": "…se desahogará el recuento de los trabajadores mediante voto personal, libre, directo y secreto, conforme al procedimiento establecido en el artículo 390 Bis, fracción II, incisos c) a j), de la presente Ley, con las modalidades contempladas en el presente artículo; en…",
    "estado": "no_existe",
-   "motivo": "El artículo 390 Bis de la LFT no tiene inciso c) el 19-12-2026.",
+   "motivo": "El artículo 390 Bis de la LFT no tiene inciso c) el 23-12-2026.",
    "derogado_desde": null,
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lft.md#artículo-390-bis",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/cb26790378704b2c8ad2d4d9fd10bcad96189908/leyes/lft.md#artículo-390-bis",
    "posterior": false
   },
   {
@@ -370,7 +389,7 @@
    "motivo": "El artículo 707 de la LFT está derogado (dice «Se deroga») desde el DOF 01-05-2019.",
    "derogado_desde": "2019-05-01",
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lft.md#artículo-707",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/cb26790378704b2c8ad2d4d9fd10bcad96189908/leyes/lft.md#artículo-707",
    "posterior": false
   },
   {
@@ -389,7 +408,7 @@
    "motivo": "El artículo 15-B de la LFT está derogado (dice «Se deroga») desde el DOF 23-04-2021.",
    "derogado_desde": "2021-04-23",
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lft.md#artículo-15-b",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/cb26790378704b2c8ad2d4d9fd10bcad96189908/leyes/lft.md#artículo-15-b",
    "posterior": false
   },
   {
@@ -408,7 +427,7 @@
    "motivo": "El artículo 196 de la LISR está derogado (dice «Se deroga») desde el DOF 12-11-2021.",
    "derogado_desde": "2021-11-12",
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/eba78e319f3e985c714f400e96efffcac414629a/leyes/lisr.md#artículo-196",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/cb26790378704b2c8ad2d4d9fd10bcad96189908/leyes/lisr.md#artículo-196",
    "posterior": false
   },
   {
@@ -427,7 +446,7 @@
    "motivo": "El artículo 84 de la LISR está derogado (dice «Se deroga») desde el DOF 08-12-2020 (en vigor desde el 01-01-2021).",
    "derogado_desde": "2020-12-08",
    "rota_desde": null,
-   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/eba78e319f3e985c714f400e96efffcac414629a/leyes/lisr.md#artículo-84",
+   "enlace": "https://github.com/BEG-lag/leyes-mx/blob/cb26790378704b2c8ad2d4d9fd10bcad96189908/leyes/lisr.md#artículo-84",
    "posterior": false
   },
   {
@@ -443,7 +462,7 @@
    "fragmento": "la fracción I del artículo 90 de esta Ley",
    "contexto": "…existir un acuerdo entre las partes, transcurridos treinta días naturales, contados a partir de la fecha de recepción del escrito referido en la fracción I del artículo 90 de esta Ley, la Empresa Pública del Estado o el interesado puede: I. Promover…",
    "estado": "no_existe",
-   "motivo": "El artículo 90 de la LSE no tiene fracción I el 19-12-2026 (no está dividido en fracciones).",
+   "motivo": "El artículo 90 de la LSE no tiene fracción I el 23-12-2026 (no está dividido en fracciones).",
    "derogado_desde": null,
    "rota_desde": null,
    "enlace": "https://github.com/BEG-lag/leyes-mx/blob/5a9d1dd228b620f42343d46ed76b20f0d0d9694d/leyes/lse.md#artículo-90",

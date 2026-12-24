@@ -1,8 +1,8 @@
 {
  "formato": 1,
- "generado": "2026-12-23",
+ "generado": "2026-12-24",
  "leyes_mx": {
-  "commit": "5e5435c8259f0118006743f0c5aaaf3a16d833eb",
+  "commit": "f47f33a821c0b0568eaf405a23b2e7daf01ac16c",
   "fecha": "2026-12-23"
  },
  "leyes": [
@@ -5545,11 +5545,11 @@
    "tipo": "estatal",
    "estado": "Aguascalientes",
    "versiones": 1,
-   "primera": "2026-11-30",
-   "ultima": "2026-11-30",
+   "primera": "2026-12-07",
+   "ultima": "2026-12-07",
    "pendientes": [],
    "articulos": 2988,
-   "bytes": 1008614
+   "bytes": 1011903
   },
   {
    "slug": "aguascalientes_codigo_de_procedimientos_civiles",
@@ -5562,7 +5562,7 @@
    "ultima": "2018-11-12",
    "pendientes": [],
    "articulos": 924,
-   "bytes": 427718
+   "bytes": 432602
   },
   {
    "slug": "aguascalientes_codigo_fiscal",
@@ -5575,7 +5575,7 @@
    "ultima": "2025-12-26",
    "pendientes": [],
    "articulos": 310,
-   "bytes": 330722
+   "bytes": 330997
   },
   {
    "slug": "aguascalientes_codigo_penal",
@@ -5588,7 +5588,7 @@
    "ultima": "2026-12-07",
    "pendientes": [],
    "articulos": 242,
-   "bytes": 307338
+   "bytes": 307792
   },
   {
    "slug": "aguascalientes_constitucion",
@@ -5597,11 +5597,11 @@
    "tipo": "estatal",
    "estado": "Aguascalientes",
    "versiones": 1,
-   "primera": "2026-09-07",
-   "ultima": "2026-09-07",
+   "primera": "2026-12-03",
+   "ultima": "2026-12-03",
    "pendientes": [],
    "articulos": 132,
-   "bytes": 248828
+   "bytes": 253152
   },
   {
    "slug": "aguascalientes_ley_de_hacienda",
@@ -5614,7 +5614,7 @@
    "ultima": "2025-05-26",
    "pendientes": [],
    "articulos": 143,
-   "bytes": 193939
+   "bytes": 194420
   },
   {
    "slug": "aguascalientes_ley_de_movilidad",
@@ -5627,7 +5627,7 @@
    "ultima": "2026-05-22",
    "pendientes": [],
    "articulos": 393,
-   "bytes": 516946
+   "bytes": 516959
   },
   {
    "slug": "aguascalientes_ley_de_transparencia",
@@ -5640,7 +5640,7 @@
    "ultima": "2026-01-12",
    "pendientes": [],
    "articulos": 104,
-   "bytes": 118709
+   "bytes": 118788
   },
   {
    "slug": "aguascalientes_ley_municipal",
@@ -5653,7 +5653,7 @@
    "ultima": "2026-11-30",
    "pendientes": [],
    "articulos": 193,
-   "bytes": 161871
+   "bytes": 161881
   },
   {
    "slug": "baja_california_codigo_civil",
@@ -5770,7 +5770,7 @@
    "ultima": "2025-10-03",
    "pendientes": [],
    "articulos": 260,
-   "bytes": 194132
+   "bytes": 192359
   },
   {
    "slug": "baja_california_ley_de_transparencia",
@@ -5783,7 +5783,7 @@
    "ultima": "2025-09-16",
    "pendientes": [],
    "articulos": 168,
-   "bytes": 163790
+   "bytes": 163973
   },
   {
    "slug": "baja_california_ley_municipal",
@@ -5809,7 +5809,7 @@
    "ultima": "2023-12-08",
    "pendientes": [],
    "articulos": 39,
-   "bytes": 29724
+   "bytes": 28924
   },
   {
    "slug": "baja_california_sur_codigo_civil",
@@ -5822,7 +5822,7 @@
    "ultima": "2026-09-08",
    "pendientes": [],
    "articulos": 3022,
-   "bytes": 984233
+   "bytes": 971900
   },
   {
    "slug": "baja_california_sur_codigo_de_procedimientos_civiles",
@@ -5848,7 +5848,7 @@
    "ultima": "2024-12-20",
    "pendientes": [],
    "articulos": 320,
-   "bytes": 338176
+   "bytes": 333110
   },
   {
    "slug": "baja_california_sur_codigo_penal",
@@ -5861,7 +5861,7 @@
    "ultima": "2026-10-28",
    "pendientes": [],
    "articulos": 440,
-   "bytes": 364666
+   "bytes": 362178
   },
   {
    "slug": "baja_california_sur_constitucion",
@@ -5900,7 +5900,7 @@
    "ultima": "2025-12-31",
    "pendientes": [],
    "articulos": 148,
-   "bytes": 65276
+   "bytes": 61691
   },
   {
    "slug": "baja_california_sur_ley_de_movilidad",
@@ -5913,7 +5913,7 @@
    "ultima": "2023-07-26",
    "pendientes": [],
    "articulos": 73,
-   "bytes": 107574
+   "bytes": 107508
   },
   {
    "slug": "baja_california_sur_ley_de_transito",
@@ -5926,7 +5926,7 @@
    "ultima": "2026-01-31",
    "pendientes": [],
    "articulos": 88,
-   "bytes": 51237
+   "bytes": 50815
   },
   {
    "slug": "baja_california_sur_ley_de_transparencia",
@@ -5939,7 +5939,7 @@
    "ultima": "2025-11-21",
    "pendientes": [],
    "articulos": 208,
-   "bytes": 182959
+   "bytes": 182923
   },
   {
    "slug": "baja_california_sur_ley_organica_municipal",
@@ -5952,7 +5952,7 @@
    "ultima": "2026-11-23",
    "pendientes": [],
    "articulos": 232,
-   "bytes": 158953
+   "bytes": 155537
   },
   {
    "slug": "campeche_codigo_civil",
@@ -5991,7 +5991,7 @@
    "ultima": "2025-12-29",
    "pendientes": [],
    "articulos": 248,
-   "bytes": 376316
+   "bytes": 397340
   },
   {
    "slug": "campeche_codigo_penal",
@@ -6004,7 +6004,7 @@
    "ultima": "2026-10-14",
    "pendientes": [],
    "articulos": 452,
-   "bytes": 335847
+   "bytes": 376016
   },
   {
    "slug": "campeche_constitucion",
@@ -6017,7 +6017,7 @@
    "ultima": "2026-10-12",
    "pendientes": [],
    "articulos": 157,
-   "bytes": 253005
+   "bytes": 308481
   },
   {
    "slug": "campeche_ley_de_condominio",
@@ -6043,7 +6043,7 @@
    "ultima": "2025-12-29",
    "pendientes": [],
    "articulos": 154,
-   "bytes": 134016
+   "bytes": 331981
   },
   {
    "slug": "campeche_ley_de_hacienda_municipal",
@@ -6143,11 +6143,11 @@
    "tipo": "estatal",
    "estado": "Chiapas",
    "versiones": 1,
-   "primera": "2025-12-10",
-   "ultima": "2025-12-10",
+   "primera": "2026-12-16",
+   "ultima": "2026-12-16",
    "pendientes": [],
    "articulos": 555,
-   "bytes": 674691
+   "bytes": 715087
   },
   {
    "slug": "chiapas_codigo_penal",
@@ -6186,7 +6186,7 @@
    "ultima": "2015-12-31",
    "pendientes": [],
    "articulos": 127,
-   "bytes": 110512
+   "bytes": 110606
   },
   {
    "slug": "chiapas_ley_de_hacienda_municipal",
@@ -6199,7 +6199,7 @@
    "ultima": "2009-12-31",
    "pendientes": [],
    "articulos": 148,
-   "bytes": 74901
+   "bytes": 74970
   },
   {
    "slug": "chiapas_ley_de_movilidad",
@@ -6212,7 +6212,7 @@
    "ultima": "2026-02-05",
    "pendientes": [],
    "articulos": 164,
-   "bytes": 136184
+   "bytes": 137339
   },
   {
    "slug": "chiapas_ley_de_transparencia",
@@ -6225,7 +6225,7 @@
    "ultima": "2026-06-17",
    "pendientes": [],
    "articulos": 190,
-   "bytes": 181581
+   "bytes": 182257
   },
   {
    "slug": "chiapas_ley_municipal",
@@ -6264,7 +6264,7 @@
    "ultima": "2017-02-22",
    "pendientes": [],
    "articulos": 671,
-   "bytes": 400425
+   "bytes": 373304
   },
   {
    "slug": "chihuahua_codigo_fiscal",
@@ -6316,7 +6316,7 @@
    "ultima": "2026-10-17",
    "pendientes": [],
    "articulos": 220,
-   "bytes": 299704
+   "bytes": 316762
   },
   {
    "slug": "chihuahua_ley_de_movilidad",
@@ -6329,7 +6329,7 @@
    "ultima": "2026-11-21",
    "pendientes": [],
    "articulos": 118,
-   "bytes": 185506
+   "bytes": 185570
   },
   {
    "slug": "chihuahua_ley_de_transparencia",
@@ -6342,7 +6342,7 @@
    "ultima": "2024-01-10",
    "pendientes": [],
    "articulos": 187,
-   "bytes": 162544
+   "bytes": 163238
   },
   {
    "slug": "chihuahua_ley_de_vialidad",
@@ -6368,7 +6368,7 @@
    "ultima": "2026-08-20",
    "pendientes": [],
    "articulos": 3197,
-   "bytes": 1044795
+   "bytes": 1045164
   },
   {
    "slug": "cdmx_codigo_de_procedimientos_civiles",
@@ -6394,7 +6394,7 @@
    "ultima": "2026-10-08",
    "pendientes": [],
    "articulos": 624,
-   "bytes": 1081286
+   "bytes": 1082163
   },
   {
    "slug": "cdmx_codigo_penal",
@@ -6433,7 +6433,7 @@
    "ultima": "2023-08-04",
    "pendientes": [],
    "articulos": 89,
-   "bytes": 131390
+   "bytes": 127671
   },
   {
    "slug": "cdmx_ley_de_movilidad",
@@ -6537,7 +6537,7 @@
    "ultima": "2026-11-06",
    "pendientes": [],
    "articulos": 490,
-   "bytes": 786702
+   "bytes": 787714
   },
   {
    "slug": "coahuila_constitucion",
@@ -6563,7 +6563,7 @@
    "ultima": "2020-03-27",
    "pendientes": [],
    "articulos": 42,
-   "bytes": 43087
+   "bytes": 43210
   },
   {
    "slug": "coahuila_ley_de_hacienda",
@@ -6602,7 +6602,7 @@
    "ultima": "2025-05-20",
    "pendientes": [],
    "articulos": 382,
-   "bytes": 326856
+   "bytes": 327603
   },
   {
    "slug": "coahuila_ley_para_la_familia",
@@ -6615,7 +6615,7 @@
    "ultima": "2024-01-30",
    "pendientes": [],
    "articulos": 655,
-   "bytes": 325140
+   "bytes": 324676
   },
   {
    "slug": "colima_codigo_civil",
@@ -6654,7 +6654,7 @@
    "ultima": "2025-07-12",
    "pendientes": [],
    "articulos": 211,
-   "bytes": 233568
+   "bytes": 235654
   },
   {
    "slug": "colima_codigo_penal",
@@ -6693,7 +6693,7 @@
    "ultima": "2023-05-20",
    "pendientes": [],
    "articulos": 44,
-   "bytes": 41075
+   "bytes": 40968
   },
   {
    "slug": "colima_ley_de_hacienda",
@@ -6719,7 +6719,7 @@
    "ultima": "2026-08-01",
    "pendientes": [],
    "articulos": 421,
-   "bytes": 523989
+   "bytes": 522069
   },
   {
    "slug": "colima_ley_de_transparencia",
@@ -6732,7 +6732,7 @@
    "ultima": "2025-11-10",
    "pendientes": [],
    "articulos": 175,
-   "bytes": 194633
+   "bytes": 194668
   },
   {
    "slug": "colima_ley_municipal",
@@ -6770,8 +6770,8 @@
    "primera": "2018-05-31",
    "ultima": "2018-05-31",
    "pendientes": [],
-   "articulos": 1020,
-   "bytes": 454807
+   "articulos": 1022,
+   "bytes": 439533
   },
   {
    "slug": "durango_codigo_fiscal",
@@ -6784,7 +6784,7 @@
    "ultima": "2025-12-14",
    "pendientes": [],
    "articulos": 266,
-   "bytes": 331253
+   "bytes": 331806
   },
   {
    "slug": "durango_codigo_penal",
@@ -6806,11 +6806,11 @@
    "tipo": "estatal",
    "estado": "Durango",
    "versiones": 1,
-   "primera": "2026-05-31",
-   "ultima": "2026-05-31",
+   "primera": "2026-11-26",
+   "ultima": "2026-11-26",
    "pendientes": [],
    "articulos": 192,
-   "bytes": 253428
+   "bytes": 254548
   },
   {
    "slug": "durango_ley_de_condominio",
@@ -6823,7 +6823,7 @@
    "ultima": "2022-11-20",
    "pendientes": [],
    "articulos": 91,
-   "bytes": 91897
+   "bytes": 91904
   },
   {
    "slug": "durango_ley_de_hacienda",
@@ -6836,7 +6836,7 @@
    "ultima": "2025-12-26",
    "pendientes": [],
    "articulos": 151,
-   "bytes": 168354
+   "bytes": 171281
   },
   {
    "slug": "durango_ley_de_hacienda_municipal",
@@ -6849,7 +6849,7 @@
    "ultima": "2026-06-07",
    "pendientes": [],
    "articulos": 196,
-   "bytes": 106402
+   "bytes": 105254
   },
   {
    "slug": "durango_ley_de_movilidad",
@@ -6862,7 +6862,7 @@
    "ultima": "2025-10-23",
    "pendientes": [],
    "articulos": 80,
-   "bytes": 102370
+   "bytes": 102184
   },
   {
    "slug": "durango_ley_de_transito",
@@ -6875,7 +6875,7 @@
    "ultima": "2025-10-23",
    "pendientes": [],
    "articulos": 60,
-   "bytes": 52297
+   "bytes": 52184
   },
   {
    "slug": "durango_ley_de_transparencia",
@@ -6897,11 +6897,11 @@
    "tipo": "estatal",
    "estado": "Durango",
    "versiones": 1,
-   "primera": "2026-06-02",
-   "ultima": "2026-06-02",
+   "primera": "2026-10-29",
+   "ultima": "2026-10-29",
    "pendientes": [],
-   "articulos": 247,
-   "bytes": 175051
+   "articulos": 248,
+   "bytes": 178099
   },
   {
    "slug": "edomex_codigo_civil",
@@ -6927,7 +6927,7 @@
    "ultima": "2021-05-14",
    "pendientes": [],
    "articulos": 1066,
-   "bytes": 434873
+   "bytes": 419841
   },
   {
    "slug": "edomex_codigo_financiero",
@@ -6953,7 +6953,7 @@
    "ultima": "2026-11-24",
    "pendientes": [],
    "articulos": 442,
-   "bytes": 416547
+   "bytes": 386916
   },
   {
    "slug": "edomex_constitucion",
@@ -6979,7 +6979,7 @@
    "ultima": "2024-04-29",
    "pendientes": [],
    "articulos": 64,
-   "bytes": 53273
+   "bytes": 51172
   },
   {
    "slug": "edomex_ley_de_movilidad",
@@ -6992,7 +6992,7 @@
    "ultima": "2026-11-24",
    "pendientes": [],
    "articulos": 110,
-   "bytes": 212656
+   "bytes": 212462
   },
   {
    "slug": "edomex_ley_de_transparencia",
@@ -7005,7 +7005,7 @@
    "ultima": "2026-10-01",
    "pendientes": [],
    "articulos": 181,
-   "bytes": 177061
+   "bytes": 177040
   },
   {
    "slug": "edomex_ley_organica_municipal",
@@ -7018,7 +7018,7 @@
    "ultima": "2026-12-11",
    "pendientes": [],
    "articulos": 246,
-   "bytes": 239677
+   "bytes": 219714
   },
   {
    "slug": "guanajuato_codigo_civil",
@@ -7031,7 +7031,7 @@
    "ultima": "2026-11-25",
    "pendientes": [],
    "articulos": 3106,
-   "bytes": 975950
+   "bytes": 974487
   },
   {
    "slug": "guanajuato_codigo_de_procedimientos_civiles",
@@ -7044,7 +7044,7 @@
    "ultima": "2026-07-03",
    "pendientes": [],
    "articulos": 942,
-   "bytes": 457710
+   "bytes": 440771
   },
   {
    "slug": "guanajuato_codigo_fiscal",
@@ -7057,7 +7057,7 @@
    "ultima": "2025-12-31",
    "pendientes": [],
    "articulos": 257,
-   "bytes": 505733
+   "bytes": 505235
   },
   {
    "slug": "guanajuato_codigo_penal",
@@ -7070,7 +7070,7 @@
    "ultima": "2026-05-14",
    "pendientes": [],
    "articulos": 407,
-   "bytes": 209980
+   "bytes": 212550
   },
   {
    "slug": "guanajuato_constitucion",
@@ -7083,7 +7083,7 @@
    "ultima": "2026-11-06",
    "pendientes": [],
    "articulos": 148,
-   "bytes": 256803
+   "bytes": 257906
   },
   {
    "slug": "guanajuato_ley_de_condominio",
@@ -7096,7 +7096,7 @@
    "ultima": "2022-11-30",
    "pendientes": [],
    "articulos": 83,
-   "bytes": 95099
+   "bytes": 95179
   },
   {
    "slug": "guanajuato_ley_de_hacienda",
@@ -7109,7 +7109,7 @@
    "ultima": "2025-12-31",
    "pendientes": [],
    "articulos": 165,
-   "bytes": 176572
+   "bytes": 176006
   },
   {
    "slug": "guanajuato_ley_de_movilidad",
@@ -7174,7 +7174,7 @@
    "ultima": "2025-12-23",
    "pendientes": [],
    "articulos": 237,
-   "bytes": 352165
+   "bytes": 354657
   },
   {
    "slug": "guerrero_codigo_penal",
@@ -7213,7 +7213,7 @@
    "ultima": "2025-05-27",
    "pendientes": [],
    "articulos": 102,
-   "bytes": 97295
+   "bytes": 97298
   },
   {
    "slug": "guerrero_ley_de_hacienda",
@@ -7238,8 +7238,8 @@
    "primera": "2019-12-13",
    "ultima": "2019-12-13",
    "pendientes": [],
-   "articulos": 101,
-   "bytes": 64884
+   "articulos": 103,
+   "bytes": 66884
   },
   {
    "slug": "guerrero_ley_de_movilidad",
@@ -7252,7 +7252,7 @@
    "ultima": "2026-03-13",
    "pendientes": [],
    "articulos": 102,
-   "bytes": 157990
+   "bytes": 158153
   },
   {
    "slug": "guerrero_ley_de_transparencia",
@@ -7287,11 +7287,11 @@
    "tipo": "estatal",
    "estado": "Guerrero",
    "versiones": 1,
-   "primera": "2026-02-13",
-   "ultima": "2026-02-13",
+   "primera": "2026-11-06",
+   "ultima": "2026-11-06",
    "pendientes": [],
-   "articulos": 333,
-   "bytes": 253141
+   "articulos": 334,
+   "bytes": 255917
   },
   {
    "slug": "hidalgo_codigo_civil",
@@ -7369,7 +7369,7 @@
    "ultima": "2024-04-18",
    "pendientes": [],
    "articulos": 86,
-   "bytes": 91639
+   "bytes": 91569
   },
   {
    "slug": "hidalgo_ley_de_hacienda",
@@ -7381,8 +7381,8 @@
    "primera": "2025-12-31",
    "ultima": "2025-12-31",
    "pendientes": [],
-   "articulos": 137,
-   "bytes": 69340
+   "articulos": 138,
+   "bytes": 65302
   },
   {
    "slug": "hidalgo_ley_de_hacienda_municipal",
@@ -7434,7 +7434,7 @@
    "ultima": "2026-10-06",
    "pendientes": [],
    "articulos": 173,
-   "bytes": 168102
+   "bytes": 168506
   },
   {
    "slug": "hidalgo_ley_organica_municipal",
@@ -7499,7 +7499,7 @@
    "ultima": "2026-05-14",
    "pendientes": [],
    "articulos": 227,
-   "bytes": 262676
+   "bytes": 245729
   },
   {
    "slug": "jalisco_codigo_penal",
@@ -7525,7 +7525,7 @@
    "ultima": "2026-12-04",
    "pendientes": [],
    "articulos": 125,
-   "bytes": 295556
+   "bytes": 267254
   },
   {
    "slug": "jalisco_ley_de_hacienda",
@@ -7538,7 +7538,7 @@
    "ultima": "2024-02-24",
    "pendientes": [],
    "articulos": 94,
-   "bytes": 78267
+   "bytes": 71218
   },
   {
    "slug": "jalisco_ley_de_hacienda_municipal",
@@ -7551,7 +7551,7 @@
    "ultima": "2025-10-16",
    "pendientes": [],
    "articulos": 336,
-   "bytes": 256720
+   "bytes": 241510
   },
   {
    "slug": "jalisco_ley_de_movilidad",
@@ -7560,11 +7560,11 @@
    "tipo": "estatal",
    "estado": "Jalisco",
    "versiones": 1,
-   "primera": "2026-10-29",
-   "ultima": "2026-10-29",
+   "primera": "2026-12-04",
+   "ultima": "2026-12-04",
    "pendientes": [],
-   "articulos": 430,
-   "bytes": 585991
+   "articulos": 431,
+   "bytes": 588296
   },
   {
    "slug": "jalisco_ley_de_transparencia",
@@ -7798,7 +7798,7 @@
    "ultima": "2026-03-02",
    "pendientes": [],
    "articulos": 284,
-   "bytes": 438069
+   "bytes": 561686
   },
   {
    "slug": "morelos_codigo_penal",
@@ -7837,7 +7837,7 @@
    "ultima": "2015-04-01",
    "pendientes": [],
    "articulos": 58,
-   "bytes": 57210
+   "bytes": 65207
   },
   {
    "slug": "morelos_ley_de_hacienda",
@@ -7876,7 +7876,7 @@
    "ultima": "2026-04-23",
    "pendientes": [],
    "articulos": 215,
-   "bytes": 170699
+   "bytes": 170713
   },
   {
    "slug": "morelos_ley_de_transito",
@@ -7889,7 +7889,7 @@
    "ultima": "2017-03-01",
    "pendientes": [],
    "articulos": 17,
-   "bytes": 13090
+   "bytes": 19738
   },
   {
    "slug": "morelos_ley_de_transparencia",
@@ -7928,7 +7928,7 @@
    "ultima": "2025-12-17",
    "pendientes": [],
    "articulos": 2965,
-   "bytes": 938457
+   "bytes": 938737
   },
   {
    "slug": "nayarit_codigo_de_procedimientos_civiles",
@@ -7941,7 +7941,7 @@
    "ultima": "2022-06-13",
    "pendientes": [],
    "articulos": 689,
-   "bytes": 350573
+   "bytes": 349966
   },
   {
    "slug": "nayarit_codigo_fiscal",
@@ -7954,7 +7954,7 @@
    "ultima": "2022-12-19",
    "pendientes": [],
    "articulos": 183,
-   "bytes": 231300
+   "bytes": 231305
   },
   {
    "slug": "nayarit_codigo_penal",
@@ -7980,7 +7980,7 @@
    "ultima": "2026-11-06",
    "pendientes": [],
    "articulos": 144,
-   "bytes": 287895
+   "bytes": 285619
   },
   {
    "slug": "nayarit_ley_de_condominio",
@@ -7993,7 +7993,7 @@
    "ultima": "2016-11-08",
    "pendientes": [],
    "articulos": 70,
-   "bytes": 74343
+   "bytes": 74337
   },
   {
    "slug": "nayarit_ley_de_hacienda",
@@ -8006,7 +8006,7 @@
    "ultima": "2025-12-26",
    "pendientes": [],
    "articulos": 143,
-   "bytes": 98414
+   "bytes": 97396
   },
   {
    "slug": "nayarit_ley_de_hacienda_municipal",
@@ -8032,7 +8032,7 @@
    "ultima": "2026-07-20",
    "pendientes": [],
    "articulos": 467,
-   "bytes": 410176
+   "bytes": 410642
   },
   {
    "slug": "nayarit_ley_de_transparencia",
@@ -8084,7 +8084,7 @@
    "ultima": "2022-06-10",
    "pendientes": [],
    "articulos": 1203,
-   "bytes": 600202
+   "bytes": 598758
   },
   {
    "slug": "nl_codigo_fiscal",
@@ -8097,7 +8097,7 @@
    "ultima": "2023-01-13",
    "pendientes": [],
    "articulos": 266,
-   "bytes": 287911
+   "bytes": 287650
   },
   {
    "slug": "nl_codigo_penal",
@@ -8136,7 +8136,7 @@
    "ultima": "2023-10-11",
    "pendientes": [],
    "articulos": 64,
-   "bytes": 76096
+   "bytes": 76246
   },
   {
    "slug": "nl_ley_de_hacienda",
@@ -8162,7 +8162,7 @@
    "ultima": "2026-12-08",
    "pendientes": [],
    "articulos": 172,
-   "bytes": 195278
+   "bytes": 203460
   },
   {
    "slug": "nl_ley_de_movilidad",
@@ -8175,7 +8175,7 @@
    "ultima": "2026-10-30",
    "pendientes": [],
    "articulos": 294,
-   "bytes": 359484
+   "bytes": 357413
   },
   {
    "slug": "nl_ley_de_transparencia",
@@ -8188,7 +8188,7 @@
    "ultima": "2022-04-15",
    "pendientes": [],
    "articulos": 210,
-   "bytes": 216814
+   "bytes": 215739
   },
   {
    "slug": "nl_ley_municipal",
@@ -8201,7 +8201,7 @@
    "ultima": "2025-11-07",
    "pendientes": [],
    "articulos": 243,
-   "bytes": 211235
+   "bytes": 207668
   },
   {
    "slug": "oaxaca_codigo_civil",
@@ -8240,7 +8240,7 @@
    "ultima": "2026-09-26",
    "pendientes": [],
    "articulos": 1077,
-   "bytes": 361863
+   "bytes": 376660
   },
   {
    "slug": "oaxaca_codigo_fiscal",
@@ -8253,7 +8253,7 @@
    "ultima": "2025-12-10",
    "pendientes": [],
    "articulos": 299,
-   "bytes": 488610
+   "bytes": 522640
   },
   {
    "slug": "oaxaca_codigo_penal",
@@ -8357,7 +8357,7 @@
    "ultima": "2025-12-31",
    "pendientes": [],
    "articulos": 215,
-   "bytes": 204353
+   "bytes": 204535
   },
   {
    "slug": "oaxaca_ley_organica_municipal",
@@ -8396,7 +8396,7 @@
    "ultima": "2017-12-29",
    "pendientes": [],
    "articulos": 889,
-   "bytes": 398093
+   "bytes": 397858
   },
   {
    "slug": "puebla_codigo_fiscal",
@@ -8448,7 +8448,7 @@
    "ultima": "2021-01-07",
    "pendientes": [],
    "articulos": 67,
-   "bytes": 50668
+   "bytes": 50697
   },
   {
    "slug": "puebla_ley_de_hacienda",
@@ -8487,7 +8487,7 @@
    "ultima": "2025-06-18",
    "pendientes": [],
    "articulos": 175,
-   "bytes": 198180
+   "bytes": 197930
   },
   {
    "slug": "puebla_ley_de_transparencia",
@@ -8500,7 +8500,7 @@
    "ultima": "2026-06-30",
    "pendientes": [],
    "articulos": 195,
-   "bytes": 184895
+   "bytes": 184969
   },
   {
    "slug": "puebla_ley_organica_municipal",
@@ -8552,7 +8552,7 @@
    "ultima": "2025-12-23",
    "pendientes": [],
    "articulos": 228,
-   "bytes": 339568
+   "bytes": 344463
   },
   {
    "slug": "queretaro_codigo_penal",
@@ -8578,7 +8578,7 @@
    "ultima": "2026-07-15",
    "pendientes": [],
    "articulos": 46,
-   "bytes": 97687
+   "bytes": 96468
   },
   {
    "slug": "queretaro_ley_de_hacienda",
@@ -8591,7 +8591,7 @@
    "ultima": "2026-07-17",
    "pendientes": [],
    "articulos": 234,
-   "bytes": 307279
+   "bytes": 307417
   },
   {
    "slug": "queretaro_ley_de_hacienda_municipal",
@@ -8604,7 +8604,7 @@
    "ultima": "2024-09-20",
    "pendientes": [],
    "articulos": 188,
-   "bytes": 129046
+   "bytes": 127671
   },
   {
    "slug": "queretaro_ley_de_transparencia",
@@ -8812,7 +8812,7 @@
    "ultima": "2026-12-03",
    "pendientes": [],
    "articulos": 569,
-   "bytes": 212042
+   "bytes": 212316
   },
   {
    "slug": "san_luis_potosi_codigo_fiscal",
@@ -8864,7 +8864,7 @@
    "ultima": "2026-10-09",
    "pendientes": [],
    "articulos": 140,
-   "bytes": 73613
+   "bytes": 73744
   },
   {
    "slug": "san_luis_potosi_ley_de_hacienda",
@@ -8877,7 +8877,7 @@
    "ultima": "2026-11-20",
    "pendientes": [],
    "articulos": 168,
-   "bytes": 177292
+   "bytes": 177550
   },
   {
    "slug": "san_luis_potosi_ley_de_hacienda_municipal",
@@ -8890,7 +8890,7 @@
    "ultima": "2026-11-19",
    "pendientes": [],
    "articulos": 106,
-   "bytes": 63291
+   "bytes": 63508
   },
   {
    "slug": "san_luis_potosi_ley_de_transito",
@@ -8903,7 +8903,7 @@
    "ultima": "2026-11-20",
    "pendientes": [],
    "articulos": 126,
-   "bytes": 128787
+   "bytes": 128977
   },
   {
    "slug": "san_luis_potosi_ley_de_transparencia",
@@ -8916,7 +8916,7 @@
    "ultima": "2025-10-02",
    "pendientes": [],
    "articulos": 219,
-   "bytes": 231428
+   "bytes": 231638
   },
   {
    "slug": "san_luis_potosi_ley_organica_municipal",
@@ -8968,7 +8968,7 @@
    "ultima": "2026-09-04",
    "pendientes": [],
    "articulos": 1214,
-   "bytes": 504739
+   "bytes": 522261
   },
   {
    "slug": "sinaloa_codigo_fiscal",
@@ -9020,7 +9020,7 @@
    "ultima": "1992-01-17",
    "pendientes": [],
    "articulos": 50,
-   "bytes": 44304
+   "bytes": 44004
   },
   {
    "slug": "sinaloa_ley_de_hacienda",
@@ -9059,7 +9059,7 @@
    "ultima": "2026-07-22",
    "pendientes": [],
    "articulos": 478,
-   "bytes": 389430
+   "bytes": 410822
   },
   {
    "slug": "sinaloa_ley_de_transparencia",
@@ -9072,7 +9072,7 @@
    "ultima": "2022-09-23",
    "pendientes": [],
    "articulos": 217,
-   "bytes": 184940
+   "bytes": 185552
   },
   {
    "slug": "sinaloa_ley_municipal",
@@ -9123,8 +9123,8 @@
    "primera": "2018-10-01",
    "ultima": "2018-10-01",
    "pendientes": [],
-   "articulos": 923,
-   "bytes": 703126
+   "articulos": 924,
+   "bytes": 698097
   },
   {
    "slug": "sonora_codigo_fiscal",
@@ -9137,7 +9137,7 @@
    "ultima": "2025-12-12",
    "pendientes": [],
    "articulos": 292,
-   "bytes": 391556
+   "bytes": 366536
   },
   {
    "slug": "sonora_codigo_penal",
@@ -9176,7 +9176,7 @@
    "ultima": "2018-06-21",
    "pendientes": [],
    "articulos": 84,
-   "bytes": 101133
+   "bytes": 101349
   },
   {
    "slug": "sonora_ley_de_hacienda",
@@ -9306,7 +9306,7 @@
    "ultima": "2017-07-05",
    "pendientes": [],
    "articulos": 70,
-   "bytes": 75772
+   "bytes": 75885
   },
   {
    "slug": "tabasco_ley_de_hacienda",
@@ -9345,7 +9345,7 @@
    "ultima": "2026-09-19",
    "pendientes": [],
    "articulos": 251,
-   "bytes": 262241
+   "bytes": 262249
   },
   {
    "slug": "tabasco_ley_de_transparencia",
@@ -9358,7 +9358,7 @@
    "ultima": "2025-11-19",
    "pendientes": [],
    "articulos": 192,
-   "bytes": 194033
+   "bytes": 193139
   },
   {
    "slug": "tabasco_ley_organica_municipal",
@@ -9397,7 +9397,7 @@
    "ultima": "2017-12-18",
    "pendientes": [],
    "articulos": 980,
-   "bytes": 610727
+   "bytes": 599010
   },
   {
    "slug": "tamaulipas_codigo_fiscal",
@@ -9410,7 +9410,7 @@
    "ultima": "2025-12-16",
    "pendientes": [],
    "articulos": 212,
-   "bytes": 297390
+   "bytes": 270583
   },
   {
    "slug": "tamaulipas_codigo_municipal",
@@ -9436,7 +9436,7 @@
    "ultima": "2026-12-04",
    "pendientes": [],
    "articulos": 624,
-   "bytes": 444515
+   "bytes": 433781
   },
   {
    "slug": "tamaulipas_constitucion",
@@ -9449,7 +9449,7 @@
    "ultima": "2026-10-12",
    "pendientes": [],
    "articulos": 174,
-   "bytes": 295840
+   "bytes": 271840
   },
   {
    "slug": "tamaulipas_ley_de_condominio",
@@ -9462,7 +9462,7 @@
    "ultima": "2021-12-21",
    "pendientes": [],
    "articulos": 77,
-   "bytes": 92631
+   "bytes": 92658
   },
   {
    "slug": "tamaulipas_ley_de_hacienda",
@@ -9488,7 +9488,7 @@
    "ultima": "2026-12-07",
    "pendientes": [],
    "articulos": 115,
-   "bytes": 152486
+   "bytes": 153294
   },
   {
    "slug": "tamaulipas_ley_de_transito",
@@ -9501,7 +9501,7 @@
    "ultima": "2026-11-20",
    "pendientes": [],
    "articulos": 79,
-   "bytes": 67320
+   "bytes": 67356
   },
   {
    "slug": "tamaulipas_ley_de_transparencia",
@@ -9514,7 +9514,7 @@
    "ultima": "2026-08-18",
    "pendientes": [],
    "articulos": 176,
-   "bytes": 166574
+   "bytes": 166753
   },
   {
    "slug": "tlaxcala_codigo_civil",
@@ -9540,7 +9540,7 @@
    "ultima": "2018-09-04",
    "pendientes": [],
    "articulos": 1614,
-   "bytes": 421774
+   "bytes": 422839
   },
   {
    "slug": "tlaxcala_codigo_financiero",
@@ -9566,7 +9566,7 @@
    "ultima": "2026-06-05",
    "pendientes": [],
    "articulos": 483,
-   "bytes": 370635
+   "bytes": 370982
   },
   {
    "slug": "tlaxcala_constitucion",
@@ -9592,7 +9592,7 @@
    "ultima": "2016-12-08",
    "pendientes": [],
    "articulos": 88,
-   "bytes": 92764
+   "bytes": 92761
   },
   {
    "slug": "tlaxcala_ley_de_movilidad",
@@ -9605,7 +9605,7 @@
    "ultima": "2024-04-04",
    "pendientes": [],
    "articulos": 120,
-   "bytes": 121074
+   "bytes": 121034
   },
   {
    "slug": "tlaxcala_ley_de_transparencia",
@@ -9618,7 +9618,7 @@
    "ultima": "2026-03-12",
    "pendientes": [],
    "articulos": 188,
-   "bytes": 177661
+   "bytes": 177541
   },
   {
    "slug": "tlaxcala_ley_municipal",
@@ -9631,7 +9631,7 @@
    "ultima": "2026-05-15",
    "pendientes": [],
    "articulos": 172,
-   "bytes": 157113
+   "bytes": 154941
   },
   {
    "slug": "veracruz_codigo_civil",
@@ -9683,7 +9683,7 @@
    "ultima": "2026-09-18",
    "pendientes": [],
    "articulos": 499,
-   "bytes": 350809
+   "bytes": 348732
   },
   {
    "slug": "veracruz_codigo_penal",
@@ -9722,7 +9722,7 @@
    "ultima": "2009-04-15",
    "pendientes": [],
    "articulos": 77,
-   "bytes": 66215
+   "bytes": 66188
   },
   {
    "slug": "veracruz_ley_de_transito",
@@ -9748,7 +9748,7 @@
    "ultima": "2026-11-24",
    "pendientes": [],
    "articulos": 169,
-   "bytes": 175655
+   "bytes": 181509
   },
   {
    "slug": "veracruz_ley_organica_municipal",
@@ -9852,7 +9852,7 @@
    "ultima": "2025-04-17",
    "pendientes": [],
    "articulos": 68,
-   "bytes": 54711
+   "bytes": 54853
   },
   {
    "slug": "yucatan_ley_de_hacienda",
@@ -9878,7 +9878,7 @@
    "ultima": "2020-06-24",
    "pendientes": [],
    "articulos": 175,
-   "bytes": 83543
+   "bytes": 83446
   },
   {
    "slug": "yucatan_ley_de_movilidad",
@@ -9917,7 +9917,7 @@
    "ultima": "2025-08-28",
    "pendientes": [],
    "articulos": 95,
-   "bytes": 67899
+   "bytes": 69879
   },
   {
    "slug": "yucatan_ley_municipal",
@@ -9930,7 +9930,7 @@
    "ultima": "2026-07-28",
    "pendientes": [],
    "articulos": 316,
-   "bytes": 283571
+   "bytes": 279095
   },
   {
    "slug": "zacatecas_codigo_civil",
@@ -9943,7 +9943,7 @@
    "ultima": "2026-07-18",
    "pendientes": [],
    "articulos": 2549,
-   "bytes": 811615
+   "bytes": 813268
   },
   {
    "slug": "zacatecas_codigo_de_procedimientos_civiles",
@@ -9956,7 +9956,7 @@
    "ultima": "2018-02-21",
    "pendientes": [],
    "articulos": 919,
-   "bytes": 672114
+   "bytes": 670329
   },
   {
    "slug": "zacatecas_codigo_familiar",
@@ -9969,7 +9969,7 @@
    "ultima": "2026-08-22",
    "pendientes": [],
    "articulos": 782,
-   "bytes": 305399
+   "bytes": 305535
   },
   {
    "slug": "zacatecas_codigo_fiscal",
@@ -9991,11 +9991,11 @@
    "tipo": "estatal",
    "estado": "Zacatecas",
    "versiones": 1,
-   "primera": "2026-09-16",
-   "ultima": "2026-09-16",
+   "primera": "2026-10-24",
+   "ultima": "2026-10-24",
    "pendientes": [],
    "articulos": 478,
-   "bytes": 314518
+   "bytes": 334690
   },
   {
    "slug": "zacatecas_constitucion",
@@ -10017,11 +10017,11 @@
    "tipo": "estatal",
    "estado": "Zacatecas",
    "versiones": 1,
-   "primera": "2026-08-22",
-   "ultima": "2026-08-22",
+   "primera": "2026-08-28",
+   "ultima": "2026-08-28",
    "pendientes": [],
    "articulos": 153,
-   "bytes": 208886
+   "bytes": 267948
   },
   {
    "slug": "zacatecas_ley_de_hacienda_municipal",
@@ -10034,7 +10034,7 @@
    "ultima": "2014-12-03",
    "pendientes": [],
    "articulos": 78,
-   "bytes": 35534
+   "bytes": 35522
   },
   {
    "slug": "zacatecas_ley_de_transparencia",
@@ -10047,7 +10047,7 @@
    "ultima": "2026-07-18",
    "pendientes": [],
    "articulos": 173,
-   "bytes": 172031
+   "bytes": 171993
   },
   {
    "slug": "zacatecas_ley_de_transporte",
@@ -10060,7 +10060,7 @@
    "ultima": "2026-09-30",
    "pendientes": [],
    "articulos": 147,
-   "bytes": 119274
+   "bytes": 124752
   },
   {
    "slug": "zacatecas_ley_organica_municipal",
@@ -10073,7 +10073,7 @@
    "ultima": "2026-10-31",
    "pendientes": [],
    "articulos": 270,
-   "bytes": 260448
+   "bytes": 259130
   }
  ]
 }

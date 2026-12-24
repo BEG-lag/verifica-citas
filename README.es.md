@@ -208,7 +208,7 @@ Al correr el linter sobre cada artículo de las 36 leyes que se han revisado a m
 ([Markdown](informes/remisiones-rotas.md), [JSON](docs/data/remisiones.json)):
 
 <!-- remisiones:inicio -->
-**[17 artículos vigentes, en 7 leyes](https://beg-lag.github.io/verifica-citas/remisiones.html)** citan, con el nombre de la ley, un artículo, fracción o inciso que hoy está derogado o no existe (19 remisiones). Otras 4 se rompen cuando entren en vigor reformas ya publicadas.
+**[18 artículos vigentes, en 8 leyes](https://beg-lag.github.io/verifica-citas/remisiones.html)** citan, con el nombre de la ley, un artículo, fracción o inciso que hoy está derogado o no existe (20 remisiones). Otras 4 se rompen cuando entren en vigor reformas ya publicadas.
 <!-- remisiones:fin -->
 
 Por ejemplo, el artículo 23 del *Código Civil Federal* remite, desde el 27-03-2020, al 435, derogado
@@ -262,8 +262,8 @@ flowchart LR
 
 - **La cobertura es la de leyes-mx:** 322 leyes y códigos federales, y 138 reglamentos de esas leyes. 245 leyes tienen historial, donde el
   Internet Archive guardó copias; del resto hay únicamente el texto vigente. También tiene 349 códigos y
-  leyes de los 32 estados, con el texto que consolida la
-  Suprema Corte: de 9 a 13 por estado y sólo el más reciente. No incluye las demás leyes estatales, NOM ni reglamentos interiores: esas citas salen como *fuera del archivo*. Si una ley local se llama igual que una federal y la cita no dice el estado, se lee como la federal.
+  leyes de los 32 estados: 157 con el texto que publica su congreso y 192 con el que consolida la
+  Suprema Corte, de 9 a 13 por estado y sólo el más reciente. No incluye las demás leyes estatales, NOM ni reglamentos interiores: esas citas salen como *fuera del archivo*. Si una ley local se llama igual que una federal y la cita no dice el estado, se lee como la federal.
 - Las invalideces que declara la Suprema Corte se avisan sólo si el propio texto las anota.
 - Las tesis se
   reconocen y se enlazan al SJF, pero no se verifica su contenido (ver *Tesis del SJF*).
