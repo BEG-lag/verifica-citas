@@ -53,8 +53,9 @@ ESTADOS = {
 
 # El artículo está, pero el texto no incluye una reforma ya publicada que pudo cambiarlo.
 FALTA_REFORMA = "Al texto le falta una reforma"
-# Avisos que ponen en duda el propio texto: la etiqueta también lo dice.
+# Avisos que ponen en duda el propio texto: la etiqueta también lo dice. Si hay varios, gana el último.
 DUDAS = (
+    ("La Suprema Corte declaró inválid", "Una parte está invalidada"),
     ("El texto del archivo trae más de un artículo", "Hay más de un artículo con ese número"),
     ("Una nota del propio texto dice que el artículo", "Una nota dice que se derogó"),
 )

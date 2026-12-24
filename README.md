@@ -62,7 +62,8 @@ It knows **322 federal laws**, 245 of them with earlier versions, 138 regulation
 | **Entra en vigor el [fecha]** | The law is new and was not yet in force on the chosen date. |
 | **Reformado después de la fecha** | It was in the text on that date, but a later version changed or repealed it. Your citation may need updating. |
 | **Aparece como derogado** | On the date it reads «Se deroga». If it simply dropped out, it reads «Ya no aparece en el texto»; if the whole law was repealed, «Aparece como abrogado». |
-| **Invalidado por la Suprema Corte** | A note in the text itself says the Supreme Court struck down the article or the whole law. A partial ruling shows as a warning. |
+| **Invalidado por la Suprema Corte** | A note in the text itself says the Supreme Court struck down the article or the whole law. |
+| **Una parte está invalidada** | The Court struck down part of the article, not all of it. The warning says which part when known. |
 | **No está en el texto consultado** | The archived text has no such article or fraction on that date. Usually a typo in the number or the law. |
 | **Hay una reforma que este texto no incluye** | A published decree changes, adds or repeals that article and the archive does not have it yet. The citation was not checked. |
 | **Fuera del archivo** | Not one of the laws it knows (a NOM, for example), or there is no archived version for that date. The citation was not checked. |

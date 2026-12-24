@@ -731,7 +731,15 @@ def test_avisos_propios_de_un_articulo_estatal():
     r = revisar("artículo 155 de la Ley de Movilidad Sustentable y Transporte de Baja California")
     propios = [a for a in r.avisos if "Suprema Corte declaró" in a]
     assert r.estado == "vigente" and r.comentar
+    assert r.rotulo == "Una parte está invalidada"
     assert len(propios) == 1 and "palabras obscenas u ofensivas»" in propios[0]
+    # Con sólo la nota del propio texto (aviso genérico), la etiqueta es la misma; también en las federales.
+    for cita in (
+        "artículo 29 de la Constitución Política de la Ciudad de México",
+        "artículo 167 del Código Nacional de Procedimientos Penales",
+    ):
+        r = revisar(cita)
+        assert (r.estado, r.rotulo) == ("vigente", "Una parte está invalidada"), r.motivo
     # Dos partes inválidas, dos avisos; el genérico ya no sale.
     r = revisar("artículo 70 Bis de la Ley de Gobierno de los Municipios del Estado de Yucatán")
     propios = [a for a in r.avisos if "Suprema Corte declaró" in a]

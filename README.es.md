@@ -64,7 +64,8 @@ Conoce **322 leyes federales**, 245 con versiones anteriores, 138 reglamentos y 
 | **Entra en vigor el [fecha]** | La ley es nueva y todavía no regía en la fecha elegida. |
 | **Reformado después de la fecha** | Estaba en el texto de la fecha, pero una versión posterior lo cambió o lo derogó. Quizá debas actualizar la cita. |
 | **Aparece como derogado** | En la fecha dice «Se deroga». Si dejó de estar, dice «Ya no aparece en el texto»; si es la ley completa, «Aparece como abrogado». |
-| **Invalidado por la Suprema Corte** | Una nota del propio texto dice que la Corte declaró inválido el artículo o la ley completa. Si fue una parte, sale como aviso. |
+| **Invalidado por la Suprema Corte** | Una nota del propio texto dice que la Corte declaró inválido el artículo o la ley completa. |
+| **Una parte está invalidada** | La Corte declaró inválida una parte del artículo, no todo. El aviso dice cuál, si se sabe. |
 | **No está en el texto consultado** | El texto del archivo no tiene ese artículo o esa fracción en la fecha. Suele ser una errata de número o de ley. |
 | **Hay una reforma que este texto no incluye** | Un decreto ya publicado cambia, agrega o deroga ese artículo y el archivo aún no lo tiene. La cita no se verificó. |
 | **Fuera del archivo** | No es una de las leyes que conoce (por ejemplo, una NOM) o no hay versión archivada para esa fecha. La cita no se verificó. |
