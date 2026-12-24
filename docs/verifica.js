@@ -207,7 +207,7 @@ export function unidadDerogada(texto) {
   return estaDerogado(primera) && !INCISO.test(sigue);
 }
 
-const FRACCION = /^([IVXLC]+)(\s+(?:[Bb]is|BIS|[Tt]er|TER|[Qq]u[aá]ter|QU[AÁ]TER|(?:[Qq]uinqu|[Ss]ex|[Ss]ept|[Oo]ct|[Nn]on)ies)(?:\s+\d)?|-[A-ZÑ])?(?:\s*\)?\s*\.(?:-)?|\s?-)\s*(.*)$/;
+const FRACCION = /^(?:\[(?=[IVXLC]+\.-))?([IVXLC]+)(\s+(?:[Bb]is|BIS|[Tt]er|TER|[Qq]u[aá]ter|QU[AÁ]TER|(?:[Qq]uinqu|[Ss]ex|[Ss]ept|[Oo]ct|[Nn]on)ies)(?:\s+\d)?|-[A-ZÑ])?(?:\s*\)?\s*\.(?:-)?|\s?-)\s*(.*)$/;
 const INCISO = /^(?:[IVXLC]+\.\s+)?([a-zñ])[.)](?:\.?-|\.)?\s+(.*)$/;
 const INCISO_MAYUSCULA = /^(?:[IVXLC]+\.\s+)?([A-ZÑ])\)(?:\.?-|\.)?\s+(.*)$/;
 const APARTADO = /^([A-Z])[.)]\s+(.*)$/;
@@ -1435,6 +1435,7 @@ function verificarSinLimpiar(cita, datos, fecha) {
     return r;
   }
   r.etiquetaLey = art.e;
+  const notas = art.n ?? []; // avisos propios del artículo (ver verificar.py)
   const tiVig = textoEn(art, ultima);
   if (tiVig !== null) {
     r.textoVigente = ley.textos[tiVig];
@@ -1466,6 +1467,13 @@ function verificarSinLimpiar(cita, datos, fecha) {
   }
   const texto = ley.textos[ti];
   r.textoFecha = texto;
+  const contradicen = notas.find(([clase]) => clase === "contradiccion");
+  if (contradicen) {
+    r.rotulo = "Las fuentes se contradicen";
+    r.motivo = contradicen[2];
+    r.comentar = true;
+    return r;
+  }
   if (estaDerogado(texto)) {
     let desde = vi;
     while (desde > 0) {
@@ -1506,7 +1514,17 @@ function verificarSinLimpiar(cita, datos, fecha) {
       return r;
     }
     r.comentar = true;
-    r.avisos.push(`La Suprema Corte declaró inválida una parte del artículo ${cita.etiqueta}, según una nota del propio texto. Revisa si es la que citas.`);
+    if (!notas.length) r.avisos.push(`La Suprema Corte declaró inválida una parte del artículo ${cita.etiqueta}, según una nota del propio texto. Revisa si es la que citas.`);
+  }
+  const invalidas = notas.filter(([, desde]) => desde <= f).map((n) => n[2]);
+  if (invalidas.length) {
+    if (notas.some(([clase]) => clase === "invalidez_total")) {
+      r.estado = "invalido";
+      r.motivo = invalidas[0];
+      return r;
+    }
+    r.comentar = true;
+    r.avisos.push(...invalidas);
   }
   let [unidad, falta] = unidadDe(texto, cita);
   if (unidad === null && cita.inciso && !cita.apartado) {

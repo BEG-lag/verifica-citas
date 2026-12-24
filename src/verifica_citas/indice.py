@@ -313,6 +313,9 @@ def indexar_estatal(ruta: Path) -> dict:
         "consultada": str(front["captured"]),
     }
     datos["auditoria"] = _auditoria(front)
+    for nota in front.get("article_notes") or []:
+        articulo = datos["articulos"][clave_de(f"Artículo {nota['article']}")]
+        articulo.setdefault("n", []).append([nota["kind"], nota.get("since", ""), nota["note"]])
     return datos
 
 
@@ -328,7 +331,8 @@ def _auditoria(front: dict) -> dict:
         rige = "confirma desde cuándo rige"
         if r.get("in_force"):
             rige = f"rige desde el {dmy(r['in_force'])}"
-            rige += ", con excepciones" if r.get("exceptions") else ""
+            if excepcion := r.get("exceptions"):
+                rige += f"; {excepcion[0].lower()}{excepcion[1:].rstrip('.')}"
         numero = f" {r['decree']}" if r.get("decree") else ""
         return f"decreto{numero} ({r['gazette']}, {dmy(r['published'])}; {rige})"
 

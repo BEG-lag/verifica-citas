@@ -717,6 +717,50 @@ def test_reforma_estatal_publicada_que_falta():
     assert "no menciona" not in avisos
 
 
+def test_avisos_propios_de_un_articulo_estatal():
+    """article_notes: palabras que invalidó la Suprema Corte y fuentes que se contradicen."""
+    from verifica_citas.extraer import extraer
+    from verifica_citas.verificar import Datos, verificar
+
+    datos = Datos(Path(__file__).resolve().parents[1] / "docs" / "data")
+
+    def revisar(texto, fecha="2026-12-24"):
+        [cita] = extraer(texto)
+        return verificar(cita, datos, fecha)
+
+    r = revisar("artículo 155 de la Ley de Movilidad Sustentable y Transporte de Baja California")
+    propios = [a for a in r.avisos if "Suprema Corte declaró" in a]
+    assert r.estado == "vigente" and r.comentar
+    assert len(propios) == 1 and "palabras obscenas u ofensivas»" in propios[0]
+    # Dos partes inválidas, dos avisos; el genérico ya no sale.
+    r = revisar("artículo 70 Bis de la Ley de Gobierno de los Municipios del Estado de Yucatán")
+    propios = [a for a in r.avisos if "Suprema Corte declaró" in a]
+    assert ["fracción V:" in a for a in propios] == [True, False] and "fracción VI:" in propios[1]
+    # La Corte lo invalidó completo, aunque el congreso conserva el texto.
+    r = revisar("artículo 13 del Código Penal de Coahuila de Zaragoza")
+    assert r.estado == "invalido" and "143/2017" in r.motivo
+    # La Corte lo da por derogado y el congreso lo publica: no se afirma ninguna de las dos cosas.
+    r = revisar("artículo 27 del Código Civil del Estado de Yucatán")
+    assert (r.estado, r.rotulo) == ("no_cubierta", "Las fuentes se contradicen")
+    assert r.comentar and "Confírmalo en el periódico oficial. La cita no se verificó." in r.motivo
+    assert revisar("artículo 54 del Código Civil del Estado de Yucatán").estado == "derogado"
+
+
+def test_excepciones_de_una_reforma_pendiente():
+    from verifica_citas.indice import _auditoria
+
+    reforma = {
+        "published": "2026-12-08",
+        "gazette": "Diario Oficial del Estado de Yucatán",
+        "in_force": "2026-12-09",
+        "exceptions": "El art. 64 entra en vigor en agosto de 2027.",
+    }
+    aviso, *_ = _auditoria(
+        {"audit": "atrasado", "captured": "2026-12-19", "pending_reforms": [reforma]}
+    )["avisos"]
+    assert "rige desde el 09-12-2026; el art. 64 entra en vigor en agosto de 2027)." in aviso
+
+
 def test_el_aviso_de_reforma_sale_aunque_haya_otro():
     """El 47 de esa ley está repetido en el texto y además lo toca la reforma."""
     from verifica_citas.extraer import extraer

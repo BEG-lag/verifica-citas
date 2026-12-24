@@ -245,5 +245,53 @@
     "vigente"
    ]
   ]
+ },
+ {
+  "id": "est-20",
+  "texto": "artículo 27 del Código Civil del Estado de Yucatán",
+  "fecha": null,
+  "esperado": [
+   [
+    "yucatan_codigo_civil",
+    "27",
+    "no_cubierta"
+   ]
+  ]
+ },
+ {
+  "id": "est-21",
+  "texto": "artículo 13 del Código Penal de Coahuila de Zaragoza",
+  "fecha": "2026-12-24",
+  "esperado": [
+   [
+    "coahuila_codigo_penal",
+    "13",
+    "invalido"
+   ]
+  ]
+ },
+ {
+  "id": "est-22",
+  "texto": "artículo 70 Bis, fracción V, de la Ley de Gobierno de los Municipios del Estado de Yucatán",
+  "fecha": "2026-12-24",
+  "esperado": [
+   [
+    "yucatan_ley_municipal",
+    "70-bis",
+    "vigente"
+   ]
+  ]
+ },
+ {
+  "id": "est-23",
+  "texto": "artículo 64 de la Constitución Política del Estado de Yucatán",
+  "fecha": "2026-12-24",
+  "esperado": [
+   [
+    "yucatan_constitucion",
+    "64",
+    "no_cubierta"
+   ]
+  ]
  }
 ]
