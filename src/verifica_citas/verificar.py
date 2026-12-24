@@ -560,6 +560,8 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
         return r
 
     r.etiqueta_ley = art["e"]
+    # Avisos propios del artículo: [clase, desde, texto] (``article_notes`` en leyes-estatales-mx).
+    notas = art.get("n", [])
     ti_vigente = _texto_en(art, ultima)
     if ti_vigente is not None:
         r.texto_vigente = ley["textos"][ti_vigente]
@@ -599,6 +601,11 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
             r.texto_vigente = ley["textos"][ti_vigente if otro is None else otro]
     texto = ley["textos"][ti]
     r.texto_fecha = texto
+    if contradicen := [t for clase, _, t in notas if clase == "contradiccion"]:
+        r.rotulo = "Las fuentes se contradicen"
+        r.motivo = contradicen[0]
+        r.comentar = True
+        return r
     if esta_derogado(texto):
         desde = vi
         while desde > 0:
@@ -654,10 +661,18 @@ def _verificar(cita: Cita, datos: Datos, fecha: date | str | None = None) -> Res
             )
             return r
         r.comentar = True
-        r.avisos.append(
-            f"La Suprema Corte declaró inválida una parte del artículo {cita.etiqueta}, según una "
-            "nota del propio texto. Revisa si es la que citas."
-        )
+        if not notas:
+            r.avisos.append(
+                f"La Suprema Corte declaró inválida una parte del artículo {cita.etiqueta}, según "
+                "una nota del propio texto. Revisa si es la que citas."
+            )
+    if invalidas := [t for _, desde, t in notas if desde <= f]:
+        if any(clase == "invalidez_total" for clase, *_ in notas):
+            r.estado = "invalido"
+            r.motivo = invalidas[0]
+            return r
+        r.comentar = True
+        r.avisos.extend(invalidas)
     unidad, falta = _unidad(texto, cita)
     if unidad is None and cita.inciso and not cita.apartado:
         # «artículo 123, inciso A), fracción IV»: así se cita a veces el apartado A.

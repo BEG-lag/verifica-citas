@@ -669,8 +669,9 @@ def derogado_dof(texto: str) -> str | None:
 
 # ---------------------------------------------------------- fracciones e incisos
 
+# Yucatán encierra entre corchetes la fracción invalidada: «[V.- No haber sido…;]»
 _FRACCION = re.compile(
-    r"^([IVXLC]+)(\s+(?:[Bb]is|BIS|[Tt]er|TER|[Qq]u[aá]ter|QU[AÁ]TER|(?:[Qq]uinqu|[Ss]ex|[Ss]ept|[Oo]ct|[Nn]on)ies)(?:\s+\d)?|-[A-ZÑ])?(?:\s*\)?\s*\.(?:-)?|\s?-)\s*(.*)$"
+    r"^(?:\[(?=[IVXLC]+\.-))?([IVXLC]+)(\s+(?:[Bb]is|BIS|[Tt]er|TER|[Qq]u[aá]ter|QU[AÁ]TER|(?:[Qq]uinqu|[Ss]ex|[Ss]ept|[Oo]ct|[Nn]on)ies)(?:\s+\d)?|-[A-ZÑ])?(?:\s*\)?\s*\.(?:-)?|\s?-)\s*(.*)$"
 )
 _INCISO = re.compile(r"^(?:[IVXLC]+\.\s+)?([a-zñ])[.)](?:\.?-|\.)?\s+(.*)$")
 _INCISO_MAYUSCULA = re.compile(r"^(?:[IVXLC]+\.\s+)?([A-ZÑ])\)(?:\.?-|\.)?\s+(.*)$")
